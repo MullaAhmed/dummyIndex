@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.0 (2026-12-08)
+
+### Added
+
+- GUI engine commands, toolkit fixes, ASD-STE100 doc standard (#30)
+- ASD-STE100 doc standard
+
 ## 0.38.1 (2026-11-10)
 
 ### Fixed
