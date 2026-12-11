@@ -207,7 +207,14 @@ def bootstrap_claude_md(
     return new_content
 
 
-def refresh_managed_block(project_root: Path, path: Path) -> bool:
+def refresh_managed_block(
+    project_root: Path,
+    path: Path,
+    *,
+    block_body: str | None = None,
+    begin_marker: str = BEGIN_MARKER,
+    end_marker: str = END_MARKER,
+) -> bool:
     """Bring an existing managed block up to date; True when ``path`` was rewritten.
 
     Never creates a file or a block: an upgrade must not opt a repo in.
@@ -217,16 +224,18 @@ def refresh_managed_block(project_root: Path, path: Path) -> bool:
         return False
     existing = _read_text_exact(path)
     span = _managed_block_span(
-        existing, path=path, begin_marker=BEGIN_MARKER, end_marker=END_MARKER
+        existing, path=path, begin_marker=begin_marker, end_marker=end_marker
     )
     if span is None:
         return False
     # A CRLF checkout of the current block is not stale.
     current = existing[span.start : span.content_end].replace("\r\n", "\n")
-    body = generate_managed_block().rstrip()
-    if current == f"{BEGIN_MARKER}\n{body}\n{END_MARKER}":
+    body = (block_body if block_body is not None else generate_managed_block()).rstrip()
+    if current == f"{begin_marker}\n{body}\n{end_marker}":
         return False
-    bootstrap_claude_md(path)
+    bootstrap_claude_md(
+        path, block_body=body, begin_marker=begin_marker, end_marker=end_marker
+    )
     return True
 
 

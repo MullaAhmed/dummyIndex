@@ -49,6 +49,8 @@ def _print_report(report: UpgradeReport, version: str) -> int:
         print(f"dummyindex: upgraded .context/ to {version}")
     if "claude-md" in report.steps:
         print("dummyindex: refreshed the .claude/CLAUDE.md managed block")
+    if "agents-md" in report.steps:
+        print("dummyindex: refreshed the Codex AGENTS.md managed block")
     if report.adapters_written:
         print(_RESTART_HINT)
     for warning in report.warnings:

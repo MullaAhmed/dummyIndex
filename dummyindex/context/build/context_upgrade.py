@@ -215,9 +215,12 @@ def _run(
         steps.append("hooks")
         changed = True
 
-    # 5. the CLAUDE.md managed block, only where the repo already has it.
+    # 5. the managed guidance blocks, only where the repo already has them.
     if _attempt("claude-md", lambda: _refresh_claude_md(root, warnings), errors):
         steps.append("claude-md")
+        changed = True
+    if _attempt("agents-md", lambda: _refresh_agents_md(root, warnings), errors):
+        steps.append("agents-md")
         changed = True
 
     # 6. version-keyed migrations, after the refresh and hooks they build on.
@@ -550,6 +553,17 @@ def _refresh_claude_md(root: Path, warnings: list[str]) -> bool:
         # Broken markers, bad UTF-8 or an out-of-project link need a person;
         # they must not hold the stamp back on every session.
         warnings.append(f".claude/CLAUDE.md not refreshed: {exc}")
+        return False
+
+
+def _refresh_agents_md(root: Path, warnings: list[str]) -> bool:
+    from dummyindex.context.output.agents_md import refresh_project_agents_md
+
+    try:
+        return refresh_project_agents_md(root)
+    except ValueError as exc:
+        # Same rule as CLAUDE.md; a too-small Codex byte budget also lands here.
+        warnings.append(f"AGENTS.md not refreshed: {exc}")
         return False
 
 

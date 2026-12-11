@@ -19,6 +19,7 @@ from .bootstrap import (
     ALWAYS_ON_SKILL_POLICY,
     _managed_block_span,
     bootstrap_claude_md,
+    refresh_managed_block,
     remove_managed_block,
 )
 
@@ -132,6 +133,33 @@ def bootstrap_project_agents_md(
         place_first=True,
     )
     return path
+
+
+def refresh_project_agents_md(project_root: Path) -> bool:
+    """Bring an existing project block up to date; True when it was rewritten.
+
+    Never creates a block and never moves it: an upgrade must not opt a repo in
+    or touch user bytes. The owner line decides what uninstall may remove.
+    """
+    path = _active_project_agents_path(
+        project_root,
+        fallback_filenames=configured_project_doc_fallback_filenames(project_root),
+    )
+    _ensure_guidance_target_in_scope(project_root, path)
+    if not path.is_file():
+        return False
+    has_block, owner = _project_guidance_owner(path)
+    if not has_block:
+        return False
+    block_body = _render_project_block(owner)
+    _validate_project_block_budget(project_root, path, block_body)
+    return refresh_managed_block(
+        project_root,
+        path,
+        block_body=block_body,
+        begin_marker=AGENTS_BEGIN_MARKER,
+        end_marker=AGENTS_END_MARKER,
+    )
 
 
 def preflight_project_agents_md(

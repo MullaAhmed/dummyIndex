@@ -535,7 +535,8 @@ Subcommands:
                                     Bring .context/ forward to the installed CLI: refresh
                                     deterministic maps, backfill config, sync equipment
                                     and adapters, then move the version stamp. Rewrites
-                                    an existing CLAUDE.md managed block. --if-stale
+                                    existing CLAUDE.md and AGENTS.md managed
+                                    blocks. --if-stale
                                     does nothing unless the stamp is older (SessionStart).
                                     Exit 1 only when a step fails.
   gc status|delete|closeout|stamp|signal [--json] [--root DIR]
