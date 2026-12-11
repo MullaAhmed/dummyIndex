@@ -979,7 +979,7 @@ The host produces intake JSON.
 
 ### `dummyindex context drift-ack [path] [--root DIR] (--feature ID [--path REL] [--reason TEXT] | --list | --clear)`
 
-- It acknowledges drift rows as false positives for this machine or workflow. It appends `{feature_id, path, acked_sha, reason?, ts}` entries to the gitignored `.context/cache/drift-acks.json`. A suppressed row returns the moment the file's bytes change. This is ack auto-expiry.
+- It acknowledges drift rows as false positives for this repo. It appends `{feature_id, path, acked_sha, reason?, ts}` entries to the committed `.context/drift-acks.json`. A fresh clone gets the same entries. A suppressed row returns the moment the file's bytes change. This is ack auto-expiry.
 - With `--feature` alone, every currently drifting file of that feature is acked. `--path` scopes the ack to one file. `--reason` annotates the entry.
 - `--path` accepts `/` and `\`. A path that matches no drift gives exit 1 and records nothing.
 - `--list` prints recorded acks. You can filter them by `--feature`. `--clear` drops them all. The modes are mutually exclusive.
