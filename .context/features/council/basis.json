@@ -1,0 +1,28 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "08ec23e862d968999f631a8d7845f832bda13d68",
+    "plan.md": "b105734b0c550bf0c74442b6666d9ed1570eb256",
+    "spec.md": "ffb57a3a274466410b5c39e212232d562354d77c",
+    "supporting.md": "fbe34699879e948930761c914f7b7f462b87f6f5"
+  },
+  "feature_id": "council",
+  "files": {
+    "dummyindex/context/cli/council_batch.py": "8f90cfcb6fabe51af6f5e401dcde359663a4ddb7",
+    "dummyindex/context/domains/audit/enums.py": "f8bedd70537c125ce7645aeea869b4ee142b5e7c",
+    "dummyindex/context/domains/audit/errors.py": "4dde367f1b7c334635a03415616ff2ca0addca5d",
+    "dummyindex/context/domains/audit/log.py": "765c837f416ff29786b8ff1182bd7d0e2d0be548",
+    "dummyindex/context/domains/council.py": "61daae2ec5dc4686903480e39baca11613d16420",
+    "dummyindex/context/domains/council_batch.py": "94186b11bf7767a7658bd8e5aa411074e8ec6e5b",
+    "dummyindex/context/domains/dev_pick.py": "b3757991c291f62e766418dc96ba4f7cf22a5f8d",
+    "dummyindex/context/domains/features/ops.py": "34e96a334797e23249569ffb91d7561139cf1e00",
+    "dummyindex/context/domains/log_scan.py": "6d6dee313c789b8a2f1cda72ad2df15c5315d6b6",
+    "dummyindex/skills/council/58-codebase-scan.md": "742783d4da9922506dffc75fd49ac54344e31bc5",
+    "tests/context/domains/audit/test_audit_domain.py": "c6ebb060472cf211c5833470e5f4044a355f9df2",
+    "tests/context/domains/test_council_batch.py": "e1157cb6d6df0201b71133288748d4b48b27fa16",
+    "tests/context/domains/test_council_cli.py": "a03bbbaeee88458aa6486c1dbca124a7ddb3c6e9",
+    "tests/context/domains/test_dev_pick.py": "adb9e90524c693f5a426d0e35080062dd96178dc",
+    "tests/context/domains/test_log_scan.py": "ac89bfb047b779c0a81ac21534e0b3bf44c0386c"
+  },
+  "verified_commit": "59cd38d23c48cd8db71a20ba4b9db1f6c1eacfe4"
+}
