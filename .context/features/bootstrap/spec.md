@@ -11,7 +11,7 @@ plumbing. Claude's body points agents at `.context/` and carries the shared
 output and skill-routing policies. The same renderer serves Codex guidance
 through custom markers and placement
 (`dummyindex/context/output/bootstrap.py:14-23`,
-`dummyindex/context/output/bootstrap.py:155-205`).
+`dummyindex/context/output/bootstrap.py:157-210`).
 
 ## User-visible behavior
 
@@ -20,10 +20,10 @@ through custom markers and placement
 `generate_managed_block()` returns the Claude body without markers. It points
 agents at `.context/HOW_TO_USE.md`. It separates deterministic rebuild from
 curated reconciliation. Code and current user intent outrank stale context.
-Generated-doc GC stays explicit (`dummyindex/context/output/bootstrap.py:106-118`).
+A committed, clean generated doc is deleted without a prompt, and other deletions need confirmation (`dummyindex/context/output/bootstrap.py:110-122`).
 
-Every Claude project block carries `ALWAYS_ON_OUTPUT_POLICY`, in two paragraphs
-for the ten-line cap. Human replies use the `i-have-adhd`
+Every Claude project block carries `ALWAYS_ON_OUTPUT_POLICY`, in short paragraphs
+under a twenty-line cap on the block. Human replies use the `i-have-adhd`
 shape at minimum verbosity, not `caveman` voice. Rules stated in full hold with
 neither plugin installed.
 
@@ -37,22 +37,19 @@ get full sentences. Ask one clarifying question only on real ambiguity.
 
 Subagent prompts and SendMessage bodies use
 concise Chinese with caveman rules. Code, commits, PRs, docs, and final reports
-stay English. Repo docs use English caveman style, at most 20 words per sentence.
-That rule overrides caveman's plain-prose rule for persisted text.
+stay English. Repo docs follow ASD-STE100 through `STE_DOC_STANDARD`
+(`dummyindex/context/output/bootstrap.py:27-34`). The output policy embeds that text.
 
 The policy holds for the whole session. When unsure whether it applies, it applies. It yields to explicit user formatting
 requests and to safety requirements. It stops on "normal mode", "stop caveman",
 or "stop adhd mode", and acknowledges in one line.
 
-The upstream `i-have-adhd`
-skill ships `disable-model-invocation: true`. Its plugin's `SessionStart` shell
-hook is inert without a per-profile `.i-have-adhd-always` flag, so the plugin
-alone is not enough. The project policy is the profile-independent carrier. An
-reference-only revision left the ADHD half silently inert, while caveman kept its
-own `SessionStart` and `UserPromptSubmit` hooks. The output policy is one constant, inserted once into
-the Claude body (`dummyindex/context/output/bootstrap.py:33-62`,
+The upstream `i-have-adhd` skill ships `disable-model-invocation: true`, and its
+`SessionStart` hook is inert without a per-profile flag. The project policy is
+therefore the profile-independent carrier. The output policy is one constant,
+inserted once into the Claude body (`dummyindex/context/output/bootstrap.py:40-68`,
 `tests/context/output/test_bootstrap.py:205-217`). Codex's project block reuses
-it (`dummyindex/context/output/agents_md.py:17-56`).
+it (`dummyindex/context/output/agents_md.py:26-57`).
 
 `ALWAYS_ON_SKILL_POLICY` makes the host compare each request with exposed skill
 triggers. It invokes each match before acting, and treats a user-named skill as
@@ -97,28 +94,37 @@ block with a trailing newline. On an existing file without a block, it appends
 the block after user content. With exactly one block, it replaces that block in
 place. `place_first=True` moves the block before user content and keeps a UTF-8
 BOM. Codex project guidance uses this mode
-(`dummyindex/context/output/bootstrap.py:155-205`,
-`dummyindex/context/output/bootstrap.py:256-299`).
+(`dummyindex/context/output/bootstrap.py:157-210`,
+`dummyindex/context/output/bootstrap.py:293-336`).
 
 Only a begin or end marker that occupies a whole line, after whitespace, is
 control syntax. Inline quotations are user prose. Direct bootstrap accepts zero
 or one complete pair. It raises `UnbalancedMarkersError` before writing on
 duplicates, dangling markers, or reversed order
-(`dummyindex/context/output/bootstrap.py:333-379`,
-`dummyindex/context/output/bootstrap.py:446-466`). Re-running an unchanged body
+(`dummyindex/context/output/bootstrap.py:370-416`,
+`dummyindex/context/output/bootstrap.py:483-503`). Re-running an unchanged body
 is byte-identical. Refreshing the policy preserves user content on both sides of
-the region (`tests/context/output/test_bootstrap.py:68-104`,
-`tests/context/output/test_bootstrap.py:222-244`).
+the region (`tests/context/output/test_bootstrap.py:68-103`,
+`tests/context/output/test_bootstrap.py:223-245`).
 
 Reads disable universal-newline translation, so CRLF and mixed endings outside
-the region survive. Writes use an exclusive unique sibling temp. They keep the target's mode, replace a symlink's target rather than the link,
+the region survive. The block itself takes the file's main line ending. Writes use an exclusive unique sibling temp. They keep the target's mode, replace a symlink's target rather than the link,
 and respect the umask for new files. The temp is removed on success or
 failure
-(`dummyindex/context/output/bootstrap.py:469-515`,
+(`dummyindex/context/output/bootstrap.py:506-552`,
 `tests/context/output/test_bootstrap.py:165-183`,
 `tests/context/output/test_bootstrap.py:186-200`). A guidance path resolving
 outside the project root is rejected before mutation
-(`dummyindex/context/output/bootstrap.py:121-137`).
+(`dummyindex/context/output/bootstrap.py:125-139`).
+
+### Refresh of an existing block
+
+`refresh_managed_block(project_root, path, ...)` rewrites a block only where one
+already exists. It never creates a file or a block, because an upgrade must not
+opt a repo in. A block that matches the current body, even with CRLF endings,
+returns `False` and writes nothing. `context upgrade` calls it for Claude and
+Codex guidance (`dummyindex/context/output/bootstrap.py:213-242`,
+`dummyindex/context/build/context_upgrade.py:547-568`).
 
 ### Removal
 
@@ -127,7 +133,7 @@ surrounding content. If the block is the only non-whitespace content, it deletes
 a regular file. For a symlink, it keeps the link and atomically clears the
 target. Missing paths and files without a block return `False`. Malformed layouts
 raise before any mutation
-(`dummyindex/context/output/bootstrap.py:208-253`).
+(`dummyindex/context/output/bootstrap.py:245-284`).
 
 ### Root-to-canonical Claude consolidation
 
@@ -135,68 +141,60 @@ raise before any mutation
 `CLAUDE.md` and canonical `.claude/CLAUDE.md`. It strips every sequential balanced
 managed block, merges both files' user residue, and emits one fresh
 policy-bearing block. It atomically writes canonical, then deletes root
-(`dummyindex/context/output/claude_md.py:75-93`,
-`dummyindex/context/output/claude_md.py:124-269`).
+(`dummyindex/context/output/claude_md.py:64-80`,
+`dummyindex/context/output/claude_md.py:111-250`).
 
 Malformed markers, unreadable files, out-of-project symlinks, and write failures
 degrade to `NOOP` with warnings and keep the root. If root and canonical are one
 inode, the helper refreshes that file and never deletes it. A failed root
 deletion is recoverable. Canonical is already written, so the next run recognizes
 the folded residue and does not duplicate it
-(`dummyindex/context/output/claude_md.py:109-133`,
-`dummyindex/context/output/claude_md.py:135-231`,
-`dummyindex/context/output/claude_md.py:244-336`).
+(`dummyindex/context/output/claude_md.py:96-120`,
+`dummyindex/context/output/claude_md.py:122-218`,
+`dummyindex/context/output/claude_md.py:83-317`).
 
 ## Contracts
 
 - `ALWAYS_ON_OUTPUT_POLICY: str` is the single shared project-response policy
   inserted into the generated Claude body. Its rules are stated in full, not
   delegated, because `i-have-adhd` cannot self-invoke
-  (`dummyindex/context/output/bootstrap.py:33-62`).
+  (`dummyindex/context/output/bootstrap.py:40-68`).
 - `ALWAYS_ON_SKILL_POLICY: str` is the shared project skill-routing policy
-  (`:69-81`). `ALWAYS_ON_TURN_REMINDER: str` is a bounded per-prompt recurrence of
-  both contracts (`:87-103`).
+  (`:73-85`). `ALWAYS_ON_TURN_REMINDER: str` is a bounded per-prompt recurrence of
+  both contracts (`:90-107`).
+- `STE_DOC_STANDARD: str` is the repo documentation standard shared by the
+  output policy (`dummyindex/context/output/bootstrap.py:27-34`).
 - `generate_managed_block() -> str` returns the marker-free deterministic Claude
-  body (`dummyindex/context/output/bootstrap.py:116-118`).
+  body (`dummyindex/context/output/bootstrap.py:120-122`).
 - `ensure_guidance_target_in_scope(project_root: Path, path: Path) -> None`
   rejects writes whose fully resolved target escapes the project root
-  (`dummyindex/context/output/bootstrap.py:121-137`).
+  (`dummyindex/context/output/bootstrap.py:125-139`).
 - `preflight_claude_md(path: Path) -> None` validates an existing target's marker
-  grammar without writing (`dummyindex/context/output/bootstrap.py:140-152`).
+  grammar without writing (`dummyindex/context/output/bootstrap.py:142-154`).
 - `bootstrap_claude_md(path: Path, *, block_body: str | None = None,
   begin_marker: str = BEGIN_MARKER, end_marker: str = END_MARKER,
   place_first: bool = False) -> str` creates, appends, replaces, or prepends one
   managed block and returns the exact final content
-  (`dummyindex/context/output/bootstrap.py:155-205`).
+  (`dummyindex/context/output/bootstrap.py:157-210`).
+- `refresh_managed_block(project_root: Path, path: Path, *, block_body=None,
+  begin_marker=..., end_marker=...) -> bool` updates an existing block and returns
+  whether it rewrote the file (`dummyindex/context/output/bootstrap.py:213-242`).
 - `remove_managed_block(path: Path, *, begin_marker: str = BEGIN_MARKER,
   end_marker: str = END_MARKER, placed_first: bool = False) -> bool` removes one
   validated block without touching unrelated prose
-  (`dummyindex/context/output/bootstrap.py:208-253`).
+  (`dummyindex/context/output/bootstrap.py:245-284`).
 - `run(args: list[str]) -> int` is the host-aware bootstrap CLI boundary. Exit 0
   is success, 2 is argument misuse, and 3 is preflight or write failure
   (`dummyindex/context/cli/bootstrap.py:10-86`).
 - `reconcile_claude_md(out_root: Path) -> ClaudeMdReconcileResult` consolidates
   legacy and canonical Claude guidance and returns a frozen result rather than
-  printing (`dummyindex/context/output/claude_md.py:57-72`,
-  `dummyindex/context/output/claude_md.py:96-269`).
+  printing (`dummyindex/context/output/claude_md.py:48-61`,
+  `dummyindex/context/output/claude_md.py:83-250`).
 
 ## Examples
 
 ```bash
 dummyindex context bootstrap
-dummyindex context bootstrap ./repo --platform claude
-dummyindex context bootstrap ./repo --platform agents   # `codex` accepted as deprecated alias
+dummyindex context bootstrap ./repo --platform agents
 dummyindex context bootstrap ./repo --platform both
-dummyindex context bootstrap --root /work/repo --platform both
 ```
-
-- Missing Claude target: creates `.claude/CLAUDE.md` with one managed block and
-  trailing newline (`tests/context/output/test_bootstrap.py:32-41`).
-- Existing user prose: appends or replaces the managed region without moving the
-  prose (`tests/context/output/test_bootstrap.py:55-104`).
-- Inline marker quotation: remains prose and does not count as control syntax
-  (`tests/context/output/test_bootstrap.py:133-148`).
-- Legacy root plus canonical file: merges both user bodies, emits one fresh
-  block, and removes root (`tests/context/output/test_claude_md.py:101-121`).
-- Real build, init, and enriched reinstall paths converge on the same canonical
-  layout (`tests/context/output/test_claude_md_build.py:73-205`).

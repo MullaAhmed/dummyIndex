@@ -269,7 +269,7 @@
         "id": "bootstrap",
         "label": "Bootstrap renderer",
         "kind": "service",
-        "sub": "9 files",
+        "sub": "10 files",
         "detail": "The `context/output/bootstrap.py` + `cli/bootstrap.py` surface that renders the initial bootstrap scaffolding for a freshly-indexed repo.",
         "sourceRef": ".caveman.json",
         "symbolRef": "bootstrap_unbalancedmarkerserror",
@@ -513,6 +513,11 @@
         "kind": "calls"
       },
       {
+        "from": "bootstrap",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
         "from": "feature-taxonomy",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -554,11 +559,6 @@
       },
       {
         "from": "agent-instructions",
-        "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
-        "from": "bootstrap",
         "to": "index-lifecycle",
         "kind": "calls"
       },
@@ -874,6 +874,11 @@
       },
       {
         "from": "index-lifecycle",
+        "to": "bootstrap",
+        "kind": "calls"
+      },
+      {
+        "from": "index-lifecycle",
         "to": "session-memory",
         "kind": "calls"
       },
@@ -919,6 +924,11 @@
       },
       {
         "from": "bootstrap",
+        "to": "codex-guidance",
+        "kind": "calls"
+      },
+      {
+        "from": "bootstrap",
         "to": "install-surface",
         "kind": "calls"
       },
@@ -945,11 +955,6 @@
       {
         "from": "gc",
         "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "index-lifecycle",
-        "to": "bootstrap",
         "kind": "calls"
       },
       {
@@ -995,11 +1000,6 @@
       {
         "from": "audit-panel",
         "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
-        "from": "bootstrap",
-        "to": "codex-guidance",
         "kind": "calls"
       },
       {

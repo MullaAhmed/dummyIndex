@@ -1,0 +1,22 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "90ce69a7809e3ed8581138790cff6fd2e42f45f5",
+    "plan.md": "71cca692319d2d2d8746235ca75085c6f2df90f4",
+    "spec.md": "ab934216750c2398f21f48d6b92775a0db10a9bb"
+  },
+  "feature_id": "bootstrap",
+  "files": {
+    ".caveman.json": "274983d9295c5782de7258850f0e06ec7b803e59",
+    "dummyindex/context/cli/bootstrap.py": "6a2a82aa67ffb80128e15c13b59017bf70d43751",
+    "dummyindex/context/output/bootstrap.py": "194aff85ccdbc2aed7b913b6c30970b2f9d8711e",
+    "dummyindex/context/output/claude_md.py": "9d8ea83de785fc32a18fa04b612e1820825f9007",
+    "tests/context/cli/test_bootstrap_migration.py": "edd836fb89c144f33ee1a00157aabda14d1fa986",
+    "tests/context/output/test_bootstrap.py": "0811087fcad98aa68f1235eea99a6d13033e36e2",
+    "tests/context/output/test_claude_md.py": "1089c56ea39e68590a86a571b475c46fc7295f0d",
+    "tests/context/output/test_claude_md_build.py": "2467de83a18ecae0efb58fbae21820a688d5934d",
+    "tests/context/output/test_managed_block_line_endings.py": "349796fa6e7fc79f0158179ee222e90c9b89c5fc",
+    "tests/test_skills_doc_hygiene.py": "bf16ca0b59dd0729769e915300876333867911c9"
+  },
+  "verified_commit": "7236c60ad174a739055e2b99c2480a46760b134c"
+}

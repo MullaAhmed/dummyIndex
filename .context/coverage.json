@@ -6687,7 +6687,9 @@
       "path": "tests/context/output/test_managed_block_line_endings.py",
       "language": "python",
       "symbols": 7,
-      "owners": [],
+      "owners": [
+        "bootstrap"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7576,7 +7578,6 @@
     "tests/context/export/test_shard_stability.py",
     "tests/context/output/test_equip_template_style.py",
     "tests/context/output/test_instructions_import.py",
-    "tests/context/output/test_managed_block_line_endings.py",
     "tests/context/output/test_template_style.py",
     "tests/context/output/test_update_path_gc_context.py",
     "tests/context/output/test_update_path_ledger_fixes.py",

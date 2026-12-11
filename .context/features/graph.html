@@ -678,6 +678,11 @@ aside li.member .ref {
         "to": "equip"
       },
       {
+        "from": "bootstrap",
+        "kind": "calls",
+        "to": "index-lifecycle"
+      },
+      {
         "from": "feature-taxonomy",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -719,11 +724,6 @@ aside li.member .ref {
       },
       {
         "from": "agent-instructions",
-        "kind": "calls",
-        "to": "index-lifecycle"
-      },
-      {
-        "from": "bootstrap",
         "kind": "calls",
         "to": "index-lifecycle"
       },
@@ -1040,6 +1040,11 @@ aside li.member .ref {
       {
         "from": "index-lifecycle",
         "kind": "calls",
+        "to": "bootstrap"
+      },
+      {
+        "from": "index-lifecycle",
+        "kind": "calls",
         "to": "session-memory"
       },
       {
@@ -1085,6 +1090,11 @@ aside li.member .ref {
       {
         "from": "bootstrap",
         "kind": "calls",
+        "to": "codex-guidance"
+      },
+      {
+        "from": "bootstrap",
+        "kind": "calls",
         "to": "install-surface"
       },
       {
@@ -1111,11 +1121,6 @@ aside li.member .ref {
         "from": "gc",
         "kind": "calls",
         "to": "audit-panel"
-      },
-      {
-        "from": "index-lifecycle",
-        "kind": "calls",
-        "to": "bootstrap"
       },
       {
         "from": "observe",
@@ -1161,11 +1166,6 @@ aside li.member .ref {
         "from": "audit-panel",
         "kind": "calls",
         "to": "index-lifecycle"
-      },
-      {
-        "from": "bootstrap",
-        "kind": "calls",
-        "to": "codex-guidance"
       },
       {
         "from": "bootstrap",
@@ -1766,7 +1766,7 @@ aside li.member .ref {
         "kind": "service",
         "label": "Bootstrap renderer",
         "sourceRef": ".caveman.json",
-        "sub": "9 files",
+        "sub": "10 files",
         "symbolRef": "bootstrap_unbalancedmarkerserror"
       },
       {
