@@ -4,73 +4,75 @@ confidence: INFERRED
 
 ## Bounded context
 
-This feature owns one thing: **the safety net around an in-place doc reorg, never the reorg itself.** The destructive rewriting is delegated to the running session's Edit tool under per-file confirmation. This code only discovers what is in scope. It gates on a reversible git state, snapshots before any edit, and restores honestly (`__init__.py:1-6`, `safety.py:1-17`). The invariant the package defends: *given a clean starting tree, `git restore` + `git clean` is always a complete undo.*
+This feature owns one thing: **the safety net around an in-place doc reorg, never the reorg itself.** The running session rewrites the docs with the Edit tool, and the user confirms each file. This code discovers the docs in scope. It gates on a reversible git state and snapshots before any edit. It restores honestly (`dummyindex/context/domains/doc_reorg/__init__.py:1-6`, `dummyindex/context/domains/doc_reorg/safety.py:1-8`). The package defends one invariant: *from a clean starting tree, `git restore` plus `git clean` is always a complete undo.*
 
 ## Where it lives
 
-Domain `dummyindex/context/domains/doc_reorg/` holds these files:
+The domain `dummyindex/context/domains/doc_reorg/` holds these files:
 
-- `enums.py`: the four verbs.
-- `discovery.py`: scope.
-- `safety.py`: guard, backup, and restore machinery.
-- `models.py`: `DocBackup`, `RestoreResult`.
-- `errors.py`: typed exception tree.
-- `__init__.py`: public re-exports.
+- `enums.py` holds the four actions.
+- `discovery.py` holds the scope rules.
+- `safety.py` holds the guard, backup, and restore code.
+- `models.py` holds `DocBackup` and `RestoreResult`.
+- `errors.py` holds the typed errors.
+- `__init__.py` re-exports the public surface.
 
-The CLI seam is `dummyindex/context/cli/doc_reorg.py`, dispatched as `context doc-reorg`. Tests: `tests/context/domains/test_doc_reorg.py`.
+The CLI seam is `dummyindex/context/cli/doc_reorg.py`, dispatched as `context doc-reorg`. The tests are in `tests/context/domains/test_doc_reorg.py`.
 
-## Architecture in three sentences
+The feature also lists `dummyindex/context/domains/equip/wiring/safety.py`. That file is equip's never-clobber guard for `.claude/`. It shares only a file name with `doc_reorg/safety.py` and has no code link to this feature.
 
-The CLI parses the action enum and scope/root, routes to one domain function, and maps errors to exit codes (`cli/doc_reorg.py:22-130`). The domain layer discovers docs, gates on a clean tree, snapshots with a manifest, and restores from it. Its only writes go to and from the backup tree, never an arbitrary in-place edit, which stays the session's job.
+## Architecture
+
+The CLI parses the action and the scope, calls one domain function, and maps errors to exit codes (`cli/doc_reorg.py:18-128`). The domain discovers docs, gates on a clean tree, snapshots with a manifest, and restores from it. Its only writes go to the backup tree and back from it. An arbitrary in-place edit stays the session's job.
 
 ## Dependencies
 
-**Upstream (this feature depends on):**
+**Upstream:**
 
-- `source_docs.discovery.discover_default_doc_paths` — discovery seeds its scope from the source-docs catalog, then expands doc dirs and filters to rewritable text (`discovery.py:12-14,29`). A change to default-doc discovery silently widens or narrows reorg scope.
-- Shared CLI helpers `parse_path_and_root`, `parse_kv_flags`, `resolve_context_root` (`cli/doc_reorg.py:45-50`) handle scope/root and `--from` parsing. This is inherited, not local; flag semantics live upstream.
+- `source_docs.discovery.discover_default_doc_paths` seeds the scope. Discovery then expands doc directories and keeps rewritable text (`discovery.py:13-15,30-36`). A change to default-doc discovery widens or narrows the reorg scope with no warning.
+- The shared CLI helpers `parse_path_and_root`, `parse_kv_flags`, and `resolve_context_root` handle scope, root, and `--from` (`cli/doc_reorg.py:15,41-48`). Their flag rules live upstream.
 
-**Internal cycle (deliberate):** `restore_backup` re-calls `discover_doc_files` to compute `created_since` (`safety.py:188-190`) — so safety → discovery on the restore path. The same discovery defines backup scope and what counts as a doc that appeared since. That keeps the two consistent by construction. Re-running it, rather than caching, is the price.
+**Internal cycle, on purpose.** `restore_backup` calls `discover_doc_files` again to compute `created_since` (`dummyindex/context/domains/doc_reorg/safety.py:163-165`). So `safety` depends on `discovery` on the restore path. The same function defines the backup scope and the docs that appeared since. The price is a second discovery run.
 
-**Downstream:** none in-repo. The CLI is the only caller. Nothing imports `doc_reorg` internals.
+**Downstream:** the CLI is the only caller. Nothing imports `doc_reorg` internals.
 
 ## Data model
 
-**`DocBackup`** (frozen, `models.py:8-21`) is the snapshot manifest:
+**`DocBackup`** (frozen, `models.py:9-22`) is the snapshot manifest:
 
-- `backup_dir`: absolute path to `.context/_doc_backups/<utc>/`.
-- `files`: sorted repo-relative POSIX paths that were captured.
-- `created_at`: the UTC stamp used as the folder name.
+- `backup_dir` is the absolute path of `.context/_doc_backups/<utc>/`.
+- `files` holds the sorted, repo-relative POSIX paths that were captured.
+- `created_at` is the UTC stamp that names the folder.
 
-Serialised verbatim to `manifest.json` (`safety.py:108-116`).
+`backup_docs` writes it as `manifest.json` (`dummyindex/context/domains/doc_reorg/safety.py:101-108`).
 
-**`RestoreResult`** (frozen, `models.py:24-47`) is the honest outcome of a restore, computed at `safety.py:171-182`:
+**`RestoreResult`** (frozen, `models.py:25-46`) is the outcome of a restore (`dummyindex/context/domains/doc_reorg/safety.py:167-172`):
 
-- `restored`: docs overwritten or recreated.
-- `created_since`: docs present now but absent from the backup. These are files the reorg created. They are left in place and never guessed-deleted.
-- `skipped`: manifest entries whose backup copy was missing. This means a partial or tampered backup. Surfacing it means a short restore never reads as complete.
+- `restored` lists docs that were overwritten or recreated.
+- `created_since` lists docs that exist now and are not in the backup. The reorg created them. Restore leaves them in place.
+- `skipped` lists manifest entries whose backup copy is missing. A short restore then never reads as complete.
 
-**Layout on disk:** `<root>/.context/_doc_backups/<utc>/<repo-relative-path>` mirrors the source tree; the manifest sits at the snapshot root; `.context/.gitignore` carries `_doc_backups/`.
+**Layout on disk.** `<root>/.context/_doc_backups/<utc>/<repo-relative-path>` mirrors the source tree. The manifest sits at the snapshot root. `.context/.gitignore` carries `_doc_backups/`.
 
 ## The safety-gate pattern
 
-One pattern recurs in three forms: **refuse before you write**. Each gate aborts before any filesystem mutation, so a refusal never leaves partial state.
+One pattern recurs: **refuse before you write**. Each gate aborts before a file changes, so a refusal leaves no partial state.
 
-1. **Reversibility gate** (`require_clean_tree`, `safety.py:57-75`) — refuse to edit unless git can serve as undo.
-2. **Path-escape gate** (`restore_backup`, `safety.py:145-157`) — refuse the *whole* restore once any entry resolves outside `backup_dir` or `root`. This happens before the first write.
-3. **Cleanup-on-failure gate** (`safety.py:161-168`) — tmp+`replace` per file. A stray `.tmp` is unlinked on `OSError`. Even a mid-restore failure leaves the tree clean.
+1. **Reversibility gate.** `require_clean_tree` refuses to continue unless git can serve as the undo (`dummyindex/context/domains/doc_reorg/safety.py:49-67`). Both `guard` and `backup` call it (`cli/doc_reorg.py:55,77`).
+2. **Path-escape gate.** `restore_backup` refuses the whole restore when any manifest entry resolves outside `backup_dir` or `root`. The check runs before the first write of that entry (`dummyindex/context/domains/doc_reorg/safety.py:137-149`).
+3. **Cleanup gate.** Each restore write goes to a `.tmp` file and then `replace`. A failed write removes its `.tmp` file (`dummyindex/context/domains/doc_reorg/safety.py:153-160`).
 
-## Key decisions (why each gate)
+## Key decisions
 
-- **Refuse on dirty OR unknown git state.** Unknown state (non-repo or git missing) is treated like dirty. Both raise `DirtyTreeError`. Without git there is no authoritative undo. Promising reversibility would be a lie (`safety.py:57-75`). `allow_dirty=True` is the single deliberate escape hatch.
-- **Backup is gitignored.** `_ensure_backup_ignored` appends `_doc_backups/` to `.context/.gitignore` so the snapshot can't dirty the tree the guard certified clean. Otherwise the safety net would defeat its own precondition (`safety.py:120,185-195`).
-- **Rewritable-text-only scope.** Discovery keeps `.md/.mdx/.rst/.txt` and expands doc dirs, while skipping `.git/node_modules/.venv/__pycache__/.context` and dotdirs (`discovery.py:18-22,38-48`). An in-place text reorg must never corrupt a binary. Binaries are excluded by extension, not by guesswork.
-- **Restore is content-honest, not destructive.** Creating files is the session's job. Restore overwrites or recreates from the manifest. It reports `created_since` rather than deleting. It defers `git clean -fd` to the user. Deleting an un-backed-up file would be the one irreversible act in an otherwise reversible flow (`cli/doc_reorg.py:113-119`, `models.py:26-34`).
-- **Partial backups surface, never hide.** `skipped` exists so a restore from a tampered/short backup reports honestly instead of reading as complete (`safety.py:171-182`).
-- **Errors map to exit codes.** `2` for usage (bad or absent action, missing `--from`, unknown flag, restore `BackupError`). `1` for guard-dirty and backup `BackupError` (`cli/doc_reorg.py:36-120`).
+- **Refuse on a dirty or unknown git state.** Without git there is no authoritative undo, so a promise of reversibility would be false (`dummyindex/context/domains/doc_reorg/safety.py:57-67`). `allow_dirty=True` is the one escape hatch, and it exists in the library only.
+- **Gitignore the backup.** `_ensure_backup_ignored` adds `_doc_backups/` so the snapshot does not dirty the tree that the guard certified clean (`dummyindex/context/domains/doc_reorg/safety.py:175-185`).
+- **Rewritable text only.** Discovery keeps four extensions and skips `.git`, `node_modules`, `.venv`, `venv`, `__pycache__`, `.context`, and dot directories (`discovery.py:19-23,42-44`). An in-place text edit must never corrupt a binary.
+- **Restore reports and never deletes.** Restore recreates backed-up docs and lists `created_since`. It leaves `git clean -fd` to the user. A delete of a file that has no backup is the one irreversible act in the flow (`cli/doc_reorg.py:121-127`).
+- **Surface partial backups.** `skipped` makes a restore from a short or tampered backup report that fact (`dummyindex/context/domains/doc_reorg/safety.py:150-152`).
+- **Exit codes follow the cause.** Code 2 means a usage error: a bad or missing action, a missing `--from`, an unknown flag, or a restore `BackupError`. Code 1 means a refused guard, a refused backup, or a backup `BackupError` (`cli/doc_reorg.py:33-109`).
+- **Guard and backup share one gate.** Both call `require_clean_tree`, so the dirty-tree rule has one source (`cli/doc_reorg.py:50-60,72-82`).
 
-## Open questions (flag for reconcile)
+## Open questions
 
-- **Guard bypasses `require_clean_tree`.** The CLI `GUARD` action calls `git_is_clean` directly. It re-implements the clean, dirty, and unknown branching inline (`cli/doc_reorg.py:51-66`). It never routes through `require_clean_tree` (`safety.py:57-64`). Consequence: `--allow-dirty` is honored only by the library. The CLI exposes no such flag. The gate logic is duplicated in two places that can drift. Intentional, since guard is read-only and the override is meaningless there? Or a missing CLI surface?
-- **`feature.json` lists a foreign `safety.py`.** `dummyindex/context/domains/equip/wiring/safety.py` is a member file, but doc-reorg imports nothing from it. It is a name collision (`safety.py`), not a real dependency.
-- **No git-status caching.** `git_is_clean` shells out to `git status --porcelain` on every call (guard, then restore re-discovers). Fine at current scale. A future flow chaining many actions re-pays it each time.
+- `require_clean_tree` tells the user to pass `--allow-dirty` (`dummyindex/context/domains/doc_reorg/safety.py:61,66`). The CLI has no such flag, so the flag exits 2 as unknown (`cli/doc_reorg.py:43-47`). Add the flag, or change the message.
+- `git_is_clean` runs `git status --porcelain` on each call and does not set `GIT_OPTIONAL_LOCKS=0` (`dummyindex/context/domains/doc_reorg/safety.py:34-46`). The cost is small today. A flow that chains many actions pays it each time.

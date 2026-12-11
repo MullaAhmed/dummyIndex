@@ -1,0 +1,20 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "39059661a898be9e456ecf66c5bc6050443b4789",
+    "plan.md": "8db0a8853aa5d8156b309408b57ff9e21777c5f3",
+    "spec.md": "12da8ea96ecccaae76ba2b216d5cb8fecca8dec7"
+  },
+  "feature_id": "doc-reorg",
+  "files": {
+    "dummyindex/context/cli/doc_reorg.py": "ad68b79281a2c36e1699365509a8cdb0cda552d3",
+    "dummyindex/context/domains/doc_reorg/__init__.py": "43f6c71efa634b5f563b9b33e41cbca9ee35b96c",
+    "dummyindex/context/domains/doc_reorg/discovery.py": "e4bbd111d2568168e3d812adf75427f7f7d0822d",
+    "dummyindex/context/domains/doc_reorg/errors.py": "d2cf3a502d3ed35ee0a2df97df31142da65de49f",
+    "dummyindex/context/domains/doc_reorg/models.py": "6abffe410d6d49e62a980a5613c1959632e343e2",
+    "dummyindex/context/domains/doc_reorg/safety.py": "d06b381e298e551f3e9e595dbf9057f01ac3ddc8",
+    "dummyindex/context/domains/equip/wiring/safety.py": "2c57abef88f10a3e8420058b8ec9cd08b162d20c",
+    "tests/context/domains/test_doc_reorg.py": "5cb135a0fac1a25f7320ecf815ca95813ef00253"
+  },
+  "verified_commit": "a9c2f28243f2603fa02a18d5f0037a757aa99577"
+}
