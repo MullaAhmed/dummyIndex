@@ -11,7 +11,7 @@ Four test files guard the contracts. `tests/context/output/test_instructions.py`
 ## Upstream and downstream
 
 - **Upstream:** `DocCatalog` and `DocEntry` (`context.domains.source_docs`) and `DOC_CONFIDENCE_ORDER` (`context.enums`). `FilesMap`, `SymbolsMap` and `Meta` load only under `TYPE_CHECKING` (`instructions.py:19-23`). Function-local imports reach `build.upgrade`, `domains.features.render`, `shared.atomic_io` and `domains.equip.lifecycle.hashing`. They avoid cycles.
-- **Downstream:** `build.runner.build_all` writes the overview. It calls `write_template_docs` unless the CLI is older than the stamp (`runner.py:211`, `:423-424`). `build.enriched_refresh` calls `write_template_docs` on every refresh (`enriched_refresh.py:195`). `build.navigation_refresh` regenerates the overview (`navigation_refresh.py:213-214`).
+- **Downstream:** `build.runner.build_all` writes the overview. It calls `write_template_docs` unless the CLI is older than the stamp (`dummyindex/context/build/runner.py:211`, `:423-424`). `build.enriched_refresh` calls it on each refresh unless the CLI is older than the stamp (`dummyindex/context/build/enriched_refresh.py:194-195`). `build.navigation_refresh` regenerates the overview (`dummyindex/context/build/navigation_refresh.py:213-214`).
 - **Cycles:** none at run time. The module sits below `build` and above `domains`.
 
 ## Patterns named
@@ -37,9 +37,9 @@ State is four in-module literals: `_HOW_TO_USE`, `_DIR_ROLE_HINTS` (`:196-245`),
 
 ## Divergence to flag
 
-`_atomic_write` (`:821-825`) writes the fixed name `<file>.tmp`, then calls `replace()`. The canonical `write_text_atomic` uses a unique temp sibling and retries a Windows `PermissionError` (`shared/atomic_io.py:87-117`). `write_template_docs` already calls `write_text_atomic` for the ledger (`:814`). Routing the three `write_*` wrappers and the template writes through it would remove the local copy.
+`_atomic_write` (`:821-825`) writes the fixed name `<file>.tmp`, then calls `replace()`. The canonical `write_text_atomic` uses a unique temp sibling and retries a Windows `PermissionError` (`dummyindex/context/shared/atomic_io.py:87-117`). `write_template_docs` already calls `write_text_atomic` for the ledger (`instructions.py:814`). Routing the three `write_*` wrappers and the template writes through it would remove the local copy.
 
 ## Open questions
 
 - **No playbook extension seam.** The set is fixed at six. A new kind means editing `_PLAYBOOK_BODIES`.
-- **`repo_root` is unused.** `generate_architecture_overview_md` takes `repo_root` (`:258`) and never reads it. The overview comes from the maps.
+- **`repo_root` is unused.** `generate_architecture_overview_md` takes `repo_root` (`instructions.py:258`) and never reads it. The overview comes from the maps.

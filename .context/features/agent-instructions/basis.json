@@ -2,7 +2,7 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "88bda6e3a0c6915c0ebad032bbce0fff0a1cca6a",
-    "plan.md": "05c89d908e09d1794c8918c5b3e1de79eb8a9fc4",
+    "plan.md": "2d0a85efd9914b97eee8dd4db69a684493bcb10c",
     "spec.md": "94df0cffae015177c49353b5dbff5b04ab75326d"
   },
   "feature_id": "agent-instructions",
@@ -15,5 +15,5 @@
     "tests/context/output/test_update_path_templates.py": "dbb0d9a50b36a234b2a85963a81d021044c01b72",
     "tests/test_skills_doc_hygiene.py": "bf16ca0b59dd0729769e915300876333867911c9"
   },
-  "verified_commit": "a0ed439ff9ab383580507bfa3596dcbbac2bc595"
+  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
 }
