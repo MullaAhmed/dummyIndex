@@ -4,53 +4,62 @@ confidence: INFERRED
 
 ## Bounded context
 
-The domain answers one question for this repo: what will dummyindex touch, and what must it leave alone. It answers as pure data, before any write. It owns three probes and nothing else. A read-only census of `.claude/`, an ownership verdict on an existing `.context/`, and a git-clean check. It writes nothing, decides nothing, renders nothing with side effects. The running `/dummyindex` session (Phase 0) and equip/adopt are the deciders downstream.
+The domain answers one question before any write. What will dummyindex touch, and what must it leave alone? It answers as pure data. It owns three probes: a read-only census of `.claude/`, an ownership verdict on an existing `.context/`, and a git-clean check. It writes nothing and decides nothing. The `/dummyindex` session (Phase 0) and equip decide downstream.
 
-Everything lives under `dummyindex/context/domains/preflight/`:
+All code lives under `dummyindex/context/domains/preflight/`:
 
-- `inventory.py` — the read-only census + git probe; `build_preflight_report` is the entry point (`inventory.py:28-62`).
-- `models.py` — two frozen, data-only dataclasses with `to_dict()` (`models.py:15-60`).
-- `ownership.py` — the `.context/` ownership enum + tolerant probe (`ownership.py:26-70`).
-- `render.py` — markdown projection of the report (`render.py:27-65`).
-- `__init__.py` — public surface re-export (`__init__.py:14-21`).
+- `inventory.py` holds the census and the git probe. `build_preflight_report` is the entry point (`inventory.py:29-63`).
+- `models.py` holds two frozen, data-only dataclasses with `to_dict()` (`models.py:15-63`).
+- `ownership.py` holds the `.context/` ownership enum and the tolerant probe (`ownership.py:20-59`).
+- `render.py` projects the report to markdown (`render.py:28-68`).
+- `__init__.py` re-exports the public surface (`__init__.py:10-22`).
 
-I/O sits only at the CLI boundary. `dummyindex/context/cli/preflight.py` resolves args, calls `build_preflight_report`, and prints markdown or JSON (`preflight.py:17-37`). It is wired into the dispatch table as `ContextSubcommand.PREFLIGHT -> preflight.run` (`cli/__init__.py:40,113`).
+I/O sits only at the CLI boundary. `cli/preflight.py` resolves arguments, calls `build_preflight_report`, and prints markdown or JSON (`cli/preflight.py:18-38`). The dispatch table maps `ContextSubcommand.PREFLIGHT` to `preflight.run` (`cli/__init__.py:45,148`).
+
+The feature also owns `equip/generate/adopt.py`, which consumes the report. It owns `context/usage/models.py` too. That file holds token-usage dataclasses and has no link to preflight behavior. It joined the feature through a clustering overlap and has three other owners.
 
 ## Patterns named
 
-- **Single read-only pass, fan-out to private inspectors.** `build_preflight_report` does one resolve-and-assemble pass. It delegates to four private census functions: `_inspect_settings` (`inventory.py:77`), `_list_rule_files` (`inventory.py:140`), `_list_agent_names` (`inventory.py:155`), `_has_managed_block` (`inventory.py:162`). It also calls `context_ownership` and `_git_clean`. Then it constructs one frozen `PreflightReport` (`inventory.py:28-62`). No inspector writes. Each returns a value.
-- **Report-as-pure-data; rendering and JSON are projections.** `render_preflight_md` (`render.py:27-65`) and `PreflightReport.to_dict` (`models.py:48-60`, nesting `SettingsState.to_dict` at `models.py:23-29`) are side-effect-free reads of the same frozen record. This follows the repo's frozen-dataclass + hand-written-`to_dict` convention (`conventions/coding-practices.md`) and keeps I/O at the boundary (`conventions/data-access.md`).
-- **Tri-state collapse of the ownership enum.** `_owned_flag` maps the three-member `ContextOwnership` onto `context_owned` `None`/`True`/`False` (`inventory.py:65-74`); `git_clean` is the parallel `Optional[bool]` from `_git_clean` (`inventory.py:169-194`). `None` means "nothing to own / can't verify," never "false."
-- **Lock-step markers, imported never re-spelled.** `SENTINEL`, `CURRENT_CLAUDE_EVENTS`, and `BEGIN_MARKER` are imported from the modules that *write* them (`inventory.py:17-19`). So is the `dummyindex_version` ownership key (`_OWNERSHIP_MARKER` in `ownership.py:1-7`). Changes to what install writes reflect here automatically.
-- **Tolerant, never-raises probing.** `context_ownership` classifies a missing/unreadable/malformed `meta.json` in a non-empty `.context/` as FOREIGN instead of throwing (`ownership.py:34-53,64-70`). `_inspect_settings` walks an arbitrary hooks shape without crashing: nulls, non-string commands, non-list entries (`inventory.py:103-137`). `_git_clean` returns `None` on any git failure (`inventory.py:190-194`).
+- **One read-only pass with private inspectors.** `build_preflight_report` resolves the root once. It calls four private census functions: `_inspect_settings` (`inventory.py:78`), `_list_rule_files` (`inventory.py:144`), `_list_agent_names` (`inventory.py:159`), and `_has_managed_block` (`inventory.py:166`). It also calls `context_ownership` and `_git_clean`. Then it builds one frozen `PreflightReport`. No inspector writes.
+- **Report as pure data.** `render_preflight_md` and `PreflightReport.to_dict` are side-effect-free reads of the same frozen record. This follows the frozen-dataclass and hand-written `to_dict` convention (`conventions/coding-practices.md`). It keeps I/O at the boundary (`conventions/data-access.md`).
+- **Tri-state collapse of ownership.** `_owned_flag` maps the enum to `context_owned` as `None`, `True`, or `False` (`inventory.py:66-75`). `git_clean` is the parallel `Optional[bool]` (`inventory.py:173-194`). `None` means nothing to own or cannot verify. It never means false.
+- **Markers imported, never re-spelled.** `SENTINEL` and `CURRENT_CLAUDE_EVENTS` come from `context/hooks.py` (`inventory.py:17`). `REQUIREMENTS_SENTINEL` comes from `context/hooks_requirements.py` (`inventory.py:18`). `BEGIN_MARKER` comes from the bootstrap module (`inventory.py:19`). The ownership key `dummyindex_version` is the one local string (`ownership.py:17`). A change in what install writes reaches this domain unedited.
+- **Tolerant probing that never raises.** An unreadable or malformed `meta.json` in a non-empty `.context/` reads as `FOREIGN` (`ownership.py:53-59`). `_inspect_settings` walks any hooks shape without a crash (`inventory.py:107-134`). `_git_clean` returns `None` on any git failure (`inventory.py:190-194`).
 
 ## Data model
 
-- `SettingsState(exists, parseable, user_hook_events: tuple[str,...], dummyindex_hook_present)` — frozen; `parseable=False` means "no valid JSON object ⇒ won't touch" (`models.py:15-29`).
-- `PreflightReport(project_root, is_git_repo, git_clean, settings, rule_files, project_agents, claude_md_exists, claude_md_has_managed_block, context_exists=False, context_owned=None)` — frozen; collection fields are tuples per convention (`models.py:33-60`).
-- `ContextOwnership(str, Enum)` — `ABSENT` (missing/empty `.context/`, safe to create). `OURS` (`meta.json` is a JSON object carrying `dummyindex_version`). `FOREIGN` (content without the marker, or unreadable) (`ownership.py:26-31`).
+- `SettingsState(exists, parseable, user_hook_events, dummyindex_hook_present)` is frozen. `parseable=False` means no valid JSON object, so dummyindex will not touch the file (`models.py:15-30`).
+- `PreflightReport` is frozen. Its collection fields are tuples. `context_exists` and `context_owned` carry defaults, so older direct constructions still work (`models.py:33-63`).
+- `ContextOwnership(str, Enum)` has three members (`ownership.py:20-25`). `ABSENT` means missing or empty. `OURS` means `meta.json` is a JSON object with `dummyindex_version`. `FOREIGN` means content without the marker, or an unreadable marker.
 
 ## Dependencies surfaced
 
-**Consumes** (imports markers, must stay in lock-step):
-- `dummyindex.context.hooks` — `SENTINEL`, `CURRENT_CLAUDE_EVENTS` (`inventory.py:17`).
-- `dummyindex.context.output.bootstrap` — `BEGIN_MARKER` (`inventory.py:18`).
-- `dummyindex.context.pipeline.io` — `is_git_repo`, which accepts a `.git` *file* for submodules/worktrees (`inventory.py:19,45`).
+**Consumes**, and must stay in lock-step with:
 
-**Consumed by** — `PreflightReport` is this domain's exported contract; downstream callers read `preflight.project_agents` to drive adoption:
-- **equip/adopt** — `resolve_coverage(*, preflight, …)` (`adopt.py:81-144`) splits requested capabilities into generate-vs-adopt off `preflight.project_agents` via `_project_specs` (`adopt.py:108,162-178`); `adopt_existing` is the back-compat thin wrapper (`adopt.py:147-159`). Import at `adopt.py:31`.
-- **equip CLI** — `cli/equip/common.py:203-206` and `cli/equip/dispatch.py:68,278-286` call `build_preflight_report` and type on `PreflightReport`.
-- **the `/dummyindex` skill, Phase 0** — runs `dummyindex context preflight <root>` before any write and is told to *honor its warnings* (`~/.claude/skills/dummyindex/SKILL.md:21,110-138`). Preflight is read-only/additive to that flow — it reports, it never blocks.
+- `dummyindex.context.hooks`: `SENTINEL` and `CURRENT_CLAUDE_EVENTS` (`inventory.py:17`).
+- `dummyindex.context.hooks_requirements`: `REQUIREMENTS_SENTINEL` (`inventory.py:18`).
+- `dummyindex.context.output.bootstrap`: `BEGIN_MARKER` (`inventory.py:19`).
+- `dummyindex.context.pipeline.io`: `is_git_repo`, which accepts a `.git` file for submodules and worktrees (`inventory.py:20,46`).
+
+**Consumed by**, through `PreflightReport`:
+
+- **equip adopt.** `resolve_coverage` reads `preflight.project_agents` through `_project_specs` (`adopt.py:62-117,131-146`). `adopt_existing` is the thin wrapper (`adopt.py:120-128`). The type import sits at `adopt.py:15`.
+- **equip CLI.** `cli/equip/dispatch.py` builds the report and passes it on (`dispatch.py:333-341`).
+- **equip refresh and reset.** `fresh.py` builds the report, then drops generated agent stems (`fresh.py:147-150`).
+- **gc equipment.** `domains/gc/equipment.py` builds the report the same way (`equipment.py:37,130`).
+- **equip catalog.** `catalog.py` imports the type only (`catalog.py:27`).
+- **The `/dummyindex` skill, Phase 0.** It runs `dummyindex context preflight <root>` before any write and honors the warnings (`dummyindex/skills/skill.md:104,199-234`). Preflight reports and never blocks.
 
 ## Decisions promoted
 
-- **Read-only, additive — because the whole promise is "show what I'll touch before touching it."** The domain never writes (`inventory.py:1-7`). The two `.context/` fields (`context_exists`, `context_owned`) were added with defaults rather than required args. **So older direct `PreflightReport` constructions keep working** (`models.py:33-46`).
-- **Never-raises probing — because a preflight that crashes can't preflight.** The conservative rule throughout is "don't claim what can't be verified". Unreadable ownership ⇒ FOREIGN (`ownership.py:64-70`). Weird hook shapes ⇒ no crash (`inventory.py:103-137`). Git failure ⇒ `None` (`inventory.py:190-194`).
-- **Newer-schema tolerance — because a `.context/` written by a newer dummyindex is still ours.** Ownership deliberately avoids the strict `read_meta` loader. That loader raises on a higher `schema_version`, so such an index reads as OURS, not FOREIGN (`ownership.py:9-15`).
-- **Legacy-sentinel scrub semantics — because a stale sentinel must not suppress a fresh install.** A sentinel under a non-current event reads as *not* installed (`dummyindex_hook_present=False`): it will be scrubbed, not refreshed (`inventory.py:121-137`).
-- **Git read-only safety — because a hook killed mid-query must not strand `index.lock`.** `git status --porcelain` runs with `GIT_OPTIONAL_LOCKS=0`, including inside a submodule under the superproject's `.git/modules/` (`inventory.py:169-194`).
+- **Read-only and additive.** The whole promise is to show what dummyindex will touch before it touches it. The `.context/` fields carry defaults, so older constructions keep working (`models.py:45-49`).
+- **Never raise.** A preflight that crashes cannot preflight. Unreadable ownership reads as `FOREIGN` (`ownership.py:53-59`). Odd hook shapes cause no crash (`inventory.py:112-120`). A git failure gives `None`.
+- **Newer-schema tolerance.** A `.context/` from a newer dummyindex is still ours. The probe avoids the strict `read_meta` loader, which raises on a higher `schema_version` (`ownership.py:6-7`).
+- **Required-setup hooks are neither user nor ours.** Install writes them next to the managed hooks. A user must not see them as user hooks. They also must not mark the managed hook as present (`inventory.py:121-123`).
+- **Legacy sentinel scrub.** A sentinel under a non-current event reads as not installed. Install scrubs it and does not refresh it (`inventory.py:124-130`).
+- **Git read-only safety.** `git status --porcelain` runs with `GIT_OPTIONAL_LOCKS=0`. A hook killed mid-query then cannot strand `index.lock`, also in a submodule (`inventory.py:173-189`).
 
 ## Open questions
 
-- **Rule/agent glob asymmetry.** `_list_rule_files` globs `**/*.md` (recursive) while `_list_agent_names` globs `*.md` (flat) (`inventory.py:140-160`). Likely intentional — nested rule trees vs flat agents — but worth confirming against install's actual layout. Code wins.
-- **Hook-collision visibility.** `_inspect_settings` records `user_hook_events`. The renderer only surfaces them as a leave-untouched line (`render.py`). No warning fires when a user hook shares the SessionStart event dummyindex installs into. Whether that warning belongs here or in install is unsettled.
+- **Rule and agent glob asymmetry.** `_list_rule_files` globs `**/*.md`. `_list_agent_names` globs `*.md` (`inventory.py:25-26,149,163`). This may be intentional. Confirm it against the install layout. Code wins.
+- **Hook-collision visibility.** The report lists `user_hook_events` as a leave-untouched line only (`render.py:46-52`). No warning fires when a user hook shares an event that dummyindex installs into. Decide whether the warning belongs here or in install.

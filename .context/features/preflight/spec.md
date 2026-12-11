@@ -4,47 +4,53 @@ confidence: INFERRED
 
 ## Intent
 
-Take a read-only census of the repo's existing Claude Code setup *before* dummyindex writes. This lets the running `/dummyindex` session show "what I will touch vs leave alone". It also lets the session refuse to clobber a config it doesn't understand. The domain touches nothing. It reads `.claude/`, probes `.context/` ownership, and queries git (`inventory.py:1-7`). Second job: feed equip/adopt. Project agents it inventories drive specialist adoption (`adopt.py:1-24`).
+The domain takes a read-only census of the existing Claude Code setup before dummyindex writes. The running `/dummyindex` session then shows what it will touch and what it will leave alone. The domain also refuses to claim a setup that it does not understand. It writes nothing. It reads `.claude/`, probes `.context/` ownership, and queries git (`inventory.py:1-8`). Its second job feeds equip. The project agents that it lists drive specialist adoption (`adopt.py:1-8`).
 
-The domain answers three questions deterministically:
+The domain answers three questions:
 
-- Which `.claude/` artifacts exist, and whether they carry dummyindex's own markers.
-- Whether an existing `.context/` is dummyindex's to manage or a foreign tool's (hands off).
-- Whether the working tree is clean enough that writes stay git-reversible.
+- Which `.claude/` artifacts exist, and which carry dummyindex markers.
+- Whether an existing `.context/` belongs to dummyindex or to a foreign tool.
+- Whether the working tree is clean enough for git-reversible writes.
 
 ## User-visible behavior
 
-`dummyindex context preflight [path] [--root DIR] [--json]` (`preflight.py:17-37`). Prints markdown by default, JSON with `--json`. An unknown trailing flag prints `error: unknown argument(s)` to stderr and returns exit 2 (`preflight.py:26-28`). The markdown report (`render.py:27-65`) has four sections:
+`dummyindex context preflight [path] [--root DIR] [--json]` runs the domain (`cli/preflight.py:18-38`). It prints markdown by default and JSON with `--json`. An unknown flag prints `error: unknown argument(s)` to stderr and exits 2 (`cli/preflight.py:27-29`). The markdown report has four sections (`render.py:28-68`):
 
-- **Will write / manage** — `.context/**`, `.claude/CLAUDE.md` (managed block only), `.claude/settings.json` (one additive SessionStart hook) (`render.py:21-24,68-73`). If `.context/` is foreign, the `.context/**` line is replaced by a WITHHELD notice (`render.py:17-20,70-72`).
-- **Will leave untouched** — rule files under `.claude/rules/`, project agents under `.claude/agents/`. Also untouched: every source file and prose doc in the repo. The user's own hooks: the events carrying them, or "none found" (`render.py:40-51`). Lists truncate after 8 items with a `+N more` suffix (`render.py:113-117`).
-- **⚠ Warnings** (only when non-empty, `render.py:53-57,76-104`). Foreign `.context/` (remedy `mv .context .context.other`), unparseable `settings.json`, dirty working tree, undeterminable git status, not-a-git-repo.
-- **State** — one line each for `.context` (absent/empty/owned/foreign), `CLAUDE.md` (absent/managed-block-present/plain), `settings.json` (absent/unparseable/hook-present/plain), and git (not-a-repo/unknown/clean/dirty) (`render.py:59-63,120-154`).
+- **Will write / manage**: `.context/**`, `.claude/CLAUDE.md` (managed block only), and `.claude/settings.json` (one additive SessionStart hook) (`render.py:12-25,71-76`). A foreign `.context/` swaps the first line for a WITHHELD notice.
+- **Will leave untouched**: rule files, project agents, user hooks, and every source file and prose doc (`render.py:41-54`). Lists stop after 8 items and add `+N more` (`render.py:116-120`).
+- **Warnings**, only when the list is not empty (`render.py:56-60,79-107`). The cases are a foreign `.context/`, an unparseable `settings.json`, a dirty tree, an unknown git state, and no git repo.
+- **State**: one line each for `.context`, `CLAUDE.md`, `settings.json`, and git (`render.py:62-66,123-157`).
 
-The JSON form is `report.to_dict()` (`models.py:48-60`), with nested `settings` via `SettingsState.to_dict()` (`models.py:23-29`).
+The JSON form is `report.to_dict()` (`models.py:51-63`). It nests `SettingsState.to_dict()` (`models.py:24-30`).
 
 ## Contracts
 
-Public surface re-exported from the domain package (`__init__.py:14-21`):
+The domain package re-exports the public surface (`__init__.py:10-22`):
 
-- `build_preflight_report(project_root: Path) -> PreflightReport` (`inventory.py:28-62`) — the read-only inventory entry point. Inspects `settings.json`, lists rules/agents, checks `CLAUDE.md` for a managed block. Queries git clean-state (only if a git repo). Probes `.context/` ownership.
-- `render_preflight_md(report: PreflightReport) -> str` (`render.py:27-65`) — markdown summary.
-- `context_ownership(context_dir: Path) -> ContextOwnership` (`ownership.py:34-53`) — classifies a `.context/` path as `ABSENT` / `OURS` / `FOREIGN`; never raises (`ownership.py:46`).
-- `class ContextOwnership(str, Enum)` with members `ABSENT` / `OURS` / `FOREIGN` (`ownership.py:26-31`).
-- `@dataclass(frozen=True) PreflightReport` (`models.py:32-60`) — fields `project_root`, `is_git_repo`, `git_clean: Optional[bool]`, `settings: SettingsState`, `rule_files`, `project_agents`, `claude_md_exists`, `claude_md_has_managed_block`, `context_exists=False`, `context_owned: Optional[bool]=None`; `to_dict()`.
-- `@dataclass(frozen=True) SettingsState` (`models.py:14-29`) — fields `exists`, `parseable`, `user_hook_events`, `dummyindex_hook_present`; `to_dict()`.
+- `build_preflight_report(project_root: Path) -> PreflightReport` (`inventory.py:29-63`) is the entry point. It inspects `settings.json`, rules, agents, `CLAUDE.md`, git state, and `.context/` ownership.
+- `render_preflight_md(report: PreflightReport) -> str` (`render.py:28-68`) returns the markdown summary.
+- `context_ownership(context_dir: Path) -> ContextOwnership` (`ownership.py:28-42`) returns `ABSENT`, `OURS`, or `FOREIGN` (`ownership.py:20-25`). It never raises (`ownership.py:34`).
+- `PreflightReport` (`models.py:33-63`) is a frozen dataclass. Its fields cover the root, git state, settings, rule files, project agents, `CLAUDE.md`, and `.context/` state.
+- `SettingsState` (`models.py:15-30`) has `exists`, `parseable`, `user_hook_events`, and `dummyindex_hook_present`.
 
-Equip-facing consumers:
+Equip uses two functions that read `preflight.project_agents`:
 
-- `resolve_coverage(*, preflight, proposal_capabilities=(), forced_capabilities=(), templated_capabilities=frozenset(), stack_frontend=True) -> Coverage` (`adopt.py:81-144`) — splits requested capabilities into generate-vs-adopt using `preflight.project_agents`. `stack_frontend=False` skips FRONTEND templates and registry adoption, not project agents (`adopt.py:130-143`).
-- `adopt_existing(*, preflight, needed) -> tuple[AdoptSpec, ...]` (`adopt.py:147-159`) — back-compat wrapper: pure adoption, no templates.
+- `resolve_coverage(*, preflight, proposal_capabilities=(), forced_capabilities=(), templated_capabilities=frozenset(), stack_frontend=True) -> Coverage` (`adopt.py:62-117`) splits capabilities into generate and adopt. With `stack_frontend=False` it skips FRONTEND templates and FRONTEND registry adoption. Project agents bypass that gate (`adopt.py:99-111`).
+- `adopt_existing(*, preflight, needed)` (`adopt.py:120-128`) is the back-compat wrapper. It adopts only and uses no templates.
 
-`context_owned` is `None` (absent/empty), `True` (OURS), `False` (FOREIGN), mapped from the ownership probe by `_owned_flag` (`inventory.py:65-74`). `git_clean` is `None` when not a git repo or git is unavailable/failed (`inventory.py:169-194`).
+`context_owned` is `None` for an absent or empty `.context/`, `True` for `OURS`, and `False` for `FOREIGN` (`inventory.py:66-75`). `git_clean` is `None` when the repo is not git or git fails (`inventory.py:173-194`).
+
+Hook classification follows three rules (`inventory.py:104-141`):
+
+- An event joins `user_hook_events` when one command holds no dummyindex marker.
+- A command with `REQUIREMENTS_SENTINEL` is neither a user hook nor the managed hook. The required-setup gate and upgrade hooks carry it (`inventory.py:121-123`).
+- `dummyindex_hook_present` is true only when `SENTINEL` sits under a current Claude event (`inventory.py:124-130`).
 
 ## Examples
 
-- **Empty repo** — no `.claude/`, no `.context/`, git repo with clean tree. Report shows `.context` "absent — will be created", `settings.json` "absent", `CLAUDE.md` "absent", git "clean". No warnings.
-- **Foreign `.context/`** — a `.context/` with content but no `meta.json` carrying `dummyindex_version`. `context_ownership` returns `FOREIGN` (`ownership.py:51-53`). The managed-paths line becomes WITHHELD. A warning advises moving it aside (`render.py:78-85`).
-- **Newer-schema `.context/`** — `meta.json` written by a newer dummyindex (higher `schema_version`) still reads as OURS. The probe deliberately does *not* reuse the strict `read_meta` loader, which would raise (`ownership.py:9-15,64-70`).
-- **Settings with mixed hooks** — `_inspect_settings` tolerates any JSON shape without crashing. Inputs include nulls, non-string commands, non-list values, `ownership` of weird hook shapes. It records `user_hook_events` for non-dummyindex hooks. It sets `dummyindex_hook_present` only when the sentinel sits under a *current* event, not a legacy one (`inventory.py:103-137`).
-- **Submodule / worktree** — `is_git_repo` accepts a `.git` *file* (submodule/worktree). `_git_clean` runs with `GIT_OPTIONAL_LOCKS=0`, so a killed hook never strands `index.lock` (`inventory.py:45,169-194`).
+- **Empty repo.** No `.claude/`, no `.context/`, and a clean tree. Each State line reads absent or clean. No warning appears.
+- **Foreign `.context/`.** It has content but no `meta.json` with `dummyindex_version`. The probe returns `FOREIGN` (`ownership.py:42`). The managed line becomes WITHHELD and a warning advises a move (`render.py:81-88`).
+- **Newer-schema `.context/`.** A higher `schema_version` still reads `OURS`. The probe skips the strict `read_meta` loader (`ownership.py:6-7`).
+- **Mixed hooks.** The inventory tolerates nulls, non-string commands, and non-list values without a crash (`inventory.py:112-120`). A legacy sentinel under a non-current event does not count as installed.
+- **Required-setup hooks only.** After `install_requirements_hooks`, `user_hook_events` is empty and `dummyindex_hook_present` is false (`test_preflight.py:120-127`).
+- **Submodule or worktree.** `is_git_repo` accepts a `.git` file (`inventory.py:46`). `_git_clean` sets `GIT_OPTIONAL_LOCKS=0`, so a killed hook does not strand `index.lock` (`inventory.py:182-189`).

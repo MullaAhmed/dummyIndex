@@ -1,0 +1,21 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "f2375afbb14aab0c723ab808bc53297feccd1d6b",
+    "plan.md": "a14abd6cabe385f412b488723c0a7b004a212eae",
+    "spec.md": "aeea83464a522d5501c192e414517cf2ebc1ae96"
+  },
+  "feature_id": "preflight",
+  "files": {
+    "dummyindex/context/domains/equip/generate/adopt.py": "b79a052ab95577c4f4ac427f55241da0cc5e23e6",
+    "dummyindex/context/domains/preflight/__init__.py": "2bdcce154d725ac9a4a2e94d9d49e3a92bc3c2a3",
+    "dummyindex/context/domains/preflight/inventory.py": "e849cd111dc5ad02efb265257d09102c363423af",
+    "dummyindex/context/domains/preflight/models.py": "d0af0f2e732e20b8c80671f0a5b9e7bdb453af59",
+    "dummyindex/context/domains/preflight/ownership.py": "10a6ab082e01b5035889a5079c11216fab83851f",
+    "dummyindex/context/domains/preflight/render.py": "a652d706b76fa7beb661841d433522b2c688d48a",
+    "dummyindex/context/usage/models.py": "43ed2f0b9599020afbf1eb7c9b6cb5ec0b86db4d",
+    "tests/context/domains/equip/test_equip_adopt.py": "58eabf7fd3610efbf37862d0c4fe7539e4318afd",
+    "tests/context/domains/test_preflight.py": "b4886e83f67f7002872dcad35021173819e01b6b"
+  },
+  "verified_commit": "317cbd0a5831810ef12de975b4db1564a6a19718"
+}
