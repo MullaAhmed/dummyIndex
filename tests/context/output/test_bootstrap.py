@@ -239,8 +239,9 @@ def test_default_policy_refresh_preserves_user_content_and_markers(
     assert first.startswith("# Team rules\n\nBefore.\n\n".replace("\n", newline))
     assert first.endswith("\n\nAfter.\n".replace("\n", newline))
     assert "OLD MANAGED BODY" not in first
-    assert first.count(ALWAYS_ON_OUTPUT_POLICY) == 1
-    assert first.count(ALWAYS_ON_SKILL_POLICY) == 1
+    body = first.replace("\r\n", "\n")
+    assert body.count(ALWAYS_ON_OUTPUT_POLICY) == 1
+    assert body.count(ALWAYS_ON_SKILL_POLICY) == 1
     assert first.count(BEGIN_MARKER) == 1
     assert first.count(END_MARKER) == 1
 
