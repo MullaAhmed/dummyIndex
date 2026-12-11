@@ -2,8 +2,8 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "39059661a898be9e456ecf66c5bc6050443b4789",
-    "plan.md": "8db0a8853aa5d8156b309408b57ff9e21777c5f3",
-    "spec.md": "12da8ea96ecccaae76ba2b216d5cb8fecca8dec7"
+    "plan.md": "de9855d5251e0f63ab68765fa2fe7b4b0434e1db",
+    "spec.md": "73f1dfafdf65e90f0fd2a865ed8fa792abdd6835"
   },
   "feature_id": "doc-reorg",
   "files": {
@@ -16,5 +16,5 @@
     "dummyindex/context/domains/equip/wiring/safety.py": "2c57abef88f10a3e8420058b8ec9cd08b162d20c",
     "tests/context/domains/test_doc_reorg.py": "5cb135a0fac1a25f7320ecf815ca95813ef00253"
   },
-  "verified_commit": "a9c2f28243f2603fa02a18d5f0037a757aa99577"
+  "verified_commit": "b99be9e4305951ddc50127e4e1033afd3735c3cf"
 }

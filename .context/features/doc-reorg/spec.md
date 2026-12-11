@@ -10,7 +10,7 @@ This code never rewrites a doc. The running session does that with the Edit tool
 
 ## User-visible behavior
 
-`dummyindex context doc-reorg <action>` has four actions (`dummyindex/context/domains/doc_reorg/enums.py:7-13`). A missing or unknown action prints the action list to stderr and exits 2 (`cli/doc_reorg.py:29-36`). An unknown flag exits 2 (`cli/doc_reorg.py:43-47`).
+`dummyindex context doc-reorg <action>` has four actions (`dummyindex/context/domains/doc_reorg/enums.py:8-14`). A missing or unknown action prints the action list to stderr and exits 2 (`cli/doc_reorg.py:29-36`). An unknown flag exits 2 (`cli/doc_reorg.py:43-47`).
 
 - **guard** exits 0 and prints "working tree clean — safe to reorg" for a clean tree. It exits 1 with the reason on stderr for a dirty tree or an unknown git state (`cli/doc_reorg.py:50-60`).
 - **list** prints the repo-relative docs in scope, one per line, then a count. With `--json` it prints a JSON array (`cli/doc_reorg.py:62-70`). Only `.md`, `.mdx`, `.rst`, and `.txt` files are in scope (`discovery.py:19`).
@@ -34,7 +34,7 @@ The package re-exports the public surface (`dummyindex/context/domains/doc_reorg
 - `require_clean_tree(root, *, allow_dirty=False) -> None` raises `DirtyTreeError` on a dirty or unknown tree (`dummyindex/context/domains/doc_reorg/safety.py:49-67`).
 - `backup_docs(root, files, *, timestamp=None) -> DocBackup` copies the docs, writes the manifest, and updates the gitignore. It raises `BackupError` on `OSError` (`dummyindex/context/domains/doc_reorg/safety.py:70-113`).
 - `restore_backup(root, backup_dir) -> RestoreResult` copies each doc back through a `.tmp` file and `replace`. It raises `BackupError` for a missing or invalid manifest and for an entry that escapes its directory (`dummyindex/context/domains/doc_reorg/safety.py:116-172`).
-- `DocReorgAction(str, Enum)` has `GUARD`, `LIST`, `BACKUP`, and `RESTORE` (`dummyindex/context/domains/doc_reorg/enums.py:7-13`).
+- `DocReorgAction(str, Enum)` has `GUARD`, `LIST`, `BACKUP`, and `RESTORE` (`dummyindex/context/domains/doc_reorg/enums.py:8-14`).
 - `DocBackup` (frozen) holds `backup_dir`, `files`, and `created_at` (`models.py:9-22`).
 - `RestoreResult` (frozen) holds `backup_dir`, `restored`, `created_since`, and `skipped` (`models.py:25-46`).
 - `DocReorgError` is the base. `DirtyTreeError` and `BackupError` extend it (`errors.py:6-17`).

@@ -56,10 +56,10 @@ The CLI parses the action and the scope, calls one domain function, and maps err
 
 ## The safety-gate pattern
 
-One pattern recurs: **refuse before you write**. Each gate aborts before a file changes, so a refusal leaves no partial state.
+One pattern recurs: **refuse before you write**. Each gate aborts before the file it guards changes. The path-escape gate runs per entry, so an escape in a later entry stops the restore after the earlier entries were restored.
 
 1. **Reversibility gate.** `require_clean_tree` refuses to continue unless git can serve as the undo (`dummyindex/context/domains/doc_reorg/safety.py:49-67`). Both `guard` and `backup` call it (`cli/doc_reorg.py:55,77`).
-2. **Path-escape gate.** `restore_backup` refuses the whole restore when any manifest entry resolves outside `backup_dir` or `root`. The check runs before the first write of that entry (`dummyindex/context/domains/doc_reorg/safety.py:137-149`).
+2. **Path-escape gate.** `restore_backup` raises `BackupError` when a manifest entry resolves outside `backup_dir` or `root`. The check runs before the write of that entry (`dummyindex/context/domains/doc_reorg/safety.py:137-149`).
 3. **Cleanup gate.** Each restore write goes to a `.tmp` file and then `replace`. A failed write removes its `.tmp` file (`dummyindex/context/domains/doc_reorg/safety.py:153-160`).
 
 ## Key decisions

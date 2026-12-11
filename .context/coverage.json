@@ -3765,7 +3765,7 @@
       "language": "python",
       "symbols": 1,
       "owners": [
-        "repo-tooling"
+        "evolution"
       ],
       "state": "indexed",
       "reason": ""
@@ -3775,7 +3775,7 @@
       "language": "python",
       "symbols": 2,
       "owners": [
-        "repo-tooling"
+        "evolution"
       ],
       "state": "indexed",
       "reason": ""
@@ -3814,7 +3814,9 @@
       "path": "dummyindex/context/shared/lesson/rules.py",
       "language": "python",
       "symbols": 1,
-      "owners": [],
+      "owners": [
+        "lesson"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3917,7 +3919,9 @@
       "path": "dummyindex/evolve/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -3925,7 +3929,9 @@
       "path": "dummyindex/evolve/cli/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -3933,7 +3939,9 @@
       "path": "dummyindex/evolve/cli/evolve.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3941,7 +3949,9 @@
       "path": "dummyindex/evolve/cli/evolve_probation.py",
       "language": "python",
       "symbols": 2,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3949,7 +3959,9 @@
       "path": "dummyindex/evolve/evidence.py",
       "language": "python",
       "symbols": 20,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3957,7 +3969,9 @@
       "path": "dummyindex/evolve/evolve.py",
       "language": "python",
       "symbols": 40,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3965,7 +3979,9 @@
       "path": "dummyindex/evolve/evolve_experiments.py",
       "language": "python",
       "symbols": 12,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3973,7 +3989,9 @@
       "path": "dummyindex/evolve/evolve_gate.py",
       "language": "python",
       "symbols": 20,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3981,7 +3999,9 @@
       "path": "dummyindex/evolve/evolve_learning.py",
       "language": "python",
       "symbols": 15,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3989,7 +4009,9 @@
       "path": "dummyindex/evolve/evolve_native.py",
       "language": "python",
       "symbols": 12,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3997,7 +4019,9 @@
       "path": "dummyindex/evolve/evolve_native_response.py",
       "language": "python",
       "symbols": 2,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4005,7 +4029,9 @@
       "path": "dummyindex/evolve/evolve_native_snapshot.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4013,7 +4039,9 @@
       "path": "dummyindex/evolve/evolve_promotion.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4021,7 +4049,9 @@
       "path": "dummyindex/evolve/living_rules.py",
       "language": "python",
       "symbols": 4,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4029,7 +4059,9 @@
       "path": "dummyindex/evolve/observe/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -4037,7 +4069,9 @@
       "path": "dummyindex/evolve/observe/attribution.py",
       "language": "python",
       "symbols": 27,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4045,7 +4079,9 @@
       "path": "dummyindex/evolve/observe/enums.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4053,7 +4089,9 @@
       "path": "dummyindex/evolve/observe/importer.py",
       "language": "python",
       "symbols": 28,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4061,7 +4099,9 @@
       "path": "dummyindex/evolve/observe/keys.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4069,7 +4109,9 @@
       "path": "dummyindex/evolve/observe/ledger.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4077,7 +4119,9 @@
       "path": "dummyindex/evolve/observe/models.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4085,7 +4129,9 @@
       "path": "dummyindex/evolve/observe/security.py",
       "language": "python",
       "symbols": 1,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4093,7 +4139,9 @@
       "path": "dummyindex/evolve/probation/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -4101,7 +4149,9 @@
       "path": "dummyindex/evolve/probation/actions.py",
       "language": "python",
       "symbols": 13,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4109,7 +4159,9 @@
       "path": "dummyindex/evolve/probation/constants.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -4117,7 +4169,9 @@
       "path": "dummyindex/evolve/probation/enums.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4125,7 +4179,9 @@
       "path": "dummyindex/evolve/probation/models.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4133,7 +4189,9 @@
       "path": "dummyindex/evolve/probation/render.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4141,7 +4199,9 @@
       "path": "dummyindex/evolve/probation/rules.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4149,7 +4209,9 @@
       "path": "dummyindex/evolve/probation/store.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4157,7 +4219,9 @@
       "path": "dummyindex/evolve/probation/sync.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4722,9 +4786,7 @@
       "path": "tests/context/cli/test_check_index.py",
       "language": "python",
       "symbols": 16,
-      "owners": [
-        "cli-dispatch"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -4800,7 +4862,9 @@
       "path": "tests/context/cli/test_closeout_exit_codes.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "proposals"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6409,9 +6473,7 @@
       "path": "tests/context/domains/test_proposals_deferred_closeout.py",
       "language": "python",
       "symbols": 6,
-      "owners": [
-        "proposals"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6587,7 +6649,9 @@
       "path": "tests/context/export/test_shard_stability.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "extraction-pipeline"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6871,7 +6935,9 @@
       "path": "tests/context/pipeline/test_cache_prune.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "extraction-pipeline"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6899,9 +6965,7 @@
       "path": "tests/context/shared/test_atomic_io_lock.py",
       "language": "python",
       "symbols": 10,
-      "owners": [
-        "session-memory"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6959,9 +7023,7 @@
       "path": "tests/context/test_drift_basis_v2.py",
       "language": "python",
       "symbols": 11,
-      "owners": [
-        "session-memory"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -7010,9 +7072,7 @@
       "path": "tests/context/test_reconcile_gate_wording.py",
       "language": "python",
       "symbols": 5,
-      "owners": [
-        "session-memory"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -7171,7 +7231,9 @@
       "path": "tests/evolve/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "repo-tooling"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -7179,7 +7241,9 @@
       "path": "tests/evolve/cli/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "repo-tooling"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -7187,7 +7251,9 @@
       "path": "tests/evolve/cli/test_evolve_cli.py",
       "language": "python",
       "symbols": 37,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7195,7 +7261,9 @@
       "path": "tests/evolve/cli/test_evolve_probation_cli.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7203,7 +7271,9 @@
       "path": "tests/evolve/test_evidence.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7211,7 +7281,9 @@
       "path": "tests/evolve/test_evolve.py",
       "language": "python",
       "symbols": 25,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7219,7 +7291,9 @@
       "path": "tests/evolve/test_evolve_experiments.py",
       "language": "python",
       "symbols": 16,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7227,7 +7301,9 @@
       "path": "tests/evolve/test_evolve_gate.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7235,7 +7311,9 @@
       "path": "tests/evolve/test_evolve_learning.py",
       "language": "python",
       "symbols": 25,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7243,7 +7321,9 @@
       "path": "tests/evolve/test_evolve_native.py",
       "language": "python",
       "symbols": 30,
-      "owners": [],
+      "owners": [
+        "evolution"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7251,7 +7331,9 @@
       "path": "tests/evolve/test_observe_attribution.py",
       "language": "python",
       "symbols": 22,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7259,7 +7341,9 @@
       "path": "tests/evolve/test_observe_import.py",
       "language": "python",
       "symbols": 24,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7267,7 +7351,9 @@
       "path": "tests/evolve/test_observe_units.py",
       "language": "python",
       "symbols": 25,
-      "owners": [],
+      "owners": [
+        "observe"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7275,7 +7361,9 @@
       "path": "tests/evolve/test_probation.py",
       "language": "python",
       "symbols": 43,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7283,7 +7371,9 @@
       "path": "tests/evolve/test_probation_actions.py",
       "language": "python",
       "symbols": 19,
-      "owners": [],
+      "owners": [
+        "probation"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7497,42 +7587,10 @@
     "dummyindex/context/domains/toolkit/mutate.py",
     "dummyindex/context/domains/toolkit/paths.py",
     "dummyindex/context/domains/toolkit/source.py",
-    "dummyindex/context/shared/lesson/rules.py",
-    "dummyindex/evolve/__init__.py",
-    "dummyindex/evolve/cli/__init__.py",
-    "dummyindex/evolve/cli/evolve.py",
-    "dummyindex/evolve/cli/evolve_probation.py",
-    "dummyindex/evolve/evidence.py",
-    "dummyindex/evolve/evolve.py",
-    "dummyindex/evolve/evolve_experiments.py",
-    "dummyindex/evolve/evolve_gate.py",
-    "dummyindex/evolve/evolve_learning.py",
-    "dummyindex/evolve/evolve_native.py",
-    "dummyindex/evolve/evolve_native_response.py",
-    "dummyindex/evolve/evolve_native_snapshot.py",
-    "dummyindex/evolve/evolve_promotion.py",
-    "dummyindex/evolve/living_rules.py",
-    "dummyindex/evolve/observe/__init__.py",
-    "dummyindex/evolve/observe/attribution.py",
-    "dummyindex/evolve/observe/enums.py",
-    "dummyindex/evolve/observe/importer.py",
-    "dummyindex/evolve/observe/keys.py",
-    "dummyindex/evolve/observe/ledger.py",
-    "dummyindex/evolve/observe/models.py",
-    "dummyindex/evolve/observe/security.py",
-    "dummyindex/evolve/probation/__init__.py",
-    "dummyindex/evolve/probation/actions.py",
-    "dummyindex/evolve/probation/constants.py",
-    "dummyindex/evolve/probation/enums.py",
-    "dummyindex/evolve/probation/models.py",
-    "dummyindex/evolve/probation/render.py",
-    "dummyindex/evolve/probation/rules.py",
-    "dummyindex/evolve/probation/store.py",
-    "dummyindex/evolve/probation/sync.py",
     "tests/context/cli/equip/test_equip_install_writeback.py",
     "tests/context/cli/test_build_cli_deferred.py",
+    "tests/context/cli/test_check_index.py",
     "tests/context/cli/test_check_refused_message.py",
-    "tests/context/cli/test_closeout_exit_codes.py",
     "tests/context/cli/test_restyle.py",
     "tests/context/cli/test_sessions_cli.py",
     "tests/context/cli/test_toolkit_cli.py",
@@ -7550,6 +7608,7 @@
     "tests/context/domains/test_buildloop_lint_structural.py",
     "tests/context/domains/test_buildloop_liveness.py",
     "tests/context/domains/test_buildloop_receipt_check.py",
+    "tests/context/domains/test_proposals_deferred_closeout.py",
     "tests/context/domains/test_sessions.py",
     "tests/context/domains/toolkit/__init__.py",
     "tests/context/domains/toolkit/conftest.py",
@@ -7562,25 +7621,11 @@
     "tests/context/domains/toolkit/test_schemas.py",
     "tests/context/domains/toolkit/test_source.py",
     "tests/context/domains/toolkit/test_tree_snapshot.py",
-    "tests/context/export/test_shard_stability.py",
     "tests/context/output/test_equip_template_style.py",
     "tests/context/output/test_template_style.py",
-    "tests/context/pipeline/test_cache_prune.py",
-    "tests/evolve/__init__.py",
-    "tests/evolve/cli/__init__.py",
-    "tests/evolve/cli/test_evolve_cli.py",
-    "tests/evolve/cli/test_evolve_probation_cli.py",
-    "tests/evolve/test_evidence.py",
-    "tests/evolve/test_evolve.py",
-    "tests/evolve/test_evolve_experiments.py",
-    "tests/evolve/test_evolve_gate.py",
-    "tests/evolve/test_evolve_learning.py",
-    "tests/evolve/test_evolve_native.py",
-    "tests/evolve/test_observe_attribution.py",
-    "tests/evolve/test_observe_import.py",
-    "tests/evolve/test_observe_units.py",
-    "tests/evolve/test_probation.py",
-    "tests/evolve/test_probation_actions.py",
+    "tests/context/shared/test_atomic_io_lock.py",
+    "tests/context/test_drift_basis_v2.py",
+    "tests/context/test_reconcile_gate_wording.py",
     "tests/test_repo_doc_style.py",
     "tests/test_skills_build_autonomy.py"
   ],
