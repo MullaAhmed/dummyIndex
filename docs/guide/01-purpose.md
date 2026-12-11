@@ -22,8 +22,8 @@
   The `/dummyindex-gc` command drives the sweep on Claude, and the
   `$dummyindex-gc` command drives it on Codex. The sweep retires stale,
   superseded, or dead generated docs under `proposals/` and `audits/`.
-  The user always confirms each removal. The sweep deletes the docs and does
-  not archive them.
+  The user confirms each removal, except for a committed, clean doc. The sweep
+  deletes the docs and does not archive them.
 - Other AI agents (Cursor, Aider, and similar tools) can read the same folder.
 
 ## What it does specifically

@@ -1,0 +1,304 @@
+{
+  "a1-deferred-core": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/buildloop/models.py",
+        "sha256": "1dfb887f14ba53217f7b86e487efed67bbf1f9958d9ff137dcc6b9341af0fea0"
+      },
+      {
+        "path": "dummyindex/context/domains/buildloop/checklist.py",
+        "sha256": "587fb63061c168e525b07b14d970f5576ce5eb3f1f9c0ffa1a96ae2ed3c3c317"
+      },
+      {
+        "path": "dummyindex/context/domains/buildloop/__init__.py",
+        "sha256": "279ba55198128028cdd4ef6fe37be46e0a7968edc0026c7b8319e3671ced1a20"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_buildloop_deferred.py tests/context/domains/test_build_loop.py tests/context/domains/test_build_stable_ids.py tests/context/domains/test_build_loop_routing.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_deferred.py",
+        "sha256": "ce0cbba32e28685f6559b23ac893e6c3af48cfb7afe4620f86d906f8f15df0ce"
+      }
+    ],
+    "source_commit": "f03635c62ed8b5aaae8ba7a870f563c090ac391f",
+    "state": "verified",
+    "task_id": "a1-deferred-core",
+    "task_sha256": "129977a9aa6d14eb92d8a3d7d5ce53736741e19802fc8ccd70ffe6f0e69a27c3"
+  },
+  "a10-ruff": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/buildloop/__init__.py",
+        "sha256": "d8e2d2492aa48e1b59074e3b51f6756affec626aa761f18bcc8ae82f10b303ca"
+      },
+      {
+        "path": "dummyindex/context/domains/buildloop/checklist_lint.py",
+        "sha256": "e9f6d1987db74a0262622fefef723f8eba3f72d907daedbcc462bcc90a9ad3b9"
+      },
+      {
+        "path": "dummyindex/context/domains/buildloop/receipts.py",
+        "sha256": "f41239203f04a6c787eb284f1a22e40d4924518336dfcdd065b56cb8edc11bfb"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/ruff check dummyindex/context/domains/buildloop dummyindex/context/cli/build_loop dummyindex/context/domains/proposals dummyindex/context/domains/gc/liveness.py",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_deferred.py",
+        "sha256": "ce0cbba32e28685f6559b23ac893e6c3af48cfb7afe4620f86d906f8f15df0ce"
+      }
+    ],
+    "source_commit": "d78c60c300ff4acb73a374a63e663d2dc2da7e5a",
+    "state": "verified",
+    "task_id": "a10-ruff",
+    "task_sha256": "4f21e58bcaec6c9ae60d56190d56d6142405bc7734331e9730ea5d08c10a6192"
+  },
+  "a11-selflint": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/buildloop/checklist_lint.py",
+        "sha256": "e9f6d1987db74a0262622fefef723f8eba3f72d907daedbcc462bcc90a9ad3b9"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m dummyindex context build --proposal ctxfix-a-buildloop-autonomy --lint",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_lint_structural.py",
+        "sha256": "8fbb8b1a2dc87b4fe35795c389dd7eff36abbcc1d89020feb856b7ec47b4c8a1"
+      }
+    ],
+    "source_commit": "aa2396ec730728e3aac53bdc1aa1d49c05b2032d",
+    "state": "verified",
+    "task_id": "a11-selflint",
+    "task_sha256": "70eb3eae9e66bceb2708eeda04600003bdf4518ef4b593f5d394fe8cfe49e188"
+  },
+  "a2-lint": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/buildloop/checklist_lint.py",
+        "sha256": "e53cc5e3ce2152924ba3825511fbd2d51742c683b536f44899fc1b6f32f52295"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_buildloop_lint_structural.py tests/context/domains/test_checklist_lint.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_lint_structural.py",
+        "sha256": "8fbb8b1a2dc87b4fe35795c389dd7eff36abbcc1d89020feb856b7ec47b4c8a1"
+      },
+      {
+        "path": "tests/context/domains/test_checklist_lint.py",
+        "sha256": "2500c68a923da9fe141e7d79ae99cbf8f61a2abab4bf3527331f4c68f2d0ef97"
+      }
+    ],
+    "source_commit": "c3f2d1fe69d5bb24807a65402e5ddbe014cf3923",
+    "state": "verified",
+    "task_id": "a2-lint",
+    "task_sha256": "7334047f758afc101a9fc8faab30bfeb4fb46435d8d5170356ef0b21d3e09d7e"
+  },
+  "a3-receipt-check": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/buildloop/receipts.py",
+        "sha256": "d082314c662ccd0e1e04626aa8575f8079d2e850b55896410523c56894ad075c"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_buildloop_receipt_check.py tests/context/domains/test_build_stable_ids.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_receipt_check.py",
+        "sha256": "c1a88e24ebbe40e49a191f6842305ae621283466ded069959e3757fc4e74c4da"
+      },
+      {
+        "path": "tests/context/domains/test_build_stable_ids.py",
+        "sha256": "6d4274fc5026c182c927bb69f824bb94113e3276d676c8efb1108cc63c108b56"
+      }
+    ],
+    "source_commit": "6f1e1bcd0c2f41b91daddd226eda98a1345d4349",
+    "state": "verified",
+    "task_id": "a3-receipt-check",
+    "task_sha256": "0dd3dec5e95c7c8ec9b052a3cb88020dd037d8a4a08115872031fd4c306c7622"
+  },
+  "a4-closeout-deferred": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/proposals/closeout.py",
+        "sha256": "8037717d8e39e354fdadb799dd021d61fad70946694a8e8226f6a4f89ebca409"
+      },
+      {
+        "path": "dummyindex/context/domains/proposals/draft.py",
+        "sha256": "97beaa9cbe0e9b5565383edc836f2d0e74560136119c9778265ab0a4df092e28"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_proposals_deferred_closeout.py tests/context/domains/test_closeout.py tests/context/domains/test_closeout_draft.py tests/context/domains/test_build_loop.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_proposals_deferred_closeout.py",
+        "sha256": "6edc559e26b0df3c2fbab5842cfffb407740ae754e9b65c8d86be3b02be3e7b9"
+      },
+      {
+        "path": "tests/context/domains/test_closeout.py",
+        "sha256": "ce4eebd4b6965c9c47f8ac532db30bc0f37342e834d96dcff8142b6b44a2ea31"
+      }
+    ],
+    "source_commit": "dea659bf5226217b1038713ba8c137b64d476ccd",
+    "state": "verified",
+    "task_id": "a4-closeout-deferred",
+    "task_sha256": "bfa8fafcbb7efafdc3b38b24e8bd01f14b90daf7446bff13f062fc7214de8fdb"
+  },
+  "a5-liveness-status": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/proposals/store.py",
+        "sha256": "9123e5ba6e24c162518cd079491ee867bdadfe66b219305ba106e5db2ee213ca"
+      },
+      {
+        "path": "dummyindex/context/domains/gc/liveness.py",
+        "sha256": "f508d2e700d8c5ccb49565ffcefec2f9c9c0246ab1970893f2828de36432f2e5"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_buildloop_liveness.py tests/context/domains/gc/test_delete.py tests/context/domains/gc/test_equipment_candidates.py tests/context/cli/test_gc_cli.py tests/context/domains/test_propose.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_liveness.py",
+        "sha256": "1cc7d09d756749290297e74444a554c1a942a2524e124f5e3e354fa44ef6e435"
+      },
+      {
+        "path": "tests/context/domains/gc/test_delete.py",
+        "sha256": "823c3f9018fdadce9b046019469edba4697887b592f5c6fd098a0cfafdc0351c"
+      }
+    ],
+    "source_commit": "18549eb40d790e6105898b878764a20dd1a3dc36",
+    "state": "verified",
+    "task_id": "a5-liveness-status",
+    "task_sha256": "93730a45d935e9e2ff42ff04842fb6206a91ac2317b1686f23422a592c21448a"
+  },
+  "a6-cli-verbs": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/cli/build_loop/dispatch.py",
+        "sha256": "f3ce2e9c42ffc654dd41ef8307278fb1ad50468133a258aedb103ba85e26bc65"
+      },
+      {
+        "path": "dummyindex/context/cli/build_loop/waves.py",
+        "sha256": "e723f8f952b3f7137d4828d9408ad81bce4084477b538b3cd73c960ccbc02131"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/cli/test_build_cli_deferred.py tests/context/domains/test_build_loop.py tests/context/domains/test_build_loop_routing.py tests/context/cli/test_waves_upgrade.py tests/context/cli/test_cli_doc_sync.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/cli/test_build_cli_deferred.py",
+        "sha256": "28dada3e00c11d5b383624e465d758b5ca621b786ae5e4233aecdbcf55470cfe"
+      },
+      {
+        "path": "tests/context/domains/test_build_loop.py",
+        "sha256": "29e70ae5cd9f06cc07e21d882774ddd70dc63cedde6a9d135e0b6d6bf064fa99"
+      }
+    ],
+    "source_commit": "9711a59e5afef3f4dfb16fc388dc84828bc727ee",
+    "state": "verified",
+    "task_id": "a6-cli-verbs",
+    "task_sha256": "2288a0b4c320ae2e4c250d33f7e7d32f5a4fb44874b9f3878f4e0ce42cb4ec45"
+  },
+  "a7-plan-skill": {
+    "artifacts": [
+      {
+        "path": "dummyindex/skills/plan/SKILL.md",
+        "sha256": "9e43a546760f4433c12585c4605bacb5473860321971cc1323976af1bd0cd46c"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_skills_doc_hygiene.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/test_skills_doc_hygiene.py",
+        "sha256": "ad0f5feb40c0bea310a969ac037171ab5466514c1d262e28e7bfa6122d091433"
+      }
+    ],
+    "source_commit": "0f55cbcf0373c33e8015733f7a29b48726f9a639",
+    "state": "verified",
+    "task_id": "a7-plan-skill",
+    "task_sha256": "42cb0f953763a4c0bfd5ab0e8530c078ba3a53485cfe2e00bdaf6a2113fb4b1f"
+  },
+  "a8-build-skill": {
+    "artifacts": [
+      {
+        "path": "dummyindex/skills/build/SKILL.md",
+        "sha256": "95bda2d1e2b2a3ae49fefd5090e1f1a878a08c0e7575854810b2b59a670c3f3e"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_skills_build_autonomy.py tests/test_skills_doc_hygiene.py -k build -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/test_skills_build_autonomy.py",
+        "sha256": "67adba0598ccfc1e4e3fb78d709a1606389e8b67fa80c2a6f95e5cc8a440d8be"
+      },
+      {
+        "path": "tests/test_skills_doc_hygiene.py",
+        "sha256": "ad0f5feb40c0bea310a969ac037171ab5466514c1d262e28e7bfa6122d091433"
+      }
+    ],
+    "source_commit": "8193c744c9141f0807613fd78dd5a61668297b03",
+    "state": "verified",
+    "task_id": "a8-build-skill",
+    "task_sha256": "90dce83e8ed1b310fc94acff89b1fbaddf07b89ef84703e3ab45459937168a3c"
+  },
+  "a9-sweep": {
+    "artifacts": [
+      {
+        "path": "tests/context/domains/test_buildloop_deferred.py",
+        "sha256": "ce0cbba32e28685f6559b23ac893e6c3af48cfb7afe4620f86d906f8f15df0ce"
+      },
+      {
+        "path": "tests/test_skills_build_autonomy.py",
+        "sha256": "67adba0598ccfc1e4e3fb78d709a1606389e8b67fa80c2a6f95e5cc8a440d8be"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_buildloop_deferred.py tests/context/domains/test_buildloop_lint_structural.py tests/context/domains/test_buildloop_receipt_check.py tests/context/domains/test_proposals_deferred_closeout.py tests/context/domains/test_buildloop_liveness.py tests/context/cli/test_build_cli_deferred.py tests/test_skills_build_autonomy.py tests/test_skills_doc_hygiene.py tests/context/domains/test_build_loop.py tests/context/domains/test_build_loop_routing.py tests/context/domains/test_build_stable_ids.py tests/context/domains/test_checklist_lint.py tests/context/domains/test_closeout.py tests/context/domains/test_closeout_draft.py tests/context/domains/test_propose.py tests/context/domains/gc tests/context/cli/test_waves_upgrade.py tests/context/cli/test_gc_cli.py tests/context/cli/test_closeout_exit_codes.py tests/context/cli/test_cli_doc_sync.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_buildloop_liveness.py",
+        "sha256": "1cc7d09d756749290297e74444a554c1a942a2524e124f5e3e354fa44ef6e435"
+      },
+      {
+        "path": "tests/context/cli/test_build_cli_deferred.py",
+        "sha256": "28dada3e00c11d5b383624e465d758b5ca621b786ae5e4233aecdbcf55470cfe"
+      }
+    ],
+    "source_commit": "022c63b8e5db980cee0135ad697dbe3302e0f975",
+    "state": "verified",
+    "task_id": "a9-sweep",
+    "task_sha256": "5a94047553772f89d96840b4f90a4c2a1ea90abe96d9a08f506b71d22481c2e5"
+  }
+}

@@ -95,8 +95,10 @@ def _fill_draft(draft: Path) -> None:
     draft.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def _closed_out(tmp_path: Path, context_dir: Path, slug: str) -> Path:
-    """A committed, closeout-receipted proposal; return its workspace."""
+def _closed_out(
+    tmp_path: Path, context_dir: Path, slug: str, *, commit: bool = True
+) -> Path:
+    """A closeout-receipted proposal, committed by default; return its workspace."""
     workspace = _write_proposal(context_dir, slug, status="planned")
     (workspace / "notes.md").write_text("notes\n", encoding="utf-8")
     (context_dir / "INDEX.md").write_text(
@@ -138,7 +140,8 @@ def _closed_out(tmp_path: Path, context_dir: Path, slug: str) -> Path:
         )
         == 0
     )
-    _commit_all(tmp_path)
+    if commit:
+        _commit_all(tmp_path)
     return workspace
 
 
@@ -391,6 +394,25 @@ def test_delete_dry_run_untracked_refused(
     assert code == 0
     assert "refused" in out
     assert workspace.exists()
+
+
+@pytest.mark.integration
+def test_delete_dry_run_marks_files_git_cannot_restore(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    workspace = _write_proposal(context_dir, "tidy")
+    _commit_all(tmp_path)
+    (workspace / "description.md").write_text("only copy\n", encoding="utf-8")
+    args = ["gc", "delete", "--kind", "proposal", "--slug", "tidy"]
+
+    assert dispatch([*args, "--root", str(tmp_path)]) == 0
+
+    out = capsys.readouterr().out
+    line = "not recoverable from git: .context/proposals/tidy/description.md"
+    assert line in out
+    assert "proposal.json" not in out
+    assert workspace.is_dir()
 
 
 @pytest.mark.integration
@@ -1224,3 +1246,102 @@ def test_equipment_delete_prints_config_warning_on_success(
     assert "removed" in out
     assert "warning:" in out
     assert "config.toml unreadable" in out
+
+
+# ----- gc delete --auto -----------------------------------------------------
+
+
+def _auto_args(tmp_path: Path, *extra: str, kind: str = "proposal") -> list[str]:
+    return [
+        "gc",
+        "delete",
+        "--kind",
+        kind,
+        "--slug",
+        "tidy",
+        "--auto",
+        "--root",
+        str(tmp_path),
+        *extra,
+    ]
+
+
+def test_delete_auto_removes_committed_clean_and_prints_restore(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    workspace = _write_proposal(context_dir, "tidy")
+    sha = _commit_all(tmp_path)
+
+    assert dispatch(_auto_args(tmp_path)) == 0
+
+    out = capsys.readouterr().out
+    assert not workspace.exists()
+    assert f"git restore --source={sha} -- .context/proposals/tidy" in out
+
+
+def test_delete_auto_refusal_exits_nonzero_and_asks_for_confirmation(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    workspace = _write_proposal(context_dir, "tidy")
+
+    assert dispatch(_auto_args(tmp_path)) == 2
+
+    err = capsys.readouterr().err
+    assert "not committed and clean" in err
+    assert "--yes" in err
+    assert workspace.is_dir()
+
+
+def test_delete_auto_after_closeout_needs_the_commit_the_skill_names(
+    tmp_path: Path,
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    workspace = _closed_out(tmp_path, context_dir, "tidy", commit=False)
+    assert dispatch(_auto_args(tmp_path)) == 2
+
+    _git(tmp_path, "add", ".context/proposals/tidy", ".context/gc/closeouts")
+    _git(tmp_path, "commit", "-qm", "closeout")
+
+    assert dispatch(_auto_args(tmp_path)) == 0
+    assert not workspace.exists()
+
+
+@pytest.mark.parametrize(
+    "extra", [["--yes"], ["--allow-untracked"], ["--force-partial"], ["--force"]]
+)
+def test_delete_auto_rejects_confirm_flags(tmp_path: Path, extra: list[str]) -> None:
+    context_dir = _init_repo(tmp_path)
+    workspace = _write_proposal(context_dir, "tidy")
+    _commit_all(tmp_path)
+
+    assert dispatch(_auto_args(tmp_path, *extra)) == 2
+    assert workspace.is_dir()
+
+
+def test_delete_auto_never_applies_to_equipment(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _init_repo(tmp_path)
+
+    assert dispatch(_auto_args(tmp_path, kind="equipment")) == 2
+    assert "--auto" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("confirm", ["--yes", "--auto"])
+@pytest.mark.parametrize("kind", ["proposal", "audit"])
+def test_delete_kind_root_by_path_exits_nonzero(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: str, confirm: str
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    root = context_dir / f"{kind}s"
+
+    code = dispatch(
+        ["gc", "delete", "--kind", kind, "--path", str(root), confirm]
+        + ["--root", str(tmp_path)]
+    )
+
+    assert code == 2
+    assert "whole workspace" in capsys.readouterr().err
+    assert root.is_dir()

@@ -8,17 +8,21 @@ plan a ``/dummyindex-build`` is still executing.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from ..audit.errors import AuditSlugError
 from ..audit.workspace import audit_dir, report_written
 from ..audit.workspace import validate_slug as validate_audit_slug
-from ..buildloop.checklist import counts, parse_checklist
 from ..proposals.errors import ProposalSlugError
 from ..proposals.store import proposal_dir
 from ..proposals.store import validate_slug as validate_proposal_slug
 
 _FINISHED_PROPOSAL_STATUSES = frozenset({"done", "superseded"})
+
+# Wider than the buildloop parser on purpose: any bullet's open box blocks a delete.
+_OPEN_BOX_RE = re.compile(r"^\s*[-*+]\s+\[\s\]")
+_DEFERRED_RE = re.compile(r"<!--\s*deferred:\s*(?!-->)\S")
 
 
 def ref_resolvable(ref: str) -> bool:
@@ -77,9 +81,14 @@ def ref_finished(context_dir: Path, ref: str) -> bool:
 def _liveness_block(target: Path) -> str | None:
     """Return a refusal reason if the proposal is in-flight, else ``None``.
 
-    In-flight = ``proposal.json`` status ``in_progress`` or any unchecked
-    checklist box. An unreadable/absent file simply contributes no block.
+    In-flight = ``proposal.json`` status ``in_progress`` (closeout is what
+    settles it and carries deferred items), or any open (not deferred)
+    checklist box. A file that is present but unreadable also blocks; an absent
+    one does not, so orphan scaffolds stay deletable.
     """
+    path = target / "proposal.json"
+    if path.is_file() and _proposal_payload(path) is None:
+        return "in-flight (proposal.json unreadable)"
     if _proposal_status(target) == "in_progress":
         return "in-flight (status in_progress)"
     if _checklist_partial(target):
@@ -87,34 +96,36 @@ def _liveness_block(target: Path) -> str | None:
     return None
 
 
+def _proposal_payload(path: Path) -> dict | None:
+    """The parsed ``proposal.json`` object; ``None`` when it cannot be read as one."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
 def _proposal_status(target: Path) -> str | None:
     """Read ``proposal.json``'s ``status`` field, tolerantly (``None`` on miss)."""
     path = target / "proposal.json"
     if not path.is_file():
         return None
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-    if not isinstance(payload, dict):
-        return None
-    status = payload.get("status")
+    status = (_proposal_payload(path) or {}).get("status")
     return status if isinstance(status, str) else None
 
 
 def _checklist_partial(target: Path) -> bool:
-    """Whether ``checklist.md`` has any unchecked box (``done < total``).
+    """Whether ``checklist.md`` has any open (not deferred) unchecked box.
 
-    An absent, unparseable or empty checklist is not partial (no block).
+    An absent file is not partial; an unreadable one is.
     """
     path = target / "checklist.md"
     if not path.is_file():
         return False
     try:
-        items = parse_checklist(path)
-    except Exception:  # noqa: BLE001 — a malformed checklist must not block GC
-        return False
-    done, total = counts(items)
-    if total == 0:
-        return False
-    return done < total
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except (OSError, UnicodeError):
+        return True
+    return any(
+        _OPEN_BOX_RE.match(line) and not _DEFERRED_RE.search(line) for line in lines
+    )

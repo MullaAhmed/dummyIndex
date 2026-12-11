@@ -5,20 +5,21 @@ description: "Drive a dummyindex proposal to completion through grounded checkli
 
 # /dummyindex-build / $dummyindex-build — grounded execution of a proposal
 
-> **Installed from dummyindex `__VERSION__`.** Run `dummyindex --version` to confirm the CLI matches. If they diverge, diagnose with `dummyindex context check --versions`, which reports the stale layer. Then run `/dummyindex-update` on Claude or `$dummyindex-update` on Codex to bring the CLI, skills, and this repo's wiring into sync. The update skill is non-destructive on a curated `.context/`. Do not use a blunt `dummyindex install` to "fix" a version skew.
+> **Installed from dummyindex `__VERSION__`.** Run `dummyindex --version` to confirm the CLI matches. If they diverge, diagnose with `dummyindex context check --versions`, which reports the stale layer. Then run `/dummyindex-update` on Claude or `$dummyindex-update` on Codex to bring the CLI, skills, and this repo's wiring into sync. The update skill is non-destructive on a curated `.context/`.
 
-You are the build conductor. The `dummyindex context build` CLI is deterministic checklist STATE. It tells you the next **wave** of items, the agent that fits each, and the files that ground those agents. A **wave** is a `## Wave N` group whose items are mutually independent. **You** do the work: dispatch the wave's agents **in parallel**, **verify** each result, then have the CLI tick each box. The CLI never runs an agent and never verifies — that discipline is yours.
+You are the build conductor. The `dummyindex context build` CLI is deterministic checklist STATE. It tells you the next **wave** of items, the agent that fits each, and the files that ground those agents. A **wave** is a `## Wave N` group whose items are mutually independent. **You** do the work: dispatch the wave's agents **in parallel**, **verify** each result, then have the CLI tick each box. The CLI runs no agent, only declared `check:` commands, so you still verify.
 
 Use the active host's native skill and delegation mechanism. The portable host path
 and Claude share the preparation, verification and learning steps. Native
 discovery references are optional. Do not infer availability from a manifest's
 `subagent_type` alone.
 
-**Waves.** The plan step groups `checklist.md` items under `## Wave N — <label>` headings. Items in one wave touch disjoint files and share no dependencies, so they dispatch concurrently. Waves run strictly in order — wave N+1 never starts until you tick every wave-N box. A flat checklist (no wave headings) is N single-item waves. The loop below degrades to the old serial behaviour with zero changes.
+**Waves.** The plan step groups `checklist.md` items under `## Wave N — <label>` headings. Items in one wave touch disjoint files and share no dependencies, so they dispatch concurrently. Waves run strictly in order — wave N+1 never starts until you tick every wave-N box. A flat checklist (no wave headings) is N single-item waves.
 
 ## Inputs
 
-- A **proposal** at `.context/proposals/<slug>/` with `spec.md`, `plan.md`, `checklist.md` (a flat `- [ ]` list), `proposal.json`. The `<slug>` is what the user builds. If they do not name it, list `.context/proposals/` and ask.
+- A **proposal** at `.context/proposals/<slug>/` with `spec.md`, `plan.md`, `checklist.md` (a flat `- [ ]` list), `proposal.json`. The `<slug>` is what the user builds.
+- If the user names no slug, read each `proposal.json` `status` and take the only `in_progress` proposal. With none in progress, take the only `planned` one. Tell the user the slug. Ask only when this picks no single proposal.
 - `.context/equipment.json`, when present, names the shared capabilities.
   A missing manifest or native adapter never blocks generic delegation.
 
@@ -112,7 +113,7 @@ reference.
    - **Agent tags dispatch as subagents.** An explicit `— via agent:<name>`, or a bare `— via <name>` that exactly matches an equipped kind-agent entry, makes the item a **`subagent`** unit. The tag pins the unit to that equipment entry when the entry carries a `subagent_type`, and it bypasses capability scoring. The CLI records why in each payload's `upgrade_note`. An unknown `agent:<name>` degrades safely: the CLI marks it `dispatch: main-session` with a warning `upgrade_note`. Handle it in-session or report the gap, and never launch the Task tool with an unequipped name.
    - **Genuine main-session tools take BINDING routing, not a hint.** For a real main-session tool (`— via <plugin>:<command>` slash-command, `— via /<skill>` / `$<skill>`, an MCP-bound tool), the tag is **BINDING**. The named tool *must* execute the item.
      - Route the item through that tool. For a **skill**, invoke it through the active host's native skill mechanism (`/<skill>` on Claude or `$<skill>` on Codex). For a **slash-command** that a subagent cannot run, run it from the main session around the dispatch.
-     - **Substitution is a build failure** (binding tool tags only). If the tagged tool is unavailable, errors out, or cannot complete, leave the item **unticked**, **STOP**, and report. **Never** let an agent hand-write the output the tool was supposed to produce. A hand-implemented binding-tagged item is a **failed** item *even if its code works*. This rule does not apply to agent-tagged subagent units — those are ordinary dispatched work.
+     - **Substitution is a build failure** (binding tool tags only). If the tool is unavailable or fails, leave the item **unticked** and defer it: `--defer <task_id> --reason "<tool> unavailable: <error>"`. Then continue. **Never** let an agent hand-write the output the tool was supposed to produce. A hand-implemented binding-tagged item is a **failed** item *even if its code works*. Agent-tagged units are exempt.
 
    The CLI's `agent`/`subagent_type` mapping is unchanged for plain items. The tag adds a routing instruction on top. It does not replace the matched agent.
 
@@ -129,38 +130,36 @@ reference.
    an item, confirm its final files and diff still contain the validated change.
    An unfinished required check leaves verification incomplete and the item unticked.
 
-   Tick the items that pass (step 5). If **any** item fails or is blocked, tick only the verified siblings, then **STOP**. Blockers include an ambiguous spec, a missing dependency, failing tests you cannot resolve, or a decision the user must make. Do **not** tick the failing item, and do **not** start the next wave: waves gate on full completion.
-
-   Report what blocks the item, what you tried, and the smallest decision or input you need to proceed. A half-done item left unchecked is correct. A ticked box over unverified work is a lie the next session will trust.
+   Tick the items that pass (step 5). An item blocked by something outside the agent's reach: `--defer` it and continue. A failing check of your own code: keep fixing it, and never tick it. Never start the next wave over an open non-deferred item. Report each blocker, what you tried, and the smallest input you need. A ticked box over unverified work is a lie the next session trusts.
 
 5. **Tick each verified box — only now:**
    ```bash
    dummyindex context build --proposal <slug> --check "<task_id>" --receipt <verified-task-receipt.json>
    ```
-   Use the stable `task_id` from the frontier. The receipt binds that ID and displayed text hash to the current source commit and the scoped artifact/outcome hashes. Keep `implemented`, `evaluated`, `applied` and `verified` distinct. Legacy substring/index checks remain available but do not supply verification evidence. See `docs/guide/closeout.md` in the source distribution for the small receipt schema.
+   Use the stable `task_id` from the frontier. The receipt binds that ID and displayed text hash to the current source commit and the scoped artifact/outcome hashes. Keep `implemented`, `evaluated`, `applied` and `verified` distinct. On `<!-- check: -->` items the CLI runs it (`--check-timeout`, 600 s); exit 0 ticks. Deferred: bare `--check`; a pass drops the marker. See `docs/guide/closeout.md` for the receipt schema.
 
 6. **Check status and decide:**
    ```bash
    dummyindex context build --proposal <slug> --status
    ```
    - Not all done → go back to step 2 for the next wave.
+   - Deferred items left → `--status` is complete. Closeout carries them into `pending_verification`.
    - All done → the CLI prints the closing command, **`dummyindex context reconcile`**.
-     That is the closer the `--status` output names, so match it. Do **not**
+     Match it. Do **not**
      substitute a bare `rebuild --changed`, which would leave the new files
-     unassigned. The build added new code, so **reconcile** it into `.context/`
-     to close the loop. Commit the code you built. Then run the reconcile
+     unassigned. Commit the code you built. Then run the reconcile
      procedure in the main skill
      (`../dummyindex/council/65-reconcile.md`, resolved relative to this
      installed `SKILL.md`):
      ```bash
      dummyindex context reconcile          # what to fold in (drift + unassigned)
      ```
-     **`reconcile` is read-only and non-destructive — it writes nothing and never
-     re-clusters the curated taxonomy.** It only *reports* the delta. Do not skip
-     it for fear of losing curated work. Then place each new file
-     (`scaffold-feature` / `assign-files`), enrich it, and run
-     `dummyindex context reconcile-stamp` to advance the anchor. The loop
-     closes once `.context/` reflects — and is anchored to — the code you built.
+     **`reconcile` is read-only.** It never re-clusters the curated taxonomy. It only *reports* the delta.
+
+     Place each new file (`scaffold-feature` / `assign-files`) and enrich it.
+     Per feature, review its docs, then run `dummyindex context maintain stamp --feature <id>`.
+     When all are stamped, run `dummyindex context reconcile-stamp`.
+     It refuses while any feature is drifted. The loop closes once `.context/` reflects the code you built.
 
      When you write `.context/` documents, follow the Writing standard in `../council/00-overview.md` (ASD-STE100). After you write, run `dummyindex context check --style`.
 
@@ -179,7 +178,7 @@ reference.
 
    Keep live deployment/browser checks out of the implementation checklist. Move any existing named live-only item into the closeout manifest's independent `pending_verification`. Closeout records implementation completion without claiming live verification. Reconcile only this task's owned paths/features. Disclose unrelated drift separately rather than absorbing it into this build.
 
-   After an accepted closeout, automatically handle at most one queued event with `dummyindex context evolve learning --next`. Supply one source-backed reflection through the evolve skill's ordinary exact-candidate gate, or record `NO_ENTRY`. Do not ask for another learning prompt, learn recursively from evolve/experiment output, or promote an unsupported rule.
+   After an accepted closeout, look for one reusable lesson that the work verified. Show the user the diff to the matching `.context/conventions/*.md` file and ask. Apply it only after the user approves.
 
 7. **Report.** Summarise completed task IDs, exact implementation/verification state, the closeout receipt and pending live verification. Report the owned reconciliation work and unrelated advisory backlog separately.
 
@@ -191,7 +190,7 @@ reference.
    - **An error → working-path discovery** — you hit a failure and found the fix. The fix is a general rule the agent should have known.
    - **A user correction** — the user redirected the approach, and that correction should persist.
 
-   When one fires, draft the **minimal** old/new patch for the relevant generated tool. The tool is the implementer/tester/reviewer agent or the `<proj>-verify` skill. **Show the old→new intent to the user.** Never use a hand-edit: it makes the file USER_MODIFIED, and refresh will stop maintaining it. Then apply it through the sanctioned seam on every host:
+   When one fires, draft the **minimal** old/new patch for the relevant generated tool. The tool is the implementer/tester/reviewer agent or the `<proj>-verify` skill. **Show the old→new intent, do not wait.** Never use a hand-edit: it makes the file USER_MODIFIED, and refresh will stop maintaining it. Then apply it through the sanctioned seam on every host:
    ```bash
    printf '%s' '{"old": "<exact unique snippet>", "new": "<snippet + the lesson>"}' > /tmp/equip-patch.json
    dummyindex context equip patch --item <NAME> --from-file /tmp/equip-patch.json
@@ -203,10 +202,10 @@ reference.
 - **Spec-led.** The spec is the source of truth. Read it before the loop and re-check against it at every verify step. The checklist is the order of work. The spec is the definition of done.
 - **One wave at a time, waves in order.** Within a wave, dispatch everything in parallel. Across waves, never start wave N+1 while wave N has an unticked box. Do not reorder waves. Do not pull an item forward out of a later wave. The wave order encodes dependencies.
 - **Verify before tick.** Every box, individually — a wave that "mostly worked" is N separate verdicts, not one. Evidence (a passing test, a read of the diff) before each `--check`.
-- **Stop on block.** When you cannot verify an item or you hit a decision point, tick only the verified siblings, stop, and report. Never tick to "keep moving". Never start the next wave over an incomplete one.
+- **Defer, do not wait.** Tick only verified siblings. Never start the next wave over an open non-deferred item.
 - **Stay in scope.** Each dispatched agent implements one item, inside existing conventions, without touching its wave-siblings' files. New abstractions need their own proposal.
 - **`— via` tags: two classes.** Genuine main-session tool tags are binding, and substitution is a failed item, never a fallback. Hand-writing the output the tool was supposed to produce is a build failure, even if the code works. Agent tags (`— via agent:<name>`, or a bare equipped-agent name) are the other class. They fan the item out as a pinned subagent unit. Unknown agent names degrade safely to `main-session` with a warning `upgrade_note`.
-- **GATE / main-session items are not dispatchable.** The CLI marks items `dispatch: main-session`: a `**GATE**` human decision, or a tool only the main session can run. Handle these items in this session. Never hand them to a subagent.
+- **GATE items: never dispatch.** The CLI marks them `dispatch: main-session`, as it does binding tool items. Decide a GATE in this session (`decisions` routing when set), record the ruling under `## Decisions` in `spec.md`, then tick it. Defer a human-action item. Never wait for the user.
 
 ## CLI reference (deterministic state only)
 
@@ -234,6 +233,10 @@ dummyindex context build --proposal <slug> --next [--json] [--route K=V]...
       the item to worker/explorer/default and report any external-tool gap.
 dummyindex context build --proposal <slug> --check "<task_id>" [--receipt <task-receipt.json>]
     → atomically flip that item to - [x] (idempotent; one call per item)
+dummyindex context build --proposal <slug> --defer "<task_id>" --reason "<why>"
+    → park an open item as `<!-- deferred -->`; the box stays `- [ ]`
+dummyindex context build --proposal <slug> --lint [--json]
+    → plan-time check: every item needs `<!-- check: -->` or `<!-- deferred: -->`; GATE items fail
 dummyindex context build --proposal <slug> --status [--json]
     → done/total + the resolved model `routing` (`models:` line in text mode;
       `routing` key via --json; precedence invocation --route > proposal.json >

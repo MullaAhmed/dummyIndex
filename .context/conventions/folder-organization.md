@@ -6,7 +6,7 @@ How source under `dummyindex/` is grouped, and where a new file goes.
 
 This repo groups code **by domain**. A feature owns its logic, data, and on-disk output in one directory. Code is also arranged in a **strict import layering**. Both rules are stated in `docs/reference/01-conventions.md` §1–§3. That doc is graded **low confidence** in `source-docs/INDEX.json`. Its prose cites many code paths, which trips broken-ref detection. Its *structure* claims still cross-check clean against the live tree. So they are reused here with `path:range` evidence.
 
-Top-level layers (`.context/tree.json`, real dirs): `dummyindex/` holds only `__init__.py`, `__main__.py`, `skills/`, `context/`, `evolve/`.
+Top-level layers (`.context/tree.json`, real dirs): `dummyindex/` holds only `__init__.py`, `__main__.py`, `skills/`, `context/`.
 
 | Dir | Role |
 |---|---|
@@ -14,7 +14,7 @@ Top-level layers (`.context/tree.json`, real dirs): `dummyindex/` holds only `__
 | `context/analysis/`, `export/` | graph analytics (`analysis/cluster.py` — Leiden); graph → JSON (`export/graph.py:to_json`) |
 | `context/build/`, `output/`, `domains/` | lifecycle, renderers, behaviour |
 | `context/cli/`, `installer/`, `usage/`, `shared/` | wire-only dispatchers, install surface, token reporting, shared helpers |
-| `skills/`, `evolve/` | bundled markdown; evolve loop |
+| `skills/` | bundled markdown |
 
 Import direction (verified): `context/domains → analysis, pipeline`. `analysis →
 pipeline`. `pipeline →` stdlib/third-party only. `usage/` is stdlib-only. Its files import nothing under `dummyindex.*`. `context/domains/*` never imports `cli`. Grep is clean except a docstring in `equip/__init__.py:6`.

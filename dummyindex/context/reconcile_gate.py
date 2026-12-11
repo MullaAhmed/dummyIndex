@@ -2,8 +2,8 @@
 
 Covers the session root and each submodule with its own `.context/`. A stale index
 after a substantive session yields a Stop ``decision: block`` telling the agent to
-reconcile and ``reconcile-stamp``. Invariant: it never stamps (only the agent moves
-the anchor) and writes only its gitignored block-once memo; ``stop_hook_active`` +
+verify each drifted feature with ``reconcile-stamp --feature``, then stamp. Invariant:
+it never stamps (only the agent moves the anchor) and writes only its gitignored block-once memo; ``stop_hook_active`` +
 that memo keep it a prompt, never a trap. The CLI wrapper does stdin and printing.
 """
 
@@ -82,19 +82,23 @@ def render_block(report: DriftReport) -> str:
     parts = [
         "dummyindex reconcile gate: `.context/` is stale after a substantial "
         "session. Before this session ends, reconcile the drifted parts so the "
-        'index stays a reliable answer to "how does this code work?". Run the '
-        "installed `/dummyindex` skill's reconcile procedure, then `dummyindex "
-        "context reconcile-stamp`, then commit the refreshed index as its own "
-        "dedicated commit (`git add .context && git commit -m "
-        '"docs(context): reconcile"`) so every update is tracked in git. '
-        "If you already reconciled this session, just run `dummyindex context "
-        "reconcile-stamp` and commit — don't redo the work. "
+        'index stays a reliable answer to "how does this code work?". For each '
+        "drifted feature, update its docs (`/dummyindex --recouncil <feature>`), "
+        "then run `dummyindex context reconcile-stamp --feature <feature>`. If "
+        "that command refuses because the docs did not change, and the source "
+        "change needs no doc update, run `dummyindex context drift-ack --feature "
+        '<feature> --path <file> --reason "<why>"` for each file it lists. Then run `dummyindex context '
+        "reconcile-stamp`. It advances the anchor only when no feature is "
+        "drifted, and it lists the work that remains. Commit the refreshed index "
+        "as its own commit (`git add .context && git commit -m "
+        '"docs(context): reconcile"`). '
         "Do NOT skip silently — this is the per-session reconcile gate.",
     ]
     if features:
         parts.append(
             "For each drifted feature, re-run its council enrichment "
-            "(`/dummyindex --recouncil <feature>`). Drifted features: "
+            "(`/dummyindex --recouncil <feature>`) and then "
+            "`reconcile-stamp --feature <feature>`. Drifted features: "
             + ", ".join(features)
             + "."
         )
@@ -164,11 +168,12 @@ def render_multi_block(stale: Sequence[tuple[Path, DriftReport]], *, base: Path)
         "with the installed `/dummyindex` skill: for each drifted feature, "
         "re-run its council "
         "enrichment (`/dummyindex --recouncil <feature>`), place any new files, "
-        "then run the scoped `reconcile-stamp` shown, then commit that repo's "
-        'refreshed `.context/` as its own dedicated commit ("docs(context): '
-        'reconcile") so every update is tracked in git. If you already '
-        "reconciled an index this session, just run its scoped `reconcile-stamp` "
-        "and commit — don't redo the work. Do NOT skip silently — "
+        "then verify each updated feature with `reconcile-stamp --feature <id>` "
+        "(if it refuses with unchanged docs and no doc update is needed, use "
+        '`drift-ack --feature <id> --path <file> --reason "<why>"` for each file '
+        "it lists); a bare `reconcile-stamp` then advances the anchor. Commit "
+        'that repo\'s refreshed `.context/` as its own dedicated commit ("docs(context): '
+        'reconcile") so every update is tracked in git. Do NOT skip silently — '
         "this is the per-session reconcile gate.",
     ]
     parts.extend(_render_section(ctx_root, report, base) for ctx_root, report in stale)
@@ -188,11 +193,12 @@ def render_advisory_block(
         "look stale, but this session's transcript was unreadable so the gate "
         "could not confirm whether this session edited source. If this session "
         "changed code, run the installed `/dummyindex` skill's reconcile "
-        "procedure, "
-        "then `dummyindex context reconcile-stamp`, then commit the refreshed "
-        "index. If you already reconciled, just run `dummyindex context "
-        "reconcile-stamp` and commit — don't redo the work. If this session "
-        "changed no code, you can let it stop.",
+        "procedure. Verify each updated feature with `reconcile-stamp --feature "
+        "<id>` (if it refuses with unchanged docs and no doc update is needed, "
+        'use `drift-ack --feature <id> --path <file> --reason "<why>"` for each '
+        "file it lists); a bare `reconcile-stamp` then advances the anchor. "
+        "Then commit the refreshed index. If this session changed no code, you "
+        "can let it stop.",
     ]
     parts.extend(_render_section(ctx_root, report, base) for ctx_root, report in stale)
     parts.append(

@@ -1,0 +1,155 @@
+{
+  "task-0500190cd28103cc": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_skills_doc_hygiene.py tests/test_repo_doc_style.py -q",
+      "exit_code": 0,
+      "output_sha256": "2428ddf14ba2d1cbec5b8eefa9f3005d6bbcfb83cfcf295a4085fb3f5d92f781",
+      "timed_out": false
+    },
+    "task_id": "task-0500190cd28103cc"
+  },
+  "task-0b9fb17904574309": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/memory -q",
+      "exit_code": 0,
+      "output_sha256": "1457e4f150ba4121f4534a4069f593cac1445194a859d8ec818d631c2341301e",
+      "timed_out": false
+    },
+    "task_id": "task-0b9fb17904574309"
+  },
+  "task-0ec9b791376ef887": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/ -q --tb=short",
+      "exit_code": 0,
+      "output_sha256": "5443b4d5657ea87f2ea267dbc06f118593718e1b95adea8ecfb86e12ca7c54b1",
+      "timed_out": false
+    },
+    "task_id": "task-0ec9b791376ef887"
+  },
+  "task-20203f3700e4610d": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_install_retired_skills.py tests/context/domains/test_config.py tests/test_install_ownership.py -q",
+      "exit_code": 0,
+      "output_sha256": "85701baf91c219c2225ec5629a616800549c7e1802b8a5f004d351b5a30e65d9",
+      "timed_out": false
+    },
+    "task_id": "task-20203f3700e4610d"
+  },
+  "task-41cce489a18a8fb5": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_import_boundaries.py -q",
+      "exit_code": 0,
+      "output_sha256": "b46c0cb144794c1741010176fb2bf096910ee8f65f29f443c0da6a0a9a422e90",
+      "timed_out": false
+    },
+    "task_id": "task-41cce489a18a8fb5"
+  },
+  "task-6ce9e2fa46d8d46e": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/cli/test_evolve_tombstone.py -q",
+      "exit_code": 0,
+      "output_sha256": "5cbeda68e9737256ae988673027e8b161eec0b608ed6582c1f9dca3dfa777aa1",
+      "timed_out": false
+    },
+    "task_id": "task-6ce9e2fa46d8d46e"
+  },
+  "task-71d032aadf60100d": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/cli/test_cli_doc_sync.py tests/context/cli/test_subcommand_help.py tests/test_skills_doc_hygiene.py tests/test_repo_doc_style.py -q",
+      "exit_code": 0,
+      "output_sha256": "485fde5692b21454f495e33ecf6609d81b3ae29d881350f3fd6e1cd381e3973e",
+      "timed_out": false
+    },
+    "task_id": "task-71d032aadf60100d"
+  },
+  "task-73e248c100653342": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_upgrade.py tests/context/build/test_context_upgrade.py -q",
+      "exit_code": 0,
+      "output_sha256": "b6989ba1de4e670146ffc49f7996c70a38ee9216937d54b98b9dd50666e4d408",
+      "timed_out": false
+    },
+    "task_id": "task-73e248c100653342"
+  },
+  "task-76f4bd72d9c38a3f": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/output -q",
+      "exit_code": 0,
+      "output_sha256": "6299c14936aa8ec18e99c364aeb75ee69d1ebd62b6bd4a9154e38bb1fd17f286",
+      "timed_out": false
+    },
+    "task_id": "task-76f4bd72d9c38a3f"
+  },
+  "task-8091b8a474277bc8": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_repo_doc_style.py tests/context/cli/test_cli_doc_sync.py -q",
+      "exit_code": 0,
+      "output_sha256": "61bae6fc2a915b6273a74fb9247d376ddb5b0933f6d2d4f81108c02ee17ded7a",
+      "timed_out": false
+    },
+    "task_id": "task-8091b8a474277bc8"
+  },
+  "task-8f3c8db8c0c22a72": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/ -q --tb=short",
+      "exit_code": 0,
+      "output_sha256": "4f771a63c87c4d67f9459b9b4b80c23fdd229e7a3bfffa5bd271a382d541d8d8",
+      "timed_out": false
+    },
+    "task_id": "task-8f3c8db8c0c22a72"
+  },
+  "task-9f0875e5392f78a1": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_closeout.py tests/test_skills_doc_hygiene.py tests/test_repo_doc_style.py tests/test_install_ownership.py -q",
+      "exit_code": 0,
+      "output_sha256": "f6db67fce6fd3976f2e4348c7e1e616a8b345bfe25f8ce8323812a8e80fd7999",
+      "timed_out": false
+    },
+    "task_id": "task-9f0875e5392f78a1"
+  },
+  "task-a552aa09d95e4af9": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_closeout.py tests/context/domains/test_closeout_draft.py tests/context/domains/test_buildloop_fix_round.py tests/context/domains/test_proposals_deferred_closeout.py tests/context/shared/test_lesson.py tests/context/domains/test_build_loop.py tests/context/domains/gc tests/context/cli -q",
+      "exit_code": 0,
+      "output_sha256": "22d9ee85b132649abcacdbc833cc024b481f7a8abe39d9c29025150be6d01bb8",
+      "timed_out": false
+    },
+    "task_id": "task-a552aa09d95e4af9"
+  },
+  "task-ae27d14939ba8bcc": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_skills_doc_hygiene.py -q",
+      "exit_code": 0,
+      "output_sha256": "f29468876976869836b121c6cdc2d9954bb61119dea38bd691d516f38c216816",
+      "timed_out": false
+    },
+    "task_id": "task-ae27d14939ba8bcc"
+  },
+  "task-d3e7ca837dc36e7c": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/test_hooks.py -q",
+      "exit_code": 0,
+      "output_sha256": "0893d81403a38717172376bedd12279e45f28ebd8b167cd0d67e065b56fffdf7",
+      "timed_out": false
+    },
+    "task_id": "task-d3e7ca837dc36e7c"
+  },
+  "task-e0fe15ff11b7d275": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/cli/test_evolve_tombstone.py tests/context/domains/test_closeout.py tests/context/test_hooks.py tests/test_install_retired_skills.py tests/context/domains/test_config.py tests/context/build/test_upgrade.py tests/context/domains/memory -q",
+      "exit_code": 0,
+      "output_sha256": "431c4b584b8cd89c35b98526a30d5af2e6bc5e268307440e3b98051c1348619e",
+      "timed_out": false
+    },
+    "task_id": "task-e0fe15ff11b7d275"
+  },
+  "task-ffa7286b6e7c4c06": {
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_skills_doc_hygiene.py tests/test_repo_doc_style.py tests/test_skills_build_autonomy.py -q",
+      "exit_code": 0,
+      "output_sha256": "74ba9cd0d46041356eec351a830a6856da82242d1c0e96a1fbb7fcdf361e3472",
+      "timed_out": false
+    },
+    "task_id": "task-ffa7286b6e7c4c06"
+  }
+}

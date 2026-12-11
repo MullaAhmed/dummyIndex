@@ -102,29 +102,29 @@ A `.context/proposals/<slug>/` folder with four files:
    - **Waves run strictly in order**: put a task in the earliest wave whose prerequisites are all in earlier waves. Typical shape: wave 1 holds shared scaffolding (models, schema, fixtures). Middle waves fan independent features/modules out wide. The last wave holds integration + the spec's Acceptance items.
    - **When unsure whether two tasks are independent, put them in separate waves.** Serial is always correct. Parallel is an optimization. A checklist of singleton waves (or no wave headings at all, plain flat list) is valid and builds serially.
    - Other headings are free. Only `Wave`/`Group` headings open a parallel group.
-   - **Open decisions never become plain checklist items.** An unresolved design/approval question is **not** implementable code. Examples: settle the RLS / tenant-isolation model, resolve a `DECISIONS.md` open question, or pick between two approaches. If the question ships as an ordinary `- [ ]` item, build will try to dispatch the decision to a subagent. Resolve it *before* deriving the checklist: put it in an `## Open questions` block in `spec.md` and ask the user.
+   - **Open decisions never become checklist items.** Settle each open question. Record it under `## Decisions` in `spec.md`. Never write a GATE item or an item that asks the user.
+   - **Every item is typed.** End each item with `<!-- check: <command> -->`. If the agent cannot do the work (human action, paid spend, live environment), end it with `<!-- deferred: <reason> -->` instead. A deferred item is a leaf and cites no `.context/proposals/` or `.context/audits/` path.
+   - An item that only the **main session** can run carries a binding `— via <tool>` tag. The build CLI classifies *binding* via-tagged items as `dispatch: main-session`. The other tag class (`— via agent:<name>`) dispatches as a subagent unit.
 
-     If a decision is genuinely deferred to build time, mark its item with a leading `**GATE**`. Build treats it as a main-session item and escalates to the user instead of dispatching it. Likewise, an item that can only run with tools the **main session** has should carry a binding `— via <tool>` tag. Example: a hosted/MCP server a subagent cannot reach.
-
-     The build CLI classifies `**GATE**` items and *binding* via-tagged items (plugin commands/skills/MCP-bound tools) as `dispatch: main-session`. So the conductor handles them itself. The other tag class (`— via agent:<name>`) dispatches as a subagent unit.
+   Run `dummyindex context build --proposal <slug> --lint` until it exits 0.
 
    Example:
    ```markdown
    # Checklist — <slug>
 
    ## Wave 1 — schema + scaffolding
-   - [ ] Add widgets table migration (db/migrations/...)
-   - [ ] Define Widget dataclass (app/models/widget.py)
+   - [ ] Add widgets table migration (db/migrations/...) <!-- check: pytest tests/db/test_widget_migration.py -q -->
+   - [ ] Define Widget dataclass (app/models/widget.py) <!-- check: pytest tests/models -q -->
 
    ## Wave 2 — independent surfaces
-   - [ ] Widget CRUD endpoints (app/api/widgets.py)
-   - [ ] Widget list UI component (ui/components/WidgetList.tsx) — via /frontend-design
-   - [ ] Build the UI bundle with the project's existing build command
+   - [ ] Widget CRUD endpoints (app/api/widgets.py) <!-- check: pytest tests/api/test_widgets.py -q -->
+   - [ ] Widget list UI component (ui/components/WidgetList.tsx) — via /frontend-design <!-- check: npm test -- WidgetList -->
+   - [ ] Build the UI bundle <!-- check: npm run build -->
 
    ## Wave 3 — integration + acceptance
-   - [ ] Wire UI to the endpoints (ui/api/client.ts)
-   - [ ] Review the generated diff — via /code-review
-   - [ ] Acceptance: the route test verifies a created widget appears in the list response
+   - [ ] Wire UI to the endpoints (ui/api/client.ts) <!-- check: npm test -- client -->
+   - [ ] Review the generated diff — via /code-review <!-- check: git diff --stat -->
+   - [ ] Acceptance: the route test verifies a created widget appears in the list response <!-- check: pytest tests/api/test_widget_route.py -q -->
    ```
 
    **The close-out is procedure, not proposal work.** `/dummyindex-build`
@@ -150,8 +150,8 @@ A `.context/proposals/<slug>/` folder with four files:
 - **Read `spec.md` first.** It is the source of truth for *what* and *why*. The plan serves the spec. The checklist serves both.
 - **Work `checklist.md` wave-by-wave, top-to-bottom.** Items within a wave may run in parallel. A wave starts only when every earlier wave is fully ticked.
 - **Tick only after verifying.** Flip `- [ ]` → `- [x]` for an item *only* once you confirm it (its test passes / you observe the behavior). Never tick on intent.
-- **No live-testing items.** Checklist items never call for live tests, production runs, smoke tests, or manual verification against real services. `waves` exits non-zero on them. Use `<!-- live-ok: reason -->` only for a false positive. Durable docs never cite `.context/proposals/` or `.context/audits/` paths.
-- **Stop and report if blocked.** If an item cannot be completed (missing dependency, contradictory requirement, ambiguous scope), stop and leave it unticked. Report the blocker with a concrete next step. Do not paper over it or skip ahead.
+- **No live-testing items.** A live step (a live test, a production run, a smoke test, manual verification against real services) becomes a deferred item: `<!-- deferred: <reason> -->`. `build --lint` and `build --next-wave` refuse undeferred live steps. Use `<!-- live-ok: reason -->` only for a false positive. Durable docs never cite `.context/proposals/` or `.context/audits/` paths.
+- **Decide or defer. Never wait.** Defer work that needs a human or an outside resource. Never defer a failing check of your own code.
 
 ## Done
 

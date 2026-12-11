@@ -16,8 +16,10 @@ from pathlib import Path
 
 from dummyindex.context.build.enriched_refresh import (
     RefreshResult,
+    advance_version_stamp,
     refresh_deterministic_artifacts,
 )
+from dummyindex.context.build.meta import read_meta
 from dummyindex.context.build.reconcile import (
     ReconcileReport,
     compute_reconcile_report,
@@ -52,6 +54,8 @@ class IncrementalResult:
     # Curation was found only in the feature dirs while ``features/INDEX.json`` reads
     # deterministic-only, i.e. INDEX.json is out of sync and needs repair.
     index_desync: bool = False
+    # A stored stamp older than the CLI is left for `context upgrade` to move.
+    stamp_held: bool = False
 
 
 def rebuild_changed(
@@ -118,7 +122,9 @@ def rebuild_changed(
     else:
         changes = _diff(prior_by_path, current_by_path)
 
-    if not changes.has_changes and prior_by_path is not None:
+    # A stale stamp needs `context upgrade`, so it never quick-exits.
+    stale = _is_stale_stamp(context_dir, dummyindex_version)
+    if not changes.has_changes and prior_by_path is not None and not stale:
         return IncrementalResult(skipped=True, changes=changes, build_result=None)
 
     # Non-destructive guard: only an explicit `full` (or a fresh `ingest`) may discard
@@ -134,6 +140,7 @@ def rebuild_changed(
             cache_root=cache_root,
             extra_doc_roots=extra_doc_roots,
             dummyindex_version=dummyindex_version,
+            advance_stamp=not stale,
         )
         return IncrementalResult(
             skipped=False,
@@ -143,8 +150,10 @@ def rebuild_changed(
             refresh_result=refresh,
             reconcile=reconcile,
             index_desync=status.desync,
+            stamp_held=stale,
         )
 
+    stored_stamp = _stored_version(context_dir) if stale else None
     result = build_all(
         scope,
         out_root=root,
@@ -153,7 +162,28 @@ def rebuild_changed(
         dummyindex_version=dummyindex_version or "0.0.0",
         extra_doc_roots=extra_doc_roots,
     )
-    return IncrementalResult(skipped=False, changes=changes, build_result=result)
+    if stored_stamp is not None:
+        # build_all stamps the CLI version; put the stale stamp back so only context
+        # upgrade moves it.
+        advance_version_stamp(context_dir, stored_stamp, allow_downgrade=True)
+    return IncrementalResult(
+        skipped=False, changes=changes, build_result=result, stamp_held=stale
+    )
+
+
+def _is_stale_stamp(context_dir: Path, dummyindex_version: str | None) -> bool:
+    if dummyindex_version is None:
+        return False
+    from dummyindex.context.build.context_upgrade import is_stale
+
+    return is_stale(context_dir, dummyindex_version)
+
+
+def _stored_version(context_dir: Path) -> str | None:
+    try:
+        return read_meta(context_dir / "meta.json").dummyindex_version
+    except (OSError, ValueError):
+        return None
 
 
 @dataclass(frozen=True)

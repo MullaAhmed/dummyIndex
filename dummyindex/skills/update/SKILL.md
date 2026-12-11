@@ -129,9 +129,11 @@ Run the newly installed CLI's `dummyindex context check --versions` and compare:
 - The running CLI source fingerprint and each selected family's per-file/source qualification. Inspect every preserved, incomplete or unverified result.
 - Managed project guidance and existing user configuration remain intact.
 
-**A stamp that did not advance is a named failure.** If step 3's output contains `version stamp not advanced`, a required artifact failed. The repo stamp kept its old version on purpose.
+**A stamp that did not advance is a named failure.** Look in step 3's output for `version stamp not advanced` or `version stamp held back`.
 
-Surface the artifact and the error from that line. The line reads `warning: <artifact> failed (<error>); version stamp not advanced — …`. Its fix is `dummyindex context rebuild --changed` after the cause is fixed. Do not re-run step 3 in a loop. Do not report the repo layer as moved.
+Show the artifact and error from that line. Fix the cause, then run `dummyindex context upgrade`. Do not re-run step 3 in a loop. Do not report the repo layer as moved.
+
+A `needs rewrite:` line names a doc the upgrade kept because someone edited it. Merge the template by hand, or delete the file.
 
 Report the installed immutable commit, version, scope, and any preserved source mismatch. Never call a partial or customized installation fully coherent merely because its version stamps agree. A failed required step stops the update. Optional native-adapter limitations remain visible. No council or production live-test step belongs in this update.
 

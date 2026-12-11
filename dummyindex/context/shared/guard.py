@@ -1,4 +1,4 @@
-"""Path guard and project writer lock shared by evolve and context writers."""
+"""Path guard and project writer lock for context writers."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def safe_file(root: Path, relative: str, *, exists: bool = True) -> Path:
 @contextmanager
 def project_lock(project_root: Path, *, lock_name: str = "evolve.lock"):
     """One writer per project; OS advisory locks are released after a crash."""
-    if lock_name not in {"evolve.lock", "replay.lock", "observe.lock"}:
+    if lock_name != "evolve.lock":
         raise EvolveError("unknown project writer lock")
     path = safe_file(project_root, f".context/cache/{lock_name}", exists=False)
     path.parent.mkdir(parents=True, exist_ok=True)

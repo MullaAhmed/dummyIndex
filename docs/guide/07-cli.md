@@ -753,6 +753,18 @@ The command also requires the id to be in the manifest. A successful reuse re-ba
 
   It continues natively.
 - `--check "<item>"` flips an item to `- [x]`. It is idempotent. Use one call per verified item.
+- An item can declare `<!-- check: <command> -->`. `--check` runs that command in the repo root. It ticks the box on exit code 0 only. On a failure or a timeout, it prints the last 40 output lines and exits 1. `--check-timeout <seconds>` sets the limit. The default is 600.
+
+  It records the command, the exit code, and the output hash in `checks.json`.
+
+  The command comes from `checklist.md`. Read it before you check an item in a repo you do not trust.
+- Write each check in POSIX shell syntax. POSIX runs it with `/bin/sh`.
+- Windows never uses `cmd.exe`. It runs a plain command directly. It sends shell syntax, a builtin, or an unknown program to Git Bash.
+- On Windows, shell syntax is `;`, `&`, `|`, `<`, `>`, `(`, `)`, `$`, and the backtick.
+- Without Git Bash, shell syntax gives exit 2 and an unknown program gives exit 1.
+- On Windows, an unquoted backslash gives exit 2. Write paths with forward slashes.
+- In Git Bash, an argument such as `/api` reaches a native program as a Windows path.
+- A deferred item with a check can be retried with a bare `--check`. A pass ticks it and removes the `<!-- deferred: -->` marker. A failure keeps the marker. `--receipt` is refused for that item.
 - `--skip "<item>" --reason "<why>"` closes an item as `- [~] … — skipped: <why>`. Use it for renegotiated scope. `--reason` is mandatory. The command refuses an already-closed box.
 - `--status` reports `done/total` and the resolved model routing (`models:` line). When the build is complete, it prints `dummyindex context reconcile`.
 
@@ -819,7 +831,7 @@ The CLI is deterministic plumbing. The active-host audit skill orchestrates Clau
 
 ## Context-hygiene GC (`/dummyindex-gc` / `$dummyindex-gc`)
 
-This is deterministic plumbing for the commit-throttled hygiene sweep. The GC deletes generated docs. It never archives them. `/dummyindex-gc` on Claude, or `$dummyindex-gc` on Codex, drives the council judgment and user confirmation. These verbs supply the bounded Python.
+This is deterministic plumbing for the commit-throttled hygiene sweep. The GC deletes generated docs. It never archives them. `/dummyindex-gc` on Claude, or `$dummyindex-gc` on Codex, drives the council judgment and the confirmation gate. These verbs supply the bounded Python.
 
 ### `dummyindex context gc status [--json] [--root DIR]`
 
@@ -829,13 +841,19 @@ This is deterministic plumbing for the commit-throttled hygiene sweep. The GC de
 
   It exits 0.
 
-### `dummyindex context gc delete --kind proposal|audit (--slug S | --path P) [--yes] [--allow-untracked] [--force-partial] [--root DIR]`
+### `dummyindex context gc delete --kind proposal|audit (--slug S | --path P) [--yes | --auto] [--allow-untracked] [--force-partial] [--root DIR]`
 
-- It removes exactly one doc workspace directory. A guard ladder checks the removal. The ladder runs these checks: slug charset, sentinel rejection, realpath containment, liveness, and recoverability. Without `--yes`, the command is a dry run. It deletes nothing and exits 0.
+- It removes exactly one doc workspace directory. A guard ladder checks the removal. The ladder runs these checks: slug charset, sentinel rejection, realpath containment, liveness, and recoverability. Without `--yes` or `--auto`, the command is a dry run. It deletes nothing and exits 0.
 
   With `--yes`, it performs the bounded delete.
 
 It refuses a sentinel such as `_archive` or a leading `_`. It refuses an out-of-charset slug. It refuses an escaping `--path`, and these refusals exit 2. It also refuses an untracked workspace unless `--allow-untracked` is given. An already-absent target is an exit-0 no-op.
+
+A delete takes one whole workspace directory. It refuses a kind root, `_archive` itself, and a folder, file or link inside the root. These refusals exit 2.
+
+`--auto` deletes without a user confirmation. It accepts only one whole workspace in which every file is committed and unchanged. It accepts no other flag. Each refusal exits 2. After the delete, it prints the `git restore` command.
+
+A delete also removes the workspace rows from `.context/style-budget.txt` and `.context/doc-budget.txt`.
 
 The command never deletes source code.
 
@@ -896,43 +914,14 @@ The host produces intake JSON.
 ### `dummyindex context fleet status [--run DIR] [--json] [--root DIR]`
 
 - It is a read-only run summary. It shows, per unit, the id, slug, status, spend, and gates. It also shows the meter and halt state.
-## Self-improvement loop (`/dummyindex-evolve` / `$dummyindex-evolve`)
+## Removed verb (`evolve`)
 
-This is deterministic plumbing for the self-improvement loop. It runs these stages in order: cited evidence, scoped guidance edit, project-test qualification, and adoption or discard. The host authors candidates. The CLI checks exact files, records receipts, and owns recoverable writes. Ordinary project tests leave model improvement unmeasured.
+### `dummyindex context evolve`
 
-### `dummyindex context evolve harvest [--since YYYY-MM-DD] [--sleep] [--json] [--run NAME] [--root DIR]`
-
-- It collects cited evidence into `<run>/harvest.json`. The evidence covers open audit findings in `audits/<slug>/report.md`. It covers session-memory correction notes. It covers reconcile deltas: drifted features, unassigned new files, and features awaiting enrichment. It covers transcript adoption misses.
-
-  Those misses hold counts and projects-root-relative session slugs only.
-
-  They never hold message content. It also prints flipped predictions from earlier promotes. `--sleep` is the overnight contract. When nothing is new, it exits 0 and writes nothing.
-
-### `dummyindex context evolve diagnose --run NAME --from-file FILE [--json]`
-
-- It validates host-authored candidates. It checks structure, the scope guard, and citation existence. It allows at most 5 candidates, with at most 5 target files each. Valid candidates go into `<run>/candidates.jsonl`. `--candidate N` elsewhere refers to its 0-based line.
-
-  Invalid candidates are rejected with per-line errors.
-
-  Nothing is written.
-
-### `dummyindex context evolve apply --candidate N --run NAME [--tests PATH] [--json]`
-
-- It reads proposed files from `<run>/staged/<N>/<repo-relative-target>`. It runs the same established pytest checks. It runs them against isolated copies of the current baseline and the exact candidate. `--tests PATH` selects an existing check. Otherwise, it uses target-matching tests.
-
-  Missing checks are blocked.
-
-  The receipt binds to the candidate, the baseline, the verification inputs, and the execution settings. Passing project checks does not establish measured model improvement.
-
-### `dummyindex context evolve promote --candidate N --run NAME [--override "REASON"]`
-
-- It adopts only the measured content. It does so while its baseline and verification identity still match. Backups and a recoverable journal protect multi-file changes. A blocked verdict needs a recorded manual-adoption override. The verdict remains unmeasured.
-
-  Failed checks and stale receipts cannot be overridden.
-
-### `dummyindex context evolve rollback|discard --candidate N --run NAME`
-
-- `rollback` restores the backed-up originals of a promoted candidate. `discard` drops the staged copy without adopting anything. Each command appends exactly one transition line to `evolution.jsonl`. Every harvest, diagnosis, gate, promote, rollback, and discard gets one line. The lines form a committed, append-only decision history.
+- This verb is removed, and the self-improvement loop is removed with it. The verb prints `evolve: removed; nothing to do` and exits 0. A later release deletes the verb.
+- The committed history of the loop stays in `.context/gc/`. These are `evolution.jsonl`, `evolve/`, `learning/`, and `evidence.json`. Nothing reads these files.
+- The file `~/.dummyindex/evidence.key` also stays.
+- An old global Stop hook can still call this verb. To refresh that hook, run `dummyindex context hooks install --global`.
 
 ## Doc reorg (destructive, part of the normal pipeline; `/dummyindex --reorg-docs` runs it alone)
 
@@ -992,6 +981,7 @@ This is deterministic plumbing for the self-improvement loop. It runs these stag
 
 - It acknowledges drift rows as false positives for this machine or workflow. It appends `{feature_id, path, acked_sha, reason?, ts}` entries to the gitignored `.context/cache/drift-acks.json`. A suppressed row returns the moment the file's bytes change. This is ack auto-expiry.
 - With `--feature` alone, every currently drifting file of that feature is acked. `--path` scopes the ack to one file. `--reason` annotates the entry.
+- `--path` accepts `/` and `\`. A path that matches no drift gives exit 1 and records nothing.
 - `--list` prints recorded acks. You can filter them by `--feature`. `--clear` drops them all. The modes are mutually exclusive.
 - Off-git repos use content sha256 instead of git blob shas. Suppression matching lives in the SessionStart drift scan (`plan-update`).
 

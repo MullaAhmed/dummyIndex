@@ -11,8 +11,9 @@ This is cross-cutting repo plumbing, not a product domain. It pools the infrastr
 - a frozen TypeScript fixture that the extraction pipeline parses
 - a PowerShell twin of the statusline hot-path
 - docs-consistency guard tests
+- `EvolveError` and `project_lock` (`context/shared/errors.py`, `guard.py`)
 
-The members share no business logic and no data model. They are grouped only because each is repo/test machinery rather than a feature of the product.
+The members share no business logic and no data model. They are grouped because each is cross-cutting plumbing, not a product feature.
 
 ## User-visible behavior
 
@@ -20,7 +21,7 @@ The members share no business logic and no data model. They are grouped only bec
 
 It acts only when a release is warranted. It rewrites the `version` line in `pyproject.toml`, prepends a dated section to `CHANGELOG.md`, writes `release-notes.md`, and emits `released`/`version` to `$GITHUB_OUTPUT`.
 
-The irreversible git steps (commit, push, GitHub Release) deliberately live in the workflow, not here. This is so the module stays pure and unit-testable (`scripts/release.py:1-18`).
+The irreversible git steps (commit, push, GitHub Release) deliberately live in the workflow, not here. So the module stays pure and unit-testable (`scripts/release.py:1-18`).
 
 Version policy mirrors the old release-please config, pre-1.0. `feat` or any breaking change → minor (breaking stays in 0.x). `fix` → patch. Everything else alone → no release (`scripts/release.py:56-75`).
 

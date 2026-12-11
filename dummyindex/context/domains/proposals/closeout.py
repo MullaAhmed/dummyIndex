@@ -4,15 +4,13 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 
 from dummyindex.context.shared.atomic_io import replace_bytes
-from dummyindex.context.shared.lesson.enums import LearningStatus
 
 from ...build.git_delta import head_commit
-from ..buildloop import parse_checklist
+from ..buildloop import ItemKind, deferred_items, parse_checklist
 from ..docguard.citations import cites_disposable
 from .errors import CloseoutError
 from .retirement import (
@@ -31,41 +29,15 @@ from .store import validate_slug
 _STATES = ("planned", "implemented", "evaluated", "applied", "verified")
 
 
-def learning_exit_code(learning: Mapping | None) -> int:
-    """CLI exit code for a closeout's learning outcome: only ``failed`` is non-zero."""
-    return 1 if learning and learning.get("status") == "failed" else 0
-
-
-def learning_line(learning: Mapping | None, record: Path | None = None) -> str:
-    """One-line learning status; a failed one names its record or error."""
-    if not learning:
-        return "learning: none"
-    status = learning.get("status") or LearningStatus.PENDING.value
-    line = f"learning: {status}"
-    if status == LearningStatus.FAILED.value:
-        if record is not None and record.is_file():
-            line += f" ({record})"
-        elif learning.get("error"):
-            line += f" ({learning['error']})"
-    return line
-
-
-def failed_record_path(context_dir: Path, kind: str, slug: str) -> Path:
-    """Where a closeout learning failure without an event is recorded."""
-    return context_dir / "gc" / "learning" / f"{kind}-{slug}.failed.json"
-
-
 def closeout_workspace(
     context_dir: Path,
     kind: str,
     slug: str,
     manifest: dict,
-    *,
-    after_closeout: Callable[[Path, Path, str, dict, dict], None] | None = None,
 ) -> dict:
     """Apply one reviewed transfer manifest; never delete the generated workspace.
 
-    ``after_closeout`` runs once after the receipt commits; ``None`` skips learning.
+    Unknown keys, such as an old skill's ``learning_reflection``, are ignored.
     """
     if kind not in {"proposal", "audit"}:
         raise CloseoutError("closeout kind must be proposal or audit")
@@ -79,33 +51,21 @@ def closeout_workspace(
         raise CloseoutError(f"workspace not found: {workspace}")
     with _locked(context_dir):
         try:
-            receipt = _close(context_dir, workspace, kind, manifest)
+            return _close(context_dir, workspace, kind, manifest)
         except (KeyError, TypeError, ValueError, OSError) as exc:
             raise CloseoutError(
                 f"invalid or unreadable closeout evidence: {exc}"
             ) from exc
-    if after_closeout is not None:
-        after_closeout(context_dir, workspace, kind, manifest, receipt)
-    return receipt
 
 
-def closeout_from_file(
-    context_dir: Path,
-    kind: str,
-    slug: str,
-    path: Path,
-    *,
-    after_closeout: Callable[[Path, Path, str, dict, dict], None] | None = None,
-) -> dict:
+def closeout_from_file(context_dir: Path, kind: str, slug: str, path: Path) -> dict:
     try:
         if path.stat().st_size > 1_000_000:
             raise CloseoutError("closeout manifest exceeds 1 MB")
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise CloseoutError(f"cannot read closeout manifest: {exc}") from exc
-    return closeout_workspace(
-        context_dir, kind, slug, manifest, after_closeout=after_closeout
-    )
+    return closeout_workspace(context_dir, kind, slug, manifest)
 
 
 def _close(context_dir: Path, workspace: Path, kind: str, manifest: dict) -> dict:
@@ -148,16 +108,9 @@ def _close(context_dir: Path, workspace: Path, kind: str, manifest: dict) -> dic
         raise CloseoutError(
             "repair durable references before closeout: " + ", ".join(refs[:8])
         )
+    if kind == "proposal":
+        manifest = _carry_deferred(workspace, manifest)
     pending, resolved = _verification(context_dir, manifest, old, previous)
-    reflection = manifest.get("learning_reflection")
-    if reflection is not None:
-        from dummyindex.context.shared.errors import EvolveError
-        from dummyindex.context.shared.lesson import validate_lesson
-
-        try:
-            validate_lesson(reflection)
-        except EvolveError as exc:
-            raise CloseoutError(f"invalid learning_reflection: {exc}") from exc
     writes: dict[Path, bytes] = {}
     baseline: dict[Path, bytes | None] = {}
     if kind == "proposal":
@@ -363,6 +316,27 @@ def _transfers(
     return units
 
 
+def _carry_deferred(workspace: Path, manifest: dict) -> dict:
+    """Move each unticked deferred item into ``pending_verification``.
+
+    A deferred item is work the agent could not do, so closeout records it as
+    a pending check instead of blocking on it. Rows already named by task ID stay as-is.
+    """
+    checklist = workspace / "checklist.md"
+    rows = manifest.get("pending_verification", [])
+    if not checklist.exists() or not isinstance(rows, list):
+        return manifest
+    named = {r.get("task_id", r.get("item_id")) for r in rows if isinstance(r, dict)}
+    carried = [
+        {"task_id": it.item_id, "description": it.text, "reason": it.defer_reason}
+        for it in deferred_items(parse_checklist(checklist))
+        if it.item_id not in named
+    ]
+    if not carried:
+        return manifest
+    return {**manifest, "pending_verification": [*rows, *carried]}
+
+
 def _pending(rows: list) -> list[dict]:
     if not isinstance(rows, list) or len(rows) > 50:
         raise CloseoutError("pending_verification must be a list of at most 50 checks")
@@ -468,6 +442,13 @@ def _proposal_state(
         }
         if move - {i.item_id for i in items} - moved_ids:
             raise CloseoutError("pending verification names an unknown task ID")
+        if disposition == "completed" and items and all(
+            i.kind is ItemKind.DEFERRED for i in items
+        ):
+            raise CloseoutError(
+                "nothing was built: every checklist item is deferred; "
+                "build at least one item, or close as abandoned"
+            )
         if disposition == "completed" and any(
             not i.done and i.item_id not in move for i in items
         ):

@@ -19,13 +19,20 @@ def recommend(candidate: Candidate, context_dir: Path) -> tuple[Recommendation, 
     """Return ``(recommendation, one-line reason)``; first matching rule wins."""
     if candidate.kind is CandidateKind.EQUIPMENT:
         return _recommend_equipment(candidate)
+    if candidate.kind is CandidateKind.COUNCIL:
+        return _recommend_council(candidate)
     is_proposal = candidate.kind is CandidateKind.PROPOSAL
     kind = "proposal" if candidate.kind in PROPOSAL_KINDS else "audit"
     receipt = receipt_path(context_dir, kind, candidate.slug)
     pending = receipt.with_suffix(".pending.json")
     signals = candidate.signals
 
-    if is_proposal and candidate.status == "in_progress":
+    # A settled checklist under `in_progress` falls through to the CLOSE rule below.
+    if (
+        is_proposal
+        and candidate.status == "in_progress"
+        and "checklist-complete" not in signals
+    ):
         return Recommendation.KEEP, "build in progress"
     if pending.exists():
         return Recommendation.REVIEW, "interrupted closeout; review and resume"
@@ -46,6 +53,14 @@ def recommend(candidate: Candidate, context_dir: Path) -> tuple[Recommendation, 
     ):
         return Recommendation.REVIEW, f"stale: {candidate.age_days} days old"
     return Recommendation.KEEP, "active or unfinished"
+
+
+def _recommend_council(candidate: Candidate) -> tuple[Recommendation, str]:
+    """Council scratch has no receipt and is never auto-DELETE; age alone asks for review."""
+    age = candidate.age_days
+    if age is not None and age >= STALE_AGE_DAYS:
+        return Recommendation.REVIEW, f"stale council scratch: {age} days old"
+    return Recommendation.KEEP, "recent council run"
 
 
 def _recommend_equipment(candidate: Candidate) -> tuple[Recommendation, str]:

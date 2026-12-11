@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from dummyindex.context.shared.atomic_io import write_text_atomic
+
 
 class MalformedSettingsError(ValueError):
     """Raised when ``.claude/settings.json`` exists but isn't a valid JSON object.
@@ -149,6 +151,4 @@ def remove_hook_entries(settings_path: Path, *, sentinel: str) -> list[str]:
 
 def write_settings(settings_path: Path, payload: Any) -> None:
     """Atomically write ``payload`` as indented JSON to ``settings_path``."""
-    tmp = settings_path.with_suffix(settings_path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(settings_path)
+    write_text_atomic(settings_path, json.dumps(payload, indent=2) + "\n")

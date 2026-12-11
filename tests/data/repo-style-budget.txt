@@ -53,10 +53,6 @@ dummyindex/skills/council/60-doc-reorg.md	0
 dummyindex/skills/council/65-reconcile.md	0
 dummyindex/skills/equip/SKILL.md	0
 dummyindex/skills/equip/sourcing.md	0
-dummyindex/skills/evolve/SKILL.md	0
-dummyindex/skills/evolve/native-protocol.md	0
-dummyindex/skills/evolve/probation-protocol.md	0
-dummyindex/skills/evolve/replay-protocol.md	0
 dummyindex/skills/fleet/SKILL.md	0
 dummyindex/skills/gc/SKILL.md	0
 dummyindex/skills/memory/SKILL.md	0

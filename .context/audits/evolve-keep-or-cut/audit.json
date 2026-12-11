@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "slug": "evolve-keep-or-cut",
+  "description": "Keep, freeze or cut the self-evolving subsystem (dummyindex/evolve: evolve loop, native, experiments, observe ledger, probation, living rules, audit-closeout learning, /dummyindex-evolve skill): realized value vs carrying cost vs removal blast radius, compared against external meta-harnesses and self-evolving agent harnesses",
+  "mode": "standard",
+  "model": "sonnet",
+  "scope": [
+    "dummyindex/evolve",
+    "tests/evolve",
+    "dummyindex/skills/evolve"
+  ],
+  "max_rounds": 3
+}

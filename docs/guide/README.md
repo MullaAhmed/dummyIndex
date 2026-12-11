@@ -45,8 +45,8 @@ Read the docs in order for a full picture, or jump directly to what you need.
   task-dependent argue-and-audit panel over real source and writes a ranked
   `.context/audits/<slug>/report.md`. Read-only.
 - Context hygiene: `/dummyindex-gc` or `$dummyindex-gc` sweeps and **deletes**
-  (never archives) stale/superseded/dead generated docs, council-judged and
-  always user-confirmed.
+  (never archives) stale/superseded/dead generated docs. It asks first if git
+  cannot restore a doc.
 - Maintenance: `/dummyindex-update` or `$dummyindex-update` upgrades the CLI, the
   selected host skill family, and the repo wiring non-destructively.
 - Managed doc homes: `context migrate-docs` relocates stray planning docs that leaked under `docs/` into their `.context/` homes. A `guard-doc-write` PreToolUse hook blocks new ones that target unmanaged locations.

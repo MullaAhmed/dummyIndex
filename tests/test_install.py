@@ -2628,7 +2628,7 @@ def test_install_auto_init_warns_when_required_refresh_artifact_fails(
     assert "version stamp not advanced" in out
     assert "features/symbol-graph.json failed" in out
     assert "graph write exploded" in out
-    assert "dummyindex context rebuild --changed" in out
+    assert "dummyindex context upgrade" in out
     meta_after = json.loads(meta_path.read_text(encoding="utf-8"))
     assert meta_after["dummyindex_version"] == "0.15.0"
 

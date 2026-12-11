@@ -130,6 +130,28 @@ def test_committed_starter_suite_is_deleted_without_backup(
     assert not (ctx / "_doc_backups").exists()
 
 
+def test_evolve_cache_is_deleted_without_backup(tmp_path: Path) -> None:
+    ctx = tmp_path / ".context"
+    _write(ctx / "cache" / "evolution" / "ledger.json", b"{}")
+    _write(ctx / "cache" / "native" / "x" / "snapshot", b"data")
+    _write(ctx / "cache" / "evidence-sources.json", b"{}")
+    keep = _write(ctx / "cache" / "other.json", b"{}")
+
+    removed, backed_up, errors = retire_paths(ctx)
+
+    assert set(removed) == {
+        "cache/evolution/ledger.json",
+        "cache/native/x/snapshot",
+        "cache/evidence-sources.json",
+    }
+    assert backed_up == ()
+    assert errors == ()
+    assert not (ctx / "cache" / "evolution").exists()
+    assert not (ctx / "cache" / "native").exists()
+    assert keep.is_file()
+    assert not (ctx / "_doc_backups").exists()
+
+
 @pytest.mark.parametrize("edit", sorted(_EDITS))
 @pytest.mark.parametrize(
     "name", ["python-tester.suite.json", "dummyindex-verify.suite.json"]
@@ -561,7 +583,7 @@ def test_format_report_orders_categories_and_caps_each() -> None:
         f"{_PREFIX}… and 1 more migration warnings",
         f"{_PREFIX}warning: features/symbol-graph.json failed (RuntimeError('x')); "
         "version stamp not advanced — fix the cause, then run "
-        "`dummyindex context rebuild --changed`",
+        "`dummyindex context upgrade`",
     ]
 
 

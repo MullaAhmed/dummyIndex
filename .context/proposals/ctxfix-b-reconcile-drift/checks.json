@@ -1,0 +1,358 @@
+{
+  "task-1786e3c54bae4c4b": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "8b1c37646c1c7bea809871c5f76bc70c6b6694fb486076eafc37c8d13dd543d5"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_reconcile_per_feature_basis.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_reconcile_per_feature_basis.py",
+        "sha256": "0671977803b05e810db289702059afce38dc29cbca19ea37a5f5295e7bcacf13"
+      }
+    ],
+    "source_commit": "a7893e8102ff23286b0cb03dbedbe15e3cba3aec",
+    "state": "verified",
+    "task_id": "task-1786e3c54bae4c4b",
+    "task_sha256": "1786e3c54bae4c4b99fa2b6285cdcd6f2451cee9c53f916b896cc2667cc5ee7d"
+  },
+  "task-2c8a2002e92f4e3d": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "8b1c37646c1c7bea809871c5f76bc70c6b6694fb486076eafc37c8d13dd543d5"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_reconcile_per_feature_basis.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_reconcile_per_feature_basis.py",
+        "sha256": "0671977803b05e810db289702059afce38dc29cbca19ea37a5f5295e7bcacf13"
+      }
+    ],
+    "source_commit": "a7893e8102ff23286b0cb03dbedbe15e3cba3aec",
+    "state": "verified",
+    "task_id": "task-2c8a2002e92f4e3d",
+    "task_sha256": "2c8a2002e92f4e3d18c13d796f1d5a562efeac2d2b4001eaca54ec92596195e7"
+  },
+  "task-5512265aa581002b": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "c07a919de2abf7e1ee9f5e1650cea2b6ffb9eb8cd767c34f2b010db2a2acf4f3"
+      },
+      {
+        "path": "dummyindex/context/domains/drift_acks.py",
+        "sha256": "e28a71eeab46155a15e731133e7c6a92e18889c908e35435832728d55703f17c"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build tests/context/test_drift.py tests/context/test_drift_basis_v2.py tests/context/domains/test_drift_acks.py tests/context/domains/test_drift_acks_committed.py tests/context/cli/test_reconcile_stamp_feature_cli.py tests/context/cli/test_maintain.py tests/context/cli/test_plan_update_json.py tests/context/cli/test_plan_update_badge.py tests/context/cli/test_reconcile_gate_e2e.py tests/context/test_reconcile_gate.py tests/context/test_reconcile_gate_wording.py tests/context/test_reconcile_scope.py tests/context/test_hooks.py tests/context/domains/restyle/test_run.py tests/test_skills_doc_hygiene.py tests/context/cli/test_drift_ack_clear_cli.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_first_verify_docs_proof.py",
+        "sha256": "07a0d27f88c9e07de36dbe2cd1db95f04ae58ab848d0c41bd718f4d4d825970a"
+      },
+      {
+        "path": "tests/context/build/test_removed_owned_basis.py",
+        "sha256": "f1aa0b2ec3b202faffb61da72ffa927d687b5038112e0be6c910143ff55de87a"
+      },
+      {
+        "path": "tests/context/cli/test_drift_ack_clear_cli.py",
+        "sha256": "08839f9001aa18bcfdda0c6509afe463cbdc97da61aeb1e9a5725deb93833fc1"
+      }
+    ],
+    "source_commit": "481f65efc72f8170380a894d16f5e8c9b1a7ef9b",
+    "state": "verified",
+    "task_id": "task-5512265aa581002b",
+    "task_sha256": "5512265aa581002b1c86ba12ac8cb891f0e79e4451db51e55ba03cbdce8a5d21"
+  },
+  "task-59eea98c45f2acc8": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/doc_basis.py",
+        "sha256": "421c63adcbd9e5bd30ce6e0baff904335f9aa971a113e7c8a42f136a9129ca84"
+      },
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "92eb9a9ddf76f36f3c70be3c02508f5345c2f33686a3b34580b4fcd3f2091e15"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_doc_basis.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_doc_basis.py",
+        "sha256": "c9371cf130a3615fc3992642f5b91d11c4a78be6f14e59faf91b2c003af092bf"
+      }
+    ],
+    "source_commit": "a1972f4d0e04cea61aff2a48c91572b0a700f469",
+    "state": "verified",
+    "task_id": "task-59eea98c45f2acc8",
+    "task_sha256": "59eea98c45f2acc818c23b656de6deb69289e21fef61cb3b28ee3c7b0695eaf7"
+  },
+  "task-6180a143a0f85671": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "8b1c37646c1c7bea809871c5f76bc70c6b6694fb486076eafc37c8d13dd543d5"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_reconcile_orphan_content.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_reconcile_orphan_content.py",
+        "sha256": "66cc4cdd6082d1a6f947347865e50def7e39e9d6af9b1e0c7d47334378e0a089"
+      }
+    ],
+    "source_commit": "a7893e8102ff23286b0cb03dbedbe15e3cba3aec",
+    "state": "verified",
+    "task_id": "task-6180a143a0f85671",
+    "task_sha256": "6180a143a0f85671645505f3f9b01320e750cee5ddd65bb84f8c8a0293671e7c"
+  },
+  "task-6b9f443602fda30d": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/drift.py",
+        "sha256": "fc65ec7a6c6f9bcb6c0f464bd56b180d9613a1511fc5bd775726a2906143d534"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/test_drift_basis_v2.py tests/context/test_drift.py tests/context/cli/test_plan_update_json.py tests/context/cli/test_plan_update_badge.py tests/context/test_reconcile_gate.py tests/context/test_reconcile_scope.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/test_drift_basis_v2.py",
+        "sha256": "3f3ba69caee54d1bd9d0e2bc376270d066c0526a47c818f8d9eda686ac148b26"
+      },
+      {
+        "path": "tests/context/test_drift.py",
+        "sha256": "f100be3646deb68a7bf03b24580982d029afcece94564485ef7c051e60600ba1"
+      }
+    ],
+    "source_commit": "5a08eb192d2c1c2919302ef9c45018809e771dfa",
+    "state": "verified",
+    "task_id": "task-6b9f443602fda30d",
+    "task_sha256": "6b9f443602fda30d8d92e784a4f2297e648ead4d319fc7b7cd22e779483d16be"
+  },
+  "task-74af317b99baa5c8": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/reconcile_gate.py",
+        "sha256": "a3a8e77e3b19c4c856b06e603bb0dd81d95185e5496a0e1a1ef6db7ccfeab33e"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/test_reconcile_gate_wording.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/test_reconcile_gate_wording.py",
+        "sha256": "f194857106664a39a6906142c02cab7e37c6d67739fe2a656717a22b454bef00"
+      }
+    ],
+    "source_commit": "a7893e8102ff23286b0cb03dbedbe15e3cba3aec",
+    "state": "verified",
+    "task_id": "task-74af317b99baa5c8",
+    "task_sha256": "74af317b99baa5c88cbca05b361da0c92fb2f1f072f7e9110b86460c89b73b04"
+  },
+  "task-8d7b805bbc6f858d": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/doc_basis.py",
+        "sha256": "dff5ffff432c1da29e253d1686d4a305ebeed83828cefe609954fe9046cd6aed"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_doc_basis.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_doc_basis.py",
+        "sha256": "c9371cf130a3615fc3992642f5b91d11c4a78be6f14e59faf91b2c003af092bf"
+      }
+    ],
+    "source_commit": "a7893e8102ff23286b0cb03dbedbe15e3cba3aec",
+    "state": "verified",
+    "task_id": "task-8d7b805bbc6f858d",
+    "task_sha256": "8d7b805bbc6f858d2e01ea279a15a703473ba48ffe1029dfcdfb25c296b919be"
+  },
+  "task-a4427671f35fa484": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/domains/drift_acks.py",
+        "sha256": "93116acbed85ba146ac91445ea88659dd92434665ad5b3b4e6d82d4c672e0671"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/domains/test_drift_acks_committed.py tests/context/domains/test_drift_acks.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/domains/test_drift_acks_committed.py",
+        "sha256": "6dec968698a7db5a12d8c79b4f705acbb67e750eb7e0226996cef071979487db"
+      }
+    ],
+    "source_commit": "a1972f4d0e04cea61aff2a48c91572b0a700f469",
+    "state": "verified",
+    "task_id": "task-a4427671f35fa484",
+    "task_sha256": "a4427671f35fa484411035388df9bf5c6b4dbd7638b7e8d2042ee49cbb4fc6ef"
+  },
+  "task-b3d7e738abd1cdc1": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/cli/reconcile.py",
+        "sha256": "d0f534bc51acc125f8a08ee165bbbfc331b1d16b59ebf04118c65776016fdd2e"
+      },
+      {
+        "path": "dummyindex/context/cli/maintain.py",
+        "sha256": "9ae8de409942caf720a8ec6bd6c7db3d1ef42c0546ac80f02eb54b6473b56b26"
+      },
+      {
+        "path": "dummyindex/context/cli/drift_ack.py",
+        "sha256": "689202e747a7038e998ca697825937ebc82ae2979543e772d17fd8b8a7dcf607"
+      },
+      {
+        "path": "dummyindex/context/cli/help.py",
+        "sha256": "3a76553213ed12640a7c6f00b861e32e08a326333c5fe17673a975bf86a3b240"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/cli/test_reconcile_stamp_feature_cli.py tests/context/cli/test_maintain.py tests/context/build/test_reconcile.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/cli/test_reconcile_stamp_feature_cli.py",
+        "sha256": "9cb9abd07f6db613e274a53eed54c51fefef29b181675373b47222299a8cd36e"
+      },
+      {
+        "path": "tests/context/cli/test_maintain.py",
+        "sha256": "554d82226e0f7790a8403d99105e2357e243c301ffa72995ca9973912b123939"
+      }
+    ],
+    "source_commit": "88b53ca0d349b13e5cfb94f1d71d4980099cdb36",
+    "state": "verified",
+    "task_id": "task-b3d7e738abd1cdc1",
+    "task_sha256": "b3d7e738abd1cdc15ea028fc2d8a475b37378f0268af31bfbdf2b5f9f5efad0a"
+  },
+  "task-b981ef02741576f6": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/reconcile_gate.py",
+        "sha256": "a3a8e77e3b19c4c856b06e603bb0dd81d95185e5496a0e1a1ef6db7ccfeab33e"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/test_reconcile_gate_wording.py tests/context/test_reconcile_gate.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/test_reconcile_gate_wording.py",
+        "sha256": "f194857106664a39a6906142c02cab7e37c6d67739fe2a656717a22b454bef00"
+      }
+    ],
+    "source_commit": "a1972f4d0e04cea61aff2a48c91572b0a700f469",
+    "state": "verified",
+    "task_id": "task-b981ef02741576f6",
+    "task_sha256": "b981ef02741576f6783e4d312c65925afa1ea2e60c23dc6bd1231e81b581b2ae"
+  },
+  "task-be2feaf938c665e2": {
+    "artifacts": [
+      {
+        "path": "dummyindex/skills/council/65-reconcile.md",
+        "sha256": "afea34fa070ffb1a309fa8040bb5681f132eae01a50afdd94c443a98673a88ce"
+      },
+      {
+        "path": "dummyindex/skills/skill.md",
+        "sha256": "a4b5cba5c1d7e5c2d0e6f4faa00463ad32c3a71487dc90860c5b39458129f2ab"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/test_skills_doc_hygiene.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/test_skills_doc_hygiene.py",
+        "sha256": "ad0f5feb40c0bea310a969ac037171ab5466514c1d262e28e7bfa6122d091433"
+      }
+    ],
+    "source_commit": "15749e85ba304d30c1eaa4bc9eb0e4a668316ba3",
+    "state": "verified",
+    "task_id": "task-be2feaf938c665e2",
+    "task_sha256": "be2feaf938c665e2846255368b379e4e702435693f226288aea8a22110ab9003"
+  },
+  "task-cef1feb1bab1481c": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "d1c6019ad6fe104dd9853681640743a26b533012410b94da3b3828191f928507"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_reconcile_orphan_content.py tests/context/build/test_reconcile.py tests/context/build/test_index_repair.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_reconcile_orphan_content.py",
+        "sha256": "66cc4cdd6082d1a6f947347865e50def7e39e9d6af9b1e0c7d47334378e0a089"
+      },
+      {
+        "path": "tests/context/build/test_reconcile.py",
+        "sha256": "163a7e0cdd6eed5cd0f4b921c5e2be27cf7b3a3ebce84e23b40a57749ed7b317"
+      }
+    ],
+    "source_commit": "34105ab1a4ef55af274148cccc29058ca53ea8a6",
+    "state": "verified",
+    "task_id": "task-cef1feb1bab1481c",
+    "task_sha256": "cef1feb1bab1481c05e55d23abdcf78743008f0fab2baf6c2b6ceb81e2f1ea90"
+  },
+  "task-ebd65ebe41e8e927": {
+    "artifacts": [
+      {
+        "path": "dummyindex/context/build/reconcile.py",
+        "sha256": "cc61f808f05691a5363917a73a76189ceaa4bb9d41543e6f948516067ba6530c"
+      }
+    ],
+    "check": {
+      "command": ".venv/Scripts/python -m pytest tests/context/build/test_reconcile_per_feature_basis.py tests/context/build/test_reconcile_orphan_content.py tests/context/build/test_reconcile.py tests/context/build/test_index_repair.py -q",
+      "exit_code": 0
+    },
+    "evidence": [
+      {
+        "path": "tests/context/build/test_reconcile_per_feature_basis.py",
+        "sha256": "0671977803b05e810db289702059afce38dc29cbca19ea37a5f5295e7bcacf13"
+      },
+      {
+        "path": "tests/context/build/test_reconcile.py",
+        "sha256": "1778797bcdaeaeccdfad58be7aca01acc82dea6ebc59bffc730ac0910b6ff005"
+      }
+    ],
+    "source_commit": "cb20650086b137dc2428a8da5b9aa631736c23f9",
+    "state": "verified",
+    "task_id": "task-ebd65ebe41e8e927",
+    "task_sha256": "ebd65ebe41e8e927c2469c618fb75cbd7797c954c83ec49aee2bb3bc2bdea95b"
+  }
+}

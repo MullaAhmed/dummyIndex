@@ -2,9 +2,9 @@
 
 After the chairman writes a feature's canonical docs, re-read the line-checkable
 ones and verify each *concrete claim* against the AST extraction, the symbol graph
-and the source files. ``spec.md`` is intent-level and deliberately NOT checked;
-``plan.md`` + ``concerns.md`` carry the grounding claims. The legacy essay docs
-(``architecture.md``, ``implementation.md``, ``data-model.md``, ``security.md``,
+and the source files. ``plan.md`` + ``concerns.md`` carry the grounding claims.
+``spec.md`` is intent-level, so only its ``path:N`` line citations are checked.
+The legacy essay docs (``architecture.md``, ``implementation.md``, ``data-model.md``, ``security.md``,
 ``product.md``) are still scanned, so a pre-reshape ``.context/`` keeps getting
 checked until it is re-councilled.
 
@@ -13,7 +13,8 @@ Claim kinds (backticked forms only):
 - **Calls / uses.** `` `X` calls `Y` `` / `` `X.foo()` uses `Y.bar()` `` — both
   symbols must exist; a missing ``features/symbol-graph.json`` edge is ambiguous.
 - **Has-method.** `` `X` has method `Y` `` — both names in ``map/symbols.json``.
-- **File:line.** `` `path/to/file.py:42` `` — the file exists and has ≥ N lines.
+- **File:line.** `` `path/to/file.py:42` `` or a range `` `path/to/file.py:10-20` ``
+  — the file exists and has ≥ N (the range end) lines.
 
 Not verified: semantic/behavioral claims (``X is faster than Y``), unstructured
 prose, and references rooted *outside* the repo (``os.environ.setdefault``,

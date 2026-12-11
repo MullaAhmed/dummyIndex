@@ -15,7 +15,7 @@ from pathlib import Path
 from dummyindex.context.shared.atomic_io import write_text_atomic
 
 from .enums import ProposalStatus
-from .errors import ProposalExistsError, ProposalSlugError
+from .errors import ProposalError, ProposalExistsError, ProposalSlugError
 from .models import ConsistencyHits, Proposal
 
 # Folder under `.context/` that holds every proposal.
@@ -154,6 +154,26 @@ def set_routing(context_dir: Path, slug: str, routing: dict[str, str]) -> None:
         target,
         json.dumps(payload, indent=2) + "\n",
     )
+
+
+def mark_in_progress(context_dir: Path, slug: str) -> bool:
+    """Set ``status`` to ``in_progress`` on the first tick; never fail the tick.
+
+    Writes only when the status is absent or ``planned``, so ``done`` and
+    ``superseded`` survive. Returns ``True`` when it wrote.
+    """
+    try:
+        target = proposal_dir(context_dir, slug) / "proposal.json"
+        payload = json.loads(target.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            return False
+        if payload.get("status") not in (None, "planned"):
+            return False
+        payload["status"] = "in_progress"
+        write_text_atomic(target, json.dumps(payload, indent=2) + "\n")
+    except (OSError, ValueError, ProposalError):
+        return False
+    return True
 
 
 def apply_consistency(context_dir: Path, slug: str, hits: ConsistencyHits) -> Proposal:

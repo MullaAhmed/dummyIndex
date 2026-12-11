@@ -1,0 +1,46 @@
+{
+  "discarded": {
+    "_debate-log.json": "Progress log for rounds 0 and 1; reviewed; no durable lesson",
+    "audit.json": "Audit head with scope, mode and model; reviewed; no durable lesson",
+    "catalog.json": "Persona catalog; two catalog personas and four task lenses were used; no durable lesson",
+    "description.md": "Audit brief; report.md answers its question",
+    "findings/architecture.md": "Removal blast radius and cut options; folded into report.md confirmed findings and cut contents",
+    "findings/cut-prosecutor.md": "Round 1 case to cut; folded into the report.md ruling and single-auditor hazards",
+    "findings/keep-advocate.md": "Round 1 case to keep; trial terms recorded in report.md as the owner's alternative",
+    "findings/landscape.md": "External comparison of 26 systems; summary in report.md; a keep-or-cut ruling is not a convention rule",
+    "findings/over-engineering.md": "Carrying cost and dead-code list; folded into report.md",
+    "findings/realized-value.md": "Usage evidence; folded into report.md findings 1, 4, 5 and 7",
+    "report.md": "Final report retained for the user"
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "audit",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "audits:evolve-keep-or-cut"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "evolve-keep-or-cut",
+  "source_commit": "6d5047eb980b11f561ee16910888bfa85ce2b229",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "_debate-log.json": "9effca594f0aa5ecd6fffe29634f5e5c3e033d81ad9a1700d1380f26f1f59d9d",
+    "audit.json": "2e4e1ae29ddb0fe5941d6641f676bf44402d8b795c0bb57bc0b200c623b6dbf7",
+    "catalog.json": "f750358d88b431ab10c65ad9ca333b2278c759c60e093c09d0031f76f01bedd3",
+    "description.md": "115d488115212332562529c086cc2922c79eab9d4cf5cc2bd8c74a22d4348abe",
+    "findings/architecture.md": "ced9e4b3aee04d794029aa10555dd81b6ea420ff59f0241c4a45a9922eeef86b",
+    "findings/cut-prosecutor.md": "0afce3c871f53f7f09850a05fe221a9d27ab0d02dbc939b4d80a1bfb4d9015fb",
+    "findings/keep-advocate.md": "63c264382fa9baa07964ca0188b03d0477ca31222dfdf62832b1cd1dd6e1beea",
+    "findings/landscape.md": "0debbb9c29b04be42c6b0c56332fa5de1ef57a04902ce32f50b9494348b4263f",
+    "findings/over-engineering.md": "441c0c4f85c823ff470fdf78c81b7d15e702dc16823e5369f56c3c64eb07438a",
+    "findings/realized-value.md": "d862820dde10c4d19f5a73fcbc8f86439876e34e31708bfea0cb2363eacdbe7b",
+    "report.md": "16570b2455a2b716970db33d9421d265a6cec38520b8a1b94cee9bfd25708599"
+  }
+}

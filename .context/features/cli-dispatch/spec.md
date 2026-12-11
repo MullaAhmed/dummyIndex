@@ -114,21 +114,27 @@ or invalid graph artifact. The error points to `dummyindex ingest`.
 `--json` switches the renderer from markdown. The help block sits in the canonical
 usage template (`dummyindex/context/cli/help.py:267-293`).
 
-The seam grew with the maintenance, fleet, and evolve family. Four new members joined
+The seam grew with the maintenance and fleet family. Three new members joined
 the closed alphabet. `MAINTAIN = "maintain"` and `FLEET = "fleet"` are at
-`dummyindex/context/enums.py:155-156`. `DRIFT_ACK = "drift-ack"` and `EVOLVE = "evolve"`
-are at `dummyindex/context/enums.py:163-164`.
+`dummyindex/context/enums.py:149,152`. `DRIFT_ACK = "drift-ack"` is at
+`dummyindex/context/enums.py:159`.
 
 Each is registered in `_HANDLERS` like every other verb
-(`ContextSubcommand.MAINTAIN: maintain.run` through `EVOLVE: evolve.run`,
-`dummyindex/context/cli/__init__.py:135-144`; handler imports at `:33-44`). The wire modules
-(`dummyindex/context/cli/maintain.py`, `fleet.py`, `drift_ack.py`, `evolve.py`) parse argv,
+(`ContextSubcommand.MAINTAIN: maintain.run` through `DRIFT_ACK: drift_ack.run`,
+`dummyindex/context/cli/__init__.py:135-145`; handler imports at `:16-58`). The wire modules
+(`dummyindex/context/cli/maintain.py`, `fleet.py`, `drift_ack.py`) parse argv,
 lazy-import their domain inside `run`, print, and return a code.
 
-Usage blocks: maintain at `dummyindex/context/cli/help.py:559-587`, fleet at `:588-630`,
-evolve at `:631-692`, drift-ack at `:720-733`. No dispatcher logic changed. Enum membership, one table row,
+Usage blocks: maintain at `dummyindex/context/cli/help.py:592`, fleet at `:645`,
+drift-ack at `:717`. No dispatcher logic changed. Enum membership, one table row,
 and a help block are the whole integration. This keeps the
 `test_every_enum_member_has_a_handler` guard total.
+
+`EVOLVE` (`dummyindex/context/enums.py:160`) is a tombstone. Its `_HANDLERS` row points at
+`_evolve_removed` (`dummyindex/context/cli/__init__.py:87-90,146`). With any argument it prints
+`evolve: removed; nothing to do` and returns 0. `evolve --help` says the verb is removed
+(`dummyindex/context/cli/help.py:688`). The next release removes the member, handler, and
+block (`tests/context/cli/test_evolve_tombstone.py`).
 
 `reconcile-stamp` has an explicit opt-in, `--heal-orphaned`
 (`dummyindex/context/cli/reconcile.py:85-90`). An orphaned anchor (history rewritten) refuses
@@ -136,12 +142,8 @@ by default. The flag re-baselines at HEAD with a loud warning
 (`dummyindex/context/cli/reconcile.py:115-130`). Canonical usage documents it at
 `dummyindex/context/cli/help.py:198-209`.
 
-`memory session-start` prints a local probation block after the memory block.
-`_print_probation` reads the hook's `session_id`, calls `session_block`, and prints any
-result. It is silent on any error (`dummyindex/context/cli/memory.py:59-70`; call at `:169`).
-It renders via `dummyindex/evolve/probation/render.py:48`. Semantics belong to
-the `probation` feature. A SessionStart hook never fails the session
-(`dummyindex/context/cli/memory.py:170`).
+`memory session-start` prints only the memory block. A SessionStart hook never fails the
+session (`dummyindex/context/cli/memory.py:145-149`).
 
 Help is a read-only contract. Top-level help lists the canonical flag before the alias
 and labels it (`dummyindex/__main__.py:104-175`). `usage_for` extracts the exact subcommand

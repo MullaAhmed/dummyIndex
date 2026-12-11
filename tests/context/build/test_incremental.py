@@ -556,11 +556,11 @@ def test_enriched_changed_rebuild_preserves_indexed_commit(
 
 
 @pytest.mark.integration
-def test_enriched_changed_rebuild_advances_dummyindex_version(
+def test_enriched_changed_rebuild_holds_stale_stamp(
     primed_repo: Path, tmp_path: Path
 ) -> None:
-    """The non-destructive path advances meta.dummyindex_version when one is
-    passed — unfreezing a stale stamp — while leaving the anchor put."""
+    """The non-destructive path holds a stale meta.dummyindex_version for
+    `context upgrade` to move, and leaves the anchor put."""
     _enrich(primed_repo)
     context_dir = primed_repo / ".context"
     meta_path = context_dir / "meta.json"
@@ -577,10 +577,11 @@ def test_enriched_changed_rebuild_advances_dummyindex_version(
         primed_repo, cache_root=tmp_path / "cache_v", dummyindex_version="9.9.9"
     )
     assert result.preserved_enriched is True
+    assert result.stamp_held is True
 
     meta_after = json.loads(meta_path.read_text(encoding="utf-8"))
-    assert meta_after["dummyindex_version"] == "9.9.9"
-    # Model B: the anchor stays put even while the version stamp advances.
+    assert meta_after["dummyindex_version"] == "0.15.0"
+    # Model B: the anchor stays put while the stale stamp is held.
     assert meta_after["indexed_commit"] == "anchorsha0"
 
 

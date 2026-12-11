@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from dummyindex.context.shared.atomic_io import write_text_atomic
+
 SCHEMA_VERSION = 2
 
 
@@ -112,8 +114,4 @@ def write_meta(path: Path, meta: Meta) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = asdict(meta)
     payload["languages"] = list(meta.languages)  # JSON has no tuple type
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    tmp.replace(path)
+    write_text_atomic(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")

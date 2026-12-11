@@ -47,6 +47,8 @@ def _print_report(report: UpgradeReport, version: str) -> int:
     # Only a clean run advances the stamp, so only a clean run is "upgraded".
     if report.changed and not report.errors:
         print(f"dummyindex: upgraded .context/ to {version}")
+    if "claude-md" in report.steps:
+        print("dummyindex: refreshed the .claude/CLAUDE.md managed block")
     if report.adapters_written:
         print(_RESTART_HINT)
     for warning in report.warnings:

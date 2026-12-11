@@ -44,6 +44,7 @@
 .context/features/equip/concerns.md	386
 .context/features/equip/plan.md	509
 .context/features/equip/spec.md	746
+.context/features/equip/supporting.md	2261
 .context/features/evolution/concerns.md	240
 .context/features/evolution/plan.md	271
 .context/features/evolution/spec.md	537

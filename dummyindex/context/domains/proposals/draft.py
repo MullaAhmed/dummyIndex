@@ -8,7 +8,7 @@ from pathlib import Path
 from dummyindex.context.shared.atomic_io import write_text_atomic
 
 from ..audit.workspace import audit_dir, report_written
-from ..buildloop.checklist import counts, parse_checklist
+from ..buildloop.checklist import open_items, parse_checklist
 from ..buildloop.errors import BuildLoopError
 from .errors import CloseoutError
 from .retirement import ADMIN_FILES, workspace_inventory
@@ -60,7 +60,7 @@ def write_draft(context_dir: Path, kind: str, slug: str) -> Path:
 
 def _checklist_done(checklist: Path) -> bool:
     try:
-        done, total = counts(parse_checklist(checklist))
+        items = parse_checklist(checklist)
     except BuildLoopError:
         return False
-    return total > 0 and done == total
+    return len(items) > 0 and not open_items(items)

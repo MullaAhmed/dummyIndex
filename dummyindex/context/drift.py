@@ -1,10 +1,12 @@
 """Drift detection — the SessionStart "refresh" signal behind ``context plan-update``.
 
-1. mtime drift (always on): source newer than its ``features/<id>/`` docs. Editing a
-   feature doc quiets it, so prose stays honest without a council pass per edit.
-2. Commit-anchored signals from the reconcile report, which mtime cannot see:
-   unassigned new files (git only) and committed-modification features clear on
-   ``reconcile-stamp``; awaiting-enrichment markers clear on ``mark-enriched``.
+1. Basis drift: a source file whose content differs from its feature's committed v2
+   basis (``features/<id>/basis.json``). Only ``reconcile-stamp --feature`` writes it.
+   Features without a basis fall back to the legacy cache, the manifest, then mtime.
+2. Commit-anchored signals from the reconcile report: unassigned new files, committed
+   modifications, unreadable feature records, and awaiting-enrichment markers.
+
+Nothing here writes ``.context/``; the hook only reports.
 """
 
 from __future__ import annotations
@@ -12,33 +14,25 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import defaultdict
-from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from dummyindex.context.build.doc_basis import (
+    CORE_DOC_NAMES,
+    FEATURE_DOC_NAMES,
+    basis_sha,
+    blob_sha,
+    read_basis,
+)
 from dummyindex.context.build.manifest import read_manifest
 from dummyindex.context.build.reconcile import (
     DOC_BASIS_REL,
     DOC_BASIS_VERSION,
-    blob_sha,
+    _feature_records,
     compute_reconcile_report,
 )
-from dummyindex.context.domains.drift_acks import read_acks
+from dummyindex.context.domains.drift_acks import DELETED_ACK_SHA, read_acks
 from dummyindex.context.pipeline.io.detect import detect
-
-# Feature docs compared against source mtime. The newest one counts (the agent
-# may update security.md but not architecture.md), including legacy names.
-_FEATURE_DOC_NAMES: tuple[str, ...] = (
-    "spec.md",
-    "plan.md",
-    "concerns.md",
-    "architecture.md",
-    "data-model.md",
-    "implementation.md",
-    "product.md",
-    "security.md",
-    "supporting.md",
-)
 
 
 @dataclass(frozen=True)
@@ -66,6 +60,7 @@ class DriftReport:
     drifted_features: tuple[str, ...] = ()
     suppressed_count: int = 0
     acked_count: int = 0
+    unreadable_feature_records: tuple[str, ...] = ()
 
     @property
     def has_drift(self) -> bool:
@@ -74,6 +69,7 @@ class DriftReport:
             or self.unassigned_new_files
             or self.awaiting_enrichment
             or self.drifted_features
+            or self.unreadable_feature_records
         )
 
     def by_feature(self) -> dict[str, tuple[str, ...]]:
@@ -101,6 +97,7 @@ def compute_badge(report: DriftReport) -> str:
         len(report.unassigned_new_files)
         + len(report.awaiting_enrichment)
         + len(extra_drifted)
+        + len(report.unreadable_feature_records)
     )
     segments = []
     if edited:
@@ -113,13 +110,13 @@ def compute_badge(report: DriftReport) -> str:
 
 
 def compute_drift(project_root: Path) -> DriftReport:
-    """Scan ``project_root`` for source files newer than their feature docs.
+    """Scan ``project_root`` for source files that drifted from their feature docs.
 
-    Per (feature, file): a ``cache/doc-basis.json`` sha decides first (equal: git
-    history moved under the index, suppressed; different: real edit), then the
-    manifest sha, then mtime alone; unreadable bytes fall through (report on doubt).
-    Valid ``drift-ack`` entries drop rows last. ``rows`` is empty when ``features/``
-    is missing, no file maps to a feature, or no source is newer than its docs.
+    Per (feature, file), in order: a v2 basis (content hash, LF-normalized) decides when
+    the feature has one; else a legacy v1 blob sha; else the manifest, then mtime against
+    the oldest core doc. Unreadable bytes fall back to mtime. Valid ``drift-ack`` entries
+    drop rows last. ``rows`` is empty when ``features/`` is missing, no file maps to a
+    feature, or nothing drifted.
     """
     project_root = project_root.resolve()
     context_dir = project_root / ".context"
@@ -130,15 +127,26 @@ def compute_drift(project_root: Path) -> DriftReport:
     # Commit-anchored signals, computed once (awaiting works off-git: it scans
     # markers, not a diff).
     reconcile = compute_reconcile_report(context_dir, project_root)
+    unreadable = reconcile.unreadable_feature_records
 
-    file_to_features = _build_file_feature_map(features_dir)
+    records = _feature_records(context_dir)
+    file_to_features: dict[str, set[str]] = {
+        path: set(ids) for path, ids in records.owners.items()
+    }
     if not file_to_features:
         return DriftReport(
             rows=(),
             unassigned_new_files=reconcile.unassigned_new_files,
             awaiting_enrichment=reconcile.awaiting_enrichment,
             drifted_features=reconcile.drifted_features,
+            unreadable_feature_records=unreadable,
         )
+
+    v2 = {
+        fid: basis.files
+        for fid, fdir in records.dirs.items()
+        if (basis := read_basis(fdir)) is not None
+    }
 
     detection = detect(project_root)
     files_dict = detection.get("files", {}) or {}
@@ -153,9 +161,10 @@ def compute_drift(project_root: Path) -> DriftReport:
     ack_entries = read_acks(context_dir)
 
     feature_mtime_cache: dict[str, float] = {}
-    basis_sha_cache: dict[str, str | None] = {}
+    data_by_rel: dict[str, bytes | None] = {}
     src_by_rel: dict[str, Path] = {}
     rows: list[DriftRow] = []
+    deleted_rels: set[str] = set()
     suppressed: set[str] = set()
     for src in source_paths:
         rel = _rel_or_none(src, project_root)
@@ -166,46 +175,55 @@ def compute_drift(project_root: Path) -> DriftReport:
         except OSError:
             continue
         src_by_rel.setdefault(rel, src)
-        owned = sorted(file_to_features[rel])
-        on_basis = [fid for fid in owned if rel in doc_basis.get(fid, {})]
-        fallback = [fid for fid in owned if fid not in on_basis]
-        if on_basis:
-            current = basis_sha_cache.get(rel)
-            if rel not in basis_sha_cache:
-                try:
-                    current = blob_sha(src.read_bytes())
-                except OSError:
-                    current = None  # can't classify → conservative fallthrough
-                basis_sha_cache[rel] = current
-            if current is not None:
-                for feature_id in on_basis:
-                    if current == doc_basis[feature_id][rel]:
-                        suppressed.add(rel)
-                    else:
-                        rows.append(DriftRow(rel_path=rel, feature_id=feature_id))
-                if not fallback:
-                    continue
+        if rel not in data_by_rel:
+            try:
+                data_by_rel[rel] = src.read_bytes()
+            except OSError:
+                data_by_rel[rel] = None  # unreadable → mtime heuristic for every owner
+        data = data_by_rel[rel]
+
+        fallback: list[str] = []
+        for feature_id in sorted(file_to_features[rel]):
+            if feature_id in v2:
+                if data is None:
+                    fallback.append(feature_id)
+                elif v2[feature_id].get(rel) == basis_sha(data):
+                    suppressed.add(rel)
+                else:
+                    rows.append(DriftRow(rel_path=rel, feature_id=feature_id))
+            elif rel in doc_basis.get(feature_id, {}):
+                if data is None:
+                    fallback.append(feature_id)
+                elif blob_sha(data) == doc_basis[feature_id][rel]:
+                    suppressed.add(rel)
+                else:
+                    rows.append(DriftRow(rel_path=rel, feature_id=feature_id))
             else:
-                fallback = owned  # no readable bytes → mtime heuristic for all
-        if _content_unchanged(src, manifest_shas.get(rel)):
+                fallback.append(feature_id)
+        if not fallback or _content_unchanged(src, manifest_shas.get(rel)):
             continue
         for feature_id in fallback:
             doc_mtime = feature_mtime_cache.get(feature_id)
             if doc_mtime is None:
-                doc_mtime = _newest_doc_mtime(features_dir / feature_id)
+                doc_mtime = _docs_fresh_mtime(features_dir / feature_id)
                 feature_mtime_cache[feature_id] = doc_mtime
             if src_mtime > doc_mtime:
                 rows.append(DriftRow(rel_path=rel, feature_id=feature_id))
 
     def _ack_shas(rel: str) -> tuple[str, ...]:
-        src = src_by_rel.get(rel)
-        if src is None:
+        if rel in deleted_rels:
+            return (DELETED_ACK_SHA,)
+        data = data_by_rel.get(rel)
+        if data is None:
             return ()
-        try:
-            data = src.read_bytes()
-        except OSError:
-            return ()
-        return (blob_sha(data), hashlib.sha256(data).hexdigest())
+        return (basis_sha(data), blob_sha(data), hashlib.sha256(data).hexdigest())
+
+    # An owned file the basis knows, now deleted, is drift until it is acked.
+    for fid, basis_files in v2.items():
+        for rel in records.files.get(fid, ()):
+            if rel in basis_files and not (project_root / rel).exists():
+                deleted_rels.add(rel)
+                rows.append(DriftRow(rel_path=rel, feature_id=fid))
 
     rows, acked_count = _drop_acked_rows(rows, ack_entries, _ack_shas)
 
@@ -217,6 +235,7 @@ def compute_drift(project_root: Path) -> DriftReport:
         drifted_features=reconcile.drifted_features,
         suppressed_count=len(suppressed),
         acked_count=acked_count,
+        unreadable_feature_records=unreadable,
     )
 
 
@@ -244,16 +263,23 @@ def render_drift_summary(report: DriftReport) -> str:
         lines.extend(_render_awaiting_section(report.awaiting_enrichment))
     if extra_drifted:
         lines.extend(_render_drifted_features_section(extra_drifted))
-    if report.unassigned_new_files or report.awaiting_enrichment or extra_drifted:
+    if report.unreadable_feature_records:
+        lines.extend(_render_unreadable_section(report.unreadable_feature_records))
+    if report.has_drift:
         lines.append("")
+        if report.unassigned_new_files or report.awaiting_enrichment or extra_drifted:
+            lines.append(
+                "_New, unenriched or committed changes clear only when you reconcile: "
+                "run `reconcile-stamp --feature <id>` for each updated feature, then "
+                "`reconcile-stamp` to advance the anchor._"
+            )
         lines.append(
-            "_New/unenriched code is a commit-anchored signal — it clears only "
-            "when you reconcile. Run the reconcile procedure (`/dummyindex "
-            "--recouncil <feature-id>` on Claude or `$dummyindex --recouncil "
-            "<feature-id>` on Codex, once per drifted feature; follow the "
-            "installed dummyindex skill's reconcile procedure): place new "
-            "files, (re-)enrich, then "
-            "`reconcile-stamp` the anchor._"
+            "_To clear a feature, update its docs (`/dummyindex --recouncil <feature-id>` "
+            "on Claude, `$dummyindex --recouncil <feature-id>` on Codex), then run `dummyindex context "
+            "reconcile-stamp --feature <id>`. If that command refuses because the docs "
+            "did not change and no doc update is needed, run `dummyindex context "
+            'drift-ack --feature <id> --path <file> --reason "<why>"` for each file '
+            "it lists._"
         )
     return "\n".join(_collapse_blank_runs(lines))
 
@@ -310,11 +336,6 @@ def _render_mtime_section(report: DriftReport) -> list[str]:
     for feature_id in sorted(grouped):
         paths = grouped[feature_id]
         lines.append(f"- **{feature_id}** — {', '.join(paths)}")
-    lines.append("")
-    lines.append(
-        "_Drift clears naturally: once you edit a feature doc, its mtime "
-        "updates and these entries drop off._"
-    )
     return lines
 
 
@@ -362,7 +383,8 @@ def _render_drifted_features_section(feature_ids: tuple[str, ...]) -> list[str]:
             f"{len(feature_ids)} feature(s) own files that were modified and "
             "committed since the index was last reconciled. The reconcile "
             "procedure refreshes their docs against the committed changes; this "
-            "signal clears only on `reconcile-stamp`."
+            "signal clears when you run `reconcile-stamp --feature <id>` after you "
+            "update its docs."
         ),
         "",
     ]
@@ -370,48 +392,42 @@ def _render_drifted_features_section(feature_ids: tuple[str, ...]) -> list[str]:
     return lines
 
 
-def _build_file_feature_map(features_dir: Path) -> dict[str, set[str]]:
-    """Read every ``features/<id>/feature.json`` and invert files → features."""
-    mapping: dict[str, set[str]] = defaultdict(set)
-    for child in sorted(features_dir.iterdir()):
-        if not child.is_dir():
-            continue
-        feature_json = child / "feature.json"
-        if not feature_json.is_file():
-            continue
-        try:
-            payload = json.loads(feature_json.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        feature_id = payload.get("feature_id") or child.name
-        for path in _iter_feature_files(payload):
-            mapping[path].add(feature_id)
-    return mapping
+def _docs_fresh_mtime(feature_dir: Path) -> float:
+    """Oldest mtime across the feature's core docs, so one fresh doc never clears a row.
 
-
-def _iter_feature_files(payload: dict) -> Iterable[str]:
-    raw = payload.get("files")
-    if not isinstance(raw, list):
-        return
-    for f in raw:
-        if isinstance(f, str) and f:
-            yield f
-
-
-def _newest_doc_mtime(feature_dir: Path) -> float:
-    """Return the max mtime across the feature's prose docs.
-
-    Returns 0 when no docs are scaffolded yet, so every source change is drift:
-    the feature hasn't been authored.
+    Falls back to the other feature docs when no core doc exists. Returns 0.0 when no
+    doc exists, so every source change is drift: the feature hasn't been authored.
     """
-    newest = 0.0
-    for name in _FEATURE_DOC_NAMES:
-        candidate = feature_dir / name
+    mtimes = _existing_mtimes(feature_dir, CORE_DOC_NAMES)
+    if not mtimes:
+        mtimes = _existing_mtimes(feature_dir, FEATURE_DOC_NAMES)
+    return min(mtimes, default=0.0)
+
+
+def _existing_mtimes(feature_dir: Path, names: tuple[str, ...]) -> list[float]:
+    out: list[float] = []
+    for name in names:
         try:
-            newest = max(newest, candidate.stat().st_mtime)
+            out.append((feature_dir / name).stat().st_mtime)
         except OSError:
             continue
-    return newest
+    return out
+
+
+def _render_unreadable_section(paths: tuple[str, ...]) -> list[str]:
+    """Feature records that failed to parse. Their files are not checked for drift."""
+    lines = [
+        "",
+        "### Unreadable feature records",
+        "",
+        (
+            f"{len(paths)} feature record(s) cannot be read. Their files are not "
+            "checked for drift. Fix or regenerate each `feature.json`:"
+        ),
+        "",
+    ]
+    lines.extend(f"- `{p}`" for p in paths)
+    return lines
 
 
 def _manifest_shas(context_dir: Path) -> dict[str, str]:

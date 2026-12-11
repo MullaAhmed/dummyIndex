@@ -1,10 +1,7 @@
 # Lesson boundaries
 
-- `evidence` is required text only. It is not checked against any file. Learning
-  checks its own event evidence separately: `evolve_learning.py:159-166`.
-- `confidence` and `edits` are validated, then dropped. Only `cue` and `lesson`
-  reach the rule body. `evolve_learning.py:269-270` stores no lesson fields.
+- `evidence` is required text only. It is not checked against any file.
+- `confidence` and `edits` are validated, then dropped. No code reads them.
 - Verdicts are author claims. No code measures them.
-- Legacy reflections still pass learning with a warning. Library storage refuses them.
-- Owner text is the source of truth. Rule IDs and hashes guard the merge; a
-  stale `expected_sha256` fails instead of overwriting.
+- Legacy reflections pass the check with `legacy_shape`. Library storage refuses them.
+- Errors use `EvolveError`. The name stays after the removal of the evolve loop.

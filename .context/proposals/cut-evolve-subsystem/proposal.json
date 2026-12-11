@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "slug": "cut-evolve-subsystem",
+  "title": "Cut the self-evolving subsystem: delete dummyindex/evolve, its skill and tests; retire installed skill folders; tombstone the evolve verb; unwire closeout learning, probation session block and the Stop observer hook; keep equip patch, shared lesson validator, EvolveError and project_lock",
+  "status": "done",
+  "related_features": [
+    "equip",
+    "index-lifecycle"
+  ],
+  "conventions": [
+    "conventions/coding-practices.md",
+    "conventions/data-access.md",
+    "conventions/folder-organization.md",
+    "conventions/naming.md",
+    "conventions/testing.md"
+  ],
+  "reused_symbols": [],
+  "implementation_state": "implemented"
+}

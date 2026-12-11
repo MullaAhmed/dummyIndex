@@ -17,8 +17,10 @@ import pytest
 from dummyindex.context.build.reconcile import (
     AnchorStatus,
     ReconcileReport,
+    VerifyStatus,
     compute_reconcile_report,
     stamp_reconciled,
+    verify_feature,
 )
 from dummyindex.context.cli import dispatch
 from dummyindex.context.domains.features import PENDING_ENRICHMENT_MARKER
@@ -383,6 +385,11 @@ def test_stamp_advances_anchor_when_clean(tmp_path: Path) -> None:
     _git(root, "add", "-A")
     _git(root, "commit", "-qm", "second")
     head = _git(root, "rev-parse", "HEAD").strip()
+    # A first verify needs a doc change since the anchor.
+    spec = context_dir / "features" / "auth" / "spec.md"
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text("# auth\n\nsecond pass\n", encoding="utf-8")
+    assert verify_feature(context_dir, root, "auth").status == VerifyStatus.VERIFIED
 
     result = stamp_reconciled(context_dir, root)
     assert result.refused is False
@@ -425,8 +432,8 @@ def test_stamp_refused_on_awaiting_enrichment(tmp_path: Path) -> None:
 
 
 @pytest.mark.unit
-def test_stamp_does_not_block_on_drift_only(tmp_path: Path) -> None:
-    """Drift alone never blocks the stamp — only the stamp clears drift."""
+def test_stamp_refuses_on_drift_only(tmp_path: Path) -> None:
+    """Drift alone blocks the bare stamp; only a per-feature verify clears it."""
     root, head = _committed_repo(tmp_path)
     context_dir = root / ".context"
     _seed_index(context_dir, indexed_commit=head)
@@ -434,10 +441,10 @@ def test_stamp_does_not_block_on_drift_only(tmp_path: Path) -> None:
     (root / "auth.py").write_text("def login(): return True\n", encoding="utf-8")
 
     result = stamp_reconciled(context_dir, root)
-    assert result.refused is False
-    assert result.stamped_commit == head
+    assert result.refused is True
+    assert result.stamped_commit is None
+    assert _anchor(context_dir) == head
     assert "auth" in result.report.drifted_features
-    assert result.dirty_source is True  # uncommitted source edit
 
 
 @pytest.mark.unit
@@ -522,72 +529,60 @@ def test_refused_stamp_does_not_touch_manifest(tmp_path: Path) -> None:
     assert still["generated_at"] == _STAMP_SENTINEL
 
 
-# --- doc-basis cache (written only at the successful stamp boundary)
+# --- per-feature basis (written only by verify_feature, never by the stamp)
 
 
-def _basis_payload(context_dir: Path) -> dict:
-    return json.loads(
-        (context_dir / "cache" / "doc-basis.json").read_text(encoding="utf-8")
-    )
+def _basis_path(context_dir: Path) -> Path:
+    return context_dir / "features" / "auth" / "basis.json"
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize("newline", ["\n", "\r\n"])
-def test_stamp_writes_doc_basis_with_blob_shas(tmp_path: Path, newline: str) -> None:
-    """A clean stamp snapshots every owned file's git blob sha (verified
-    against unfiltered ``git hash-object``) under a versioned envelope."""
+def test_verify_writes_lf_normalized_basis(tmp_path: Path, newline: str) -> None:
+    """A verify records each owned file's LF-normalized git blob sha."""
     root, first = _committed_repo(tmp_path)
     context_dir = root / ".context"
-    _seed_index(context_dir, indexed_commit=first)
     (root / "auth.py").write_bytes(("def login(): return True" + newline).encode())
     _git(root, "add", "-A")
     _git(root, "commit", "-qm", "second")
+    head = _git(root, "rev-parse", "HEAD").strip()
+    _seed_index(context_dir, indexed_commit=head)
 
-    result = stamp_reconciled(context_dir, root)
-    assert result.stamped_commit is not None
+    assert verify_feature(context_dir, root, "auth").status == VerifyStatus.VERIFIED
 
-    payload = _basis_payload(context_dir)
-    assert payload["basis_version"] == 1
-    expected = subprocess.run(
-        ["git", "hash-object", "--no-filters", "auth.py"],
-        cwd=root,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    assert payload["features"]["auth"]["auth.py"] == expected
+    payload = json.loads(_basis_path(context_dir).read_text(encoding="utf-8"))
+    assert payload["basis_version"] == 2
+    lf = b"def login(): return True\n"
+    assert payload["files"]["auth.py"] == hashlib.sha1(
+        b"blob %d\x00" % len(lf) + lf
+    ).hexdigest()
 
 
 @pytest.mark.unit
 def test_refused_stamp_does_not_touch_doc_basis(tmp_path: Path) -> None:
-    """Refused stamps write nothing — an existing basis file keeps its bytes."""
+    """Neither a refused nor a forced stamp writes a basis."""
     root, head = _committed_repo(tmp_path)
     context_dir = root / ".context"
     _seed_index(context_dir, indexed_commit=head)
-    stale = {"basis_version": 1, "features": {}}
-    basis_path = context_dir / "cache" / "doc-basis.json"
-    basis_path.parent.mkdir(parents=True, exist_ok=True)
-    basis_path.write_text(json.dumps(stale), encoding="utf-8")
-    before = basis_path.read_bytes()
 
     (root / "newthing.py").write_text("def fresh(): ...\n", encoding="utf-8")
     refused = stamp_reconciled(context_dir, root)
     assert refused.refused is True
-    assert basis_path.read_bytes() == before
+    assert not _basis_path(context_dir).exists()
 
     forced = stamp_reconciled(context_dir, root, force=True)
     assert forced.stamped_commit == head
-    assert _basis_payload(context_dir) != stale
+    assert not _basis_path(context_dir).exists()
 
 
 @pytest.mark.unit
 def test_off_git_stamp_writes_no_doc_basis(tmp_path: Path) -> None:
-    """The basis write lives inside the same off-git gate as the anchor."""
+    """The stamp writes no basis, off git or on git."""
     context_dir = tmp_path / ".context"
     _seed_index(context_dir, indexed_commit=None)
     result = stamp_reconciled(context_dir, tmp_path)
     assert result.off_git is True
-    assert not (context_dir / "cache" / "doc-basis.json").exists()
+    assert not _basis_path(context_dir).exists()
 
 
 # --- CLI front-ends

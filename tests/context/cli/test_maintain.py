@@ -160,13 +160,19 @@ def test_done_without_stage_takes_earliest_pending(drifted_repo: Path) -> None:
 @pytest.mark.unit
 def test_stamp_wraps_reconcile_stamp_and_ticks_units(drifted_repo: Path) -> None:
     _rc, _out, _err = _run(drifted_repo, "begin", "--max-features", "1")
+    meta_path = drifted_repo / ".context" / "meta.json"
+    anchor = json.loads(meta_path.read_text("utf-8"))["indexed_commit"]
+    # A first verify needs a doc change since the anchor.
+    spec = drifted_repo / ".context" / "features" / "auth" / "spec.md"
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text("# auth\n\nverified\n", encoding="utf-8")
     rc, out, _ = _run(drifted_repo, "stamp", "--feature", "auth")
     assert rc == 0
     assert "ticked" in out
-    # The anchor really advanced (stamp wrapped reconcile-stamp).
-    meta = json.loads((drifted_repo / ".context" / "meta.json").read_text("utf-8"))
-    head = _git(drifted_repo, "rev-parse", "HEAD").strip()
-    assert meta["indexed_commit"] == head
+    # A per-feature verify: the anchor stays put, the feature's basis is recorded.
+    meta = json.loads(meta_path.read_text("utf-8"))
+    assert meta["indexed_commit"] == anchor
+    assert (drifted_repo / ".context" / "features" / "auth" / "basis.json").is_file()
     # The feature's units are all done in persisted state.
     run_dir = next((drifted_repo / ".context" / "fleet").glob("maintain-*"))
     payload = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))

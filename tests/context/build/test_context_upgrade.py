@@ -33,6 +33,11 @@ from dummyindex.context.domains.equip.lifecycle.manifest import (
     write_manifest,
 )
 from dummyindex.context.domains.equip.models import EquipmentItem, EquipmentManifest
+from dummyindex.context.output.bootstrap import (
+    BEGIN_MARKER,
+    END_MARKER,
+    generate_managed_block,
+)
 
 CLI = "0.40.0"
 BODY = (
@@ -757,3 +762,87 @@ def test_real_refresh_step_leaves_features_index_bytes_and_advances_stamp(
     assert report.stamp_advanced
     assert read_meta(context_dir / "meta.json").dummyindex_version == current
     assert index.read_bytes() == index_before
+
+
+# --- the CLAUDE.md managed block
+
+
+def _upgrade_with_claude_md(root: Path, content: bytes | None):
+    """Upgrade a stale project whose ``.claude/CLAUDE.md`` holds ``content``."""
+    context_dir = _project(root)
+    path = root / ".claude" / "CLAUDE.md"
+    if content is not None:
+        path.parent.mkdir()
+        path.write_bytes(content)
+
+    def run():
+        return upgrade_project(
+            root,
+            package_version=CLI,
+            refresh=_refresh(context_dir),
+            runner=_runner(False),
+        )
+
+    return path, run
+
+
+def _block(body: str, newline: str = "\n") -> bytes:
+    return "\n".join((BEGIN_MARKER, body, END_MARKER)).replace("\n", newline).encode()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["lf", "crlf"])
+def test_upgrade_rewrites_only_the_managed_block(tmp_path: Path, newline: str):
+    nl = newline.encode()
+    head = b"\xef\xbb\xbf# Mine" + nl + nl
+    tail = nl + b"user rule\t " + nl + b"no final newline"
+    content = head + _block("The user confirms every removal.", newline) + tail
+    path, run = _upgrade_with_claude_md(tmp_path, content)
+
+    first = run()
+    after = path.read_bytes()
+
+    assert after == head + _block(generate_managed_block().rstrip()) + tail
+    assert "claude-md" in first.steps
+    assert first.changed
+    assert "claude-md" not in run().steps
+    assert path.read_bytes() == after
+
+
+@pytest.mark.unit
+def test_upgrade_leaves_a_current_crlf_checkout_alone(tmp_path: Path):
+    content = _block(generate_managed_block().rstrip(), "\r\n")
+    path, run = _upgrade_with_claude_md(tmp_path, content)
+
+    assert "claude-md" not in run().steps
+    assert path.read_bytes() == content
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "content", [None, b"# Mine\r\nonly user text\r\n"], ids=["no-file", "no-block"]
+)
+def test_upgrade_never_adds_a_managed_block(tmp_path: Path, content: bytes | None):
+    path, run = _upgrade_with_claude_md(tmp_path, content)
+
+    assert "claude-md" not in run().steps
+    assert (path.read_bytes() if path.is_file() else None) == content
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "content",
+    [f"{BEGIN_MARKER}\nno end\n".encode(), b"\xff\xfe not utf-8\n"],
+    ids=["unbalanced", "not-utf8"],
+)
+def test_upgrade_warns_on_a_claude_md_it_cannot_rewrite(
+    tmp_path: Path, content: bytes
+):
+    path, run = _upgrade_with_claude_md(tmp_path, content)
+
+    report = run()
+
+    assert path.read_bytes() == content
+    assert any("CLAUDE.md not refreshed" in w for w in report.warnings)
+    assert report.errors == ()
+    assert report.stamp_advanced

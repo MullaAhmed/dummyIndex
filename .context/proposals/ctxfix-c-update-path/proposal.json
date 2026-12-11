@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "slug": "ctxfix-c-update-path",
+  "title": "Lane C update path: non-destructive upgrade rewrites template-owned docs, stamp moves last, version-keyed migrations, visible failures",
+  "status": "in_progress",
+  "related_features": [
+    "equip",
+    "equip"
+  ],
+  "conventions": [
+    "conventions/coding-practices.md",
+    "conventions/data-access.md",
+    "conventions/folder-organization.md",
+    "conventions/naming.md",
+    "conventions/testing.md"
+  ],
+  "reused_symbols": []
+}

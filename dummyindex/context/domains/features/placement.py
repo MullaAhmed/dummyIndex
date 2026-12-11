@@ -1,10 +1,11 @@
 """Deterministic, atomic placement ops: scaffold/assign/unassign/remove features.
 
 Fold files into the curated taxonomy WITHOUT re-clustering: inputs become
-repo-relative POSIX, ``members`` come from ``map/symbols.json``, the hand-kept
-``INDEX.json`` is edited and ``INDEX.md`` + ``graph.{json,html}`` regenerated.
-All validation precedes the first write; failures raise ``FeatureRenameError``
-(CLI exit 2). assign/unassign never rewrite enriched spec/plan/concerns docs.
+repo-relative POSIX, ``members`` come from ``map/symbols.json``, then
+``INDEX.json`` is re-derived from the ``feature.json`` files and ``INDEX.md`` +
+``graph.{json,html}`` regenerated. All validation precedes the first write, and
+the writes run under the ``.context`` write lock. Failures raise
+``FeatureRenameError`` (CLI exit 2). assign/unassign never rewrite enriched spec/plan/concerns docs.
 """
 
 from __future__ import annotations
@@ -12,16 +13,17 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
 
 from dummyindex.context.pipeline.enums import ConfidenceLevel
+from dummyindex.context.shared.atomic_io import context_write_lock
 
-from .constants import PENDING_ENRICHMENT_MARKER, SCHEMA_VERSION
+from .constants import PENDING_ENRICHMENT_MARKER
 from .errors import FeatureRenameError
 from .helpers import _rmtree, _validate_feature_id, _write_json, _write_text
 from .indexes import (
     _load_symbols_map,
     rebuild_features_graph,
+    rebuild_index,
     refresh_features_index_md,
 )
 from .models import Feature, PlacementResult, RemoveResult
@@ -55,11 +57,6 @@ def scaffold_feature(
 
     feature_id = _validate_placement_id(feature_id)
     feat_dir = features_dir / feature_id
-    if feat_dir.exists():
-        raise FeatureRenameError(
-            f"feature id {feature_id!r} already exists at {feat_dir}; "
-            "pick a different --id or use `assign-files`"
-        )
 
     rel_files = _normalize_files(files, repo_root)
 
@@ -78,23 +75,33 @@ def scaffold_feature(
     )
 
     # --- writes (everything above validated)
-    feat_dir.mkdir(parents=True, exist_ok=True)
-    touched: list[str] = []
+    with context_write_lock(features_dir.parent):
+        # Checked under the lock: another writer may have taken the id while we
+        # waited, and a dir we did not create is never ours to delete.
+        if feat_dir.exists():
+            raise FeatureRenameError(
+                f"feature id {feature_id!r} already exists at {feat_dir}; "
+                "pick a different --id or use `assign-files`"
+            )
+        feat_dir.mkdir(parents=True)
+        touched: list[str] = []
 
-    _write_json(feat_dir / "feature.json", feature.to_dict())
-    touched.append(f"features/{feature_id}/feature.json")
+        # Record first: a crash after it leaves an indexable feature that
+        # `assign-files` can finish, never an orphan dir the index cannot see.
+        try:
+            _write_json(feat_dir / "feature.json", feature.to_dict())
+        except BaseException:
+            _rmtree(feat_dir)  # no record yet: drop the dir this call made
+            raise
+        touched.append(f"features/{feature_id}/feature.json")
 
-    _write_text(feat_dir / "spec.md", _stub_feature_spec(feature, []))
-    touched.append(f"features/{feature_id}/spec.md")
+        _write_text(feat_dir / "spec.md", _stub_feature_spec(feature, []))
+        touched.append(f"features/{feature_id}/spec.md")
 
-    touched.append(_write_pending_marker(feat_dir, feature_id))
+        touched.append(_write_pending_marker(feat_dir, feature_id))
 
-    docs_written = _write_docs_md(features_dir, repo_root, feature)
-    touched.extend(docs_written)
-
-    _append_index_entry(features_dir, feature)
-    touched.append("features/INDEX.json")
-    touched.extend(_refresh_index_artifacts(features_dir))
+        touched.extend(_regen_docs_md(features_dir, feature_id))
+        touched.extend(_rebuild_index_artifacts(features_dir))
 
     return PlacementResult(
         feature_id=feature_id,
@@ -139,22 +146,17 @@ def assign_files(
     members = _members_for_files(features_dir, merged_files)
 
     # --- writes (everything above validated)
-    touched: list[str] = []
-    payload["files"] = list(merged_files)
-    payload["members"] = list(members)
-    _write_json(feature_json, payload)
-    touched.append(f"features/{feature_id}/feature.json")
+    with context_write_lock(features_dir.parent):
+        touched: list[str] = []
+        payload["files"] = list(merged_files)
+        payload["members"] = list(members)
+        _write_json(feature_json, payload)
+        touched.append(f"features/{feature_id}/feature.json")
 
-    touched.append(_write_pending_marker(feat_dir, feature_id))
+        touched.append(_write_pending_marker(feat_dir, feature_id))
 
-    _update_index_counts(
-        features_dir,
-        feature_id,
-        file_count=len(merged_files),
-        member_count=len(members),
-    )
-    touched.append("features/INDEX.json")
-    touched.extend(_refresh_index_artifacts(features_dir))
+        touched.extend(_regen_docs_md(features_dir, feature_id))
+        touched.extend(_rebuild_index_artifacts(features_dir))
 
     return PlacementResult(
         feature_id=feature_id,
@@ -204,22 +206,17 @@ def unassign_files(
     members = _members_for_files(features_dir, remaining)
 
     # --- writes (everything above validated)
-    touched: list[str] = []
-    payload["files"] = list(remaining)
-    payload["members"] = list(members)
-    _write_json(feature_json, payload)
-    touched.append(f"features/{feature_id}/feature.json")
+    with context_write_lock(features_dir.parent):
+        touched: list[str] = []
+        payload["files"] = list(remaining)
+        payload["members"] = list(members)
+        _write_json(feature_json, payload)
+        touched.append(f"features/{feature_id}/feature.json")
 
-    touched.append(_write_pending_marker(feat_dir, feature_id))
+        touched.append(_write_pending_marker(feat_dir, feature_id))
 
-    _update_index_counts(
-        features_dir,
-        feature_id,
-        file_count=len(remaining),
-        member_count=len(members),
-    )
-    touched.append("features/INDEX.json")
-    touched.extend(_refresh_index_artifacts(features_dir))
+        touched.extend(_regen_docs_md(features_dir, feature_id))
+        touched.extend(_rebuild_index_artifacts(features_dir))
 
     return PlacementResult(
         feature_id=feature_id,
@@ -268,16 +265,14 @@ def remove_feature(
             )
 
     # --- writes (everything above validated)
-    touched: list[str] = []
-    if _drop_index_entry(features_dir, feature_id):
-        touched.append("features/INDEX.json")
+    with context_write_lock(features_dir.parent):
+        touched: list[str] = []
+        _rmtree(feat_dir)
+        touched.append(f"features/{feature_id}/ (removed)")
 
-    _rmtree(feat_dir)
-    touched.append(f"features/{feature_id}/ (removed)")
-
-    # rebuild_features_graph walks features/<id>/feature.json, so the deleted
-    # folder is simply absent; INDEX.md regenerates from the trimmed INDEX.json.
-    touched.extend(_refresh_index_artifacts(features_dir))
+        # The index is derived from the folders, so the deleted one is simply
+        # absent from it, from INDEX.md and from the graph.
+        touched.extend(_rebuild_index_artifacts(features_dir))
 
     return RemoveResult(feature_id=feature_id, files_touched=tuple(touched))
 
@@ -420,87 +415,19 @@ def _members_for_files(
     return tuple(sorted(members))
 
 
-# --- INDEX.json maintenance (hand-maintained — no disk-rebuild helper)
+# --- INDEX.json / docs.md (derived from feature.json, never patched)
 
 
-def _read_index(features_dir: Path) -> dict[str, Any]:
-    """Read ``features/INDEX.json``, seeding an empty index when absent."""
-    index_path = features_dir / "INDEX.json"
-    if index_path.exists():
-        return json.loads(index_path.read_text(encoding="utf-8"))
-    return {"schema_version": SCHEMA_VERSION, "features": [], "flow_count": 0}
-
-
-def _append_index_entry(features_dir: Path, feature: Feature) -> None:
-    """Append ``feature``'s INDEX.json entry, mirroring ``builder._write_all``."""
-    idx = _read_index(features_dir)
-    entries = idx.get("features", []) or []
-    entries.append(
-        {
-            "feature_id": feature.feature_id,
-            "kind": feature.kind,
-            "name": feature.name,
-            "summary": feature.summary,
-            "member_count": len(feature.members),
-            "file_count": len(feature.files),
-            "entry_point_count": len(feature.entry_points),
-            "flow_count": len(feature.flow_ids),
-            "confidence": feature.confidence,
-            "path": f"features/{feature.feature_id}/",
-        }
-    )
-    idx["features"] = entries
-    idx.setdefault("flow_count", 0)
-    _write_json(features_dir / "INDEX.json", idx)
-
-
-def _update_index_counts(
-    features_dir: Path,
-    feature_id: str,
-    *,
-    file_count: int,
-    member_count: int,
-) -> None:
-    """Refresh one feature's file/member counts in INDEX.json (in place)."""
-    idx = _read_index(features_dir)
-    for entry in idx.get("features", []) or []:
-        if entry.get("feature_id") == feature_id:
-            entry["file_count"] = file_count
-            entry["member_count"] = member_count
-    _write_json(features_dir / "INDEX.json", idx)
-
-
-def _drop_index_entry(features_dir: Path, feature_id: str) -> bool:
-    """Remove a feature's INDEX.json entry, decrementing top-level flow_count.
-
-    Returns True when an entry was dropped, False when the feature wasn't in
-    the index (idempotent no-op). Mirrors the hand-maintained-INDEX approach of
-    ``_append_index_entry`` / ``_update_index_counts`` — no disk rebuild.
-    """
-    idx = _read_index(features_dir)
-    entries = idx.get("features", []) or []
-    kept = [e for e in entries if e.get("feature_id") != feature_id]
-    if len(kept) == len(entries):
-        return False
-    dropped_flows = sum(
-        int(e.get("flow_count", 0) or 0)
-        for e in entries
-        if e.get("feature_id") == feature_id
-    )
-    idx["features"] = kept
-    idx["flow_count"] = max(0, int(idx.get("flow_count", 0) or 0) - dropped_flows)
-    _write_json(features_dir / "INDEX.json", idx)
-    return True
-
-
-def _refresh_index_artifacts(features_dir: Path) -> list[str]:
-    """Regenerate INDEX.md + graph.{json,html} from disk after an INDEX edit.
+def _rebuild_index_artifacts(features_dir: Path) -> list[str]:
+    """Re-derive INDEX.json, then regenerate INDEX.md + graph.{json,html}.
 
     Reuses the existing index writers (no re-cluster). Returns the touched
     relative paths for the op's ``files_touched`` report. Tolerates a fresh
     index whose graph isn't built yet.
     """
     touched: list[str] = []
+    if rebuild_index(features_dir.parent).changed:
+        touched.append("features/INDEX.json")
     try:
         refresh_features_index_md(features_dir)
         touched.append("features/INDEX.md")
@@ -515,28 +442,13 @@ def _refresh_index_artifacts(features_dir: Path) -> list[str]:
     return touched
 
 
-# --- docs.md (conditional, mirrors scaffold_features)
+def _regen_docs_md(features_dir: Path, feature_id: str) -> list[str]:
+    """Regenerate ``features/<id>/docs.md`` from the source-docs catalog.
 
-
-def _write_docs_md(features_dir: Path, repo_root: Path, feature: Feature) -> list[str]:
-    """Write ``features/<id>/docs.md`` when the source-docs catalog matches.
-
-    Mirrors ``scaffold_features``: guard on a present, non-empty catalog;
-    synthesize the ``node_by_id`` map ``_write_feature_docs`` needs from
-    ``map/symbols.json`` (label + source_file per member). Best-effort —
-    a missing/unreadable catalog just skips docs.md.
+    Best-effort: no catalog or no match leaves no ``docs.md``.
     """
-    from dummyindex.context.domains.source_docs import read_catalog
+    from .docs import regenerate_feature_docs
 
-    from .docs import _write_feature_docs
-
-    catalog = read_catalog(features_dir.parent)
-    if catalog is None or not catalog.docs:
-        return []
-
-    symbols = _load_symbols_map(features_dir.parent / "map" / "symbols.json") or {}
-    node_by_id = {
-        sid: {"label": payload.get("name", sid), "source_file": payload.get("path")}
-        for sid, payload in symbols.items()
-    }
-    return list(_write_feature_docs(features_dir, (feature,), catalog, node_by_id))
+    return list(
+        regenerate_feature_docs(features_dir.parent, only=(feature_id,)).written
+    )

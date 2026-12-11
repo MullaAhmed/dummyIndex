@@ -65,14 +65,14 @@ from dummyindex.context.output.docs import (
     write_project_md,
 )
 from dummyindex.context.output.instructions import (
-    PLAYBOOK_IDS,
+    TemplateDocsResult,
     write_architecture_overview_md,
-    write_how_to_use_md,
-    write_playbook_md,
+    write_template_docs,
 )
 from dummyindex.context.pipeline.build import build_structure
 from dummyindex.context.pipeline.extract import extract
 from dummyindex.context.pipeline.io.detect import detect
+from dummyindex.context.versioning import VersionOrder, compare_versions
 
 
 @dataclass(frozen=True)
@@ -87,6 +87,8 @@ class BuildResult:
     graph: GraphResult | None = None
     doc_catalog: DocCatalog | None = None
     migration: LayoutMigration = LayoutMigration()
+    needs_rewrite: tuple[str, ...] = ()
+    replaced: tuple[str, ...] = ()
 
 
 def build_all(
@@ -149,7 +151,16 @@ def build_all(
         "extra_doc_roots": [str(Path(p).resolve()) for p in extra_doc_roots],
         "scan_scope": scope.relative_to(out_root).as_posix(),
     }
-    meta = new_meta(out_root, dummyindex_version=dummyindex_version).with_updates(
+    # A stamp newer than this CLI stays put: an older CLI must not downgrade it or
+    # overwrite newer guides.
+    stored_stamp = _stored_stamp(context_dir)
+    older_cli = stored_stamp is not None and (
+        compare_versions(stored_stamp, dummyindex_version) is VersionOrder.NEWER
+    )
+    meta = new_meta(
+        out_root,
+        dummyindex_version=stored_stamp if older_cli else dummyindex_version,
+    ).with_updates(
         languages=languages,
         file_count=len(files_map.files),
         symbol_count=len(symbols_map.symbols),
@@ -188,7 +199,7 @@ def build_all(
         extra_names=extra_names,
     )
 
-    written = _write_all(
+    written, templates = _write_all(
         context_dir,
         meta,
         files_map,
@@ -197,6 +208,7 @@ def build_all(
         rules,
         out_root,
         doc_catalog=doc_catalog,
+        write_templates=not older_cli,
     )
 
     # Symbol-level knowledge graph (deterministic) at features/symbol-graph.json.
@@ -318,7 +330,18 @@ def build_all(
         graph=graph_result,
         doc_catalog=doc_catalog,
         migration=migration,
+        needs_rewrite=templates.needs_rewrite,
+        replaced=templates.replaced,
     )
+
+
+def _stored_stamp(context_dir: Path) -> str | None:
+    from dummyindex.context.build.meta import read_meta
+
+    try:
+        return read_meta(context_dir / "meta.json").dummyindex_version
+    except (OSError, ValueError):
+        return None
 
 
 def _all_repo_file_paths(detection: dict, repo_root: Path) -> frozenset[str]:
@@ -355,10 +378,12 @@ def _write_all(
     root: Path,
     *,
     doc_catalog: DocCatalog | None = None,
-) -> list[str]:
+    write_templates: bool = True,
+) -> tuple[list[str], TemplateDocsResult]:
     # The managed .gitignore/.gitattributes and the legacy-plan cleanup ran
     # in `build_all`'s `migrate_context_layout` call, before extraction.
     written: list[str] = []
+    templates = TemplateDocsResult()
     write_meta(context_dir / "meta.json", meta)
     written.append("meta.json")
 
@@ -385,9 +410,6 @@ def _write_all(
     )
     written.append("PROJECT.md")
 
-    write_how_to_use_md(context_dir / "HOW_TO_USE.md")
-    written.append("HOW_TO_USE.md")
-
     write_architecture_overview_md(
         context_dir / "architecture" / "overview.md",
         root,
@@ -398,11 +420,10 @@ def _write_all(
     )
     written.append("architecture/overview.md")
 
-    for playbook_id in PLAYBOOK_IDS:
-        rel = f"playbooks/{playbook_id}.md"
-        write_playbook_md(context_dir / rel, playbook_id)
-        written.append(rel)
+    if write_templates:
+        templates = write_template_docs(context_dir)
+        written.extend(templates.written)
 
     # INDEX.md is written by the caller after all artifacts (incl. graph) are
     # in, so it lists everything that actually landed.
-    return written
+    return written, templates

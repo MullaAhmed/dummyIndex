@@ -1,21 +1,25 @@
 """Per-feature docs.md generation from the source-docs catalog.
 
-`_write_feature_docs` runs after scaffold and writes
-`.context/features/<id>/docs.md` for each feature whose name / files /
-symbols are referenced by a catalogued doc. Docs are stored as relative
-pointers; the catalog's confidence + broken-ref signals remain the
+`docs.md` is derived, never hand-kept: a pure function of the feature's
+`feature.json`, the catalog and `map/symbols.json`. `regenerate_feature_docs`
+rewrites it (current feature name, live docs only) and deletes it when no match
+remains; `_write_feature_docs` is the scaffold-time entry. Docs are stored as
+relative pointers; the catalog's confidence + broken-ref signals remain the
 authoritative staleness source.
 """
 
 from __future__ import annotations
 
-from pathlib import Path
+from collections import Counter
+from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path, PurePath
 from typing import TYPE_CHECKING
 
 from dummyindex.context.enums import DOC_CONFIDENCE_ORDER
 
 from .constants import _FEATURE_DOCS_TOP_N
-from .helpers import _primary_reason_kind, _write_text
+from .helpers import _indexed_root, _primary_reason_kind, _write_text
 from .models import Feature
 
 _REASON_RANK: dict[str, int] = {
@@ -24,8 +28,60 @@ _REASON_RANK: dict[str, int] = {
     "title": 2,
 }
 
+# Names that say nothing about a feature when a doc mentions them: file nodes
+# (`models.py`) and dunders. Names shared by several features are dropped too.
+_FILE_SUFFIXES = frozenset(
+    "py pyi js jsx ts tsx json md toml yaml yml sh go rs java c h cpp cs rb php "
+    "html css txt".split()
+)
+
 if TYPE_CHECKING:
     from dummyindex.context.domains.source_docs import DocCatalog, DocEntry
+
+
+@dataclass(frozen=True)
+class DocsRegen:
+    """Relative paths ``regenerate_feature_docs`` wrote (changed) or removed."""
+
+    written: tuple[str, ...]
+    removed: tuple[str, ...]
+
+
+def regenerate_feature_docs(
+    context_dir: Path,
+    *,
+    only: Iterable[str] | None = None,
+    write: bool = True,
+) -> DocsRegen:
+    """Rebuild ``features/<id>/docs.md`` from disk for every feature (or ``only``).
+
+    Names come from the current ``feature.json``. A feature with no matching doc
+    (or no catalog) loses its ``docs.md``. Unchanged files are left alone;
+    ``write=False`` only reports. Lock-free: callers hold ``context_write_lock``.
+    """
+    from dummyindex.context.domains.source_docs import read_catalog
+
+    from .indexes import _load_symbols_map, load_features
+
+    features_dir = context_dir / "features"
+    features, _ = load_features(features_dir)
+    wanted = None if only is None else set(only)
+    targets = tuple(f for f in features if wanted is None or f.feature_id in wanted)
+
+    symbols = _load_symbols_map(context_dir / "map" / "symbols.json") or {}
+    node_by_id = {
+        sid: {"label": payload.get("name", sid), "source_file": payload.get("path")}
+        for sid, payload in symbols.items()
+    }
+    bodies = _plan_feature_docs(
+        targets,
+        features,
+        read_catalog(context_dir),
+        node_by_id,
+        _indexed_root(context_dir),
+    )
+    written, removed = _apply_docs(features_dir, bodies, write=write)
+    return DocsRegen(written=written, removed=removed)
 
 
 def _write_feature_docs(
@@ -42,54 +98,127 @@ def _write_feature_docs(
     enrichment). Entries are links, never copied content, so confidence and
     broken-refs stay in the catalog. Returns the written relative paths.
     """
-    written: list[str] = []
+    repo_root = _indexed_root(features_dir.parent)
+    bodies = _plan_feature_docs(features, features, catalog, node_by_id, repo_root)
+    written, _ = _apply_docs(features_dir, bodies, write=True)
+    return written
 
+
+def _plan_feature_docs(
+    features: tuple[Feature, ...],
+    universe: tuple[Feature, ...],
+    catalog: DocCatalog | None,
+    node_by_id: dict[str, dict],
+    repo_root: Path,
+) -> dict[str, str | None]:
+    """``{feature_id: docs.md body or None}``; ``None`` means no file belongs.
+
+    ``universe`` is every feature: a symbol name used by more than one of them
+    (``run``, ``to_dict``) links nothing to any single feature.
+    """
+    if catalog is None:
+        return {f.feature_id: None for f in features}
+
+    # The catalog's ``abs_path`` is machine-specific (it can name another
+    # worktree), so an in-repo doc is found by its repo-relative path first.
+    # A doc the catalog lists but the disk lost would only make a dead link.
+    on_disk = {d.path: _doc_file(d, repo_root) for d in catalog.docs}
+    live_docs = [d for d in catalog.docs if on_disk[d.path].is_file()]
     # Pull each doc's text once so we don't re-read for every feature.
     doc_texts: dict[str, str] = {}
-    for d in catalog.docs:
+    for d in live_docs:
+        file = on_disk[d.path]
         try:
             doc_texts[d.path] = (
-                Path(d.abs_path).read_text(encoding="utf-8", errors="ignore")
-                if Path(d.abs_path).suffix.lower()
+                file.read_text(encoding="utf-8", errors="ignore")
+                if file.suffix.lower()
                 in (".md", ".mdx", ".rst", ".txt", ".html", ".htm")
                 else ""
             )
         except OSError:
             doc_texts[d.path] = ""
 
-    for feat in features:
-        # Member symbol names — pull from the graph nodes so we get the
-        # actual identifiers, not just node IDs (which are opaque hashes).
-        member_names: set[str] = set()
-        for member_id in feat.members:
-            node = node_by_id.get(member_id, {})
-            label = node.get("label")
-            if isinstance(label, str) and label:
-                clean = label.rstrip("()").lstrip(".")
-                if clean:
-                    member_names.add(clean)
+    shared = {
+        name
+        for name, n in Counter(
+            name for f in universe for name in _member_names(f, node_by_id)
+        ).items()
+        if n > 1
+    }
 
+    bodies: dict[str, str | None] = {}
+    for feat in features:
+        member_names = _member_names(feat, node_by_id) - shared
         files_set = set(feat.files)
 
         matches: list[tuple[str, DocEntry, str]] = []
-        for d in catalog.docs:
+        for d in live_docs:
             reasons = _doc_matches_feature(
                 d, doc_texts.get(d.path, ""), files_set, member_names, feat
             )
             if reasons:
                 matches.append((d.path, d, reasons))
 
-        if not matches:
-            continue
+        bodies[feat.feature_id] = (
+            _render_feature_docs_md(feat, matches) if matches else None
+        )
+    return bodies
 
-        feat_dir = features_dir / feat.feature_id
-        if not feat_dir.exists():
+
+def _doc_file(doc: DocEntry, repo_root: Path) -> Path:
+    """Where ``doc`` lives now: repo path first, ``abs_path`` as the fallback."""
+    if not doc.is_external and (repo_root / doc.path).is_file():
+        return repo_root / doc.path
+    return Path(doc.abs_path)
+
+
+def _member_names(feat: Feature, node_by_id: dict[str, dict]) -> set[str]:
+    """Member symbol names — from the graph nodes so we get the actual
+    identifiers, not just node IDs (which are opaque hashes)."""
+    names: set[str] = set()
+    for member_id in feat.members:
+        label = node_by_id.get(member_id, {}).get("label")
+        if isinstance(label, str) and label:
+            clean = label.rstrip("()").lstrip(".")
+            if clean:
+                names.add(clean)
+    return names
+
+
+def _apply_docs(
+    features_dir: Path, bodies: dict[str, str | None], *, write: bool
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Write changed bodies and delete the ``docs.md`` of body-less features."""
+    written: list[str] = []
+    removed: list[str] = []
+    for feature_id, body in sorted(bodies.items()):
+        feat_dir = features_dir / feature_id
+        if not feat_dir.is_dir():
             continue
         target = feat_dir / "docs.md"
-        _write_text(target, _render_feature_docs_md(feat, matches))
-        written.append(f"features/{feat.feature_id}/docs.md")
+        rel = f"features/{feature_id}/docs.md"
+        if body is None:
+            if target.is_file():
+                removed.append(rel)
+                if write:
+                    target.unlink()
+            continue
+        try:
+            if target.read_text(encoding="utf-8") == body:
+                continue
+        except OSError:
+            pass
+        written.append(rel)
+        if write:
+            _write_text(target, body)
+    return tuple(written), tuple(removed)
 
-    return tuple(written)
+
+def _is_generic_symbol(name: str) -> bool:
+    """Dunders and file names (``models.py``) carry no feature signal."""
+    if name.startswith("__") and name.endswith("__"):
+        return True
+    return PurePath(name).suffix.lstrip(".").lower() in _FILE_SUFFIXES
 
 
 def _doc_matches_feature(
@@ -117,14 +246,16 @@ def _doc_matches_feature(
     if text:
         # Plain substring path match; re-checked (the catalog already found
         # these) so docs.md can cite the matching file.
-        for fp in feature_files:
+        for fp in sorted(feature_files):
             if fp in text:
                 reasons.append(f"path:{fp}")
                 break
-        for sym in feature_symbols:
-            # Only backticked mentions count: the leading backtick stops a
-            # match on prose or on the tail of a longer identifier.
-            if f"`{sym}" in text or f"`{sym}()" in text:
+        for sym in sorted(feature_symbols):
+            if _is_generic_symbol(sym):
+                continue
+            # Backticked mentions only, closed by a backtick or a call paren:
+            # `run` must not match `runner`, nor prose.
+            if f"`{sym}`" in text or f"`{sym}(" in text:
                 reasons.append(f"symbol:{sym}")
                 break
 

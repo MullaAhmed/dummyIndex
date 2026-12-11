@@ -18,16 +18,16 @@ Transcript directory names encode Windows drive colons as dashes. Captured paths
 
 ### CLI surface
 
-`dummyindex context memory {session-start|roll|init|nudge|breadcrumb|mine|prompt-context}` (`memory/enums.py:17-26`, dispatched at `cli/memory.py:73-195`), plus `dummyindex context plan-update` (`cli/plan_update.py:68-100`) and `dummyindex context drift-ack` (`cli/drift_ack.py:42-166`).
+`dummyindex context memory {session-start|roll|init|nudge|breadcrumb|mine|prompt-context}` (`memory/enums.py:17-26`, dispatched at `cli/memory.py:53-174`), plus `dummyindex context plan-update` (`cli/plan_update.py:68-100`) and `dummyindex context drift-ack` (`cli/drift_ack.py:42-166`).
 
-Every verb accepts `--path`/`--root` via `parse_path_and_root`. Leftover arguments exit 2 (`cli/memory.py:96-98`). An unknown verb exits 2 (`cli/memory.py:91-93`).
+Every verb accepts `--path`/`--root` via `parse_path_and_root`. Leftover arguments exit 2 (`cli/memory.py:76-78`). An unknown verb exits 2 (`cli/memory.py:71-73`).
 ### Tier store
 
 - **`init`** — creates `.context/session-memory/` with one stub per `MemoryTier`: `now.md`, `recent.md`, `archive.md`, `core-memories.md`. Each stub gets its `TIER_HEADINGS` H1. Re-runs are idempotent: an existing tier file is never rewritten (`memory/store.py:16-31`, `memory/enums.py:8-14,34-39`).
-- The evolve domain reads this store. Its harvest parses correction sections from `now.md` and `recent.md` as evidence (`domains/evolve.py:_harvest_memory`, `:372-438`).
-- **`roll`** — moves `now.md` sections dated before today into `recent.md`. It moves `recent.md` sections older than `recent_keep_days=7` into `archive.md`. Undated sections stay put. Survivors re-sort newest-date-first, with undated last. A no-move run returns early and leaves all three files byte-identical (`memory/roll.py:44-108`, early return at `roll.py:81-82`). It prints `memory roll: now→recent N, recent→archive M` (`cli/memory.py:186-195`).
+- **`roll`** — moves `now.md` sections dated before today into `recent.md`. It moves `recent.md` sections older than `recent_keep_days=7` into `archive.md`. Undated sections stay put. Survivors re-sort newest-date-first, with undated last. A no-move run returns early and leaves all three files byte-identical (`memory/roll.py:44-108`, early return at `roll.py:81-82`). It prints `memory roll: now→recent N, recent→archive M` (`cli/memory.py:164-173`).
 - **`session-start`** — prints a `=== HANDOFF ===` plus `=== MEMORY ===` block. The block holds the body below the title of `now.md`, the first 1500 chars of `recent.md`, and all of `core-memories.md`. It is capped at 4000 chars total (`memory/emit.py:16-17,33-61`). It is silent when `<root>/.remember/` exists (`memory/detect.py:8-15`) or all three tiers are empty (`emit.py:40-44`).
-- After the memory block, it appends the session's `session_block` from feature `probation` (`cli/memory.py:59-70,169`, `domains/probation/render.py:48`). That block is empty unless `evolution_enabled()` is true (`domains/observe/keys.py:56`).- **`breadcrumb`** (PreCompact) — prepends a `## <YYYY-MM-DD HH:MM> | <branch> (auto-breadcrumb)` section to `now.md`. It uses `git diff --numstat HEAD` and transcript turn and subagent counts. It lists at most 8 changed files, then `+k more`. If the newest section already carries the `(auto-breadcrumb)` tag, it is replaced in place, not stacked (`memory/breadcrumb.py:26-54,97-127`).
+- It prints only the memory block. No probation block follows it (`cli/memory.py:145-149`).
+- **`breadcrumb`** (PreCompact) — prepends a `## <YYYY-MM-DD HH:MM> | <branch> (auto-breadcrumb)` section to `now.md`. It uses `git diff --numstat HEAD` and transcript turn and subagent counts. It lists at most 8 changed files, then `+k more`. If the newest section already carries the `(auto-breadcrumb)` tag, it is replaced in place, not stacked (`memory/breadcrumb.py:26-54,97-127`).
 - **`nudge`** (Stop) — prints a single-shot `additionalContext` JSON. It asks the agent to *offer* a handoff, never to save one. It prints only when all of these hold:
   - no `.remember/` directory;
   - not already nudged this session;
@@ -172,8 +172,8 @@ Nothing reads `failure-patterns.md`. `render_session_start` surfaces NOW/RECENT/
 
 ### CLI helpers
 
-- `read_hook_stdin() -> dict[str, object]` — `{}` at a TTY or on malformed JSON (`cli/memory.py:26-42`)
-- `resolve_transcript(hook: dict[str, object], root: Path) -> tuple[str, Path | None]` (`cli/memory.py:45-56`)
+- `read_hook_stdin() -> dict[str, object]` — `{}` at a TTY or on malformed JSON (`cli/memory.py:20-36`)
+- `resolve_transcript(hook: dict[str, object], root: Path) -> tuple[str, Path | None]` (`cli/memory.py:39-50`)
 
 ### Frozen carriers
 

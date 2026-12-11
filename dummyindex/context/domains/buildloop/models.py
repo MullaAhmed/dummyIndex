@@ -20,6 +20,13 @@ class DispatchMode(str, Enum):
     MAIN_SESSION = "main-session"  # gate/via/interactive — run in THIS session
 
 
+class ItemKind(str, Enum):
+    """``deferred`` items never block a wave, status or closeout."""
+
+    AUTO = "auto"
+    DEFERRED = "deferred"
+
+
 @dataclass(frozen=True)
 class ChecklistItem:
     index: int
@@ -29,6 +36,9 @@ class ChecklistItem:
     gate: bool = False
     via: str | None = None
     item_id: str = ""
+    kind: ItemKind = ItemKind.AUTO
+    check: str | None = None
+    defer_reason: str | None = None
 
 
 @dataclass(frozen=True)

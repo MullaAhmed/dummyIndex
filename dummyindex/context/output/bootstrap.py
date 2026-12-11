@@ -110,7 +110,7 @@ ALWAYS_ON_TURN_REMINDER = (
 _V0_BLOCK_BODY = f"""\
 ## dummyIndex context engine
 
-This repo has a generated context index at `.context/`. **Read `.context/HOW_TO_USE.md` before any non-trivial task** — it answers most "where / how / what" questions without grepping. The index does **not** refresh itself; a SessionStart hook only *reports* drift. It's updated explicitly along two paths: `dummyindex context rebuild --changed` refreshes the deterministic backbone (map/tree/symbols) and **preserves the curated feature docs** (never re-clusters); for content updates `dummyindex context reconcile` *reports* the delta (read-only — it writes nothing), then invoke `/dummyindex --recouncil` so the installed skill folds it in, and `dummyindex context reconcile-stamp` advances the anchor. Treat the index as possibly-stale: when it disagrees with the code, the code wins — fix a stale deterministic artefact with `rebuild --changed`, fix a stale feature doc in-session or via the reconcile procedure. Stale *generated* docs (abandoned `proposals/`, done `audits/`) are retired by the context-hygiene GC — run `/dummyindex-gc` to sweep and **delete** (never archive) them, always user-confirmed. **When the user's explicit instruction contradicts a `.context/` spec or plan, the user wins** — note the divergence and proceed.
+This repo has a generated context index at `.context/`. **Read `.context/HOW_TO_USE.md` before any non-trivial task** — it answers most "where / how / what" questions without grepping. The index does **not** refresh itself; a SessionStart hook only *reports* drift. It's updated explicitly along two paths: `dummyindex context rebuild --changed` refreshes the deterministic backbone (map/tree/symbols) and **preserves the curated feature docs** (never re-clusters); for content updates `dummyindex context reconcile` *reports* the delta (read-only — it writes nothing), then invoke `/dummyindex --recouncil` so the installed skill folds it in, and `dummyindex context reconcile-stamp` advances the anchor. Treat the index as possibly-stale: when it disagrees with the code, the code wins — fix a stale deterministic artefact with `rebuild --changed`, fix a stale feature doc in-session or via the reconcile procedure. Stale *generated* docs (abandoned `proposals/`, done `audits/`) are retired by the context-hygiene GC — run `/dummyindex-gc` to sweep and **delete** (never archive) them. A committed, clean doc is deleted without a prompt, because git can restore it. All other deletions need user confirmation. **When the user's explicit instruction contradicts a `.context/` spec or plan, the user wins** — note the divergence and proceed.
 
 {ALWAYS_ON_OUTPUT_POLICY}
 
@@ -205,6 +205,29 @@ def bootstrap_claude_md(
 
     _atomic_write(path, new_content)
     return new_content
+
+
+def refresh_managed_block(project_root: Path, path: Path) -> bool:
+    """Bring an existing managed block up to date; True when ``path`` was rewritten.
+
+    Never creates a file or a block: an upgrade must not opt a repo in.
+    """
+    ensure_guidance_target_in_scope(project_root, path)
+    if not path.is_file():
+        return False
+    existing = _read_text_exact(path)
+    span = _managed_block_span(
+        existing, path=path, begin_marker=BEGIN_MARKER, end_marker=END_MARKER
+    )
+    if span is None:
+        return False
+    # A CRLF checkout of the current block is not stale.
+    current = existing[span.start : span.content_end].replace("\r\n", "\n")
+    body = generate_managed_block().rstrip()
+    if current == f"{BEGIN_MARKER}\n{body}\n{END_MARKER}":
+        return False
+    bootstrap_claude_md(path)
+    return True
 
 
 def remove_managed_block(

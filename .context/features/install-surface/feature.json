@@ -765,6 +765,7 @@
     "tests/test_install_link_primitives.py",
     "tests/test_install_ownership.py",
     "tests/test_install_repair.py",
+    "tests/test_install_retired_skills.py",
     "tests/test_versioning.py"
   ],
   "entry_points": [

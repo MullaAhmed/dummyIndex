@@ -68,12 +68,15 @@ class RefreshResult:
     ``failed`` holds ``(artifact, error)`` for each required artefact that
     could not be written; when it is non-empty the version stamp was not
     advanced. ``migration`` is the context-layout migration's outcome.
+    ``needs_rewrite`` names template docs a person edited, which the refresh kept.
     """
 
     context_dir: Path
     written: tuple[str, ...]
     migration: LayoutMigration = LayoutMigration()
     failed: tuple[tuple[str, str], ...] = ()
+    needs_rewrite: tuple[str, ...] = ()
+    replaced: tuple[str, ...] = ()
 
 
 def refresh_deterministic_artifacts(
@@ -127,8 +130,6 @@ def refresh_deterministic_artifacts(
         refresh_tree(context_dir, structure, root, files_map)
         written.append("tree.json")
 
-        write_files_map(context_dir / "map" / "files.json", files_map)
-        written.append("map/files.json")
         write_symbols_map(context_dir / "map" / "symbols.json", symbols_map)
         written.append("map/symbols.json")
         write_coverage(
@@ -145,6 +146,19 @@ def refresh_deterministic_artifacts(
 
         doc_catalog = _build_doc_catalog(
             detection, root, files_map, symbols_map, code_files, extra_doc_roots
+        )
+
+        try:
+            stored_version = read_meta(context_dir / "meta.json").dummyindex_version
+        except (OSError, ValueError):
+            stored_version = None
+        # An older CLI must not write older guides over newer ones.
+        older_cli = (
+            dummyindex_version is not None
+            and not allow_downgrade
+            and stored_version is not None
+            and compare_versions(stored_version, dummyindex_version)
+            is VersionOrder.NEWER
         )
 
         # Counts/root/languages/updated_at now; the version stamp moves last, below.
@@ -174,6 +188,39 @@ def refresh_deterministic_artifacts(
         except Exception as exc:
             warnings.warn(f"symbol-graph refresh failed: {exc!r}", stacklevel=2)
             failed.append((_GRAPH_ARTIFACT, repr(exc)))
+
+        needs_rewrite: tuple[str, ...] = ()
+        replaced: tuple[str, ...] = ()
+        if not older_cli:
+            from dummyindex.context.output.instructions import write_template_docs
+
+            try:
+                templates = write_template_docs(context_dir)
+                written.extend(templates.written)
+                needs_rewrite = templates.needs_rewrite
+                replaced = templates.replaced
+            except Exception as exc:
+                warnings.warn(f"template docs refresh failed: {exc!r}", stacklevel=2)
+                failed.append(("HOW_TO_USE.md", repr(exc)))
+
+        # Both are derived from feature.json; lock-free, so the caller's write lock is not needed.
+        if (context_dir / "features").is_dir():
+            from dummyindex.context.domains.features.docs import regenerate_feature_docs
+            from dummyindex.context.domains.features.indexes import rebuild_index
+
+            try:
+                regenerate_feature_docs(context_dir)
+                rebuild_index(context_dir)
+                written.append("features/INDEX.json")
+            except Exception as exc:
+                warnings.warn(f"feature index refresh failed: {exc!r}", stacklevel=2)
+                failed.append(("features/INDEX.json", repr(exc)))
+
+        # files.json is the change baseline: hold it back on failure so the next
+        # rebuild --changed retries.
+        if not failed:
+            write_files_map(context_dir / "map" / "files.json", files_map)
+            written.append("map/files.json")
 
         if advance_stamp and not failed:
             advance_version_stamp(
@@ -223,9 +270,14 @@ def refresh_deterministic_artifacts(
         and meta.indexed_commit
         and commit_exists(root, meta.indexed_commit) is False
     ):
+        from dummyindex.context.build.doc_basis import read_basis
         from dummyindex.context.shared.atomic_io import write_text_atomic
 
         for feature in (context_dir / "features").glob("*/feature.json"):
+            # A feature with a basis is verified against its own docs; only the rest
+            # need a re-enrichment pass.
+            if read_basis(feature.parent) is not None:
+                continue
             marker = feature.parent / ".pending-enrichment"
             if not marker.exists():
                 write_text_atomic(
@@ -238,6 +290,8 @@ def refresh_deterministic_artifacts(
         written=tuple(written),
         migration=migration,
         failed=tuple(failed),
+        needs_rewrite=needs_rewrite,
+        replaced=replaced,
     )
 
 

@@ -7,7 +7,7 @@ For an audit, use `dummyindex context gc closeout --kind audit --slug SLUG --man
 `--json` returns the receipt.
 Closeout transfers only explicitly reviewed content.
 It never deletes the workspace.
-Normal user-confirmed GC remains a separate step.
+GC remains a separate step.
 
 The invocation manifest is temporary evidence:
 
@@ -46,6 +46,7 @@ Ownership records only explicit changed paths.
 Unrelated drift is not inherited work.
 
 GC validates the compact receipt, workspace hashes, accepted text units, and fixture hashes.
+A checkout that changes only the line endings of a text file is not a change.
 Unrelated edits elsewhere in a convention do not invalidate a retained unit.
 If a unit was intentionally replaced, rerun closeout with `superseded: {"unit-ID": "replacement reason"}`.
 Changed workspaces, missing accepted units, or surviving inbound references block retirement.
@@ -70,6 +71,11 @@ Ambiguous selectors fail.
 It also validates scoped artifact and evidence hashes.
 It records the execution in `checks.json`, which closeout carries into the durable receipt.
 
+For an item with a declared check, the CLI runs the command itself.
+It replaces any `check` block in the receipt with its own measurement:
+`command`, `exit_code`, `output_sha256`, and `timed_out`.
+A failed or timed-out run is recorded too, and the box stays open.
+
 A bare legacy checkbox carries no such verification claim.
 Legacy `item_id`/`item_sha256` receipt fields remain readable.
 Conflicting IDs are rejected.
@@ -79,19 +85,12 @@ An interrupted closeout leaves a compact pending intent and remains GC-protected
 Review the current workspace hashes and rerun with `resume_interrupted: true`.
 The intent preserves pending live checks.
 The durable receipt publishes last, and the OS writer lock releases after a process exits.
-A present `learning_reflection` runs the exact gate after the closeout lock releases.
-An absent one leaves one bounded event for the host.
 
-Audits use reflection-only learning.
-Finish `report.md` before hashing the workspace.
+For an audit, finish `report.md` before you hash the workspace.
 Then account for every file.
 The `discarded` field records review disposition.
 It does not delete anything.
 Keep the manifest outside `.context/audits/`.
-
-The reflection cites durable source and test files, never the temporary audit report.
-The common learning path preserves authored convention text, updates one managed rule, and runs the named existing project tests.
-A missing applicable test remains `evaluated`/`blocked` and leaves the convention alone.
 
 ```json
 {
@@ -101,35 +100,15 @@ A missing applicable test remains `evaluated`/`blocked` and leaves the conventio
   "transfers": [],
   "discarded": {
     "audit.json": "Administrative audit state; no durable lesson",
-    "report.md": "Final report retained for the user; learning is cited to source and tests",
-    "findings/reviewer.md": "Temporary review notes; confirmed lesson is captured below"
-  },
-  "learning_reflection": {
-    "cue": "parsing tokens", "lesson": "use parse_token for whitespace normalization", "evidence": "src/parser.py:L1-L2", "confidence": "high",
-    "verified": true,
-    "target": ".context/conventions/coding.md",
-    "rule_id": "parser-normalization",
-    "expected_sha256": "CURRENT_CONVENTION_SHA256",
-    "sources": ["src/parser.py", "tests/test_parser.py"],
-    "tests": ["tests/test_parser.py"]
+    "report.md": "Final report retained for the user",
+    "findings/reviewer.md": "Temporary review notes; no durable content"
   }
 }
 ```
 
-## Lesson records and learning status
+## Reusable lessons
 
-The `learning_reflection` above is one lesson object, not a list.
-`cue`, `lesson`, and `evidence` are non-empty strings.
-`confidence` is `low|medium|high`.
-Optional `edits` rows need `component`, `change`, `verdict` (`helped|hurt|no_observed_effect|confounded`).
-
-`body` is ignored for a lesson.
-The rule becomes `When {cue}: {lesson}`.
-Cite it via `sources`/`evidence`.
-A pre-change reflection (with `body`, no lesson fields) still closes, warns once, and reports `legacy_shape`.
-
-Learning status is `applied|evaluated|blocked|no_entry|pending|ignored|failed`, persisted in the learning event file, or `.context/gc/learning/<kind>-<slug>.failed.json` if failure precedes it.
-Receipt bytes are never rewritten.
-Re-running closeout retries after `failed`.
-For `gc closeout`, `build --closeout`, and `evolve learning`, only `failed` exits non-zero.
-`blocked` exits 0.
+Closeout records that the work is complete.
+It accepts a `learning_reflection` key in the manifest and ignores it.
+If a closeout verified one reusable lesson, the agent shows the user the diff to the convention file.
+The agent applies the diff only after the user approves it.

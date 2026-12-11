@@ -17,6 +17,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from dummyindex.context.shared.atomic_io import write_text_atomic
+
 SCHEMA_VERSION = 1
 MANIFEST_REL = Path("cache") / "manifest.json"
 
@@ -105,11 +107,7 @@ def write_manifest(
         files=entries,
     ).to_dict()
 
-    tmp = out_path.with_suffix(out_path.suffix + ".tmp")
-    tmp.write_text(
-        json.dumps(payload, indent=2, sort_keys=False) + "\n", encoding="utf-8"
-    )
-    tmp.replace(out_path)
+    write_text_atomic(out_path, json.dumps(payload, indent=2, sort_keys=False) + "\n")
     return out_path
 
 

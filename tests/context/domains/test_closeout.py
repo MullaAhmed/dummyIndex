@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import functools
 import json
 import re
 import subprocess
@@ -19,20 +18,12 @@ from dummyindex.context.domains.proposals import (
     closeout_from_file,
     closeout_workspace,
 )
-from dummyindex.context.domains.proposals.closeout import learning_exit_code
 from dummyindex.context.domains.proposals.retirement import (
     ADMIN_FILES,
     digest,
     durable_references,
     retirement_block,
     workspace_inventory,
-)
-from dummyindex.evolve.evolve_learning import (
-    enqueue_learning,
-    learn_after_closeout,
-    prepare_learning,
-    read_event,
-    run_learning,
 )
 
 
@@ -95,7 +86,6 @@ def _manifest(workspace: Path, *, transfers=None) -> dict:
 def _packaged_audit_manifest(
     tmp_path: Path,
     workspace: Path,
-    reflection: dict | None,
     discarded: dict,
 ) -> tuple[subprocess.CompletedProcess[str], Path]:
     companion = (
@@ -108,10 +98,7 @@ def _packaged_audit_manifest(
     script.write_text(recipes[0], encoding="utf-8")
     input_path = tmp_path / "audit-input.json"
     manifest_path = tmp_path / "generated-closeout.json"
-    input_path.write_text(
-        json.dumps({"learning_reflection": reflection, "discarded": discarded}),
-        encoding="utf-8",
-    )
+    input_path.write_text(json.dumps({"discarded": discarded}), encoding="utf-8")
     args = [
         sys.executable,
         "-I",
@@ -159,9 +146,7 @@ def test_transfer_live_verification_and_retirement_preserve_durable_work(
         }
     ]
 
-    receipt = closeout_workspace(
-        context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-    )
+    receipt = closeout_workspace(context, "proposal", "work", manifest)
 
     assert receipt["state"] == "implemented"
     assert len(receipt["pending_verification"]) == 1
@@ -187,20 +172,13 @@ def test_audit_knowledge_requires_same_transfer_before_retirement(
     context, workspace = _workspace(tmp_path, kind="audit")
     with pytest.raises(GcTargetError, match="knowledge review"):
         delete_workspace(context, kind=CandidateKind.AUDIT, slug="work")
-    closeout_workspace(
-        context,
-        "audit",
-        "work",
-        _manifest(workspace),
-        after_closeout=learn_after_closeout,
-    )
+    closeout_workspace(context, "audit", "work", _manifest(workspace))
     assert retirement_block(context, workspace, kind="audit") is None
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("with_check", [True, False])
-def test_audit_reflection_uses_managed_learning_gate_and_is_idempotent(
-    tmp_path: Path, with_check: bool, capsys
+def test_packaged_audit_recipe_closes_out_and_is_idempotent(
+    tmp_path: Path, capsys
 ) -> None:
     context, workspace = _workspace(tmp_path, kind="audit")
     (workspace / "report.md").write_text(
@@ -229,34 +207,17 @@ def test_audit_reflection_uses_managed_learning_gate_and_is_idempotent(
     owner_bytes = convention.read_bytes()
     source_bytes = source.read_bytes()
     report_bytes = (workspace / "report.md").read_bytes()
-    reflection = {
-        "verified": True,
-        "target": ".context/conventions/coding.md",
-        "rule_id": "parser-normalization",
-        "body": (
-            "Use parse_token for whitespace normalization; see "
-            "src/parser.py:L1-L3 and tests/test_parser.py:L1-L4."
-        ),
-        "expected_sha256": digest(owner_bytes).upper(),
-        "sources": ["src/parser.py", "tests/test_parser.py"],
-        "tests": ["tests/test_parser.py"] if with_check else [],
-        "supersedes": [],
-    }
     discarded = {
-        "lesson.md": "Reviewed scratch lesson; durable content is represented by the verified rule",
-        "report.md": "Final report retained for the user; durable rule cites source and test",
+        "lesson.md": "Reviewed scratch lesson; no durable content remains",
+        "report.md": "Final report retained for the user",
         "findings/reviewer.md": "Reviewed temporary workpaper; no separate durable finding",
     }
-    generated, manifest_path = _packaged_audit_manifest(
-        tmp_path, workspace, reflection, discarded
-    )
+    generated, manifest_path = _packaged_audit_manifest(tmp_path, workspace, discarded)
     assert generated.returncode != 0
     assert "every workspace file its own nonempty review reason" in generated.stderr
     assert not manifest_path.exists()
     discarded["catalog.json"] = "Reviewed persona catalog; no durable lesson"
-    generated, manifest_path = _packaged_audit_manifest(
-        tmp_path, workspace, reflection, discarded
-    )
+    generated, manifest_path = _packaged_audit_manifest(tmp_path, workspace, discarded)
     assert generated.returncode == 0, generated.stderr
     prepared_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert prepared_manifest["state"] == "implemented"
@@ -267,9 +228,7 @@ def test_audit_reflection_uses_managed_learning_gate_and_is_idempotent(
     assert all(
         value == value.lower() for value in prepared_manifest["reviewed_files"].values()
     )
-    assert prepared_manifest["learning_reflection"]["expected_sha256"] == digest(
-        owner_bytes
-    )
+    assert "learning_reflection" not in prepared_manifest
     before_inventory = workspace_inventory(workspace)
 
     closeout_args = [
@@ -288,29 +247,14 @@ def test_audit_reflection_uses_managed_learning_gate_and_is_idempotent(
     assert dispatch(closeout_args) == 0
     first = json.loads(capsys.readouterr().out)
 
-    if with_check:
-        assert first["learning"]["state"] == "applied"
-        revised = convention.read_bytes()
-        assert revised.startswith(owner_bytes)
-        from dummyindex.context.shared.lesson.rules import rules_in
-
-        managed = rules_in(revised.decode("utf-8"))
-        assert len(managed) == 1
-        assert managed[0]["id"] == "parser-normalization"
-        assert managed[0]["sources"]["src/parser.py"] == digest(source_bytes)
-        assert "audit-work" in json.dumps(managed[0]["evidence"])
-    else:
-        assert first["learning"]["state"] == "evaluated"
-        assert first["learning"]["verdict"] == "blocked"
-        assert convention.read_bytes() == owner_bytes
-
     assert dispatch(closeout_args) == 0
     second = json.loads(capsys.readouterr().out)
-    assert second["learning"] == first["learning"]
+    assert "learning" not in first
+    assert second == first
     assert workspace_inventory(workspace) == before_inventory
     assert source.read_bytes() == source_bytes
     assert (workspace / "report.md").read_bytes() == report_bytes
-    assert convention.read_bytes() == (revised if with_check else owner_bytes)
+    assert convention.read_bytes() == owner_bytes
 
 
 @pytest.mark.unit
@@ -321,20 +265,14 @@ def test_stale_review_missing_assets_and_unevaluated_claims_fail_without_writes(
     manifest = _manifest(workspace)
     (workspace / "new-asset.txt").write_text("unique evidence", encoding="utf-8")
     with pytest.raises(CloseoutError, match="reviewed_files"):
-        closeout_workspace(
-            context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", manifest)
     manifest["reviewed_files"] = workspace_inventory(workspace)
     with pytest.raises(CloseoutError, match="unreviewed knowledge"):
-        closeout_workspace(
-            context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", manifest)
     manifest["discarded"]["new-asset.txt"] = "Superseded by the accepted lesson"
     manifest["state"] = "verified"
     with pytest.raises(CloseoutError, match="outcome evidence"):
-        closeout_workspace(
-            context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", manifest)
     assert (context / "conventions/coding.md").read_text() == "# Existing conventions\n"
     assert (
         json.loads((workspace / "proposal.json").read_text())["status"] == "in_progress"
@@ -352,33 +290,19 @@ def test_inbound_durable_dependencies_and_source_escape_fail_closed(
         'fixture = ".context/proposals/work/fixture.json"\n', encoding="utf-8"
     )
     with pytest.raises(CloseoutError, match="durable references"):
-        closeout_workspace(
-            context,
-            "proposal",
-            "work",
-            _manifest(workspace),
-            after_closeout=learn_after_closeout,
-        )
+        closeout_workspace(context, "proposal", "work", _manifest(workspace))
     dependent.unlink()
     manifest = _manifest(workspace)
     manifest["transfers"][0]["source"] = "../../outside.md"
     with pytest.raises(CloseoutError, match="escapes allowed root"):
-        closeout_workspace(
-            context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", manifest)
     assert workspace.exists()
 
 
 @pytest.mark.unit
 def test_changed_accepted_unit_requires_explicit_supersession(tmp_path: Path) -> None:
     context, workspace = _workspace(tmp_path)
-    receipt = closeout_workspace(
-        context,
-        "proposal",
-        "work",
-        _manifest(workspace),
-        after_closeout=learn_after_closeout,
-    )
+    receipt = closeout_workspace(context, "proposal", "work", _manifest(workspace))
     convention = context / "conventions/coding.md"
     convention.write_text("# Current\nUse the replacement parser.\n", encoding="utf-8")
     assert "accepted knowledge" in retirement_block(context, workspace, kind="proposal")
@@ -386,9 +310,7 @@ def test_changed_accepted_unit_requires_explicit_supersession(tmp_path: Path) ->
     manifest["superseded"] = {
         receipt["transfers"][0]["id"]: "Replaced with the new parser contract"
     }
-    closeout_workspace(
-        context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-    )
+    closeout_workspace(context, "proposal", "work", manifest)
     assert retirement_block(context, workspace, kind="proposal") is None
 
 
@@ -408,16 +330,12 @@ def test_reclose_preserves_moved_live_checks_through_gc(
     }
     manifest = _manifest(workspace)
     manifest["pending_verification"] = [pending]
-    first = closeout_workspace(
-        context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-    )
+    first = closeout_workspace(context, "proposal", "work", manifest)
     assert "Verify deployed parser" not in checklist.read_text()
     followup = _manifest(workspace)
     if explicit_pending:
         followup["pending_verification"] = [pending]
-    second = closeout_workspace(
-        context, "proposal", "work", followup, after_closeout=learn_after_closeout
-    )
+    second = closeout_workspace(context, "proposal", "work", followup)
     assert second["pending_verification"] == first["pending_verification"]
     assert retirement_block(context, workspace, kind="proposal") is None
     delete_workspace(context, kind=CandidateKind.PROPOSAL, slug="work")
@@ -434,16 +352,14 @@ def test_pending_check_resolution_requires_reason_and_durable_evidence(
     context, workspace = _workspace(tmp_path)
     manifest = _manifest(workspace)
     manifest["pending_verification"] = [{"description": "Verify deployed parser"}]
-    first = closeout_workspace(
-        context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-    )
+    first = closeout_workspace(context, "proposal", "work", manifest)
     identity = first["pending_verification"][0]["verification_id"]
     followup = _manifest(workspace)
     followup["pending_verification"] = []
     assert (
-        closeout_workspace(
-            context, "proposal", "work", followup, after_closeout=learn_after_closeout
-        )["pending_verification"]
+        closeout_workspace(context, "proposal", "work", followup)[
+            "pending_verification"
+        ]
         == first["pending_verification"]
     )
     followup = _manifest(workspace)
@@ -451,9 +367,7 @@ def test_pending_check_resolution_requires_reason_and_durable_evidence(
         identity: {"state": resolution_state, "reason": "Deployment regression passed"}
     }
     with pytest.raises(CloseoutError, match="durable evidence"):
-        closeout_workspace(
-            context, "proposal", "work", followup, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", followup)
     evidence = tmp_path / "deployment-verification.txt"
     evidence.write_text("Deployed parser regression passed.\n", encoding="utf-8")
     resolution = followup["resolved_verification"][identity]
@@ -462,13 +376,9 @@ def test_pending_check_resolution_requires_reason_and_durable_evidence(
     ]
     resolution["reason"] = ""
     with pytest.raises(CloseoutError, match="and a reason"):
-        closeout_workspace(
-            context, "proposal", "work", followup, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", followup)
     resolution["reason"] = "Deployment regression passed"
-    final = closeout_workspace(
-        context, "proposal", "work", followup, after_closeout=learn_after_closeout
-    )
+    final = closeout_workspace(context, "proposal", "work", followup)
     assert final["pending_verification"] == []
     assert (
         final["resolved_verification"][identity]["check"]
@@ -501,9 +411,7 @@ def test_closeout_outcome_evidence_rejects_resolved_ephemeral_paths(
         {"path": evidence_path, "sha256": digest(evidence.read_bytes())}
     ]
     with pytest.raises(CloseoutError, match="disposable"):
-        closeout_workspace(
-            context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", manifest)
     assert not (context / "gc/closeouts/proposal-work.json").exists()
     assert (context / "conventions/coding.md").read_text() == "# Existing conventions\n"
 
@@ -518,9 +426,7 @@ def test_gc_rechecks_durable_closeout_outcome_hash(tmp_path: Path) -> None:
     manifest["evidence"] = [
         {"path": evidence.name, "sha256": digest(evidence.read_bytes())}
     ]
-    closeout_workspace(
-        context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-    )
+    closeout_workspace(context, "proposal", "work", manifest)
     assert retirement_block(context, workspace, kind="proposal") is None
     evidence.write_text('{"passed": false}\n', encoding="utf-8")
     assert "outcome evidence" in retirement_block(context, workspace, kind="proposal")
@@ -533,9 +439,7 @@ def test_accepted_unit_id_cannot_replace_prior_identity(tmp_path: Path) -> None:
     context, workspace = _workspace(tmp_path, kind="audit")
     manifest = _manifest(workspace)
     manifest["transfers"][0]["id"] = "lesson-one"
-    closeout_workspace(
-        context, "audit", "work", manifest, after_closeout=learn_after_closeout
-    )
+    closeout_workspace(context, "audit", "work", manifest)
     convention = context / "conventions/coding.md"
     convention.write_text("# Current conventions\n", encoding="utf-8")
     (workspace / "lesson.md").write_text(
@@ -544,19 +448,13 @@ def test_accepted_unit_id_cannot_replace_prior_identity(tmp_path: Path) -> None:
     followup = _manifest(workspace)
     followup["transfers"][0]["id"] = "lesson-one"
     with pytest.raises(CloseoutError, match="ID cannot be rebound"):
-        closeout_workspace(
-            context, "audit", "work", followup, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "audit", "work", followup)
     assert retirement_block(context, workspace, kind="audit") is not None
     followup["transfers"][0]["id"] = "lesson-two"
     with pytest.raises(CloseoutError, match="prior accepted unit is missing"):
-        closeout_workspace(
-            context, "audit", "work", followup, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "audit", "work", followup)
     followup["superseded"] = {"lesson-one": "Replaced by the new parser contract"}
-    final = closeout_workspace(
-        context, "audit", "work", followup, after_closeout=learn_after_closeout
-    )
+    final = closeout_workspace(context, "audit", "work", followup)
     assert {unit["id"] for unit in final["transfers"]} == {"lesson-one", "lesson-two"}
     assert retirement_block(context, workspace, kind="audit") is None
 
@@ -581,13 +479,7 @@ def test_second_write_failure_restores_preexisting_destination(
 
     monkeypatch.setattr(module, "replace_bytes", failing)
     with pytest.raises(CloseoutError, match="injected failure"):
-        closeout_workspace(
-            context,
-            "audit",
-            "work",
-            _manifest(workspace),
-            after_closeout=learn_after_closeout,
-        )
+        closeout_workspace(context, "audit", "work", _manifest(workspace))
     assert (context / "conventions/coding.md").read_text() == "# Existing conventions\n"
     assert not (context / "gc/closeouts/audit-work.json").exists()
 
@@ -622,9 +514,7 @@ def test_interruption_before_receipt_protects_even_metadata_only_workspace(
 
     monkeypatch.setattr(module, "replace_bytes", interrupted)
     with pytest.raises(KeyboardInterrupt):
-        closeout_workspace(
-            context, "proposal", "work", manifest, after_closeout=learn_after_closeout
-        )
+        closeout_workspace(context, "proposal", "work", manifest)
     assert json.loads((workspace / "proposal.json").read_text())["status"] == "done"
     assert "interrupted closeout" in retirement_block(
         context, workspace, kind="proposal"
@@ -633,9 +523,7 @@ def test_interruption_before_receipt_protects_even_metadata_only_workspace(
     resumed = _manifest(workspace, transfers=[])
     resumed["pending_verification"] = manifest["pending_verification"]
     resumed["resume_interrupted"] = True
-    closeout_workspace(
-        context, "proposal", "work", resumed, after_closeout=learn_after_closeout
-    )
+    closeout_workspace(context, "proposal", "work", resumed)
     assert retirement_block(context, workspace, kind="proposal") is None
 
 
@@ -664,249 +552,33 @@ def test_closeout_cli_uses_the_same_reviewed_receipt(tmp_path: Path, kind: str) 
     assert (context / f"gc/closeouts/{kind}-work.json").is_file()
 
 
-def _learning_audit(tmp_path: Path, *, tests: list[str]) -> tuple[Path, Path, dict]:
-    """Audit workspace plus a pre-change (legacy-shape) reflection on a fresh rules doc."""
-    context, workspace = _workspace(tmp_path, kind="audit")
-    rules = context / "conventions/rules.md"
-    rules.write_text("# Rules\n\nOwner text.\n", encoding="utf-8")
-    (tmp_path / "src").mkdir()
-    (tmp_path / "src/parser.py").write_text("VALUE = 1\n", encoding="utf-8")
-    (tmp_path / "tests").mkdir()
-    (tmp_path / "tests/test_ok.py").write_text(
-        "from pathlib import Path\n\n"
-        "def test_rule():\n"
-        "    assert 'parser-rule' in Path('.context/conventions/rules.md').read_text()\n",
+@pytest.mark.unit
+@pytest.mark.parametrize("kind", ["proposal", "audit"])
+@pytest.mark.parametrize("reflection", [{"bogus": 1}, "not a lesson"])
+def test_invalid_lesson_reflection_is_ignored_by_closeout(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: str, reflection
+) -> None:
+    context, workspace = _workspace(tmp_path, kind=kind)
+    manifest = tmp_path / "closeout-input.json"
+    manifest.write_text(
+        json.dumps({**_manifest(workspace), "learning_reflection": reflection}),
         encoding="utf-8",
     )
-    (tmp_path / "tests/test_bad.py").write_text(
-        "def test_bad():\n    assert False\n", encoding="utf-8"
-    )
-    reflection = {
-        "verified": True,
-        "target": ".context/conventions/rules.md",
-        "rule_id": "parser-rule",
-        "body": "Use the shared parser.",
-        "expected_sha256": digest(rules.read_bytes()),
-        "sources": ["src/parser.py"],
-        "tests": tests,
-    }
-    manifest = _manifest(workspace)
-    manifest["learning_reflection"] = reflection
-    return context, workspace, manifest
-
-
-def _learner_for(status: str, state: dict):
-    """Build the injected learner that yields ``status``; no monkeypatching."""
-
-    def learner(context_dir, **kwargs):
-        state["calls"] = state.get("calls", 0) + 1
-        if status == "failed":
-            raise RuntimeError("learner unavailable")
-        if status == "ignored":
-            return enqueue_learning(
-                context_dir,
-                event_id=kwargs["event_id"],
-                origin="evolve",
-                evidence=kwargs["evidence"],
-            )
-        if status == "no_entry":
-            enqueue_learning(
-                context_dir,
-                event_id=kwargs["event_id"],
-                origin="closeout",
-                evidence=kwargs["evidence"],
-            )
-            return prepare_learning(context_dir, kwargs["event_id"], None)
-        return run_learning(context_dir, **kwargs)
-
-    return learner
-
-
-_CASES = {
-    "applied": ["tests/test_ok.py"],
-    "evaluated": ["tests/test_bad.py"],
-    "blocked": [],
-    "no_entry": None,
-    "pending": None,
-    "ignored": None,
-    "failed": None,
-}
-
-
-@pytest.mark.integration
-@pytest.mark.parametrize("status", list(_CASES))
-def test_every_learning_status_is_persisted_and_only_failed_exits_nonzero(
-    tmp_path: Path, status: str
-) -> None:
-    tests = _CASES[status]
-    context, _, manifest = _learning_audit(tmp_path, tests=tests or [])
-    if tests is None:
-        manifest.pop("learning_reflection")
-    state: dict = {}
-    learner = _learner_for(status, state)
-
-    receipt = closeout_workspace(
-        context,
-        "audit",
-        "work",
-        manifest,
-        after_closeout=functools.partial(learn_after_closeout, learner=learner),
+    args = (
+        ["build", "--proposal", "work", "--closeout", str(manifest)]
+        if kind == "proposal"
+        else ["gc", "closeout", "--kind", kind, "--slug", "work"]
+        + ["--manifest", str(manifest)]
     )
 
-    assert receipt["learning"]["status"] == status
-    assert learning_exit_code(receipt["learning"]) == (1 if status == "failed" else 0)
-    event_id = next(
-        f"closeout:audit:work:{digest((json.dumps(r, indent=2, sort_keys=True) + chr(10)).encode())}"
-        for r in [{k: v for k, v in receipt.items() if k != "learning"}]
+    assert dispatch([*args, "--root", str(tmp_path)]) == 0
+
+    assert "learning" not in capsys.readouterr().out
+    receipt = json.loads(
+        (context / f"gc/closeouts/{kind}-work.json").read_text(encoding="utf-8")
     )
-    stored = read_event(context, event_id)
-    failed = context / "gc/learning/audit-work.failed.json"
-    if status == "failed":
-        assert stored is None
-        record = json.loads(failed.read_text(encoding="utf-8"))
-        assert record["status"] == "failed"
-        assert "learner unavailable" in record["error"]
-        assert b"\r" not in failed.read_bytes()
-    elif status == "ignored":
-        assert stored is None
-        assert not failed.exists()
-    else:
-        assert stored is not None and stored["status"] == status
-        assert not failed.exists()
-
-    if status in {"applied", "evaluated", "blocked", "no_entry"}:
-        # Settled statuses are reported from storage; the learner is not re-run.
-        again = closeout_workspace(
-            context,
-            "audit",
-            "work",
-            manifest,
-            after_closeout=functools.partial(learn_after_closeout, learner=learner),
-        )
-        assert again["learning"]["status"] == status
-        assert state["calls"] == 1
-
-
-@pytest.mark.integration
-def test_failed_learning_keeps_receipt_bytes_and_rerun_retries(tmp_path: Path) -> None:
-    context, workspace, manifest = _learning_audit(tmp_path, tests=[])
-    manifest.pop("learning_reflection")
-    receipt_file = context / "gc/closeouts/audit-work.json"
-
-    first = closeout_workspace(
-        context,
-        "audit",
-        "work",
-        manifest,
-        after_closeout=functools.partial(
-            learn_after_closeout, learner=_learner_for("failed", {})
-        ),
-    )
-    assert first["learning"]["status"] == "failed"
-    failed = context / "gc/learning/audit-work.failed.json"
-    assert failed.is_file()
-    receipt_bytes = receipt_file.read_bytes()
-    assert b'"learning"' not in receipt_bytes
-
-    second = closeout_workspace(
-        context, "audit", "work", manifest, after_closeout=learn_after_closeout
-    )
-    assert second["learning"]["status"] == "pending"
-    assert receipt_file.read_bytes() == receipt_bytes
-    assert not failed.exists()
-
-
-@pytest.mark.integration
-def test_settled_status_clears_stale_failed_record(tmp_path: Path) -> None:
-    context, _, manifest = _learning_audit(tmp_path, tests=[])
-    manifest.pop("learning_reflection")
-    closeout_workspace(
-        context,
-        "audit",
-        "work",
-        manifest,
-        after_closeout=functools.partial(
-            learn_after_closeout, learner=_learner_for("failed", {})
-        ),
-    )
-    failed = context / "gc/learning/audit-work.failed.json"
-    assert failed.is_file()
-    closeout_workspace(
-        context,
-        "audit",
-        "work",
-        manifest,
-        after_closeout=functools.partial(
-            learn_after_closeout, learner=_learner_for("no_entry", {})
-        ),
-    )
-    closeout_workspace(
-        context, "audit", "work", manifest, after_closeout=learn_after_closeout
-    )
-    assert not failed.exists()
-
-
-@pytest.mark.integration
-def test_failed_event_after_creation_is_marked_and_retried(tmp_path: Path) -> None:
-    context, _, manifest = _learning_audit(tmp_path, tests=["tests/test_ok.py"])
-    rules = context / "conventions/rules.md"
-    owner = rules.read_bytes()
-
-    def late_failure(context_dir, **kwargs):
-        enqueue_learning(
-            context_dir,
-            event_id=kwargs["event_id"],
-            origin="closeout",
-            evidence=kwargs["evidence"],
-            cue=kwargs["cue"],
-        )
-        raise RuntimeError("died after event creation")
-
-    first = closeout_workspace(
-        context,
-        "audit",
-        "work",
-        manifest,
-        after_closeout=functools.partial(learn_after_closeout, learner=late_failure),
-    )
-    assert first["learning"]["status"] == "failed"
-    assert first["learning"]["state"] == "pending"
-    assert not (context / "gc/learning/audit-work.failed.json").exists()
-    assert rules.read_bytes() == owner
-
-    second = closeout_workspace(
-        context, "audit", "work", manifest, after_closeout=learn_after_closeout
-    )
-    assert second["learning"]["status"] == "applied"
-    assert "parser-rule" in rules.read_text(encoding="utf-8")
-
-
-@pytest.mark.integration
-def test_legacy_reflection_closes_flagged_legacy_shape_not_failed(
-    tmp_path: Path,
-) -> None:
-    context, _, manifest = _learning_audit(tmp_path, tests=["tests/test_ok.py"])
-    with pytest.warns(UserWarning, match="legacy_shape"):
-        receipt = closeout_workspace(
-            context, "audit", "work", manifest, after_closeout=learn_after_closeout
-        )
-    assert receipt["learning"]["status"] == "applied"
-    assert receipt["learning"]["legacy_shape"] is True
-    assert learning_exit_code(receipt["learning"]) == 0
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize("bad", [[{"cue": "x"}], {"cue": "only a cue"}])
-def test_malformed_lesson_reflection_is_rejected_before_closeout(
-    tmp_path: Path, bad
-) -> None:
-    context, workspace, manifest = _learning_audit(tmp_path, tests=[])
-    manifest["learning_reflection"] = bad
-    with pytest.raises(CloseoutError, match="learning_reflection"):
-        closeout_workspace(
-            context, "audit", "work", manifest, after_closeout=learn_after_closeout
-        )
-    assert not (context / "gc/closeouts/audit-work.json").exists()
+    assert not {"learning", "learning_reflection"} & receipt.keys()
+    assert not (context / "gc/learning").exists()
 
 
 @pytest.mark.unit
@@ -949,6 +621,18 @@ def test_disposable_ref_has_a_single_home() -> None:
             },
             [],
         ),
+        (
+            # Budget ledgers list every measured doc; they depend on nothing.
+            {
+                ".context/doc-budget.txt": ".context/proposals/work/lesson.md\t9\n",
+                ".context/style-budget.txt": ".context/proposals/work/lesson.md\t1\n",
+            },
+            [],
+        ),
+        (
+            {"tests/data/repo-style-budget.txt": ".context/proposals/work/x.md\t1\n"},
+            ["tests/data/repo-style-budget.txt"],
+        ),
     ],
 )
 def test_generated_context_index_is_not_a_durable_reference(
@@ -964,7 +648,7 @@ def test_generated_context_index_is_not_a_durable_reference(
 
 
 @pytest.mark.integration
-def test_closeout_without_after_closeout_skips_learning(tmp_path: Path) -> None:
+def test_closeout_from_file_records_no_learning(tmp_path: Path) -> None:
     context, workspace = _workspace(tmp_path)
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(json.dumps(_manifest(workspace)), encoding="utf-8")
@@ -975,25 +659,87 @@ def test_closeout_without_after_closeout_skips_learning(tmp_path: Path) -> None:
     assert not (context / "gc" / "learning").exists()
 
 
-@pytest.mark.integration
-def test_closeout_after_closeout_hook_runs_once_with_committed_receipt(
-    tmp_path: Path,
-) -> None:
+# --- line endings: an autocrlf checkout is not a change
+
+
+def _rewrite_eol(path: Path, eol: bytes) -> None:
+    lf = path.read_bytes().replace(b"\r\n", b"\n")
+    path.write_bytes(lf.replace(b"\n", eol))
+
+
+def _closed_with_eol(tmp_path: Path, eol: bytes) -> tuple[Path, Path, list[Path]]:
+    """A closed proposal whose receipt hashed files that end lines with ``eol``."""
     context, workspace = _workspace(tmp_path)
-    manifest = _manifest(workspace)
-    calls: list[tuple] = []
-
-    def hook(*args) -> None:
-        calls.append(args)
-
-    receipt = closeout_workspace(
-        context, "proposal", "work", manifest, after_closeout=hook
+    (workspace / "fixture.json").write_text('{"case": 1}\n', encoding="utf-8")
+    evidence = tmp_path / "verification.json"
+    evidence.write_text('{"passed": true}\n', encoding="utf-8")
+    files = [*workspace.iterdir(), evidence]
+    for path in files:
+        _rewrite_eol(path, eol)
+    manifest = _manifest(
+        workspace,
+        transfers=[
+            {
+                "kind": "fixture",
+                "source": "fixture.json",
+                "target": "tests/fixtures/case.json",
+            }
+        ],
     )
+    manifest["state"] = "verified"
+    manifest["evidence"] = [
+        {"path": evidence.name, "sha256": digest(evidence.read_bytes())}
+    ]
+    closeout_workspace(context, "proposal", "work", manifest)
+    # Closeout itself may rewrite the checklist; make every file uniform again.
+    assert retirement_block(context, workspace, kind="proposal") is None
+    return context, workspace, [*files, tmp_path / "tests/fixtures/case.json"]
 
-    assert len(calls) == 1
-    got_context, got_workspace, kind, got_manifest, got_receipt = calls[0]
-    assert got_context == context.resolve()
-    assert got_workspace.name == "work"
-    assert kind == "proposal"
-    assert got_manifest is manifest
-    assert got_receipt is receipt
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("recorded", "checked_out"),
+    [(b"\n", b"\r\n"), (b"\r\n", b"\r\n"), (b"\r\n", b"\n")],
+)
+def test_line_ending_checkout_is_not_a_change(
+    tmp_path: Path, recorded: bytes, checked_out: bytes
+) -> None:
+    context, workspace, files = _closed_with_eol(tmp_path, recorded)
+    for path in files:
+        _rewrite_eol(path, checked_out)
+
+    assert retirement_block(context, workspace, kind="proposal") is None
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("name", "reason"),
+    [
+        (".context/proposals/work/lesson.md", "workspace changed after closeout"),
+        ("verification.json", "outcome evidence"),
+        ("tests/fixtures/case.json", "accepted knowledge/fixture"),
+    ],
+)
+def test_real_edit_still_blocks_after_a_line_ending_checkout(
+    tmp_path: Path, name: str, reason: str
+) -> None:
+    context, workspace, files = _closed_with_eol(tmp_path, b"\n")
+    for path in files:
+        _rewrite_eol(path, b"\r\n")
+    target = tmp_path / name
+    target.write_bytes(target.read_bytes() + b"changed\r\n")
+
+    assert reason in (retirement_block(context, workspace, kind="proposal") or "")
+
+
+@pytest.mark.unit
+def test_line_endings_of_a_binary_file_are_content(tmp_path: Path) -> None:
+    context, workspace = _workspace(tmp_path)
+    blob = workspace / "blob.bin"
+    blob.write_bytes(b"\x00\xff\n\x01")
+    closeout_workspace(context, "proposal", "work", _manifest(workspace))
+    blob.write_bytes(b"\x00\xff\r\n\x01")
+
+    assert "workspace changed" in (
+        retirement_block(context, workspace, kind="proposal") or ""
+    )

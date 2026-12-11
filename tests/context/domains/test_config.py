@@ -1751,6 +1751,26 @@ def test_read_config_derives_wired_from_toml(tmp_path: Path) -> None:
 
 
 @pytest.mark.unit
+def test_read_config_hides_a_retired_toml_skill(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "dummyindex.skills.RETIRED_SKILLS", ("dummyindex-retired-fixture",)
+    )
+    ctx = _context_dir(tmp_path)
+    write_config(ctx, default_config())
+    _toml_path(ctx).write_text(
+        _TOML_WIRED + '\n[[skills]]\nname = "dummyindex-retired-fixture"\n',
+        encoding="utf-8",
+    )
+
+    cfg = read_config(ctx)
+    assert cfg is not None
+    skills = [w.target for w in cfg.wired if w.kind is WiredKind.SKILL]
+    assert skills == ["foo"]
+
+
+@pytest.mark.unit
 def test_reconcile_wired_writes_toml_and_leaves_json_wired(tmp_path: Path) -> None:
     from dummyindex.context.domains.config import reconcile_wired_with_equipment
 

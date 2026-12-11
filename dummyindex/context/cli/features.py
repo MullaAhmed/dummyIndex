@@ -32,6 +32,12 @@ _LEGACY_SECTIONS = frozenset(
 )
 
 
+def _lock_busy(exc: TimeoutError) -> int:
+    """One-line exit 1 when another writer holds the `.context` write lock."""
+    print(f"error: {exc}", file=sys.stderr)
+    return 1
+
+
 def run_rename(args: list[str]) -> int:
     from dummyindex.context.domains.features import FeatureRenameError, rename_feature
 
@@ -102,6 +108,8 @@ def run_rename(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     if result.from_id == result.to_id:
         print(f"context features-rename: updated metadata for {result.to_id}")
@@ -162,6 +170,8 @@ def run_merge(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     print(
         f"context features-merge: {result.from_id}  →  {result.to_id} "
@@ -201,6 +211,8 @@ def run_flow_remove(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     if result.files_touched:
         print(
@@ -347,6 +359,8 @@ def run_scaffold(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     print(
         f"context scaffold-feature: created {result.feature_id} "
@@ -392,6 +406,8 @@ def run_assign_files(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     print(
         f"context assign-files: {result.feature_id} now owns "
@@ -438,6 +454,8 @@ def run_unassign_files(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     print(
         f"context unassign-files: {result.feature_id} now owns "
@@ -482,6 +500,8 @@ def run_remove(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     print(
         f"context features-remove: deleted {result.feature_id} "
@@ -558,7 +578,9 @@ def run_features_list(args: list[str]) -> int:
     try:
         payload = list_features(root)
     except FeaturesListError as exc:
-        print(json.dumps({"error": {"code": exc.code, "message": exc.message}}, indent=2))
+        print(
+            json.dumps({"error": {"code": exc.code, "message": exc.message}}, indent=2)
+        )
         print(f"error: {exc.message}", file=sys.stderr)
         return 1
     print(json.dumps(payload, indent=2))
@@ -569,5 +591,7 @@ def _features_list_usage(message: str, as_json: bool, *, code: str) -> int:
     if as_json:
         print(json.dumps({"error": {"code": code, "message": message}}, indent=2))
     print(f"error: {message}", file=sys.stderr)
-    print("  usage: dummyindex context features-list [--root DIR] --json", file=sys.stderr)
+    print(
+        "  usage: dummyindex context features-list [--root DIR] --json", file=sys.stderr
+    )
     return 2

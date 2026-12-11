@@ -248,7 +248,7 @@ What you get:
 - On Claude only, managed hooks installed at `.claude/settings.json`:
   - **UserPromptSubmit** injects the compact always-on output and skill-routing fallback plus an independent `dummyindex context memory prompt-context` payload. The latter applies a direct current correction immediately and replays validated recurring-skill feedback across Claude profiles.
   - **SessionStart** runs `dummyindex context plan-update` (drift report + freshness badge cache), `dummyindex context memory session-start` (memory block), `dummyindex context gc signal` (commit-throttled `/dummyindex-gc` nudge), and one silent `dummyindex context memory mine` refresh. The drift report carries **mtime drift** plus commit-anchored **new files owned by no feature** and **features awaiting enrichment**. The feedback miner reads only exact-repo main-thread external-human rows and stores safe slugs/counts, never prompt text.
-  - **Stop** runs `dummyindex context memory nudge` and `dummyindex context reconcile-gate`. The gate blocks session exit **once** when a substantial session left `.context/` stale. It directs the session to reconcile + `reconcile-stamp`. It never stamps the anchor itself (opt out with `"auto_council": false`).
+  - **Stop** runs `dummyindex context memory nudge` and `dummyindex context reconcile-gate`. The gate blocks session exit **once** when a substantial session left `.context/` stale. It directs the session to verify each feature with `reconcile-stamp --feature <id>`, then a bare `reconcile-stamp`. It never stamps the anchor itself (opt out with `"auto_council": false`).
   - **PreCompact** runs `dummyindex context memory breadcrumb`.
   - **PreToolUse** (matcher `Write`) runs `dummyindex context guard-doc-write`, which denies creating internal planning docs in unmanaged locations and points at `.context/proposals/` or `.context/audits/`.
   No shell-side rebuild loop runs on commit or the legacy dummyindex `PostToolUse`, and no hook advances the anchor.
@@ -425,7 +425,9 @@ Tell the user, in this order:
 6. Host-specific next steps:
    - **Claude Code:** "Open Claude Code in this repo — the managed hooks are live. Every new session sees stale feature docs, new files not yet in any feature, and features awaiting enrichment. It also sees memory and GC nudges. Update stale docs in-session. For new/changed code, run the reconcile procedure. Invoke `/dummyindex --recouncil` (a skill invocation, **not** a `dummyindex` CLI verb), then follow `council/65-reconcile.md`."
    - **Codex:** "Open Codex in this repo — the active project instruction file points at the durable index. The `$dummyindex*` skill family is available. For new or changed code, invoke `$dummyindex --recouncil` (a skill invocation, **not** a `dummyindex` CLI verb). Then follow the installed skill's `council/65-reconcile.md`. Do not claim Claude session hooks are active on a Codex-only install."
-   - For both hosts, the reconcile procedure places and re-enriches changed content, then runs `reconcile-stamp`. The anchor only moves on `ingest` or `reconcile-stamp`, never from a hook.
+   - For both hosts, the reconcile procedure places and re-enriches changed content.
+   - Then it verifies each feature with `reconcile-stamp --feature <id>`, and runs a bare `reconcile-stamp`.
+   - The anchor only moves on `ingest` or a bare `reconcile-stamp`. A hook never moves it.
 
 ## Subagent dispatch rule
 

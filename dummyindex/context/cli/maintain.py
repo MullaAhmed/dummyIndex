@@ -3,8 +3,8 @@
 ``plan`` lists drifted, then awaiting-enrichment features with estimates (read-only);
 ``begin`` writes the run under ``.context/fleet/maintain-<ts>/`` and needs
 ``--max-features N`` or ``--all`` so an unbounded spend is never started silently;
-``next``/``done``/``status`` drive it; ``stamp`` runs ``reconcile-stamp`` and ticks the
-feature's units only on success. The host skill runs one subagent per ``next`` unit.
+``next``/``done``/``status`` drive it; ``stamp`` runs ``reconcile-stamp --feature`` (a
+per-feature verify) and ticks the feature's units only on success. The host skill runs one subagent per ``next`` unit.
 """
 
 from __future__ import annotations
@@ -329,13 +329,17 @@ def _maintain_done(args: list[str]) -> int:
 
 
 def _maintain_stamp(args: list[str]) -> int:
-    """`maintain stamp --feature ID [...]` — reconcile-stamp + tick the state."""
+    """`maintain stamp --feature ID` — per-feature verify, then tick the feature's units.
+
+    ``--force``, ``--to`` and ``--heal-orphaned`` are not accepted: a bare anchor
+    advance is a separate ``reconcile-stamp`` call.
+    """
     from .reconcile import run_stamp
 
     values, flags, err = _parse_flags(
         args,
-        value_keys={"feature", "run", "to", "root"},
-        bool_keys={"force", "heal-orphaned"},
+        value_keys={"feature", "run", "root"},
+        bool_keys=set(),
     )
     if err is not None:
         return usage_error("maintain", f"{err} (for `maintain stamp`)")
@@ -353,13 +357,7 @@ def _maintain_stamp(args: list[str]) -> int:
     if err is not None:
         return _fleet_error(err)
 
-    stamp_args: list[str] = ["--root", str(context_dir.parent)]
-    if "force" in flags:
-        stamp_args.append("--force")
-    if "heal-orphaned" in flags:
-        stamp_args.append("--heal-orphaned")
-    if values.get("to"):
-        stamp_args.extend(["--to", values["to"]])
+    stamp_args = ["--root", str(context_dir.parent), "--feature", feature_id]
     rc = run_stamp(stamp_args)
     if rc != 0:
         # A refused/failed stamp advances nothing — leave the run state alone.

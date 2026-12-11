@@ -14,6 +14,7 @@ import dummyindex.context.installer.install as _install_pkg
 from dummyindex.context.domains.config import ConfigError
 
 from ..common import (
+    _RETIRED_SKILLS,
     _SKILL_REGISTRATION,
     PACKAGE_VERSION,
     LinkMode,
@@ -27,6 +28,7 @@ from ..common import (
 )
 from ..link import FamilyLinkState, LinkCapabilityError
 from ..link import verify_family_links as _verify_family_links
+from ..uninstall import _remove_one_family
 from .family_write import (
     _install_skill_family,
     _install_skill_references,
@@ -110,6 +112,7 @@ def install(
         if scope == "user"
         else frozenset()
     )
+    host_allowlists: dict[str, frozenset[Path]] = {}
     for host in skill_platforms:
         # A user may deliberately manage ~/.claude or ~/.agents as a dotfiles
         # symlink. That host root is user-owned configuration, so follow it at
@@ -139,6 +142,7 @@ def install(
                     file=sys.stderr,
                 )
                 sys.exit(1)
+        host_allowlists[host] = allowed_symlinks
         directory_allowlist = allowed_symlinks
         if host == "claude":
             # Admit only links already classified as owned by the existing machinery.
@@ -190,11 +194,16 @@ def install(
         print(line)
     # Version equality is insufficient: stock guidance can change within a
     # development version. The file hashes make this pass idempotent and safe.
+    written_hosts: list[str] = []  # only these get retired-family cleanup
     if "codex" in skill_platforms and "codex" not in failed_hosts:
-        complete = (
+        codex_ok = (
             _install_skill_family(base, "codex", src, force_downgrade=force_downgrade)
             is not False
-        ) and complete
+        )
+        complete = codex_ok and complete
+        if codex_ok:
+            written_hosts.append("codex")
+    claude_ok = False
     claude_stamp = _read_stamp(
         (base / skill_rel("claude")).parent / ".dummyindex_version"
     )
@@ -226,12 +235,13 @@ def install(
             if not directory.is_symlink() and not (
                 directory.exists() and not directory.is_dir()
             ):
-                complete = (
+                claude_ok = (
                     _install_skill_family(
                         base, "claude", src, force_downgrade=force_downgrade
                     )
                     is not False
-                ) and complete
+                )
+                complete = claude_ok and complete
         else:
             if not (base / skill_rel("codex")).is_file():
                 print(
@@ -258,17 +268,37 @@ def install(
                 )
                 sys.exit(1)
             _print_link_install_result(base, result)
-            if result.link_result is not None and (
+            claude_ok = result.link_result is None or not (
                 result.link_result.errors or result.link_result.skipped
-            ):
-                complete = False
+            )
             if link_mode is LinkMode.AUTO:
-                complete = (
+                claude_ok = (
                     _install_skill_references(
                         base, src, force_downgrade=force_downgrade
                     )
                     is not False
-                ) and complete
+                ) and claude_ok
+            complete = claude_ok and complete
+
+    if claude_ok:
+        written_hosts.append("claude")
+    # Codex first, so a Claude alias into a removed family reads as ours-dangling.
+    for host in written_hosts:
+        for family in _RETIRED_SKILLS:
+            directory = base / skills_root_rel(host) / family
+            try:
+                removed = _remove_one_family(
+                    base,
+                    host,
+                    family,
+                    allowed=host_allowlists[host],
+                    proven_alias_only=True,
+                )
+            except OSError as exc:
+                print(f"  retired skill kept -> {directory}: {exc}", file=sys.stderr)
+                continue
+            if removed:
+                print(f"  retired skill removed  ->  {directory}")
 
     if dedupe is not None:
         from ..repair import dedupe as _dedupe_family

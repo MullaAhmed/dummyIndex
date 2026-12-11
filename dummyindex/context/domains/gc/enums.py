@@ -10,7 +10,7 @@ class Disposition(str, Enum):
 
     ``KEEP`` is the default no-op verdict; the three ``DELETE_*`` /
     ``ROUTE_*`` members are the actionable outcomes the skill executes after
-    user confirmation (docs deleted directly, trivially-dead code through
+    the gate (docs deleted directly, trivially-dead code through
     implementer+tester, broader code routed to a new proposal).
     """
 
@@ -28,6 +28,7 @@ class CandidateKind(str, Enum):
     ORPHAN_SCAFFOLD = "orphan_scaffold"
     ARCHIVED = "archived"
     EQUIPMENT = "equipment"
+    COUNCIL = "council"
 
 
 class Recommendation(str, Enum):

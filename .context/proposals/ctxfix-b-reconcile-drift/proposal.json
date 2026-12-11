@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "slug": "ctxfix-b-reconcile-drift",
+  "title": "Lane B: per-feature committed doc basis, proof-based reconcile stamp, content-based drift",
+  "status": "in_progress",
+  "related_features": [
+    "index-lifecycle",
+    "session-memory",
+    "maintenance"
+  ],
+  "conventions": [
+    "conventions/coding-practices.md",
+    "conventions/data-access.md",
+    "conventions/folder-organization.md",
+    "conventions/naming.md",
+    "conventions/testing.md"
+  ],
+  "reused_symbols": [
+    "blob_sha",
+    "write_text_atomic",
+    "context_write_lock",
+    "_file_owners",
+    "compute_reconcile_report",
+    "stamp_reconciled",
+    "read_acks",
+    "append_ack",
+    "changed_paths",
+    "commit_exists",
+    "head_commit",
+    "write_manifest",
+    "write_meta",
+    "read_meta",
+    "parse_kv_flags",
+    "_parse_flags"
+  ]
+}

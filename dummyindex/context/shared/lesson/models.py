@@ -1,16 +1,13 @@
-"""The lesson record: one validated cue/lesson/evidence/confidence per event."""
+"""The lesson record: one validated cue/lesson/evidence/confidence record."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 from dataclasses import dataclass
-from types import MappingProxyType
 from typing import Any
 
 from dummyindex.context.shared.errors import EvolveError
-from dummyindex.context.shared.lesson.rules import rules_in
 
-from .enums import Confidence, DeltaOp, Verdict
+from .enums import Confidence, Verdict
 
 REQUIRED_FIELDS = ("cue", "lesson", "evidence", "confidence")
 LEGACY_FIELDS = frozenset(
@@ -63,14 +60,6 @@ class LessonCheck:
     legacy_shape: bool = False
 
 
-@dataclass(frozen=True)
-class LessonDelta:
-    """``living_rules.plan_rule`` keyword arguments plus the op they amount to."""
-
-    op: DeltaOp
-    plan_kwargs: Mapping[str, Any]
-
-
 def _text(raw: dict, name: str) -> str:
     value = raw.get(name)
     if not isinstance(value, str) or not value.strip():
@@ -106,37 +95,4 @@ def validate_lesson(raw: object) -> LessonCheck:
         raise EvolveError("lesson edits must be a list")
     return LessonCheck(
         Lesson(cue, lesson, evidence, confidence, tuple(_edit(row) for row in edits))
-    )
-
-
-def lesson_to_delta(
-    lesson: Lesson,
-    rule_id: str,
-    *,
-    target: str,
-    current_text: str,
-    expected_sha256: str,
-    sources: tuple[str, ...],
-    evidence: tuple[str, ...],
-    supersedes: tuple[str, ...] = (),
-) -> LessonDelta:
-    """Map a lesson to ``plan_rule`` arguments; pure, merging stays in living_rules.
-
-    ``current_text`` is the target text the caller hashed into ``expected_sha256``.
-    """
-    exists = rule_id in {r["id"] for r in rules_in(current_text)}
-    op = DeltaOp.SUPERSEDE if supersedes else DeltaOp.REVISE if exists else DeltaOp.ADD
-    return LessonDelta(
-        op,
-        MappingProxyType(
-            {
-                "target": target,
-                "rule_id": rule_id,
-                "body": f"When {lesson.cue}: {lesson.lesson}",
-                "expected_sha256": expected_sha256,
-                "sources": sources,
-                "evidence": evidence,
-                "supersedes": supersedes,
-            }
-        ),
     )

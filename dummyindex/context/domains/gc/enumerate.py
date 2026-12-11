@@ -4,7 +4,8 @@ Walks only the immediate children of ``proposals_root`` and ``audits_root``,
 returning one :class:`Candidate` per workspace dir with structure and git facts
 only (no verdict; ``classify`` fills ``signals``). Equipment items that a finished
 task orphaned or the baseline no longer produces come back as
-``EQUIPMENT``. ``_``-prefixed sentinel containers and dot-dirs are skipped,
+``EQUIPMENT``. A ``features/<id>/council/`` dir that holds drafts or critiques
+comes back as ``COUNCIL``. ``_``-prefixed sentinel containers and dot-dirs are skipped,
 except that ``_archive``'s children surface as :class:`CandidateKind.ARCHIVED`. GC never reaches ``.context/session-memory``.
 """
 
@@ -42,6 +43,7 @@ def enumerate_candidates(
     )
     candidates.extend(_walk_audits(audits_root(context_dir), repo_root, reference))
     candidates.extend(enumerate_equipment_candidates(context_dir))
+    candidates.extend(_walk_council(context_dir / "features", repo_root, reference))
 
     return tuple(sorted(candidates, key=lambda c: (c.kind.value, c.slug)))
 
@@ -109,6 +111,42 @@ def _walk_audits(root: Path, repo_root: Path, today: date) -> list[Candidate]:
     return out
 
 
+def council_files(directory: Path) -> tuple[int, int]:
+    """``(count, bytes)`` of the draft/critique ``*.md`` files in a council dir.
+
+    ``_council-log.json`` is gitignored live state, so it never counts.
+    """
+    sizes = [
+        entry.stat().st_size
+        for entry in directory.iterdir()
+        if entry.is_file() and entry.suffix == ".md"
+    ]
+    return len(sizes), sum(sizes)
+
+
+def _walk_council(features_root: Path, repo_root: Path, today: date) -> list[Candidate]:
+    """One COUNCIL candidate per ``features/<id>/council/`` that holds markdown."""
+    out: list[Candidate] = []
+    for feature in _child_dirs(features_root):
+        council = feature / "council"
+        if _is_sentinel(feature.name) or not council.is_dir():
+            continue
+        if not council_files(council)[0]:
+            continue
+        out.append(
+            _make_candidate(
+                council,
+                repo_root,
+                kind=CandidateKind.COUNCIL,
+                rel_path=f"features/{feature.name}/council",
+                status=None,
+                today=today,
+                slug=feature.name,
+            )
+        )
+    return out
+
+
 def _child_dirs(root: Path) -> list[Path]:
     """Immediate child directories of ``root`` (empty if ``root`` is absent)."""
     if not root.is_dir():
@@ -129,12 +167,13 @@ def _make_candidate(
     rel_path: str,
     status: str | None,
     today: date,
+    slug: str | None = None,
 ) -> Candidate:
     """Build one :class:`Candidate` with its git ``tracked`` / ``age_days`` facts."""
     tracked = _is_tracked(repo_root, rel_path)
     return Candidate(
         kind=kind,
-        slug=workspace.name,
+        slug=slug or workspace.name,
         rel_path=rel_path,
         status=status,
         signals=(),  # the sibling `classify` step fills signals later.

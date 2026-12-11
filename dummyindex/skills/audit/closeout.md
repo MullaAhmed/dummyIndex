@@ -1,8 +1,7 @@
 # Audit closeout recipe
 
-Finalize the report and classify every workpaper: one `learning_reflection`
-lesson (or `null`) and a specific nonempty `discarded` reason per file.
-Stdlib only.
+Finalize the report first. Then give every workspace file a specific,
+nonempty `discarded` reason. The script uses only the standard library.
 
 Save the code outside the workspace. Run it from the project root:
 
@@ -65,8 +64,8 @@ reviewed = {
     for p in sorted(files)
 }
 data = json.loads(source.read_text(encoding="utf-8"))
-if not isinstance(data, dict) or set(data) != {"learning_reflection", "discarded"}:
-    raise ValueError("input needs only learning_reflection and discarded")
+if not isinstance(data, dict) or set(data) != {"discarded"}:
+    raise ValueError("input needs only discarded")
 reasons = data["discarded"]
 if (
     not isinstance(reasons, dict)
@@ -74,31 +73,22 @@ if (
     or any(not isinstance(v, str) or not v.strip() for v in reasons.values())
 ):
     raise ValueError("give every workspace file its own nonempty review reason")
-reflection = data["learning_reflection"]
-if reflection is not None:
-    reflection["expected_sha256"] = reflection["expected_sha256"].lower()
 manifest = {
     "state": "implemented",
     "reviewed_files": dict(sorted(reviewed.items())),
     "transfers": [],
     "discarded": dict(sorted(reasons.items())),
 }
-if reflection is not None:
-    manifest["learning_reflection"] = reflection
 with output.open("x", encoding="utf-8", newline="\n") as stream:
     json.dump(manifest, stream, indent=2, sort_keys=True)
     stream.write("\n")
 print(output)
 ```
 
-Input (`expected_sha256`: start hash, lowercased):
+Input:
 
 ```json
 {
-  "learning_reflection": {"cue": "Parser input is unnormalized", "lesson": "Normalize with parse_token first", "evidence": "src/parser.py:L1-L3", "confidence": "high", "verified": true,
-    "target": ".context/conventions/coding-practices.md", "rule_id": "parser-normalization",
-    "expected_sha256": "CAPTURED_HASH", "sources": ["src/parser.py", "tests/test_parser.py"],
-    "tests": ["tests/test_parser.py"], "supersedes": []},
   "discarded": {
     "catalog.json": "Reviewed catalog; no durable lesson",
     "findings/reviewer.md": "Reviewed; no separate finding",
@@ -107,6 +97,4 @@ Input (`expected_sha256`: start hash, lowercased):
 }
 ```
 
-With no novel lesson, use `null`. `body` is ignored for a lesson. The rule becomes `When {cue}: {lesson}`.
-
-Cite `sources`/`evidence`. Missing or unknown dispositions, symlinks, escaping paths, or existing output fail. After CLI rejection, re-review. Never auto-refresh hashes or reasons.
+Missing or unknown dispositions, symlinks, escaping paths, or existing output fail. After CLI rejection, re-review. Never auto-refresh hashes or reasons.

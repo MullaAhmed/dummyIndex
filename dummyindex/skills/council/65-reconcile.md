@@ -10,7 +10,7 @@ This is the non-destructive update path. `.context/` records the commit that it 
 
 ## The anchor (Model B)
 
-`meta.indexed_commit` is the commit the index was last **reconciled** against. It is not merely re-scanned. Only two things move it: a fresh `ingest`, and `reconcile-stamp` at the end of *this* procedure.
+`meta.indexed_commit` is the commit the index was last **reconciled** against. It is not merely re-scanned. Only two things move it: a fresh `ingest`, and a bare `reconcile-stamp` at the end of *this* procedure. A bare stamp moves it only when no feature is drifted.
 
 A `rebuild --changed` refreshes the deterministic backbone. It **leaves the anchor put**. The accumulated delta keeps reporting until you reconcile it. That makes the stamp the real transactional boundary.
 
@@ -100,6 +100,16 @@ Re-read the report (`reconcile --json`), so you act on the current state:
   On Codex, enrich it via `$dummyindex --recouncil <id>`. Then run `dummyindex context mark-enriched --feature <id>`.
 - Every `<id>` in `drifted_features`: re-enrich it via `/dummyindex --recouncil <id>` on Claude or `$dummyindex --recouncil <id>` on Codex. These features were enriched before. They have **no marker to clear**. Do not run `mark-enriched` on them.
 
+After you re-enrich a feature, run `dummyindex context reconcile-stamp --feature <id>` for it.
+
+A feature with no basis gets its first basis from this command.
+
+A file that changed since the anchor needs a doc proof. Find the last commit that changed such a file. For an uncommitted change, use HEAD. `spec.md`, `plan.md` or `concerns.md` must differ from its content at that commit. A feature with none of these needs such a change in another feature doc. When git cannot find the anchor or that commit, the command records the basis and prints a warning.
+
+The command can refuse because the docs did not change. If the source change needs no doc update, run `dummyindex context drift-ack --feature <id> --path <file> --reason "<why>"` for each file it lists. Then retry.
+
+Each verified feature has a committed `features/<dir>/basis.json`. Only the per-feature stamp writes it.
+
 **Always pass the feature id.** A bare `/dummyindex --recouncil` or `$dummyindex --recouncil` re-runs the whole repo. That is the opposite of a scoped reconcile.
 
 When you write `.context/` documents, follow the Writing standard in `00-overview.md` (ASD-STE100). After you write, run `dummyindex context check --style`.
@@ -112,11 +122,20 @@ Before stamping, run `dummyindex context check --style`. Fix the flagged lines i
 dummyindex context reconcile-stamp
 ```
 
-This is the only write that moves `meta.indexed_commit`. It **refuses** (exit 1, nothing written) while any `unassigned_new_files` or `awaiting_enrichment` remain. It names them. That means a placement or an enrichment was missed. Go do it, and re-run.
+This is the only write that moves `meta.indexed_commit`. It **refuses** (exit 1, nothing written) while any drift, unassigned file, awaiting enrichment or unreadable record remains. It names them. A missed placement or enrichment needs its step redone. Go do it, and re-run.
 
-The stamp deliberately does **not** block on `drifted_features`. Re-enriching never clears drift, only the stamp does. Blocking on drift could therefore never advance. If it warns about uncommitted source outside `.context/`, commit that source. Otherwise it re-surfaces as drift on the next reconcile.
+The stamp refuses (exit 1) while any of these remain:
 
-`--force` overrides the refusal and prints what it skipped. Use it only in the rare case where an unassigned file is intentionally owned by no feature.
+- A drifted feature.
+- An unassigned file.
+- A feature that awaits enrichment.
+- An unreadable `feature.json`.
+
+The stamp names each one. A stamp write failure also exits 1. The anchor does not move.
+
+If it warns about uncommitted source outside `.context/`, commit that source. Otherwise it re-surfaces as drift on the next reconcile.
+
+`--force` advances the anchor past the refusal and prints what it skipped. Drift that a basis records stays visible. Use `--force` only in the rare case where an unassigned file is intentionally owned by no feature.
 
 ### 5. Commit the index — a dedicated commit per update
 
@@ -137,9 +156,15 @@ Use `docs(context):` (or `chore(context):`). Then release tooling treats the ind
 
 **Submodules:** when the gate flags a submodule's index, run the whole procedure scoped to it. Use `reconcile-stamp --root <path>`, and make the commit from *inside* that submodule (`git -C <path> add .context && git -C <path> commit …`). Each repo gets its own dedicated index commit. Bump the superproject's submodule pointer separately, if you track it there.
 
+## Orphaned anchor
+
+When the anchor commit is not in this clone, status `content` is not an error. This applies when every feature has a basis. A clean bare stamp re-anchors at HEAD.
+
+When a feature has no basis, verify it with `reconcile-stamp --feature <id>`. Or re-baseline with `reconcile-stamp --to <commit>`.
+
 ## Why it's restart-safe
 
-The marker is a committed file, not in-session memory. After any interruption, re-running `reconcile --json` rebuilds the exact remaining work. Placed-but-unenriched features sit in `awaiting_enrichment`. Un-placed files sit in `unassigned_new_files`.
+The marker is a committed file, not in-session memory. `basis.json` and `drift-acks.json` are committed too, so a fresh clone gets the same drift. After any interruption, re-running `reconcile --json` rebuilds the exact remaining work. Placed-but-unenriched features sit in `awaiting_enrichment`. Un-placed files sit in `unassigned_new_files`.
 
 Dead paths sit in `removed_files`. The stamp cannot advance past placement or enrichment work. So the worst a crash costs is a re-run from step 1. It never silently forgets a feature, and it never re-clusters.
 

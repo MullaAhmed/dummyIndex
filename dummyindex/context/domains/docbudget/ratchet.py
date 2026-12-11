@@ -7,7 +7,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import replace_bytes, write_text_atomic
 
 from .constants import (
     CONTEXT_CEILING,
@@ -22,6 +22,7 @@ from .style import count_violations
 
 __all__ = [
     "check",
+    "drop_entries",
     "format_ratchet",
     "measure",
     "read_ratchet",
@@ -33,10 +34,14 @@ __all__ = [
     "write_ratchet",
 ]
 
+# Curated, growing docs only. Proposals, audits and council scratch are disposable
+# (GC + style ratchet own them); playbooks are template-rewritten on update.
 _CONTEXT_GLOBS = (
     ".context/features/*/spec.md",
     ".context/features/*/plan.md",
     ".context/features/*/concerns.md",
+    ".context/features/*/supporting.md",
+    ".context/features/*/flows/*.md",
     ".context/PROJECT.md",
     ".context/architecture/overview.md",
     ".context/conventions/*.md",
@@ -54,8 +59,9 @@ _STYLE_GLOBS = (
     ".context/proposals/*/*.md",
     ".context/audits/**/*.md",
 )
-# Generated docs: rebuild rewrites them, so they carry no ratchet entry.
-_STYLE_EXEMPT_GLOBS = (
+# Generated docs: rebuild rewrites them, so they carry no ratchet entry (style and
+# word budget alike); a raise only a human can approve would block every refresh.
+_EXEMPT_GLOBS = (
     ".context/HOW_TO_USE.md",
     ".context/INDEX.md",
     ".context/conventions/naming.md",
@@ -86,8 +92,8 @@ def _value(path: Path, group: BudgetGroup) -> int:
     return count_violations(path) if group is BudgetGroup.STYLE else measure(path)
 
 
-def _style_exempt(rel: str) -> bool:
-    return any(fnmatch.fnmatchcase(rel, pat) for pat in _STYLE_EXEMPT_GLOBS)
+def _exempt(rel: str) -> bool:
+    return any(fnmatch.fnmatchcase(rel, pat) for pat in _EXEMPT_GLOBS)
 
 
 def scan(root: Path, group: BudgetGroup) -> dict[str, int]:
@@ -104,7 +110,7 @@ def scan(root: Path, group: BudgetGroup) -> dict[str, int]:
         rel = path.relative_to(root).as_posix()
         if not path.is_file():
             continue
-        if group is BudgetGroup.STYLE and _style_exempt(rel):
+        if group is not BudgetGroup.SKILLS and _exempt(rel):
             continue
         found[rel] = _value(path, group)
     return dict(sorted(found.items()))
@@ -154,6 +160,22 @@ def write_ratchet(
     write_text_atomic(path, format_ratchet(ratchet, ruleset))
 
 
+def drop_entries(path: Path, prefix: str) -> bool:
+    """Drop the rows of docs under ``prefix``; True when ``path`` changed.
+
+    ``prefix`` is a repo-relative directory ending in ``/``. Works on raw lines, so
+    the ruleset header and every other row keep their bytes.
+    """
+    if not path.is_file():
+        return False
+    lines = path.read_bytes().splitlines(keepends=True)
+    kept = [line for line in lines if not line.startswith(prefix.encode("utf-8"))]
+    if len(kept) == len(lines):
+        return False
+    replace_bytes(path, b"".join(kept))
+    return True
+
+
 def check(
     root: Path,
     ratchet: dict[str, int],
@@ -179,17 +201,22 @@ def update_ratchet(
 ) -> UpdateResult:
     """Lower entries to current size; never raise one.
 
-    Grown docs keep their old entry and are returned in ``refused``. Every
-    unrecorded doc is seeded at its current size (the ceiling applies only in
-    ``check`` to unrecorded docs). Entries for docs that no longer exist are
-    dropped.
+    Grown docs keep their old entry and are returned in ``refused``. An unrecorded
+    doc is seeded at its current size, except in the word-budget groups when it is
+    over the ceiling: it is refused instead, so new bloat cannot grandfather itself
+    (only :func:`reseed` records an oversize doc). Style seeds any count, since its
+    ceiling is zero. Entries for docs that no longer exist are dropped.
     """
     new: dict[str, int] = {}
     lowered: list[str] = []
     refused: list[BudgetViolation] = []
+    ceiling = _ceiling(group)
     for rel, words in scan(root, group).items():
         recorded = ratchet.get(rel)
         if recorded is None:
+            if words > ceiling and group is not BudgetGroup.STYLE:
+                refused.append(BudgetViolation(rel, words, ceiling, None))
+                continue
             new[rel] = words
         elif words > recorded:
             new[rel] = recorded

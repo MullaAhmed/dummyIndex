@@ -13,13 +13,14 @@ import json
 from pathlib import Path
 
 from ..audit.workspace import report_written
-from ..buildloop.checklist import counts, parse_checklist
+from ..buildloop.checklist import counts, open_items, parse_checklist
 from ..buildloop.errors import BuildLoopError
 from ..proposals.store import (
     _checklist_template,
     _plan_template,
     proposal_dir,
 )
+from .enumerate import council_files
 from .enums import CandidateKind
 from .models import Candidate
 
@@ -51,6 +52,10 @@ def classify(candidate: Candidate, context_dir: Path, root: Path) -> tuple[str, 
     elif candidate.kind is CandidateKind.AUDIT:
         if report_written(context_dir, candidate.slug):
             signals.append("report-written")
+
+    elif candidate.kind is CandidateKind.COUNCIL:
+        count, size = council_files(context_dir / candidate.rel_path)
+        signals.extend((f"files-{count}", f"size-{-(-size // 1024)}kb"))
 
     signals.extend(f"orphan:{name}" for name in candidate.orphans)
 
@@ -101,8 +106,8 @@ def _is_orphan_empty(workspace: Path) -> bool:
 def _checklist_completion(workspace: Path) -> str | None:
     """``checklist-complete`` / ``checklist-partial`` / ``None`` for a workspace.
 
-    - ``done == total > 0`` → ``checklist-complete``
-    - ``0 < done < total`` or any unchecked item → ``checklist-partial``
+    - no open item (every box ticked or deferred) → ``checklist-complete``
+    - any open (not deferred) unchecked item → ``checklist-partial``
     - empty checklist / no parseable checklist → ``None`` (neither tag)
     """
     checklist_path = workspace / "checklist.md"
@@ -110,9 +115,9 @@ def _checklist_completion(workspace: Path) -> str | None:
         items = parse_checklist(checklist_path)
     except BuildLoopError:
         return None
-    done, total = counts(items)
+    _, total = counts(items)
     if total == 0:
         return None
-    if done == total:
+    if not open_items(items):
         return "checklist-complete"
     return "checklist-partial"

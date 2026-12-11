@@ -1,21 +1,28 @@
 {
+  "schema_version": 1,
   "features": [
     {
-      "confidence": "INFERRED",
-      "entry_point_count": 5,
       "feature_id": "agent-instructions",
-      "file_count": 3,
-      "flow_count": 0,
       "kind": "community",
-      "member_count": 79,
       "name": "Agent-facing instruction docs",
-      "path": "features/agent-instructions/",
-      "summary": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation."
+      "summary": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
+      "member_count": 79,
+      "file_count": 3,
+      "entry_point_count": 5,
+      "flow_count": 0,
+      "confidence": "INFERRED",
+      "path": "features/agent-instructions/"
     },
     {
-      "confidence": "INFERRED",
+      "feature_id": "audit-panel",
+      "kind": "community",
+      "name": "Audit panel & onboarding",
+      "summary": "The `context/domains/audit/` adversarial audit-panel domain (catalog, workspace, personas, log) together with the `cli/onboard.py` onboarding flow and config domain it shares.",
+      "member_count": 341,
+      "file_count": 16,
       "entry_point_count": 12,
       "flow_count": 0,
+      "confidence": "INFERRED",
       "path": "features/audit-panel/"
     },
     {
@@ -45,90 +52,61 @@
     {
       "feature_id": "build-loop",
       "kind": "community",
-      "name": "Audit panel & onboarding",
-      "summary": "The `context/domains/audit/` adversarial audit-panel domain (catalog, workspace, personas, log) together with the `cli/onboard.py` onboarding flow and config domain it shares.",
-      "member_count": 206,
-      "file_count": 18,
-      "entry_point_count": 14,
-      "flow_count": 0,
-      "path": "features/audit-panel/"
-    },
-    {
-      "confidence": "EXTRACTED",
-      "entry_point_count": 0,
-      "feature_id": "behavior-gate",
-      "file_count": 6,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 65,
-      "name": "Behavior gate",
-      "path": "features/behavior-gate/",
-      "summary": "Two-arm A/B proving managed guidance produces the behavior it describes, not just carries the text: a deterministic grader over ALWAYS_ON_OUTPUT_POLICY's observable output rules, its zero-cost selftest, and an opt-in model-dependent run."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 3,
-      "feature_id": "bootstrap",
-      "file_count": 9,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 151,
-      "name": "Bootstrap renderer",
-      "path": "features/bootstrap/",
-      "summary": "The `context/output/bootstrap.py` + `cli/bootstrap.py` surface that renders the initial bootstrap scaffolding for a freshly-indexed repo."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 14,
-      "feature_id": "build-loop",
-      "file_count": 18,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 206,
       "name": "Build-loop checklist & waves",
-      "path": "features/build-loop/",
-      "summary": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave."
-    },
-    {
-      "confidence": "INFERRED",
+      "summary": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
+      "member_count": 206,
+      "file_count": 18,
       "entry_point_count": 14,
+      "flow_count": 0,
+      "confidence": "INFERRED",
+      "path": "features/build-loop/"
+    },
+    {
       "feature_id": "cli-dispatch",
-      "file_count": 37,
-      "flow_count": 0,
       "kind": "community",
-      "member_count": 226,
       "name": "CLI command dispatch",
-      "path": "features/cli-dispatch/",
-      "summary": "The wire-only `cli/<sub>.py` dispatcher layer (parse argv, lazy-import a domain function, print/exit) plus shared CLI helpers, help, and doc-sync/statusline-dispatch wiring."
+      "summary": "The wire-only `cli/<sub>.py` dispatcher layer (parse argv, lazy-import a domain function, print/exit) plus shared CLI helpers, help, and doc-sync/statusline-dispatch wiring.",
+      "member_count": 226,
+      "file_count": 38,
+      "entry_point_count": 14,
+      "flow_count": 0,
+      "confidence": "INFERRED",
+      "path": "features/cli-dispatch/"
     },
     {
-      "confidence": "EXTRACTED",
-      "entry_point_count": 0,
       "feature_id": "codex-guidance",
-      "file_count": 3,
-      "flow_count": 0,
       "kind": "community",
-      "member_count": 79,
       "name": "Codex Guidance",
-      "path": "features/codex-guidance/",
-      "summary": "Resolves Codex instruction-file locations and renders, preserves, and removes managed AGENTS.md guidance for project and user scopes."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 10,
-      "feature_id": "context-query",
-      "file_count": 4,
+      "summary": "Resolves Codex instruction-file locations and renders, preserves, and removes managed AGENTS.md guidance for project and user scopes.",
+      "member_count": 79,
+      "file_count": 3,
+      "entry_point_count": 0,
       "flow_count": 0,
-      "kind": "community",
-      "member_count": 65,
-      "name": "Context retrieval query",
-      "path": "features/context-query/",
-      "summary": "The `context/domains/query.py` retrieval engine + `cli/query.py` that grounds planning/build against the existing index (the surface the protected retrieval-eval benchmark gates)."
+      "confidence": "EXTRACTED",
+      "path": "features/codex-guidance/"
     },
     {
+      "feature_id": "context-query",
+      "kind": "community",
+      "name": "Context retrieval query",
+      "summary": "The `context/domains/query.py` retrieval engine + `cli/query.py` that grounds planning/build against the existing index (the surface the protected retrieval-eval benchmark gates).",
+      "member_count": 65,
+      "file_count": 4,
+      "entry_point_count": 10,
+      "flow_count": 0,
       "confidence": "INFERRED",
+      "path": "features/context-query/"
+    },
+    {
+      "feature_id": "council",
+      "kind": "community",
+      "name": "Multi-agent council",
+      "summary": "The per-feature council pipeline: stage batching/dispatch (`council_batch.py`), audit log + resumption (`council.py`), the dev-stage feature picker (`dev_pick.py`), and the audit log-entry model.",
+      "member_count": 242,
+      "file_count": 15,
       "entry_point_count": 23,
       "flow_count": 0,
+      "confidence": "INFERRED",
       "path": "features/council/"
     },
     {
@@ -142,6 +120,18 @@
       "flow_count": 0,
       "confidence": "INFERRED",
       "path": "features/debt-ledger/"
+    },
+    {
+      "feature_id": "doc-budget",
+      "kind": "community",
+      "name": "Doc budget ratchet",
+      "summary": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
+      "member_count": 111,
+      "file_count": 12,
+      "entry_point_count": 0,
+      "flow_count": 0,
+      "confidence": "EXTRACTED",
+      "path": "features/doc-budget/"
     },
     {
       "feature_id": "doc-reorg",
@@ -192,6 +182,18 @@
       "path": "features/feature-taxonomy/"
     },
     {
+      "feature_id": "fleet",
+      "kind": "community",
+      "name": "Fleet orchestration",
+      "summary": "Plan and execute bounded work across explicit repository targets.",
+      "member_count": 147,
+      "file_count": 6,
+      "entry_point_count": 2,
+      "flow_count": 0,
+      "confidence": "EXTRACTED",
+      "path": "features/fleet/"
+    },
+    {
       "feature_id": "freshness-statusline",
       "kind": "community",
       "name": "Context freshness statusline",
@@ -228,16 +230,52 @@
       "path": "features/graph-query/"
     },
     {
+      "feature_id": "index-lifecycle",
+      "kind": "community",
+      "name": "Index lifecycle and coverage",
+      "summary": "Build and refresh portable, scoped navigation while preserving authored context and explicit reconciliation.",
+      "member_count": 549,
+      "file_count": 50,
+      "entry_point_count": 5,
+      "flow_count": 0,
+      "confidence": "INFERRED",
+      "path": "features/index-lifecycle/"
+    },
+    {
       "feature_id": "install-surface",
       "kind": "community",
       "name": "Install surface",
       "summary": "The `installer/` package (args, install, uninstall, common) plus default-plugin enable/install, equipment refresh, and the managed Claude hook set it wires at install time.",
       "member_count": 725,
-      "file_count": 34,
+      "file_count": 35,
       "entry_point_count": 11,
       "flow_count": 0,
       "confidence": "INFERRED",
       "path": "features/install-surface/"
+    },
+    {
+      "feature_id": "lesson",
+      "kind": "community",
+      "name": "Lesson records",
+      "summary": "Canonical cue/lesson/evidence/confidence record and its validation, used by the equip lesson library.",
+      "member_count": 26,
+      "file_count": 4,
+      "entry_point_count": 0,
+      "flow_count": 0,
+      "confidence": "INFERRED",
+      "path": "features/lesson/"
+    },
+    {
+      "feature_id": "maintenance",
+      "kind": "community",
+      "name": "Scoped maintenance",
+      "summary": "Report maintenance and drift acknowledgements without taking ownership of unrelated session work.",
+      "member_count": 58,
+      "file_count": 7,
+      "entry_point_count": 2,
+      "flow_count": 0,
+      "confidence": "EXTRACTED",
+      "path": "features/maintenance/"
     },
     {
       "feature_id": "managed-doc-homes",
@@ -268,8 +306,8 @@
       "kind": "community",
       "name": "Proposal store & scaffolding",
       "summary": "The `context/domains/proposals/` domain + `cli/propose.py` that scan, model and persist `.context/proposals/<slug>/` planning artifacts.",
-      "member_count": 123,
-      "file_count": 14,
+      "member_count": 115,
+      "file_count": 13,
       "entry_point_count": 2,
       "flow_count": 0,
       "confidence": "INFERRED",
@@ -292,7 +330,7 @@
       "kind": "community",
       "name": "Release & test scaffolding",
       "summary": "Cross-cutting repo plumbing with no single product domain: the release script, shared pytest fixtures/conftest, path helpers, the TS web fixture, the PowerShell statusline script, and the skill-doc/subcommand-help guard tests.",
-      "member_count": 109,
+      "member_count": 112,
       "file_count": 29,
       "entry_point_count": 10,
       "flow_count": 0,
@@ -350,140 +388,15 @@
     {
       "feature_id": "usage-report",
       "kind": "community",
-      "name": "Multi-agent council",
-      "summary": "The per-feature council pipeline: stage batching/dispatch (`council_batch.py`), audit log + resumption (`council.py`), the dev-stage feature picker (`dev_pick.py`), and the audit log-entry model.",
+      "name": "Transcript token usage report",
+      "summary": "The stdlib-only `usage/` package that aggregates Claude transcript token usage (incl. subagents) and renders the per-session report, with `cli/memory.py` as its report entrypoint.",
       "member_count": 106,
       "file_count": 15,
+      "entry_point_count": 14,
       "flow_count": 0,
-      "path": "features/council/"
-    },
-    {
       "confidence": "INFERRED",
       "path": "features/usage-report/"
-    },
-    {
-      "feature_id": "maintenance",
-      "kind": "community",
-      "name": "Technical-debt ledger",
-      "summary": "Deterministic harvester + CLI collecting # TODO/FIXME/HACK/DEBT comment markers from Python source into a repo-relative ledger, flagging no-trigger rot-risk entries.",
-      "member_count": 58,
-      "file_count": 7,
-      "flow_count": 0,
-      "path": "features/debt-ledger/"
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 0,
-      "feature_id": "doc-reorg",
-      "file_count": 8,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 33,
-      "name": "Documentation reorganizer",
-      "path": "features/doc-reorg/",
-      "summary": "The `context/domains/doc_reorg/` domain + `cli/doc_reorg.py` that discovers prose docs and safely proposes a reorganized layout."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 39,
-      "feature_id": "equip",
-      "file_count": 113,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 959,
-      "name": "Project equipment toolkit",
-      "path": "features/equip/",
-      "summary": "Renders and evolves a project-tuned Claude Code toolkit (agents, specialists, hooks) and acts as a plugin manager, spanning `context/domains/equip/` (generate/plugins/lifecycle/wiring) and `cli/equip/`."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 9,
-      "feature_id": "extraction-pipeline",
-      "file_count": 48,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 285,
-      "name": "Extraction & graph backbone",
-      "path": "features/extraction-pipeline/",
-      "summary": "The deterministic backbone: tree-sitter `pipeline/extract/` (per-language configs + resolver + io cache/git detection), `analysis/` Leiden clustering, and `export/` graph-to-JSON rendering."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 6,
-      "feature_id": "feature-taxonomy",
-      "file_count": 34,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 390,
-      "name": "Feature taxonomy engine",
-      "path": "features/feature-taxonomy/",
-      "summary": "The `context/domains/features/` domain that builds, validates, places and renders per-feature `.context/features/<id>/` docs and indexes, plus the bundled HTML graph viewer shipped beside `features/graph.json`."
-    },
-    {
-      "confidence": "INFERRED",
-      "entry_point_count": 0,
-      "feature_id": "freshness-statusline",
-      "file_count": 6,
-      "flow_count": 0,
-      "kind": "community",
-      "member_count": 22,
-      "name": "Context freshness statusline",
-      "path": "features/freshness-statusline/",
-      "summary": "Pure badge helper + best-effort cache write at the plan-update CLI boundary + a statusline command and shell scripts that read the cached .context/ drift badge, plus an emit-only SessionStart nudge to wire it."
-    },
-    {
-      "confidence": "EXTRACTED",
-      "path": "features/index-lifecycle/"
-    },
-    {
-      "feature_id": "lesson",
-      "kind": "community",
-      "name": "Lesson records",
-      "summary": "Canonical cue/lesson/evidence/confidence record: validation, learning-status enum, and conversion to evolve deltas.",
-      "member_count": 27,
-      "file_count": 5,
-      "entry_point_count": 0,
-      "flow_count": 0,
-      "confidence": "EXTRACTED",
-      "path": "features/lesson/"
-    },
-    {
-      "feature_id": "doc-budget",
-      "kind": "community",
-      "name": "Doc budget ratchet",
-      "summary": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
-      "member_count": 111,
-      "file_count": 12,
-      "entry_point_count": 0,
-      "flow_count": 0,
-      "confidence": "EXTRACTED",
-      "path": "features/doc-budget/"
-    },
-    {
-      "feature_id": "observe",
-      "kind": "community",
-      "name": "Evolution observation ledger",
-      "summary": "Keyed ledger of corrections and exposures, scanned for injection markers, feeding evolve evidence and probation.",
-      "member_count": 161,
-      "file_count": 11,
-      "entry_point_count": 0,
-      "flow_count": 0,
-      "confidence": "INFERRED",
-      "path": "features/observe/"
-    },
-    {
-      "feature_id": "probation",
-      "kind": "community",
-      "name": "Evolution probation lifecycle",
-      "summary": "Probation state machine for promoted evolve rules: enter, probe, sync, render and session blocks.",
-      "member_count": 145,
-      "file_count": 14,
-      "entry_point_count": 0,
-      "flow_count": 0,
-      "confidence": "EXTRACTED",
-      "path": "features/probation/"
     }
   ],
-  "flow_count": 0,
-  "schema_version": 1
+  "flow_count": 0
 }

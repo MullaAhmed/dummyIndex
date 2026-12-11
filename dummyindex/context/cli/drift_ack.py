@@ -2,7 +2,8 @@
 
 Matching/expiry belongs to ``context/drift.py``; this only records and reports. Record
 (default): ``--feature ID [--path REL] [--reason TEXT]`` acks that file, or every file of
-the feature drifting now, at its git blob sha (content sha256 off-git). ``--list
+the feature drifting now, at its git blob sha (content sha256 off-git). A ``--path``
+that matches no drift exits 1 and records nothing. ``--list
 [--feature ID]`` prints recorded acks; ``--clear`` drops all. Mixing modes is a usage
 error (exit 2), never a silent reinterpretation.
 """
@@ -10,8 +11,11 @@ error (exit 2), never a silent reinterpretation.
 from __future__ import annotations
 
 import hashlib
+import posixpath
 import sys
 from pathlib import Path
+
+from dummyindex.context.shared.atomic_io import context_write_lock
 
 from .common import (
     parse_kv_flags,
@@ -51,7 +55,13 @@ def run(args: list[str]) -> int:
             return _mode_conflict()
         from dummyindex.context.domains.drift_acks import clear_acks
 
-        print(f"cleared {clear_acks(context_dir)} ack(s).")
+        try:
+            with context_write_lock(context_dir):
+                cleared = clear_acks(context_dir)
+        except TimeoutError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(f"cleared {cleared} ack(s).")
         return 0
 
     if want_list:
@@ -80,8 +90,9 @@ def run(args: list[str]) -> int:
 
 def _record(context_dir: Path, parsed: dict[str, str]) -> int:
     """Record mode: ack one file (--path) or every currently-drifting file."""
-    from dummyindex.context.build.reconcile import blob_sha
-    from dummyindex.context.domains.drift_acks import append_ack
+    from dummyindex.context.build.doc_basis import basis_sha
+    from dummyindex.context.build.reconcile import differs_from_verified
+    from dummyindex.context.domains.drift_acks import DELETED_ACK_SHA, append_ack
     from dummyindex.context.drift import compute_drift
     from dummyindex.context.git import is_git_repo
 
@@ -95,35 +106,69 @@ def _record(context_dir: Path, parsed: dict[str, str]) -> int:
             "drift-ack", f"unknown feature {feature_id!r} (for `drift-ack`)"
         )
 
-    rel_path = parsed.get("path")
-    if rel_path:
-        rels = [rel_path]
+    def drifting() -> list[str]:
+        rows = compute_drift(project_root).rows
+        return sorted({r.rel_path for r in rows if r.feature_id == feature_id})
+
+    if parsed.get("path"):
+        rel = posixpath.normpath(parsed["path"].replace("\\", "/"))
+        rels = [rel]
+        # The cheap one-file test first; the drift scan reads the whole tree.
+        if not differs_from_verified(context_dir, project_root, feature_id, rel):
+            now = drifting()
+            if rel not in now:
+                listed = (
+                    f"Files that drift now: {', '.join(now)}"
+                    if now
+                    else f"No file of feature '{feature_id}' drifts now"
+                )
+                print(
+                    f"error: '{rel}' matches no drift of feature '{feature_id}'. "
+                    f"No ack written. {listed}.",
+                    file=sys.stderr,
+                )
+                return 1
     else:
-        report = compute_drift(project_root)
-        rels = sorted({r.rel_path for r in report.rows if r.feature_id == feature_id})
+        rels = drifting()
         if not rels:
             print(f"nothing to ack: no drifting rows for feature '{feature_id}'.")
             return 0
 
     on_git = is_git_repo(project_root)
-    flavor = "git blob sha" if on_git else "content sha256"
+    flavor = "content sha (git blob, LF-normalized)" if on_git else "content sha256"
     reason = parsed.get("reason")
     recorded: list[tuple[str, str]] = []
-    for rel in rels:
-        try:
-            data = (project_root / rel).read_bytes()
-        except OSError:
-            print(f"error: cannot read '{rel}' under {project_root}", file=sys.stderr)
-            return 2
-        sha = blob_sha(data) if on_git else hashlib.sha256(data).hexdigest()
-        append_ack(
-            context_dir,
-            feature_id=feature_id,
-            acked_sha=sha,
-            path=rel,
-            reason=reason,
-        )
-        recorded.append((rel, sha))
+    try:
+        with context_write_lock(context_dir):
+            for rel in rels:
+                try:
+                    data = (project_root / rel).read_bytes()
+                except FileNotFoundError:
+                    # A deleted owned file has no bytes; the sentinel acks its deletion.
+                    data = None
+                except OSError:
+                    print(
+                        f"error: cannot read '{rel}' under {project_root}",
+                        file=sys.stderr,
+                    )
+                    return 2
+                if data is None:
+                    sha = DELETED_ACK_SHA
+                elif on_git:
+                    sha = basis_sha(data)
+                else:
+                    sha = hashlib.sha256(data).hexdigest()
+                append_ack(
+                    context_dir,
+                    feature_id=feature_id,
+                    acked_sha=sha,
+                    path=rel,
+                    reason=reason,
+                )
+                recorded.append((rel, sha))
+    except TimeoutError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     for rel, sha in recorded:
         print(f"acked {feature_id}:{rel} @ {sha[:12]} ({flavor})")
     print(

@@ -28,8 +28,26 @@ _FRONTMATTER_FENCE_RE = re.compile(r"^---[ \t]*$", re.MULTILINE)
 # Matched with ``fullmatch`` so a name with a trailing newline never qualifies.
 _ENTRY_NAME_RE = re.compile(r"[0-9a-f]{64}\.json")
 
+# Orphan of an interrupted atomic write: ``.<target>.<random>.tmp`` (see
+# ``_write_bytes_atomic``). Younger than a day it may belong to a live writer.
+_TMP_NAME_RE = re.compile(r"\..+\.tmp")
+_TMP_MAX_AGE_SECONDS = 86_400
+
 # Stamp recording the package version that wrote the content-hash entries.
 _VERSION_STAMP_NAME = "extraction-version"
+
+# Entries no build hit for this long, or beyond this total size (oldest first), are
+# pruned at the end of a build. A hit refreshes an entry's mtime.
+_MAX_ENTRY_AGE_DAYS = 30
+_MAX_TOTAL_BYTES = 64 * 1024 * 1024
+
+# Cache dirs a build read or wrote; pruned once the build's own hits have refreshed.
+_BUILD_CACHE_DIRS: set[Path] = set()
+# Start of the outermost build; its prune never evicts an entry hit or written since.
+_BUILD_STARTED_AT: float = 0.0
+# File times come from a coarser clock than ``time.time()``: Linux before 6.13
+# stamps up to one tick late and FAT rounds to 2 s. The prune spares that much more.
+_SPARE_CLOCK_SLACK_SECONDS = 2.0
 
 # Build-scoped read cache. Inside :func:`build_read_cache` every
 # ``read_source_bytes`` call for a path returns the bytes of one ``Path.read_bytes``,
@@ -46,16 +64,26 @@ def build_read_cache() -> Iterator[None]:
     served from memory after the first read. Nested entries reuse the outer
     cache; it is cleared on exit so a later build re-reads disk.
     """
-    global _BUILD_READ_CACHE
+    global _BUILD_READ_CACHE, _BUILD_STARTED_AT
     if _BUILD_READ_CACHE is not None:
         # Already inside a build read cache — reuse it (no nested reset).
         yield
         return
     _BUILD_READ_CACHE = {}
+    _BUILD_STARTED_AT = time.time()
     try:
         yield
     finally:
         _BUILD_READ_CACHE = None
+        touched = sorted(_BUILD_CACHE_DIRS)
+        _BUILD_CACHE_DIRS.clear()
+        for directory in touched:
+            prune_cache(
+                directory,
+                max_age_days=_MAX_ENTRY_AGE_DAYS,
+                max_bytes=_MAX_TOTAL_BYTES,
+                spare_after=_BUILD_STARTED_AT - _SPARE_CLOCK_SLACK_SECONDS,
+            )
 
 
 def read_source_bytes(path: Path) -> bytes:
@@ -174,6 +202,81 @@ def _write_bytes_atomic(path: Path, data: bytes) -> None:
             tmp_path.unlink(missing_ok=True)
 
 
+def _note_cache_dir(directory: Path) -> None:
+    if _BUILD_READ_CACHE is not None:
+        _BUILD_CACHE_DIRS.add(directory)
+
+
+def prune_cache(
+    cache_dir: Path,
+    *,
+    max_age_days: float = _MAX_ENTRY_AGE_DAYS,
+    max_bytes: int = _MAX_TOTAL_BYTES,
+    spare_after: float | None = None,
+) -> int:
+    """Delete stale then oldest-over-cap content-hash entries; return the count.
+
+    Orphan ``.*.tmp`` files older than a day (interrupted writes) go too and count.
+
+    An entry with ``mtime >= spare_after`` is never evicted, so a build larger than
+    the cap keeps what it hit or wrote (the cap is soft then).
+
+    Only direct ``^[0-9a-f]{64}\\.json$`` regular, non-linked files qualify (the
+    version stamp, manifests and locks stay). Entry age is its mtime, which a cache
+    hit refreshes. ``OSError`` is contained: a cache prune must never fail a build.
+    """
+    cache_dir = Path(cache_dir)
+    now = time.time()
+    cutoff = now - max_age_days * 86_400
+    entries: list[tuple[float, int, Path]] = []
+    orphans: list[Path] = []
+    try:
+        with os.scandir(cache_dir) as scan:
+            for entry in scan:
+                is_entry = _ENTRY_NAME_RE.fullmatch(entry.name) is not None
+                if not is_entry and _TMP_NAME_RE.fullmatch(entry.name) is None:
+                    continue
+                path = Path(entry.path)
+                try:
+                    if not _is_plain_file(path):
+                        continue
+                    info = os.lstat(path)
+                except OSError:
+                    continue
+                if is_entry:
+                    entries.append((info.st_mtime, info.st_size, path))
+                elif info.st_mtime < now - _TMP_MAX_AGE_SECONDS:
+                    orphans.append(path)
+    except OSError:
+        return 0
+
+    deleted = 0
+    for path in orphans:
+        try:
+            os.unlink(path)
+        except FileNotFoundError:
+            pass  # a live writer just replaced it into place
+        except OSError:
+            continue
+        deleted += 1
+    entries.sort(key=lambda item: item[0])
+    total = sum(size for _, size, _ in entries)
+    for mtime, size, path in entries:
+        if (spare_after is not None and mtime >= spare_after) or (
+            mtime >= cutoff and total <= max_bytes
+        ):
+            break  # oldest first: every later entry is spared or within limits
+        try:
+            os.unlink(path)
+        except FileNotFoundError:
+            pass  # removed concurrently: already gone
+        except OSError:
+            continue
+        total -= size
+        deleted += 1
+    return deleted
+
+
 def _read_version_stamp(stamp: Path) -> str | None:
     """Return the stripped stamp text, or ``None`` when absent or unreadable."""
     try:
@@ -268,7 +371,9 @@ def load_cached(path: Path, root: Path = Path(".")) -> dict | None:
         h = file_hash(path, root)
     except OSError:
         return None
-    entry = cache_dir(root) / f"{h}.json"
+    directory = cache_dir(root)
+    _note_cache_dir(directory)
+    entry = directory / f"{h}.json"
     if not entry.exists():
         return None
     try:
@@ -279,6 +384,8 @@ def load_cached(path: Path, root: Path = Path(".")) -> dict | None:
     # (re-extract, never merge), but a well-formed entry still hits.
     if not _is_valid_cache_payload(payload):
         return None
+    with contextlib.suppress(OSError):
+        os.utime(entry)  # recency for prune_cache
     return payload
 
 
@@ -287,25 +394,18 @@ def save_cached(path: Path, result: dict, root: Path = Path(".")) -> None:
 
     ``result`` should be a dict with 'nodes' and 'edges' lists. No-ops if
     ``path`` is not a regular file: semantic fragments sometimes carry a
-    directory in ``source_file``, and raising would abort the whole batch.
+    directory in ``source_file``, and raising would abort the whole batch. An
+    ``OSError`` while writing is swallowed for the same reason.
     """
     p = Path(path)
     if not p.is_file():
         return
-    h = file_hash(p, root)
-    entry = cache_dir(root) / f"{h}.json"
-    tmp = entry.with_suffix(".tmp")
+    data = json.dumps(result, sort_keys=True).encode("utf-8")
     try:
-        tmp.write_text(json.dumps(result, sort_keys=True), encoding="utf-8")
-        try:
-            os.replace(tmp, entry)
-        except PermissionError:
-            # Windows: os.replace can fail with WinError 5 if the target is
-            # briefly locked. Fall back to copy-then-delete.
-            import shutil
-
-            shutil.copy2(tmp, entry)
-            tmp.unlink(missing_ok=True)
-    except Exception:
-        tmp.unlink(missing_ok=True)
-        raise
+        h = file_hash(p, root)
+        directory = cache_dir(root)
+        _note_cache_dir(directory)
+        _write_bytes_atomic(directory / f"{h}.json", data)
+    except OSError:
+        # Best effort: a locked or full disk costs one re-extraction, never the build.
+        return

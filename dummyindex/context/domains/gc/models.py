@@ -52,7 +52,9 @@ class DeleteResult:
     Either ``deleted`` (the dir was removed) or ``refused`` (a guard blocked
     it, with the human-readable ``reason``). ``untracked`` records whether the
     target was outside git — i.e. its removal was unrecoverable. In dry-run,
-    ``would_delete`` is True when every guard passes.
+    ``would_delete`` is True when every guard passes, and ``unrecoverable`` then
+    lists the files no commit can bring back. ``restore_command`` is set only
+    after an ``--auto`` delete.
     """
 
     deleted: bool = False
@@ -60,3 +62,5 @@ class DeleteResult:
     reason: str | None = None
     untracked: bool = False
     would_delete: bool = False
+    restore_command: str | None = None
+    unrecoverable: tuple[str, ...] = ()

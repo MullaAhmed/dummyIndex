@@ -198,15 +198,18 @@ Subcommands:
                                     awaiting enrichment. --json emits the
                                     report for the council procedure. Writes
                                     nothing.
-  reconcile-stamp [path] [--root DIR] [--force] [--heal-orphaned]
+  reconcile-stamp [path] [--root DIR] [--feature ID] [--force] [--heal-orphaned]
                                     Advance meta.indexed_commit to HEAD — the
-                                    reconcile boundary, run after the council
-                                    placed every unassigned file and enriched
-                                    every placed/drifted feature. REFUSES
-                                    (exit 1) while unassigned files or
-                                    awaiting-enrichment features remain (does
-                                    NOT block on drift alone); --force anchors
-                                    anyway and warns what it skipped.
+                                    reconcile boundary. --feature ID verifies
+                                    one feature instead: it records that
+                                    feature's basis (committed basis.json) once
+                                    its docs changed. A bare stamp REFUSES
+                                    (exit 1) while any feature is drifted, any
+                                    file is unassigned, any feature awaits
+                                    enrichment or any feature.json is
+                                    unreadable; --force anchors anyway and
+                                    warns what it skipped. --feature cannot
+                                    combine with --force, --to or --heal-orphaned.
                                     --heal-orphaned opts into auto-healing an
                                     orphaned anchor (history rewritten): it
                                     re-baselines at HEAD with a loud warning
@@ -476,7 +479,7 @@ Subcommands:
                                     Read-only: re-resolve an installed plugin against
                                     its upstream and report whether the pinned sha
                                     still matches (supply-chain drift check).
-  build --proposal S (--next | --next-wave | --check "<item>" | --skip "<item>" --reason "<why>" | --status) [--route K=V]... [--json]
+  build --proposal S (--next | --next-wave | --check "<item>" | --skip "<item>" --reason "<why>" | --status) [--receipt F] [--check-timeout S] [--route K=V]... [--json]
                                     Build loop — drive a proposal's checklist.md
                                     (deterministic state; the dummyindex-build skill
                                     orchestrates dispatch). --next prints the first
@@ -490,6 +493,9 @@ Subcommands:
                                     as pinned subagent units with an upgrade_note;
                                     unknown agent names fail safe as main-session.
                                     --check flips an item to - [x] (idempotent);
+                                    it first runs the item's <!-- check: --> command
+                                    in the repo root and exits 1 on failure
+                                    (--check-timeout S, default 600);
                                     --skip closes an item as - [~] with a mandatory
                                     --reason; --status reports done/total + the
                                     resolved model routing; when complete it prints
@@ -528,7 +534,8 @@ Subcommands:
   upgrade [--if-stale] [--root DIR]
                                     Bring .context/ forward to the installed CLI: refresh
                                     deterministic maps, backfill config, sync equipment
-                                    and adapters, then move the version stamp. --if-stale
+                                    and adapters, then move the version stamp. Rewrites
+                                    an existing CLAUDE.md managed block. --if-stale
                                     does nothing unless the stamp is older (SessionStart).
                                     Exit 1 only when a step fails.
   gc status|delete|closeout|stamp|signal [--json] [--root DIR]
@@ -547,9 +554,9 @@ Subcommands:
                                                 summary of counts per recommendation.
                                                 Exit 0.
                                       delete  --kind proposal|audit (--slug S | --path P)
-                                                [--yes] [--allow-untracked]
+                                                [--yes | --auto] [--allow-untracked]
                                                 [--force-partial] — remove ONE doc
-                                                workspace. Without --yes it is a dry-run:
+                                                workspace. Without --yes or --auto: dry-run,
                                                 it runs the same guards as --yes and
                                                 reports the verdict, deleting nothing
                                                 (guard error exit 2). --yes performs
@@ -557,7 +564,10 @@ Subcommands:
                                                 sentinel / out-of-charset / escaping
                                                 target (exit 2) and an untracked target
                                                 without --allow-untracked. Never deletes
-                                                source code.
+                                                source code. --auto needs no user
+                                                confirmation: only a committed, clean
+                                                workspace, no other flag, any refusal
+                                                exits 2. Prints the git restore command.
                                                 --kind equipment --slug S [--yes] [--force]
                                                 — remove one equipment item: its body,
                                                 adapter and manifest entry. A user-modified
@@ -569,8 +579,7 @@ Subcommands:
                                                 .context/cache/gc/closeout-<kind>-<slug>.json
                                                 (never overwrites; fill it, then run
                                                 --manifest F). --manifest applies a filled
-                                                closeout. Exit 2 on error, 1 only for a
-                                                failed learning state.
+                                                closeout. Exit 2 on error.
                                       stamp   [--to SHA] — advance the committed GC
                                                 anchor (.context/gc/state.json) to HEAD
                                                 (or --to). Off-git is a no-op.
@@ -600,10 +609,11 @@ Subcommands:
                                                resume-safe from state.json.
                                       done   --feature ID [--stage N] — mark a
                                                unit complete.
-                                      stamp  --feature ID — wrap reconcile-stamp
-                                               for that feature and tick its units
-                                               done on success; passes through
-                                               --force/--to/--heal-orphaned.
+                                      stamp  --feature ID — run reconcile-stamp
+                                               --feature ID (a per-feature verify)
+                                               and tick its units done on success.
+                                               --force, --to and --heal-orphaned
+                                               are not accepted (exit 2).
                                       status - counts, elapsed, labelled heuristic
                                                remaining.
                                                 one-line nudge iff commits_since the
@@ -675,68 +685,8 @@ Subcommands:
   fleet status [--run DIR] [--json] [--root DIR]
                                     Read-only run summary: per-unit id/slug/status/
                                     spend/gates plus the meter and halt state.
-  evolve harvest [--since YYYY-MM-DD] [--sleep] [--json] [--run NAME] [--root DIR]
-   | diagnose --run NAME --from-file FILE [--json]
-   | apply --candidate N --run NAME [--tests PATH] [--json]
-   | promote --candidate N --run NAME [--override "REASON"]
-   | rollback|discard --candidate N --run NAME [--root DIR]
-   | evidence [--claude DIR] [--codex DIR] [--state FILE --history FILE]
-   | learning (--next | --event ID (--from-file FILE | --no-entry))
-   | attribute (--next | --event ID --verdict V [--item ITEM] [--durable] [--retracts])
-   | probation report|promote|demote [--item ID]...
-   | rules|utility [--root DIR]
-   | experiment --run NAME --from-file FILE [--root DIR]
-                                    Self-improvement loop — evidence -> cited
-                                    diagnosis -> bounded candidate edit ->
-                                    validation gate -> adopt-or-drop -> the
-                                    append-only decision history at
-                                    .context/gc/evolution.jsonl. The CLI is
-                                    deterministic plumbing; `/dummyindex-evolve`
-                                    authors cited candidate edits.
-                                    Run artifacts live under
-                                    .context/gc/evolve/<NAME>/ (harvest.json,
-                                    candidates.jsonl — --candidate N is its
-                                    0-based line — staged/, gate-N.json,
-                                    backup/). A candidate targets at most 5
-                                    curated files (.context/conventions/,
-                                    playbooks/, equipment*, packaged
-                                    dummyindex/skills/*.md) and never source
-                                    code. The gate runs established project tests
-                                    against isolated baseline and staged copies;
-                                    --tests PATH selects an existing pytest check.
-                                    Missing checks yield `blocked`. Receipts bind
-                                    exact inputs and candidate bytes; changed
-                                    inputs require another apply. A blocked edit
-                                    requires --override "<reason>", recorded in
-                                    evolution.jsonl.
-                                      harvest  - collect audit findings,
-                                                session-memory corrections,
-                                                reconcile deltas, and transcript
-                                                adoption misses into harvest.json;
-                                                prints flipped predictions from
-                                                earlier promotes. --sleep: exit 0
-                                                writing nothing when there is
-                                                nothing new (overnight fleet mode).
-                                      diagnose - validate LLM-authored candidates
-                                                (max 5, citations must exist) into
-                                                candidates.jsonl.
-                                      apply    - stage candidate N + run the gate;
-                                                prints per-stage statuses.
-                                      promote  - adopt a gated edit (backing up
-                                                originals for rollback); blocked
-                                                needs the override reason.
-                                      rollback - restore the backed-up originals.
-                                      discard  - drop the staged copy, adopt nothing.
-                                      experiment - execution:native specifications
-                                                use host agents to observe,
-                                                propose, execute and grade, then
-                                                qualify on held-out tasks. The
-                                                same command resumes a request-
-                                                bound response. No provider
-                                                runner script is required.
-                                                External executors remain
-                                                available. Recommendations still
-                                                require apply/promote.
+  evolve                            This verb is removed. It prints a
+                                    notice and exits 0.
   status [path] [--root DIR] [--json]
                                     Read-only overview (also `dummyindex status`):
                                     index present + enriched?; .context stamp vs CLI
@@ -766,9 +716,9 @@ Subcommands:
                                     cache, or any error → empty stdout, exit 0.
   drift-ack [path] [--root DIR] (--feature ID [--path REL] [--reason TEXT] | --list | --clear)
                                     Acknowledge drift rows as false positives for
-                                    this machine/workflow. Appends {feature_id,
-                                    path, acked_sha, reason?, ts} entries to the
-                                    gitignored cache/drift-acks.json; a
+                                    this repo. Appends {feature_id, path,
+                                    acked_sha, reason?, ts} entries to the
+                                    committed .context/drift-acks.json; a
                                     suppressed row returns the moment the file's
                                     bytes change (ack auto-expiry). With just
                                     --feature, every currently-drifting file of

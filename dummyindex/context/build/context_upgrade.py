@@ -32,7 +32,47 @@ GITIGNORE_WARNING = (
     ".claude/ is gitignored — teammates get this setup from .context/config.toml "
     "via the global dummyindex hooks"
 )
+STAMP_HELD_WARNING = "version stamp held back: a step failed; the next run retries"
 GitRunner = Callable[..., "subprocess.CompletedProcess[str]"]
+
+
+@dataclass(frozen=True)
+class ContextMigration:
+    """A one-off change to ``.context/`` keyed to the version that introduced it.
+
+    ``apply`` returns True when it changed something. ``note`` tells the person what
+    the migration could not rewrite itself; it is reported as ``needs rewrite``.
+    """
+
+    name: str
+    introduced_in: str
+    note: str
+    apply: Callable[[Path], bool | None]
+
+
+# Empty until a release needs a migration; keep it sorted by introduced_in.
+CONTEXT_MIGRATIONS: tuple[ContextMigration, ...] = ()
+
+
+def pending_migrations(
+    stored: str | None, target: str, registry: tuple[ContextMigration, ...]
+) -> tuple[ContextMigration, ...]:
+    """Migrations introduced after ``stored`` and at or before ``target``.
+
+    An unknown stored stamp runs every migration up to ``target``.
+    """
+    pending = []
+    for migration in registry:
+        if compare_versions(migration.introduced_in, target) is VersionOrder.NEWER:
+            continue
+        if stored is not None and parse_version(stored) is not None:
+            if (
+                compare_versions(stored, migration.introduced_in)
+                is not VersionOrder.OLDER
+            ):
+                continue
+        pending.append(migration)
+    return tuple(pending)
 
 
 @dataclass(frozen=True)
@@ -44,6 +84,7 @@ class UpgradeReport:
     skipped_paths: tuple[str, ...] = ()
     errors: tuple[str, ...] = ()
     stamp_advanced: bool = False
+    needs_rewrite: tuple[str, ...] = ()
 
 
 def is_stale(context_dir: Path, cli_version: str) -> bool:
@@ -90,6 +131,7 @@ def upgrade_project(
             refresh=refresh,
             runner=runner,
             stale=stale,
+            stored=stored,
         )
     finally:
         with contextlib.suppress(OSError):
@@ -104,9 +146,11 @@ def _run(
     refresh: RefreshResult | None,
     runner: GitRunner,
     stale: bool,
+    stored: str | None,
 ) -> UpgradeReport:
     errors: list[str] = []
     warnings: list[str] = []
+    needs_rewrite: list[str] = []
     skipped: list[str] = []
     adapters: list[str] = []
     steps: list[str] = []
@@ -120,6 +164,8 @@ def _run(
         )
     if result is not None:
         errors.extend(f"refresh {artifact}: {err}" for artifact, err in result.failed)
+        needs_rewrite.extend(result.needs_rewrite)
+        warnings.extend(result.replaced)
         steps.append("refresh")
 
     # 2. config.toml (contract 8) and the legacy backfill (contract 3).
@@ -169,16 +215,35 @@ def _run(
         steps.append("hooks")
         changed = True
 
-    # 5. the gitignore warning, once: only on the run that moves the stamp.
+    # 5. the CLAUDE.md managed block, only where the repo already has it.
+    if _attempt("claude-md", lambda: _refresh_claude_md(root, warnings), errors):
+        steps.append("claude-md")
+        changed = True
+
+    # 6. version-keyed migrations, after the refresh and hooks they build on.
+    for migration in pending_migrations(stored, package_version, CONTEXT_MIGRATIONS):
+        needs_rewrite.append(migration.note)
+        applied = _attempt(
+            f"migration {migration.name}",
+            lambda m=migration: m.apply(context_dir),
+            errors,
+        )
+        if applied is not None:
+            steps.append(f"migration:{migration.name}")
+            changed = changed or bool(applied)
+
+    # 7. the gitignore warning, once: only on the run that moves the stamp.
     if stale:
         ignored = _attempt("gitignore", lambda: _is_gitignored(root, runner), errors)
         if ignored:
             warnings.append(GITIGNORE_WARNING)
 
-    # 6. the stamp, the true last step, and only when nothing failed.
+    warnings.extend(f"needs rewrite: {note}" for note in needs_rewrite)
+
+    # 8. the stamp, the true last step, and only when nothing failed.
     advanced = False
     if errors:
-        warnings.append("version stamp held back: a step failed; the next run retries")
+        warnings.append(STAMP_HELD_WARNING)
     else:
         advanced = (
             _attempt(
@@ -191,6 +256,10 @@ def _run(
         if advanced:
             steps.append("stamp")
             changed = True
+            # A failure here is a warning: the stamp has already moved.
+            late: list[str] = []
+            _attempt("project-md", lambda: _refresh_version_line(context_dir), late)
+            warnings.extend(late)
 
     return UpgradeReport(
         steps=tuple(steps),
@@ -200,6 +269,7 @@ def _run(
         skipped_paths=tuple(skipped),
         errors=tuple(errors),
         stamp_advanced=advanced,
+        needs_rewrite=tuple(needs_rewrite),
     )
 
 
@@ -218,6 +288,12 @@ def _stored_version(context_dir: Path) -> str | None:
         return read_meta(context_dir / "meta.json").dummyindex_version
     except (OSError, ValueError):
         return None
+
+
+def _refresh_version_line(context_dir: Path) -> bool:
+    from dummyindex.context.build.navigation_refresh import refresh_version_line
+
+    return refresh_version_line(context_dir)
 
 
 def _advance_stamp(context_dir: Path, package_version: str) -> bool:
@@ -463,6 +539,18 @@ def _refresh_hooks(root: Path) -> bool:
     if result.errors:
         raise RuntimeError("; ".join(f"{name}: {msg}" for name, msg in result.errors))
     return bool(result.installed or result.refreshed)
+
+
+def _refresh_claude_md(root: Path, warnings: list[str]) -> bool:
+    from dummyindex.context.output.bootstrap import refresh_managed_block
+
+    try:
+        return refresh_managed_block(root, root / ".claude" / "CLAUDE.md")
+    except ValueError as exc:
+        # Broken markers, bad UTF-8 or an out-of-project link need a person;
+        # they must not hold the stamp back on every session.
+        warnings.append(f".claude/CLAUDE.md not refreshed: {exc}")
+        return False
 
 
 def _is_gitignored(root: Path, runner: GitRunner) -> bool:

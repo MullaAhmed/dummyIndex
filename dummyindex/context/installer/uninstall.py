@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from .common import (
+    _RETIRED_SKILLS,
     _SIBLING_SKILLS,
     COMMANDS_REL,
     _first_symlink_component,
@@ -14,7 +15,7 @@ from .common import (
     remove_commands,
     skills_root_rel,
 )
-from .link import remove_dangling_family_links
+from .link import FamilyLinkState, classify_family_link, remove_dangling_family_links
 
 
 def uninstall(
@@ -128,7 +129,8 @@ def _remove_dangling_references(
     from .ownership import read_manifest, remove_family
 
     removed = []
-    for family in ("dummyindex", *(label for _, label in _SIBLING_SKILLS)):
+    siblings = (label for _, label in _SIBLING_SKILLS)
+    for family in ("dummyindex", *siblings, *_RETIRED_SKILLS):
         canonical = base / skills_root_rel("codex") / family / "SKILL.md"
         native = base / skills_root_rel("claude") / family
         if canonical.exists() or canonical.is_symlink() or native.is_symlink():
@@ -148,8 +150,6 @@ def _remove_dangling_references(
 
 def _remove_skill_family(base: Path, host: str, *, scope: str) -> list[str]:
     """Remove unchanged owned files and aliases, preserving edits and unknowns."""
-    from .ownership import remove_family
-
     removed: list[str] = []
     root = base / skills_root_rel(host)
     allowed = (
@@ -157,28 +157,56 @@ def _remove_skill_family(base: Path, host: str, *, scope: str) -> list[str]:
         if scope == "user"
         else frozenset()
     )
-    for family in ("dummyindex", *(label for _, label in _SIBLING_SKILLS)):
-        directory = root / family
-        unsafe = _first_symlink_component(base, directory, allowed_symlinks=allowed)
-        if unsafe is not None and unsafe != directory:
-            print(
-                f"  skill removal skipped: refusing directory symlink {unsafe}",
-                file=sys.stderr,
-            )
-            continue
-        if directory.is_symlink():
-            directory.unlink()
-            removed.append(str(directory))
-            continue
-        for relative in remove_family(directory, family=family):
-            removed.append(str(directory / relative))
-        if directory.exists():
-            print(f"  skill preserved -> {directory} (edited or unknown files remain)")
+    siblings = (label for _, label in _SIBLING_SKILLS)
+    for family in ("dummyindex", *siblings, *_RETIRED_SKILLS):
+        removed.extend(_remove_one_family(base, host, family, allowed=allowed))
     for directory in (root, root.parent):
         try:
             directory.rmdir()
         except OSError:
             break
+    return removed
+
+
+def _remove_one_family(
+    base: Path,
+    host: str,
+    family: str,
+    *,
+    allowed: frozenset[Path],
+    proven_alias_only: bool = False,
+) -> list[str]:
+    """Remove one family's unchanged owned files, or its alias symlink.
+
+    ``proven_alias_only`` (install) unlinks only a Claude alias that
+    `classify_family_link` proves is ours: it cannot judge an `.agents` link.
+    """
+    from .ownership import remove_family
+
+    directory = base / skills_root_rel(host) / family
+    unsafe = _first_symlink_component(base, directory, allowed_symlinks=allowed)
+    if unsafe is not None and unsafe != directory:
+        print(
+            f"  skill removal skipped: refusing directory symlink {unsafe}",
+            file=sys.stderr,
+        )
+        return []
+    if directory.is_symlink():
+        if proven_alias_only and not (
+            host == "claude"
+            and classify_family_link(directory, base, allowed_symlinks=allowed).state
+            in (FamilyLinkState.OURS_HEALTHY, FamilyLinkState.OURS_DANGLING)
+        ):
+            print(f"  skill preserved -> {directory} (symlink not proven ours)")
+            return []
+        directory.unlink()
+        return [str(directory)]
+    removed = [
+        str(directory / relative)
+        for relative in remove_family(directory, family=family)
+    ]
+    if directory.exists():
+        print(f"  skill preserved -> {directory} (edited or unknown files remain)")
     return removed
 
 

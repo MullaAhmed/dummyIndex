@@ -2,11 +2,14 @@
 
 Each raises `FeatureRenameError` for anything that would leave the on-disk
 scaffolding inconsistent (slug collisions, missing sources, bad targets);
-`dummyindex/context/cli/features.py` maps it to exit codes.
+`dummyindex/context/cli/features.py` maps it to exit codes. Each op edits
+`feature.json` / folders, then re-derives INDEX.json from them (no in-place
+patching) under the `.context` write lock.
 """
 
 from __future__ import annotations
 
+import functools
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -14,8 +17,10 @@ from typing import Any
 
 from dummyindex.context.output.viewer import render_viewer_html
 from dummyindex.context.pipeline.enums import ConfidenceLevel
+from dummyindex.context.shared.atomic_io import context_write_lock
 
 from .constants import _VALID_MERGE_SECTIONS
+from .docs import regenerate_feature_docs
 from .errors import FeatureRenameError
 from .helpers import (
     _append_section,
@@ -25,9 +30,35 @@ from .helpers import (
     _write_json,
     _write_text,
 )
-from .indexes import _index_md_from_index_json
+from .indexes import _index_md_from_index_json, rebuild_index
 from .models import MergeResult, RenameResult
 from .scan import drop_feature, drop_nodes, rename_node
+
+
+def _locked(op: Callable[..., Any]) -> Callable[..., Any]:
+    """Run ``op(features_dir, ...)`` under the ``.context`` write lock."""
+
+    @functools.wraps(op)
+    def wrapper(features_dir: Path, *args: Any, **kwargs: Any) -> Any:
+        with context_write_lock(features_dir.resolve().parent):
+            return op(features_dir, *args, **kwargs)
+
+    return wrapper
+
+
+def _rebuild_index_files(features_dir: Path) -> list[str]:
+    """Re-derive INDEX.json, and INDEX.md with it when the index changed."""
+    result = rebuild_index(features_dir.parent)
+    if not result.changed:
+        return []
+    _write_text(features_dir / "INDEX.md", _index_md_from_index_json(result.index))
+    return ["features/INDEX.json", "features/INDEX.md"]
+
+
+def _regen_docs(features_dir: Path, feature_id: str) -> list[str]:
+    """Refresh one feature's derived ``docs.md`` (name or file set changed)."""
+    regen = regenerate_feature_docs(features_dir.parent, only=(feature_id,))
+    return [*regen.written, *regen.removed]
 
 
 def _rewrite_scan(
@@ -59,6 +90,7 @@ def _rewrite_scan(
     return ["features/graph.json", "features/graph.html"]
 
 
+@_locked
 def rename_feature(
     features_dir: Path,
     *,
@@ -122,34 +154,9 @@ def rename_feature(
                 _write_json(flow_path, payload)
                 touched.append(f"features/{to_id}/flows/{flow_path.name}")
 
-    # Refresh INDEX.json (machine) and INDEX.md (human).
-    index_path = features_dir / "INDEX.json"
-    if index_path.exists():
-        index_payload = json.loads(index_path.read_text(encoding="utf-8"))
-        changed_index = False
-        for entry in index_payload.get("features", []):
-            if entry.get("feature_id") == from_id or entry.get("feature_id") == to_id:
-                entry["feature_id"] = to_id
-                entry["path"] = f"features/{to_id}/"
-                if new_name is not None:
-                    entry["name"] = new_name
-                elif entry.get("name") == from_id:
-                    entry["name"] = to_id
-                if new_summary is not None:
-                    entry["summary"] = new_summary
-                if new_name is not None or new_summary is not None:
-                    entry["confidence"] = ConfidenceLevel.INFERRED
-                changed_index = True
-        if changed_index:
-            _write_json(index_path, index_payload)
-            touched.append("features/INDEX.json")
-            # Rebuild the human-readable INDEX.md from the updated INDEX.json
-            # so its links don't 404 after a rename.
-            _write_text(
-                features_dir / "INDEX.md",
-                _index_md_from_index_json(index_payload),
-            )
-            touched.append("features/INDEX.md")
+    # INDEX.json (machine) and INDEX.md (human) follow feature.json.
+    touched.extend(_rebuild_index_files(features_dir))
+    touched.extend(_regen_docs(features_dir, to_id))
 
     # Carry the rename into the scan (features/graph.json + its viewer).
     touched.extend(
@@ -173,6 +180,7 @@ def rename_feature(
 # --- merge_feature
 
 
+@_locked
 def merge_feature(
     features_dir: Path,
     *,
@@ -245,38 +253,9 @@ def merge_feature(
     _rmtree(src)
     touched.append(f"features/{from_id}/ (removed)")
 
-    # --- 4. Drop source from INDEX.json + refresh counts for target.
-    index_path = features_dir / "INDEX.json"
-    if index_path.exists():
-        idx = json.loads(index_path.read_text(encoding="utf-8"))
-        entries = idx.get("features", []) or []
-        new_entries: list[dict[str, Any]] = []
-        dropped_flow_count = 0
-        for entry in entries:
-            if entry.get("feature_id") == from_id:
-                dropped_flow_count += int(entry.get("flow_count", 0) or 0)
-                continue
-            if entry.get("feature_id") == into_id and dst_feature_json.exists():
-                merged_payload = json.loads(
-                    dst_feature_json.read_text(encoding="utf-8")
-                )
-                entry["member_count"] = len(merged_payload.get("members", []))
-                entry["file_count"] = len(merged_payload.get("files", []))
-                entry["entry_point_count"] = len(merged_payload.get("entry_points", []))
-                entry["confidence"] = ConfidenceLevel.INFERRED
-            new_entries.append(entry)
-        if len(new_entries) != len(entries):
-            idx["features"] = new_entries
-            idx["flow_count"] = max(
-                0, int(idx.get("flow_count", 0) or 0) - dropped_flow_count
-            )
-            _write_json(index_path, idx)
-            touched.append("features/INDEX.json")
-            _write_text(
-                features_dir / "INDEX.md",
-                _index_md_from_index_json(idx),
-            )
-            touched.append("features/INDEX.md")
+    # --- 4. Re-derive INDEX.json (source gone, target counts refreshed).
+    touched.extend(_rebuild_index_files(features_dir))
+    touched.extend(_regen_docs(features_dir, into_id))
 
     # --- 5. Drop the source (and any entry left with nothing to trigger).
     touched.extend(
@@ -308,6 +287,7 @@ def merge_feature(
     )
 
 
+@_locked
 def remove_flow(
     features_dir: Path,
     *,
@@ -329,12 +309,10 @@ def remove_flow(
 
     flow_json = feat_dir / "flows" / f"{flow_id}.json"
     flow_md = feat_dir / "flows" / f"{flow_id}.md"
-    removed_anything = False
     for p in (flow_json, flow_md):
         if p.exists():
             p.unlink()
             touched.append(str(p.relative_to(features_dir.parent)))
-            removed_anything = True
 
     # feature.json
     feature_json = feat_dir / "feature.json"
@@ -347,33 +325,8 @@ def remove_flow(
             _write_json(feature_json, payload)
             touched.append(f"features/{feature_id}/feature.json")
 
-    # INDEX.json
-    index_path = features_dir / "INDEX.json"
-    if index_path.exists():
-        idx = json.loads(index_path.read_text(encoding="utf-8"))
-        changed_idx = False
-        for entry in idx.get("features", []):
-            if entry.get("feature_id") == feature_id:
-                # Use the current flow_ids count from feature.json if available.
-                if feature_json.exists():
-                    fp = json.loads(feature_json.read_text(encoding="utf-8"))
-                    new_count = len(fp.get("flow_ids", []))
-                else:
-                    new_count = max(0, entry.get("flow_count", 0) - 1)
-                if entry.get("flow_count") != new_count:
-                    entry["flow_count"] = new_count
-                    changed_idx = True
-        if removed_anything:
-            idx["flow_count"] = max(0, idx.get("flow_count", 0) - 1)
-            changed_idx = True
-        if changed_idx:
-            _write_json(index_path, idx)
-            touched.append("features/INDEX.json")
-            _write_text(
-                features_dir / "INDEX.md",
-                _index_md_from_index_json(idx),
-            )
-            touched.append("features/INDEX.md")
+    # INDEX.json: flow counts re-derive from feature.json `flow_ids`.
+    touched.extend(_rebuild_index_files(features_dir))
 
     # The scan carries a discarded flow as an `entry` node — drop it too.
     touched.extend(

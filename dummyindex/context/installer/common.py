@@ -10,7 +10,7 @@ from pathlib import Path
 
 from dummyindex import skills as _skills_pkg
 from dummyindex.context.versioning import compare_versions, parse_version
-from dummyindex.skills import SIBLING_SKILLS
+from dummyindex.skills import RETIRED_SKILLS, SIBLING_SKILLS
 
 try:
     from importlib.metadata import version as _pkg_version
@@ -80,6 +80,7 @@ _COMMAND_FILES = ("tokens.md",)
 COMMANDS_REL = Path(".claude") / "commands"
 
 _SIBLING_SKILLS = SIBLING_SKILLS
+_RETIRED_SKILLS = RETIRED_SKILLS
 
 
 _SKILL_REGISTRATION = (

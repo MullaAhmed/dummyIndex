@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "slug": "ctxfix-a-buildloop-autonomy",
+  "title": "Build loop autonomy: deferred checklist items, structural lint, non-blocking via failures, check-bound receipts",
+  "status": "in_progress",
+  "related_features": [
+    "build-loop",
+    "build-loop",
+    "reality-check"
+  ],
+  "conventions": [
+    "conventions/coding-practices.md",
+    "conventions/data-access.md",
+    "conventions/folder-organization.md",
+    "conventions/naming.md",
+    "conventions/testing.md"
+  ],
+  "reused_symbols": []
+}

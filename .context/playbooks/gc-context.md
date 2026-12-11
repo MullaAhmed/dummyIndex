@@ -47,7 +47,7 @@ The order is: **`gc status` → council walks close/review/delete → `gc closeo
 - **Broader / riskier dead code** → open a new proposal (`dummyindex context propose`) and take it through build + review. Never auto-remove it.
 
 ## 5b. Loop state lives next door — leave it alone
-- The same `gc/` area also holds the self-improvement loop's committed state: `.context/gc/evolution.jsonl` (append-only decision history) and per-run workspaces under `.context/gc/evolve/<run>/`. These are **never GC candidates**. The sweep enumerates only `proposals/` + `audits/`. The evolve scope guard reciprocally refuses to target the GC anchor or the decision history. Do not hand-prune them either. They are CLI-owned, and `/dummyindex-evolve` (not this playbook) manages their lifecycle.
+- The same `gc/` area can hold inert history of the removed evolve loop: `.context/gc/evolution.jsonl`, `.context/gc/evolve/` and `.context/gc/learning/`. These are **never GC candidates**. The sweep enumerates only `proposals/` + `audits/`. Nothing reads these files. The owner can delete them.
 
 ## 6. Re-baseline the throttle — `gc stamp`
 - Run `dummyindex context gc stamp` every run, after the sweep. It advances the committed GC anchor (`.context/gc/state.json`) to HEAD and resets `commits_since` to 0. Blocked rows need human repair. Repeated nudges do not fix them. Off-git, `stamp` is a no-op.

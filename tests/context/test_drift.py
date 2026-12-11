@@ -138,8 +138,8 @@ def test_no_drift_when_doc_newer_than_source(tmp_path: Path) -> None:
 
 
 @pytest.mark.integration
-def test_any_feature_doc_suppresses_drift(tmp_path: Path) -> None:
-    """A fresh security.md is enough — we take the max mtime across docs."""
+def test_one_fresh_legacy_doc_does_not_suppress_drift(tmp_path: Path) -> None:
+    """A fresh security.md alone does not clear drift; the oldest core doc counts."""
     src = tmp_path / "app" / "service.py"
     _touch(src, mtime=500.0)
     feature_dir = _make_feature(
@@ -152,12 +152,12 @@ def test_any_feature_doc_suppresses_drift(tmp_path: Path) -> None:
     _touch(feature_dir / "security.md", mtime=1000.0)
 
     report = compute_drift(tmp_path)
-    assert not report.has_drift
+    assert report.has_drift
 
 
 @pytest.mark.integration
-def test_v014_spec_or_plan_suppresses_drift(tmp_path: Path) -> None:
-    """A fresh `spec.md`/`plan.md` clears drift like the legacy essay docs."""
+def test_one_fresh_core_doc_does_not_suppress_drift(tmp_path: Path) -> None:
+    """One fresh core doc is not enough: all of spec/plan/concerns must be fresh."""
     src = tmp_path / "app" / "service.py"
     _touch(src, mtime=500.0)
     feature_dir = _make_feature(
@@ -169,8 +169,9 @@ def test_v014_spec_or_plan_suppresses_drift(tmp_path: Path) -> None:
     _touch(feature_dir / "spec.md", mtime=200.0)
     _touch(feature_dir / "plan.md", mtime=1000.0)
 
-    report = compute_drift(tmp_path)
-    assert not report.has_drift
+    assert compute_drift(tmp_path).has_drift
+    _touch(feature_dir / "spec.md", mtime=1000.0)
+    assert not compute_drift(tmp_path).has_drift
 
 
 @pytest.mark.integration
@@ -277,7 +278,11 @@ def test_mtime_row_survives_changed_rebuild_and_clears_on_stamp(
     """
     from dummyindex.context.build.incremental import rebuild_changed
     from dummyindex.context.build.meta import new_meta, write_meta
-    from dummyindex.context.build.reconcile import stamp_reconciled
+    from dummyindex.context.build.reconcile import (
+        VerifyStatus,
+        stamp_reconciled,
+        verify_feature,
+    )
 
     src = tmp_path / "app" / "service.py"
     src.parent.mkdir(parents=True, exist_ok=True)
@@ -313,6 +318,10 @@ def test_mtime_row_survives_changed_rebuild_and_clears_on_stamp(
     # THE assertion: the refresh did not re-stamp the manifest → row survives.
     assert compute_drift(tmp_path).rows == (expected,)
 
+    assert (
+        verify_feature(tmp_path / ".context", tmp_path, "service-loop").status
+        == VerifyStatus.VERIFIED
+    )
     stamped = stamp_reconciled(tmp_path / ".context", tmp_path)
     assert stamped.refused is False
     assert stamped.stamped_commit == head

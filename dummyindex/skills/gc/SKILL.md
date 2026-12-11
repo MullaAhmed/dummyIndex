@@ -1,26 +1,24 @@
 ---
 name: dummyindex-gc
-description: "Run context-hygiene garbage collection for stale, superseded, or dead generated proposals and audits, with carefully bounded routing for trivially dead or broader dead code. Combines deterministic candidate signals and commit-throttle state with parallel agents that inspect `.context/` and current work, classify each candidate as keep, stale, superseded, or dead, and distinguish disposable docs from code requiring tests or a proposal. Requires explicit user confirmation before every deletion; docs are deleted through guarded CLI operations, trivial private code only when implementer and tester keep the suite green, and broader code goes to planning. Use for `/dummyindex-gc`, `$dummyindex-gc`, garbage-collect context, sweep stale docs, clean up dead context, or a hygiene-sweep nudge."
+description: "Run context-hygiene garbage collection for stale, superseded, or dead generated proposals and audits, with carefully bounded routing for trivially dead or broader dead code. Combines deterministic candidate signals and commit-throttle state with parallel agents that inspect `.context/` and current work, classify each candidate as keep, stale, superseded, or dead, and distinguish disposable docs from code requiring tests or a proposal. Deletes committed, clean docs without a prompt and asks before every other deletion; docs go through guarded CLI operations, trivial private code only when implementer and tester keep the suite green, and broader code goes to planning. Use for `/dummyindex-gc`, `$dummyindex-gc`, garbage-collect context, sweep stale docs, clean up dead context, or a hygiene-sweep nudge."
 ---
 
 # /dummyindex-gc / $dummyindex-gc — context-hygiene GC council sweep
 
 > **Installed from dummyindex `__VERSION__`.** Run `dummyindex --version` to confirm the CLI matches. If they diverge, diagnose with `dummyindex context check --versions` (it reports which layer is stale). Then run `/dummyindex-update` on Claude or `$dummyindex-update` on Codex to sync the CLI, skills, and this repo's wiring. The update skill is non-destructive on a curated `.context/`. Do not reach for a blunt `dummyindex install` to "fix" a version skew.
 
-You are the **GC conductor**. Retire disposable proposals/audits. Keep their accepted knowledge in durable homes. Delete obsolete workspaces only after confirmation. Never archive transcripts or whole proposals.
+You are the **GC conductor**. Retire disposable proposals/audits. Keep their accepted knowledge in durable homes. Delete obsolete workspaces behind the step 4 gate. Never archive transcripts or whole proposals.
 
 ## The deterministic / LLM split (read this first)
 
-Same idiom as `audit-panel` (plumbing) + `/dummyindex-audit` (council).
-
-- **`dummyindex context gc` is plumbing.** Lists candidate docs, gathers objective signals, computes commit-throttle state. Runs one guarded delete on explicit `--yes`. Never decides what is dead. Never confirms. Never touches source code.
-- **This skill is judgment + gate.** An LLM call decides "stale / superseded / dead": does the artifact still match the code and work in flight? Not an age rule. Confirm with the user. Only then run the CLI delete, or route code.
+- **`dummyindex context gc` is plumbing.** Lists candidate docs, gathers objective signals, computes commit-throttle state. Runs one guarded delete on `--yes` or `--auto`. Never decides what is dead. Never confirms. Never touches source code.
+- **This skill is judgment + gate.** An LLM call decides "stale / superseded / dead": does the artifact still match the code and work in flight? Not an age rule. Pass the step 4 gate. Only then run the CLI delete, or route code.
 
 ## The orchestration contract (run it in THIS order)
 
-Seven steps, **in order**. Do not reorder. Do not skip the confirm gate. Never delete before the user confirms.
+Seven steps, **in order**. Do not reorder. Do not skip the confirm gate. Only `--auto` deletes without a confirmation.
 
-> **`gc status` → PageIndex walk → user-confirm → `gc delete` (docs) / implementer+tester (trivial code) / new proposal (broad code) → `gc stamp` → reconcile-if-code.**
+> **`gc status` → PageIndex walk → `--auto` dead docs → user-confirm the rest → `gc delete` (docs) / implementer+tester (trivial code) / new proposal (broad code) → `gc stamp` → reconcile-if-code.**
 
 ### 1. `gc status` — the deterministic candidate report
 
@@ -35,8 +33,6 @@ Per candidate: `{kind, slug, rel_path, status, signals, tracked, age_days, recom
 - `signals`: objective tags only (`orphan-empty`, `status:done`, `checklist-partial`, `report-written`, `untracked`, `age-<n>d`, `ARCHIVED`). Not verdicts.
 - `anchor_orphaned` true: anchor unknown after history rewrite. Note it. Re-baseline in step 6.
 
-On Claude this report also drives the SessionStart "N commits since last hygiene sweep" nudge. Codex installs no GC hook.
-
 ### 2. Fan out the PARALLEL council walk (dispatchable subagents)
 
 Walk only `close`, `review`, `delete` candidates. `keep` candidates get no walk. Dispatch **one host-native subagent per candidate (or small cluster), all in one message**, so they run concurrently. Claude: `Task`. Portable host path (for example Codex): `explorer`, with `default` as fallback. Each subagent:
@@ -49,13 +45,13 @@ Walk only `close`, `review`, `delete` candidates. `keep` candidates get no walk.
 - Reads the current session's work. "Superseded" is session-contextual: a plan the work in flight replaced is superseded now.
 - Returns one verdict, `keep` / `stale` / `superseded` / `dead`, with evidence: `path:range`, superseding slug, or fixed-findings citation. "Looks old" is noise. Drop it.
 
-These walks are read-only. Dispatch them.
+
 
 ### 3. Synthesize the delete-list — three categories, then closeout
 
 Consolidate verdicts into three dispositions. Each takes a different path in step 5:
 
-- **Dead docs.** Council verdict `stale` / `superseded` / `dead`: orphan scaffold, superseded `plan.md`, done audit with fixed findings, `_archive/*` child. Deleted through the CLI after confirm.
+- **Dead docs.** Council verdict `stale` / `superseded` / `dead`: orphan scaffold, superseded `plan.md`, done audit with fixed findings, `_archive/*` child. Deleted through the CLI.
 - **Trivially-dead code.** A 0-caller leading-`_` PRIVATE symbol that passes EVERY guard below. Cite the 0-caller claim from `.context/features/symbol-graph.json` (`calls` edges). Route to a proposal instead if it is any of:
   1. a CLI verb handler / `run(args)` reachable from the `cli/__init__.py` dispatch table.
   2. a hook entry point in the `hooks.py` / `claude_settings.py` command set (e.g. `signal`, `decide_nudge`).
@@ -72,10 +68,11 @@ Consolidate verdicts into three dispositions. Each takes a different path in ste
   1. Draft: `dummyindex context gc closeout --draft --kind proposal --slug <slug>`. Existing draft is never overwritten. Delete it to redraft.
   2. Fill transfers or discard reasons from council evidence. Empty discard reason is refused.
   3. Close: `dummyindex context gc closeout --kind proposal --slug <slug> --manifest .context/cache/gc/closeout-proposal-<slug>.json`
+  4. Commit the closeout by path. It rewrites `proposal.json`, and `--auto` refuses an uncommitted change.
 
   Explicitly classify accepted lessons/decisions/evidence/fixtures and discarded material. The receipt must stay valid. Missing accepted units, changed fixtures, unreviewed files, or inbound durable references block deletion, even with `--force-partial`. Empty scaffolds keep their existing path. See `docs/guide/closeout.md` in the source distribution.
 
-  After an accepted closeout, process at most one queued learning event through the evolve skill's ordinary gate, or record `NO_ENTRY`. Never learn recursively from evolve/experiment output.
+  After an accepted closeout, look for one reusable lesson that the work verified. Show the user the convention diff and ask. Apply it only after approval.
 - **`delete` candidates:** skip closeout.
 - **All candidates headed for deletion:** run the dry-run. It runs every guard and removes nothing:
   ```bash
@@ -83,11 +80,20 @@ Consolidate verdicts into three dispositions. Each takes a different path in ste
   ```
   Record the verdict. A `delete` recommendation can still fail the dry-run. The table shows that verdict.
 
-Audits follow the same flow with `--kind audit`.
-
 ### 4. CONFIRM WITH THE USER — **non-dispatchable / human-decision**
 
-> **This step is NOT dispatchable to a subagent.** The conductor (you, in this session) presents the batch and STOPS for an explicit "yes". A subagent never decides or confirms a deletion. Confirmation is a human decision the conductor/user owns. The CLI `--yes` flag enforces this gate. This skill enforces it above.
+> **This step is NOT dispatchable to a subagent.** A subagent never decides, confirms or runs a deletion.
+
+**First, auto-delete dead docs.** Commit closeouts first. Run this for each one. No confirmation is necessary:
+
+```bash
+dummyindex context gc delete --kind proposal --slug <slug> --auto
+dummyindex context gc delete --kind audit    --slug <slug> --auto
+```
+
+`--auto` removes only a committed, clean workspace, so git can restore it. It prints the restore command. Exit 2 means a guard refused. That row needs the user.
+
+**Then confirm the rest:** refused doc rows, equipment and all code. The conductor (you, in this session) presents the batch and STOPS for an explicit "yes".
 
 Present **one batch table** with one row per candidate:
 
@@ -96,13 +102,15 @@ Present **one batch table** with one row per candidate:
 
 Ask for **one explicit confirmation**. The user may strike rows. Only listed rows are covered.
 
-Rows that need `--allow-untracked` or `--force-partial` are **excluded from the batch**. Confirm each one alone. For each, spell out what it is, why it is dead, how it is removed, and the irreversible risk. An `untracked` deletion is **permanent** (not in git, no recovery). It needs the user's explicit okay on *that specific risk* before `--allow-untracked`.
+A dry-run line `not recoverable from git: <path>` names a file that deletion loses for good. Show those lines with their row.
 
-An `in_progress` / `checklist-partial` proposal is delete-blocked unless the user explicitly okays `--force-partial`. Confirmation always gates deletion. No doc or code is removed without the explicit go-ahead surfaced here.
+Rows that need `--allow-untracked` or `--force-partial` are **excluded from the batch**. Confirm each one alone. For each, spell out what it is, why it is dead, how it is removed, and the irreversible risk. An `untracked` deletion is **permanent**. It needs the user's explicit okay on *that specific risk* before `--allow-untracked`.
+
+An `in_progress` / `checklist-partial` proposal is delete-blocked unless the user explicitly okays `--force-partial`.
 
 **Equipment candidates.** A `scope=task` item becomes a candidate when all refs end. That means proposal done or superseded, audit closed, or no workspace. An in-progress ref blocks it. Evidence-free db or search specialists (`review`) are candidates too. Confirm each item separately.
 
-### 5. Execute, per category (only user-confirmed items)
+### 5. Execute the confirmed items, per category
 
 - **Dead docs → CLI delete, one row at a time.** For each confirmed row:
   ```bash
@@ -116,8 +124,6 @@ An `in_progress` / `checklist-partial` proposal is delete-blocked unless the use
   ```
   `--force` only after that item's confirm. Library entries stay.
 - **Trivially-dead code → implementer+tester (PROVE it green).** Dispatch the implementer to remove the symbol. Dispatch the tester to prove the full suite stays green. Keep the removal only if green. If anything goes red, the symbol was not dead: revert, route to a proposal.
-
-  The graph proposes. The green suite disposes. GC never edits source directly. This path does.
 - **Broader dead code → new proposal (never auto-removed).** Invoke `/dummyindex-plan "remove dead code: <short description>"` on Claude, or `$dummyindex-plan "remove dead code: <short description>"` on Codex.
 
 ### 6. `gc stamp` — advance the GC anchor
@@ -128,23 +134,23 @@ After the sweep report, every run, even when nothing was retired:
 dummyindex context gc stamp
 ```
 
-Advances the committed anchor to HEAD (or `--to <sha>`) and resets the commit-throttle counter. On Claude, the SessionStart nudge stays quiet until `threshold` new commits land. On Codex, it resets the same state. If step 1 flagged `anchor_orphaned`, re-baseline with `dummyindex context gc stamp --to HEAD`. Off-git, `stamp` is a no-op.
+Advances the committed anchor to HEAD (or `--to <sha>`) and resets the commit-throttle counter. If step 1 flagged `anchor_orphaned`, re-baseline with `dummyindex context gc stamp --to HEAD`. Off-git, `stamp` is a no-op.
 
 ### 7. Reconcile `.context/` if code changed
 
 If step 5's trivially-dead path changed source, reconcile per this repo's host guidance. That is `.claude/CLAUDE.md` or the active Codex project instruction file. **Do not** stop at a deterministic rebuild:
 
 ```bash
-dummyindex context reconcile          # read-only — reports the delta, writes nothing
+dummyindex context reconcile          # read-only: reports drift and unassigned files
 ```
 
-`reconcile` is read-only. It reports drift and unassigned files. Then follow the reconcile procedure (place / enrich each touched feature doc) and advance the anchor:
+Then follow the reconcile procedure (place / enrich each touched feature doc) and advance the anchor:
 
 ```bash
 dummyindex context reconcile-stamp
 ```
 
-Docs-only sweep: nothing to reconcile. `gc delete` already updated the on-disk docs, and step 6 stamped. Skip this step.
+Docs-only sweep: skip this step.
 
 ### Sweep report (chat output only, no file)
 
@@ -152,24 +158,20 @@ Final chat output of every run:
 
 - counts per recommendation: `delete` / `close` / `review` / `keep`.
 - closed: proposals closed out.
-- deleted: rows removed.
+- deleted: rows removed. Quote the restore command of each `--auto` row.
 - blocked: refused rows, each with its reason (`blocked at delete` or dry-run verdict).
 - kept: rows left in place, including `keep` candidates.
 
 Nothing to retire: write `ran, found nothing to retire`.
 
-## Dogfooding this repo (GATE) — **non-dispatchable / human-decision**
-
-> Running `/dummyindex-gc` against **this** repo to delete its own orphan / superseded docs is a **user-confirmed GATE, never automatic**. Read live candidates from a fresh `gc status` run, never a hard-coded slug list. Present them. STOP for the user's explicit confirm, as in step 4. This GATE is **not dispatchable to a subagent**: deleting this repo's docs is the conductor's/user's decision.
-
 ## Discipline (non-negotiable)
 
-- **Confirmation always gates deletion.** No doc or code is removed without explicit user confirmation from step 4. The CLI refuses without an explicit target and `--yes`. Untracked workspaces need a second flag, `--allow-untracked`. This skill gates above that.
-- **Step 4 (user-confirm) and the dogfood GATE are NOT dispatchable.** Human decisions. Only the read-only PageIndex walks (step 2) and trivially-dead implementer+tester (step 5) are dispatched.
-- **Never show a bare `gc delete`.** Every shown `gc delete` carries `--yes` and sits behind the confirm step. Without `--yes` it is a dry-run, never an auto-action.
+- **Confirmation gates deletion.** Only `--auto` skips it, and only for committed, clean docs. Equipment and code always need it. Untracked workspaces also need `--allow-untracked`.
+- **Step 4 (user-confirm) is NOT dispatchable.** A human decision. Only the read-only PageIndex walks (step 2) and trivially-dead implementer+tester (step 5) are dispatched.
+- **Never show a bare `gc delete`.** Every shown `gc delete` carries `--auto`, or `--yes` behind the confirm step. Without either it is a dry-run.
 - **Delete only the genuinely dead.** Stale / superseded / dead / no-longer-useful. Not every `done` proposal. A `close` recommendation is only a hint. Council and user decide.
 - **Evidence over assertion.** Every verdict cites `path:range`, a superseding slug, or a fixed-findings reference. "Looks old" is not evidence.
-- **GC never edits source directly.** Trivially-dead code goes through implementer+tester and is removed only if the full suite stays green. Broader dead code goes to a proposal. The CLI never touches code.
+- **GC never edits source directly.** Step 5 routes dead code. The CLI never touches code.
 - **The code wins.** Conventions and feature docs are context, not authority. When a doc and the code disagree, cite the code. The doc is itself a GC candidate.
 
 ## CLI reference (deterministic state only)
@@ -178,16 +180,18 @@ Nothing to retire: write `ran, found nothing to retire`.
 dummyindex context gc status [--json] [--root DIR]
     → read-only sweep report: candidates, signals, recommendation + reason,
       summary, commit-throttle state (anchor, commits_since, threshold,
-      should_signal, anchor_orphaned). Exit 0. Skill and Claude's SessionStart
-      hook consume this.
+      should_signal, anchor_orphaned). Exit 0.
 dummyindex context gc delete --kind proposal|audit (--slug S | --path P) --yes \
     [--allow-untracked] [--force-partial] [--root DIR]
     → delete ONE generated-doc workspace dir, atomically, after user confirm.
       Guards (in order): slug-charset → sentinel-reject (_archive / leading-_ /
-      . / .. / empty) → realpath containment → liveness (refuse in_progress /
+      . / .. / empty) → realpath containment → one whole workspace → liveness (refuse in_progress /
       checklist-partial without --force-partial) → recoverability (refuse
       untracked without --allow-untracked). Re-delete of gone dir = no-op.
       NEVER deletes source code.
+dummyindex context gc delete --kind proposal|audit (--slug S | --path P) --auto [--root DIR]
+    → no confirmation. Committed, clean workspace only. No override flag.
+      Any refusal exits 2. Prints the git restore command.
 dummyindex context gc delete --kind proposal|audit (--slug S | --path P) [--root DIR]   # dry-run: no --yes
     → same guards, prints verdict, removes NOTHING. Guard error exit 2;
       untracked refusal exit 0 (`refused`). Advisory: --yes re-runs every guard.

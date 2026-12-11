@@ -50,6 +50,7 @@
     "tests/context/cli/test_cli_doc_sync_policy_canary.py",
     "tests/context/cli/test_cli_output_encoding.py",
     "tests/context/cli/test_debt_statusline_dispatch.py",
+    "tests/context/cli/test_evolve_tombstone.py",
     "tests/context/cli/test_migrate.py",
     "tests/context/cli/test_rebuild_migration.py",
     "tests/context/cli/test_scan_check.py",

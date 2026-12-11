@@ -16,6 +16,7 @@ from dummyindex.context.pipeline.build import build_structure
 from dummyindex.context.pipeline.enums import ConfidenceLevel
 from dummyindex.context.pipeline.extract import extract
 from dummyindex.context.pipeline.io.detect import detect
+from dummyindex.context.shared.atomic_io import write_text_atomic
 
 SCHEMA_VERSION = 1
 
@@ -327,9 +328,7 @@ def write_tree(path: Path, tree: Tree) -> None:
         "schema_version": tree.schema_version,
         "root": _node_to_json(tree.root),
     }
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    write_text_atomic(path, json.dumps(payload, indent=2) + "\n")
 
 
 def _node_to_json(node: TreeNode) -> dict[str, Any]:

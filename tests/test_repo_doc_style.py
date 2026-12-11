@@ -92,7 +92,7 @@ def test_repo_style_ratchet_has_no_stale_entries() -> None:
 @pytest.mark.unit
 def test_repo_style_scope_excludes_history_and_sources() -> None:
     scope = _scope(REPO_ROOT)
-    for excluded in ("CHANGELOG.md", "docs/README.md", "docs/EVOLUTION.md"):
+    for excluded in ("CHANGELOG.md", "docs/README.md"):
         assert excluded not in scope
     assert not [rel for rel in scope if rel.startswith("docs/sources/")]
 

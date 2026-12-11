@@ -1,1 +1,1 @@
-"""Primitives both the context and evolve layers use."""
+"""Primitives the context layer shares."""

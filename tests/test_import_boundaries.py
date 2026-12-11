@@ -1,7 +1,7 @@
-"""Import-boundary test for the shared / context / evolve split (spec C1-C5).
+"""Import-boundary test for the shared / context split (spec C1-C5).
 
-Stdlib-only AST scanner over ``dummyindex/**/*.py`` covering R1-R7: direction,
-root pairs, private names, moved symbols, old paths, resolution and dynamic
+Stdlib-only AST scanner over ``dummyindex/**/*.py`` covering R1 and R3-R7: direction,
+private names, moved symbols, old paths, resolution and dynamic
 imports. R8 checks the top-level layout of ``dummyindex/``. Also checks
 fresh-interpreter imports for the split packages.
 """
@@ -23,7 +23,6 @@ PKG = "dummyindex"
 MOVED = {
     "evolve_gate": {"EvolveError", "safe_file"},
     "evolve_promotion": {"project_lock"},
-    "living_rules": {"rules_in"},
 }
 EVOLVE_OLD_DOMAINS = (
     "evidence",
@@ -57,6 +56,7 @@ OLD_PREFIXES = (
     *(f"dummyindex.context.domains.{name}" for name in EVOLVE_OLD_DOMAINS),
     f"{PKG}.context.cli.evolve",
     f"{PKG}.context.cli.evolve_probation",
+    f"{PKG}.evolve",
     *(f"{PKG}.{name}" for name in OLD_NAMES),
 )
 _DOMAINS = "dummyindex/context/domains"
@@ -100,12 +100,6 @@ OLD_FILES = (
     "dummyindex/context/cli/evolve.py",
     "dummyindex/context/cli/evolve_probation.py",
 )
-# Composition root may lazily import exactly these evolve modules (spec C1).
-ROOT_PAIRS = {
-    ("dummyindex/context/cli/__init__.py", "dummyindex.evolve.cli.evolve"),
-    ("dummyindex/context/cli/__init__.py", "dummyindex.evolve.evolve_learning"),
-    ("dummyindex/context/cli/__init__.py", "dummyindex.evolve.probation"),
-}
 # Known, reviewed dynamic import sites (R7 allowlist).
 DYNAMIC_ALLOW = {
     ("dummyindex/__init__.py", 30),
@@ -114,7 +108,7 @@ DYNAMIC_ALLOW = {
 }
 DYNAMIC_NAMES = ("import_module", "__import__")
 # R8: the only entries allowed at the top of dummyindex/.
-TOP_DIRS = {"context", "evolve", "skills"}
+TOP_DIRS = {"context", "skills"}
 TOP_FILES = {"__init__.py", "__main__.py"}
 
 
@@ -146,8 +140,6 @@ class Scan:
 
 
 def _layer(parts: tuple[str, ...]) -> str:
-    if len(parts) > 1 and parts[1] == "evolve":
-        return "evolve"
     if len(parts) > 2 and parts[1] == "context" and parts[2] == "shared":
         return "shared"
     return "context"
@@ -317,14 +309,6 @@ def _edge_violations(edge: Edge, modules: set[str]) -> list[str]:
                 add("R1")
         elif top not in sys.stdlib_module_names:
             add("R1")
-    if (
-        edge.layer == "context"
-        and target == "evolve"
-        and (edge.path, edge.module) not in ROOT_PAIRS
-    ):  # R1
-        add("R1")
-    if (edge.path, edge.module) in ROOT_PAIRS and not edge.lazy:  # R2
-        add("R2")
     private = [name for name in edge.names if name.startswith("_")]
     if (
         private and target is not None and target != edge.layer
@@ -353,13 +337,6 @@ def violations(root: Path) -> list[str]:
     for site in result.dynamic:  # R7
         if (site.path, site.line) not in DYNAMIC_ALLOW:
             found.append(f"R7 {site.path}:{site.line} -> {site.func} (dynamic)")
-    if (
-        "dummyindex/context/cli/__init__.py" in result.files
-    ):  # R2: every root pair must still be imported
-        seen = {(edge.path, edge.module) for edge in result.edges}
-        for path, module in sorted(ROOT_PAIRS):
-            if (path, module) not in seen:
-                found.append(f"R2 {path}:0 -> {module} (stale)")
     for file in result.files:  # R5: a moved-away file must not come back
         if file in OLD_FILES or file.split("/")[1].removesuffix(".py") in OLD_NAMES:
             found.append(f"R5 {file}:0 -> {file} (exists)")
@@ -414,14 +391,6 @@ CASES = [
     ),
     pytest.param(
         {
-            "dummyindex/context/shared/a.py": "from dummyindex.evolve import helper\n",
-            "dummyindex/evolve/__init__.py": "",
-        },
-        ["R1 dummyindex/context/shared/a.py:1 -> dummyindex.evolve (helper)"],
-        id="shared-to-evolve",
-    ),
-    pytest.param(
-        {
             "dummyindex/context/shared/a.py": (
                 "from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    from dummyindex.context import helper\n"
             ),
@@ -448,21 +417,21 @@ CASES = [
     ),
     pytest.param(
         {
-            "dummyindex/evolve/user.py": "from dummyindex.evolve.evolve_gate import EvolveError\n",
-            "dummyindex/evolve/evolve_gate.py": "",
+            "dummyindex/context/old/user.py": "from dummyindex.context.old.evolve_gate import EvolveError\n",
+            "dummyindex/context/old/evolve_gate.py": "",
         },
         [
-            "R4 dummyindex/evolve/user.py:1 -> dummyindex.evolve.evolve_gate (EvolveError)"
+            "R4 dummyindex/context/old/user.py:1 -> dummyindex.context.old.evolve_gate (EvolveError)"
         ],
         id="moved-symbol-absolute",
     ),
     pytest.param(
         {
-            "dummyindex/evolve/user.py": "from .evolve_gate import EvolveError\n",
-            "dummyindex/evolve/evolve_gate.py": "",
+            "dummyindex/context/old/user.py": "from .evolve_gate import EvolveError\n",
+            "dummyindex/context/old/evolve_gate.py": "",
         },
         [
-            "R4 dummyindex/evolve/user.py:1 -> dummyindex.evolve.evolve_gate (EvolveError)"
+            "R4 dummyindex/context/old/user.py:1 -> dummyindex.context.old.evolve_gate (EvolveError)"
         ],
         id="moved-symbol-relative",
     ),
@@ -514,13 +483,11 @@ CASES = [
     ),
     pytest.param(
         {
-            "dummyindex/context/shared/a.py": "from dummyindex.evolve import probation\n",
-            "dummyindex/evolve/probation/__init__.py": "",
+            "dummyindex/context/shared/a.py": "from dummyindex.context import probe\n",
+            "dummyindex/context/probe/__init__.py": "",
         },
-        [
-            "R1 dummyindex/context/shared/a.py:1 -> dummyindex.evolve.probation (probation)"
-        ],
-        id="shared-to-evolve-module-resolved",
+        ["R1 dummyindex/context/shared/a.py:1 -> dummyindex.context.probe (probe)"],
+        id="shared-to-context-module-resolved",
     ),
     pytest.param(
         {"dummyindex/context/shared/a.py": "import requests\n"},
@@ -547,14 +514,14 @@ CASES = [
         ["R6 dummyindex/context/domains/user.py:1 -> dummyindex.context.nope (thing)"],
         id="relative-unresolved",
     ),
-    # --- v2: R1 context->evolve, R2 root pairs, R3 private names, R5 evolve paths ---
+    # --- v2: R3 private names, R5 evolve paths ---
     pytest.param(
         {
             "dummyindex/context/user.py": "from dummyindex.evolve import probation\n",
             "dummyindex/evolve/probation/__init__.py": "",
         },
-        ["R1 dummyindex/context/user.py:1 -> dummyindex.evolve.probation (probation)"],
-        id="context-to-evolve-module",
+        ["R5 dummyindex/context/user.py:1 -> dummyindex.evolve.probation (probation)"],
+        id="old-evolve-layer-module",
     ),
     pytest.param(
         {
@@ -563,66 +530,53 @@ CASES = [
             ),
             "dummyindex/evolve/probation/__init__.py": "",
         },
-        ["R1 dummyindex/context/user.py:3 -> dummyindex.evolve.probation (probation)"],
-        id="context-to-evolve-type-checking",
+        ["R5 dummyindex/context/user.py:3 -> dummyindex.evolve.probation (probation)"],
+        id="old-evolve-layer-type-checking",
     ),
     pytest.param(
         {
             "dummyindex/context/user.py": 'import importlib\nimportlib.import_module("dummyindex.evolve.x")\n',
             "dummyindex/evolve/x.py": "",
         },
-        ["R1 dummyindex/context/user.py:2 -> dummyindex.evolve.x (import_module)"],
-        id="context-literal-import-module-to-evolve",
+        ["R5 dummyindex/context/user.py:2 -> dummyindex.evolve.x (import_module)"],
+        id="old-evolve-layer-literal-import-module",
     ),
     pytest.param(
         {
             "dummyindex/context/__init__.py": "from ..evolve import helper\n",
             "dummyindex/evolve/__init__.py": "",
         },
-        ["R1 dummyindex/context/__init__.py:1 -> dummyindex.evolve (helper)"],
-        id="context-relative-init-to-evolve",
+        ["R5 dummyindex/context/__init__.py:1 -> dummyindex.evolve (helper)"],
+        id="old-evolve-layer-relative-init",
     ),
     pytest.param(
         {
-            "dummyindex/context/cli/__init__.py": "from dummyindex.evolve.probation import session_block\n",
-            "dummyindex/evolve/probation/__init__.py": "",
+            "dummyindex/context/a.py": "from dummyindex.context.shared.x import _hidden\n",
+            "dummyindex/context/shared/x.py": "",
         },
-        [
-            "R2 dummyindex/context/cli/__init__.py:1 -> dummyindex.evolve.probation (session_block)",
-            "R2 dummyindex/context/cli/__init__.py:0 -> dummyindex.evolve.cli.evolve (stale)",
-            "R2 dummyindex/context/cli/__init__.py:0 -> dummyindex.evolve.evolve_learning (stale)",
-        ],
-        id="root-pair-not-lazy-and-stale",
-    ),
-    pytest.param(
-        {
-            "dummyindex/evolve/a.py": "from dummyindex.context.x import _hidden\n",
-            "dummyindex/context/x.py": "",
-        },
-        ["R3 dummyindex/evolve/a.py:1 -> dummyindex.context.x (_hidden)"],
+        ["R3 dummyindex/context/a.py:1 -> dummyindex.context.shared.x (_hidden)"],
         id="cross-layer-private-name",
     ),
     pytest.param(
         {
-            "dummyindex/evolve/a.py": "from dummyindex.context import x\nx._hidden()\n",
-            "dummyindex/context/x.py": "",
+            "dummyindex/context/a.py": "from dummyindex.context.shared import x\nx._hidden()\n",
+            "dummyindex/context/shared/x.py": "",
         },
-        ["R3 dummyindex/evolve/a.py:2 -> dummyindex.context.x (_hidden)"],
+        ["R3 dummyindex/context/a.py:2 -> dummyindex.context.shared.x (_hidden)"],
         id="cross-layer-alias-private-read",
     ),
     pytest.param(
         {
-            "dummyindex/evolve/a.py": "from dummyindex.evolve.b import _h\n",
-            "dummyindex/evolve/b.py": "",
-            "dummyindex/context/x.py": "",
+            "dummyindex/context/a.py": "from dummyindex.context.b import _h\n",
+            "dummyindex/context/b.py": "",
         },
         [],
         id="same-layer-private-name-allowed",
     ),
     pytest.param(
         {
-            "dummyindex/evolve/a.py": "from dummyindex.context import x\nx.__file__\n",
-            "dummyindex/context/x.py": "",
+            "dummyindex/context/a.py": "from dummyindex.context.shared import x\nx.__file__\n",
+            "dummyindex/context/shared/x.py": "",
         },
         [],
         id="cross-layer-dunder-read-allowed",
@@ -697,24 +651,6 @@ def test_allowed_tree_reports_nothing(tmp_path: Path) -> None:
         "dummyindex/context/shared/atomic_io.py": "import os\nfrom pathlib import Path\n\n\ndef write_text_atomic():\n    pass\n",
         "dummyindex/context/shared/errors.py": "class EvolveError(Exception):\n    pass\n",
         "dummyindex/context/shared/lesson/rules.py": "from dummyindex.context.shared.errors import EvolveError\n",
-        "dummyindex/evolve/__init__.py": "",
-        "dummyindex/evolve/user.py": (
-            "from dummyindex.context.shared.errors import EvolveError\nfrom dummyindex.context.user import helper\n"
-        ),
-        "dummyindex/evolve/probation/__init__.py": "def session_block():\n    pass\n",
-        "dummyindex/evolve/cli/evolve.py": "def run():\n    pass\n",
-        "dummyindex/evolve/evolve_learning.py": "def learn_after_closeout():\n    pass\n",
-        "dummyindex/context/cli/__init__.py": (
-            "def _probation_block():\n"
-            "    from dummyindex.evolve.probation import session_block\n"
-            "    return session_block\n\n\n"
-            "def _closeout_learning():\n"
-            "    from dummyindex.evolve.evolve_learning import learn_after_closeout\n"
-            "    return learn_after_closeout\n\n\n"
-            "def _run_evolve():\n"
-            "    from dummyindex.evolve.cli.evolve import run\n"
-            "    return run\n"
-        ),
     }
     assert violations(_tree(tmp_path, files)) == []
 
@@ -766,9 +702,9 @@ def _layout(root: Path, dirs: set[str], files: set[str]) -> Path:
             id="extra-py-file",
         ),
         pytest.param(
-            TOP_DIRS - {"evolve"},
+            TOP_DIRS - {"skills"},
             TOP_FILES,
-            ["R8 dummyindex:0 -> dummyindex/evolve (missing dir)"],
+            ["R8 dummyindex:0 -> dummyindex/skills (missing dir)"],
             id="missing-dir",
         ),
         pytest.param(
@@ -797,20 +733,6 @@ def test_real_tree_has_every_allowed_direction() -> None:
         edge.layer == "context" and _module_layer(edge.module) == "shared"
         for edge in edges
     )
-    assert any(
-        edge.layer == "evolve" and _module_layer(edge.module) == "shared"
-        for edge in edges
-    )
-    assert any(
-        edge.layer == "evolve" and _module_layer(edge.module) == "context"
-        for edge in edges
-    )
-    assert any(
-        edge.path == "dummyindex/context/cli/__init__.py"
-        and edge.lazy
-        and edge.module.startswith("dummyindex.evolve")
-        for edge in edges
-    )
 
 
 @pytest.mark.integration
@@ -820,9 +742,6 @@ def test_real_tree_has_every_allowed_direction() -> None:
         "dummyindex.context.shared.guard",
         "dummyindex.context.shared.atomic_io",
         "dummyindex.context.shared.lesson",
-        "dummyindex.evolve",
-        "dummyindex.evolve.cli.evolve",
-        "dummyindex.evolve.cli.evolve_probation",
         # each moved name alone; includes dummyindex.context.shared
         *(f"{PKG}.context.{name}" for name in OLD_NAMES),
     ],

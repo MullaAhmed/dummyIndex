@@ -15,6 +15,7 @@ from dummyindex.context.pipeline.build import build_structure
 from dummyindex.context.pipeline.extract import extract
 from dummyindex.context.pipeline.io.cache import file_hash
 from dummyindex.context.pipeline.io.detect import detect
+from dummyindex.context.shared.atomic_io import write_text_atomic
 
 SCHEMA_VERSION = 1
 
@@ -288,6 +289,4 @@ def _symbol_to_json(e: SymbolEntry) -> dict[str, Any]:
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    write_text_atomic(path, json.dumps(payload, indent=2) + "\n")

@@ -1,10 +1,12 @@
-"""Lint a parsed checklist for live-testing steps.
+"""Lint a parsed checklist for plan-time defects and live-testing steps.
 
-Build checklists must be closeable by an unattended agent, so unticked
-items that demand live, production, or manual verification are flagged.
-An item carrying ``<!-- live-ok: <reason> -->`` opts out (false-positive
-escape); ticked items are grandfathered. ``parse_checklist`` keeps the
-HTML comment in ``ChecklistItem.text`` (it strips only ``task:`` markers).
+Build checklists must be closeable by an unattended agent. ``lint_items``
+rejects every unticked item that lacks a runnable ``<!-- check: -->``, every
+GATE, and every deferred item that closeout could not carry. ``live_items``
+is the build-time backstop for live steps: a ``<!-- live-ok: <reason> -->``
+opts out (false-positive escape), and a deferred item is exempt. Ticked
+items are grandfathered. ``parse_checklist`` keeps the HTML comment in
+``ChecklistItem.text``.
 
 No ``print`` here — callers own output.
 """
@@ -13,7 +15,9 @@ from __future__ import annotations
 
 import re
 
-from .models import ChecklistItem
+from dummyindex.context.domains.docguard.citations import cites_disposable
+
+from .models import ChecklistItem, ItemKind
 
 _LIVE_RE = re.compile(
     r"\b(live[- ]tests?|live testing|live (traffic|data|users|api)"
@@ -30,5 +34,46 @@ def live_items(items: tuple[ChecklistItem, ...]) -> tuple[ChecklistItem, ...]:
     return tuple(
         it
         for it in items
-        if not it.done and _LIVE_RE.search(it.text) and not _LIVE_OK_RE.search(it.text)
+        if not it.done
+        and it.kind is not ItemKind.DEFERRED
+        and _LIVE_RE.search(it.text)
+        and not _LIVE_OK_RE.search(it.text)
     )
+
+
+def lint_items(
+    items: tuple[ChecklistItem, ...],
+) -> tuple[tuple[ChecklistItem, str], ...]:
+    """One ``(item, problem)`` per defect on an unticked item; ticked items pass."""
+    found: list[tuple[ChecklistItem, str]] = []
+    for it in items:
+        if it.done:
+            continue
+        if it.gate:
+            found.append(
+                (
+                    it,
+                    "GATE item: decide it now and record the ruling under "
+                    "## Decisions in spec.md, or mark it <!-- deferred: <reason> -->",
+                )
+            )
+            continue
+        if it.kind is ItemKind.DEFERRED:
+            if not it.defer_reason:
+                found.append((it, "deferred item has no reason"))
+            elif cites_disposable(it.text):
+                found.append(
+                    (
+                        it,
+                        "deferred item cites a .context/proposals or "
+                        ".context/audits path; closeout cannot carry it",
+                    )
+                )
+            continue
+        if not it.check:
+            found.append((it, "auto item has no <!-- check: <command> -->"))
+        if live_items((it,)):
+            found.append(
+                (it, "live or manual step: mark it <!-- deferred: <reason> -->")
+            )
+    return tuple(found)

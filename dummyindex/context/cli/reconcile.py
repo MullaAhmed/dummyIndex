@@ -2,9 +2,11 @@
 
 ``reconcile`` is **read-only**: it diffs ``meta.indexed_commit`` against HEAD + the
 working tree and prints (or ``--json`` emits) drifted features, removed files,
-unassigned new files and features awaiting enrichment. ``reconcile-stamp`` is the
-**write boundary**: it advances the anchor to HEAD, refusing (exit 1) while unassigned
-files or awaiting-enrichment features remain unless ``--force``; a read never writes.
+unassigned new files, unreadable feature records and features awaiting enrichment.
+``reconcile-stamp --feature ID`` verifies one feature and records its basis. A bare
+``reconcile-stamp`` is the **write boundary**: it advances the anchor to HEAD and
+refuses (exit 1) while any feature is drifted, any file is unassigned, any feature
+awaits enrichment or any record is unreadable, unless ``--force``.
 """
 
 from __future__ import annotations
@@ -18,7 +20,11 @@ from .common import parse_kv_flags, parse_path_and_root, resolve_context_root
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from dummyindex.context.build.reconcile import ReconcileReport, StampResult
+    from dummyindex.context.build.reconcile import (
+        ReconcileReport,
+        StampResult,
+        VerifyResult,
+    )
     from dummyindex.context.domains.config import CouncilMode
 
 
@@ -85,9 +91,17 @@ def run_stamp(args: list[str]) -> int:
     heal_orphaned = "--heal-orphaned" in rest
     rest = [a for a in rest if a != "--heal-orphaned"]
     to_commit, rest = _pull_to_flag(rest)
+    feature_values, rest = parse_kv_flags(rest, allowed={"--feature"})
     if rest:
         print(
             f"error: unknown argument(s) for `reconcile-stamp`: {rest}",
+            file=sys.stderr,
+        )
+        return 2
+    feature_id = feature_values.get("feature")
+    if feature_id is not None and (force or heal_orphaned or to_commit is not None):
+        print(
+            "error: --feature cannot be combined with --force, --to or --heal-orphaned",
             file=sys.stderr,
         )
         return 2
@@ -101,9 +115,18 @@ def run_stamp(args: list[str]) -> int:
         )
         return 2
 
+    if feature_id is not None:
+        return _run_feature_verify(context_dir, out_root, feature_id)
+
     from dummyindex.context.build.reconcile import stamp_reconciled
 
-    result = stamp_reconciled(context_dir, out_root, force=force, to_commit=to_commit)
+    try:
+        result = stamp_reconciled(
+            context_dir, out_root, force=force, to_commit=to_commit
+        )
+    except TimeoutError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
 
     if (
         result.refused
@@ -126,9 +149,13 @@ def run_stamp(args: list[str]) -> int:
                 "Drift between the old anchor and this point will NOT "
                 "re-report; review it before relying on a clean reconcile.",
             )
-            result = stamp_reconciled(
-                context_dir, out_root, force=force, to_commit=head
-            )
+            try:
+                result = stamp_reconciled(
+                    context_dir, out_root, force=force, to_commit=head
+                )
+            except TimeoutError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 1
 
     if result.invalid_to:
         print(
@@ -141,6 +168,13 @@ def run_stamp(args: list[str]) -> int:
 
     if result.refused:
         return _render_stamp_refusal(result)
+
+    if result.write_error is not None:
+        print(
+            f"error: stamp write failed ({result.write_error}); the anchor did not move.",
+            file=sys.stderr,
+        )
+        return 1
 
     if result.off_git:
         # A successful no-op (exit 0) → informational, so stdout per §12.
@@ -194,6 +228,72 @@ def run_stamp(args: list[str]) -> int:
             "drift next reconcile — commit it to settle.",
         )
     return 0
+
+
+def _run_feature_verify(context_dir: Path, root: Path, feature_id: str) -> int:
+    """`reconcile-stamp --feature ID`: record one feature's basis after its docs changed."""
+    from dummyindex.context.build.reconcile import verify_feature
+
+    try:
+        result = verify_feature(context_dir, root, feature_id)
+    except TimeoutError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return _render_verify(result)
+
+
+def _render_verify(result: VerifyResult) -> int:
+    from dummyindex.context.build.reconcile import VerifyStatus
+
+    fid = result.feature_id
+    if result.warning:
+        print(f"warning: {result.warning}", file=sys.stderr)
+    if result.status is VerifyStatus.VERIFIED:
+        print(
+            f"context reconcile-stamp: feature {fid} verified (basis recorded). Run "
+            "`dummyindex context reconcile-stamp` to advance the anchor when no "
+            "feature is drifted."
+        )
+        return 0
+    if result.status is VerifyStatus.ALREADY_CLEAN:
+        print(
+            f"context reconcile-stamp: feature {fid} already matches its basis; "
+            "nothing to verify."
+        )
+        return 0
+    if result.status is VerifyStatus.UNKNOWN_FEATURE:
+        print(f"error: unknown feature '{fid}'", file=sys.stderr)
+        return 2
+    if result.status is VerifyStatus.UNREADABLE_RECORD:
+        print(
+            f"error: .context/features/{fid}/feature.json is unreadable "
+            f"({result.error}). Repair the file, then retry.",
+            file=sys.stderr,
+        )
+        return 2
+    if result.status is VerifyStatus.AWAITING_ENRICHMENT:
+        print(
+            f"context reconcile-stamp: REFUSED — feature {fid} awaits enrichment. "
+            f"Enrich it, run `dummyindex context mark-enriched --feature {fid}`, "
+            "then retry.",
+            file=sys.stderr,
+        )
+        return 1
+    if result.status is VerifyStatus.DOCS_UNCHANGED:
+        changed = ", ".join(result.drifted_paths)
+        print(
+            f"context reconcile-stamp: REFUSED — the docs of feature {fid} did not "
+            "change since its last verification (first verification: no spec.md, "
+            "plan.md or concerns.md change with or after the last source change), "
+            "but these files changed: "
+            f"{changed}. Update its docs (`/dummyindex --recouncil {fid}`), or, if no "
+            "doc update is needed, run `dummyindex context drift-ack --feature "
+            f'{fid} --path <file> --reason "<why>"` for each of these files. Then retry.',
+            file=sys.stderr,
+        )
+        return 1
+    print(f"error: basis write failed: {result.error}", file=sys.stderr)
+    return 1
 
 
 _NEWER_SCHEMA_MARKER = "newer than this dummyindex build"
@@ -252,7 +352,8 @@ def _render_stamp_refusal(result: StampResult) -> int:
         print(
             "context reconcile-stamp: REFUSED — the recorded anchor "
             f"{anchor[:12]} is unknown to this repo (history was rewritten by a "
-            "rebase/squash, or it was never fetched). Advancing blindly to HEAD "
+            "rebase/squash, this is a shallow clone, or it was never fetched). "
+            "Advancing blindly to HEAD "
             "would paper over the rewrite. Re-baseline with `dummyindex context "
             "reconcile-stamp --to <commit>` at the last genuinely-reconciled "
             "commit, or pass --force to anchor at HEAD anyway.",
@@ -278,6 +379,24 @@ def _render_stamp_refusal(result: StampResult) -> int:
             "context mark-enriched --feature <id>`.",
             file=sys.stderr,
         )
+    if result.report.drifted_features:
+        print(
+            f"  drifted features:     {', '.join(result.report.drifted_features)}",
+            file=sys.stderr,
+        )
+        print(
+            "  → verify each: update its docs, then `dummyindex context "
+            "reconcile-stamp --feature <id>` (if it refuses with unchanged docs and "
+            "no doc update is needed, `drift-ack` as that refusal shows).",
+            file=sys.stderr,
+        )
+    if result.report.unreadable_feature_records:
+        print(
+            "  unreadable feature records: "
+            f"{', '.join(result.report.unreadable_feature_records)}",
+            file=sys.stderr,
+        )
+        print("  → fix or regenerate each feature.json.", file=sys.stderr)
     print(
         "  Then re-run reconcile-stamp, or re-run with --force to anchor anyway.",
         file=sys.stderr,
@@ -294,6 +413,7 @@ def _report_to_dict(report: ReconcileReport) -> dict[str, object]:
         "removed_files": list(report.removed_files),
         "unassigned_new_files": list(report.unassigned_new_files),
         "awaiting_enrichment": list(report.awaiting_enrichment),
+        "unreadable_feature_records": list(report.unreadable_feature_records),
         "has_drift": report.has_drift,
     }
 
@@ -326,6 +446,18 @@ def _print_report(report: ReconcileReport, mode: CouncilMode) -> None:
         )
         return
 
+    if report.anchor_status == AnchorStatus.CONTENT:
+        print(
+            f"  NOTE: anchor {report.indexed_commit[:12]} is not in this clone "
+            "(rewritten history or shallow clone); drift comes from each feature's "
+            "committed basis."
+        )
+    if report.unreadable_feature_records:
+        print(
+            "  WARNING: unreadable feature records: "
+            f"{', '.join(report.unreadable_feature_records)}"
+        )
+
     if report.anchor_status == AnchorStatus.NOT_ANCESTOR:
         print(
             "  CAUTION: anchor is not an ancestor of HEAD — the delta may "
@@ -341,10 +473,10 @@ def _print_report(report: ReconcileReport, mode: CouncilMode) -> None:
     if report.removed_files:
         print(f"  removed files:        {', '.join(report.removed_files)}")
     print(
-        "  Run the council reconcile procedure (`/dummyindex --recouncil "
-        "<feature-id>` on Claude or `$dummyindex --recouncil <feature-id>` "
-        "on Codex, once per drifted feature; follow the installed dummyindex "
-        "skill's reconcile procedure)."
+        "  For each drifted feature: update its docs (`/dummyindex --recouncil "
+        "<feature-id>` on Claude, `$dummyindex --recouncil <feature-id>` on Codex), "
+        "then `dummyindex context reconcile-stamp --feature <feature-id>`. Then "
+        "`dummyindex context reconcile-stamp` advances the anchor."
     )
     print(f"  council depth: {mode.value}")
 

@@ -14,7 +14,7 @@ class Claim:
     source_file: str  # which canonical doc the claim came from
     kind: str  # calls / uses / file:line / has_method
     subject: str
-    object: str  # for file:line claims, this is the line number as a string
+    object: str  # file:line claims: the line as a string, or a range "N-M"
     status: str  # verified / contradicted / ambiguous
     reason: str | None = None  # human-readable note when not verified
 

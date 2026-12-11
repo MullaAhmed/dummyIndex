@@ -3,34 +3,21 @@
 `confidence: EXTRACTED`
 
 A lesson is one validated `cue`, `lesson`, `evidence` and `confidence` record.
-Each closeout or learning event carries at most one. `validate_lesson` is the
-only shape check. Source: `dummyindex/context/shared/lesson/models.py:92`.
+`validate_lesson` is the only shape check. Source: `dummyindex/context/shared/lesson/models.py:81`.
 
 Required fields are non-empty strings. `confidence` is `low|medium|high`.
-A list is rejected; a closeout takes exactly one object.
-`models.py:92-109`, `enums.py:8`, `tests/context/shared/test_lesson.py:85`.
+A list is rejected; the check takes exactly one object.
+`models.py:81-98`, `enums.py:8`, `tests/context/shared/test_lesson.py:25-58`.
 
 Optional `edits` rows are `{component, change, verdict}`. Verdict is
 `helped|hurt|no_observed_effect|confounded`. Prefer `confounded` to invented attribution.
-`models.py:81-89`, `enums.py:16`.
+`models.py:20-33,70-78`, `enums.py:16`.
 
 A pre-change reflection has no lesson fields. It is not rejected. It returns
-`legacy_shape`, and learning warns once. `models.py:96-97`,
-`evolve_learning.py:271-277`. Library storage refuses it:
-`equip/lifecycle/library.py:45-46`.
+`legacy_shape` (`models.py:85-86`). Library storage refuses it:
+`equip/lifecycle/library.py:37-46`.
 
-`lesson_to_delta` is pure. It returns `plan_rule` keyword arguments with body
-`When <cue>: <lesson>`. Op is `revise` when the rule ID exists, else `add`.
-`supersede` needs explicit `supersedes`. `models.py:112-141`,
-`test_lesson.py:108-127`.
-
-Merge and hash checks stay in `living_rules.plan_rule`. An owner edit between
-plan and apply is refused: `test_lesson.py:138-143`.
-
-`LearningStatus` is the closed alphabet
-`applied|evaluated|blocked|no_entry|pending|ignored|failed`.
-`evolve_learning.learning_status` derives it from event state:
-`evolve_learning.py:35-46`, `enums.py:33-42`.
-
-Exports: `lesson/__init__.py:19-29`. Consumers: `dummyindex/context/domains/proposals/closeout.py:153-156`,
-`evolve_learning.py:198,214`, `equip/lifecycle/library.py:37-46`.
+The feature exports only `Lesson`, `Edit`, `LessonCheck`, `Confidence`, `Verdict` and
+`validate_lesson` (`lesson/__init__.py:9-19`). The removed evolve loop used to
+turn a lesson into a rule. Closeout and audit no longer read a lesson.
+The only product caller is `equip/lifecycle/library.py:37-46`.

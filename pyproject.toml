@@ -113,7 +113,6 @@ dummyindex = [
     "skills/audit/agents/*.md",
     "skills/statusline/*.sh",
     "skills/statusline/*.ps1",
-    "skills/evolve/*.md",
     "skills/gc/*.md",
     "skills/fleet/*.md",
     "skills/update/*.md",

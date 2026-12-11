@@ -63,8 +63,8 @@ exception, so its behavior is applied directly.
 `ALWAYS_ON_TURN_REMINDER` is injected by the `UserPromptSubmit` hook beside every
 prompt. It restates both contracts in short sentences. It is not a third policy
 source. `ALWAYS_ON_OUTPUT_POLICY` and `ALWAYS_ON_TURN_REMINDER` pass `lint_text`.
-The `ALWAYS_ON_SKILL_POLICY` workflow list predates `dummyindex-fleet` and
-`dummyindex-evolve` (see concerns).
+The `ALWAYS_ON_SKILL_POLICY` workflow list predates `dummyindex-fleet`
+(see concerns).
 
 ### `context bootstrap`
 

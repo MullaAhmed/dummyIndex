@@ -95,6 +95,12 @@ def test_how_to_use_md_documents_commit_policy_for_machine_layer() -> None:
 
 
 @pytest.mark.unit
+def test_how_to_use_md_marks_evolve_history_as_inert() -> None:
+    text = generate_how_to_use_md()
+    assert "inert history of the removed evolve loop" in text
+    assert "context evolve" not in text
+
+
 def test_how_to_use_md_passes_style_lint() -> None:
     strict = [v for v in lint_text(generate_how_to_use_md()) if v.severity == "strict"]
     assert strict == []
@@ -116,7 +122,10 @@ def test_how_to_use_md_keeps_gc_removal_and_index_pointer_facts() -> None:
     text = generate_how_to_use_md()
     assert "Remove it only if" in text
     assert "Keep it only if" not in text
-    assert "The `features/INDEX.json` file points to the `feature.json` file of each feature" in text
+    assert (
+        "The `features/INDEX.json` file points to the `feature.json` file of each feature"
+        in text
+    )
 
 
 @pytest.mark.unit
@@ -255,15 +264,6 @@ def test_gc_context_playbook_covers_equipment_confirm_and_force() -> None:
 
 
 @pytest.mark.unit
-def test_gc_context_playbook_is_create_only(tmp_path: Path) -> None:
-    out = tmp_path / "playbooks" / "gc-context.md"
-    out.parent.mkdir(parents=True)
-    out.write_text("hand-written curated copy\n", encoding="utf-8")
-    write_playbook_md(out, "gc-context")
-    assert out.read_text(encoding="utf-8") == "hand-written curated copy\n"
-
-
-@pytest.mark.unit
 def test_gc_context_playbook_created_when_missing(tmp_path: Path) -> None:
     out = tmp_path / "playbooks" / "gc-context.md"
     write_playbook_md(out, "gc-context")
@@ -282,7 +282,14 @@ def test_regular_playbook_still_overwritten(tmp_path: Path) -> None:
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "pid",
-    ["add-feature", "add-endpoint", "add-migration", "fix-bug", "refactor", "gc-context"],
+    [
+        "add-feature",
+        "add-endpoint",
+        "add-migration",
+        "fix-bug",
+        "refactor",
+        "gc-context",
+    ],
 )
 def test_playbook_returns_content(pid: str) -> None:
     text = generate_playbook_md(pid)
@@ -354,3 +361,22 @@ def test_claude_md_block_points_at_how_to_use(
     )
     assert "playbooks/" in how_to_use
     assert "conventions/naming.md" in how_to_use
+
+
+@pytest.mark.unit
+def test_gc_guidance_states_what_deletes_without_a_confirmation() -> None:
+    from dummyindex.context.output.bootstrap import generate_managed_block
+
+    how_to_use = generate_how_to_use_md()
+    playbook = generate_playbook_md("gc-context")
+    block = generate_managed_block()
+
+    assert "always user-confirmed" not in block
+    assert "Deletion always needs user confirmation." not in how_to_use
+    assert (
+        "A committed, clean doc is deleted without a prompt, because git can "
+        "restore it. All other deletions need user confirmation."
+    ) in block
+    assert "gc delete --auto" in how_to_use
+    assert "gc delete --kind proposal|audit --slug <slug> --auto" in playbook
+    assert "Report each restore command" in playbook

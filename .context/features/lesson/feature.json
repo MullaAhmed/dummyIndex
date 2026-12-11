@@ -3,7 +3,7 @@
   "feature_id": "lesson",
   "kind": "community",
   "name": "Lesson records",
-  "summary": "Canonical cue/lesson/evidence/confidence record: validation, learning-status enum, and conversion to evolve deltas.",
+  "summary": "Canonical cue/lesson/evidence/confidence record and its validation, used by the equip lesson library.",
   "members": [
     "enums_confidence",
     "enums_deltaop",
@@ -18,7 +18,6 @@
     "models_lessondelta",
     "models_text",
     "models_validate_lesson",
-    "rules_rules_in",
     "test_lesson_apply",
     "test_lesson_delta",
     "test_lesson_project",
@@ -37,10 +36,9 @@
     "dummyindex/context/shared/lesson/__init__.py",
     "dummyindex/context/shared/lesson/enums.py",
     "dummyindex/context/shared/lesson/models.py",
-    "dummyindex/context/shared/lesson/rules.py",
     "tests/context/shared/test_lesson.py"
   ],
   "entry_points": [],
   "flow_ids": [],
-  "confidence": "EXTRACTED"
+  "confidence": "INFERRED"
 }

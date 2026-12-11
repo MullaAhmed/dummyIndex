@@ -15,6 +15,9 @@ The five verbs:
   [--force-partial] [--root DIR]`` — without ``--yes`` a dry-run that runs the
   full guard ladder and deletes nothing; with ``--yes`` the bounded
   ``gc.delete_workspace``.
+- ``delete --kind proposal|audit (--slug S|--path P) --auto [--root DIR]`` — no
+  user confirmation needed: deletes only a committed, clean workspace and prints
+  the ``git restore`` command.
 - ``delete --kind equipment --slug S [--yes] [--force] [--root DIR]`` — the same
   dry-run/``--yes`` split for one generated agent or skill; ``--force`` confirms
   deleting a body the user edited.
@@ -30,7 +33,7 @@ from __future__ import annotations
 
 import json
 import sys
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -39,11 +42,7 @@ from .common import resolve_context_root, usage_error
 _GC_USAGE = "usage: dummyindex context gc status|delete|closeout|stamp|signal ..."
 
 
-def run(
-    args: list[str],
-    *,
-    after_closeout: Callable[[Path, Path, str, dict, dict], None] | None = None,
-) -> int:
+def run(args: list[str]) -> int:
     """`dummyindex context gc status|delete|closeout|stamp|signal ...`.
 
     ``-h``/``--help`` is intercepted at the dispatcher (``cli/__init__``), so it
@@ -58,7 +57,7 @@ def run(
     if verb == "delete":
         return _gc_delete(rest)
     if verb == "closeout":
-        return _gc_closeout(rest, after_closeout)
+        return _gc_closeout(rest)
     if verb == "stamp":
         return _gc_stamp(rest)
     if verb == "signal":
@@ -70,10 +69,7 @@ def run(
     return 2
 
 
-def _gc_closeout(
-    args: list[str],
-    after_closeout: Callable[[Path, Path, str, dict, dict], None] | None,
-) -> int:
+def _gc_closeout(args: list[str]) -> int:
     """`gc closeout --kind K --slug S (--manifest FILE | --draft) [--root DIR]`."""
     from dummyindex.context.domains.audit import AuditSlugError
     from dummyindex.context.domains.proposals import (
@@ -81,11 +77,6 @@ def _gc_closeout(
         ProposalSlugError,
         closeout_from_file,
         write_draft,
-    )
-    from dummyindex.context.domains.proposals.closeout import (
-        failed_record_path,
-        learning_exit_code,
-        learning_line,
     )
 
     values, flags, err = _parse_flags(
@@ -117,25 +108,17 @@ def _gc_closeout(
         return 0
     try:
         receipt = closeout_from_file(
-            context_dir,
-            values["kind"],
-            values["slug"],
-            Path(values["manifest"]),
-            after_closeout=after_closeout,
+            context_dir, values["kind"], values["slug"], Path(values["manifest"])
         )
     except (CloseoutError, ProposalSlugError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    learning = receipt.get("learning")
     print(
         json.dumps(receipt, indent=2)
         if "json" in flags
-        else f"context gc closeout: {values['kind']} {values['slug']} ({receipt['state']}); "
-        + learning_line(
-            learning, failed_record_path(context_dir, values["kind"], values["slug"])
-        )
+        else f"context gc closeout: {values['kind']} {values['slug']} ({receipt['state']})"
     )
-    return learning_exit_code(learning)
+    return 0
 
 
 def _gc_status(args: list[str]) -> int:
@@ -161,12 +144,15 @@ def _gc_status(args: list[str]) -> int:
 
 
 def _gc_delete(args: list[str]) -> int:
-    """`gc delete --kind K (--slug S|--path P) [--yes] [...]`.
+    """`gc delete --kind K (--slug S|--path P) [--yes|--auto] [...]`.
 
     Without ``--yes``: a dry-run that runs the same guards as ``--yes`` and
     reports the verdict; it deletes nothing. With ``--yes``: the bounded
     ``delete_workspace``. A recoverability *refusal* exits 0 (a guard outcome,
     not a usage error); a guard error maps to exit 2.
+
+    ``--auto`` deletes without a user confirmation, so it takes no override flag
+    and every refusal exits 2.
     """
     from dummyindex.context.domains.audit import AuditSlugError
     from dummyindex.context.domains.gc import (
@@ -180,7 +166,7 @@ def _gc_delete(args: list[str]) -> int:
     values, flags, err = _parse_flags(
         args,
         value_keys={"kind", "slug", "path", "root"},
-        bool_keys={"yes", "allow-untracked", "force-partial", "force"},
+        bool_keys={"yes", "auto", "allow-untracked", "force-partial", "force"},
     )
     if err is not None:
         return usage_error("gc", f"{err} (for `gc delete`)")
@@ -196,6 +182,11 @@ def _gc_delete(args: list[str]) -> int:
             "gc",
             f"--kind must be proposal|audit|equipment, got {kind_raw!r} "
             "(for `gc delete`)",
+        )
+    auto = "auto" in flags
+    if auto and (flags - {"auto"} or kind is CandidateKind.EQUIPMENT):
+        return usage_error(
+            "gc", "--auto takes no other flag and never applies to equipment"
         )
     if "force" in flags and kind is not CandidateKind.EQUIPMENT:
         return usage_error("gc", "--force applies to --kind equipment only")
@@ -222,8 +213,9 @@ def _gc_delete(args: list[str]) -> int:
             path=path,
             allow_untracked="allow-untracked" in flags,
             force_partial="force-partial" in flags,
-            dry_run="yes" not in flags,
+            dry_run="yes" not in flags and not auto,
             force="force" in flags,
+            auto=auto,
         )
     except (ProposalSlugError, AuditSlugError, GcTargetError, GcPathError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -233,11 +225,16 @@ def _gc_delete(args: list[str]) -> int:
         print(f"context gc delete (dry-run): would delete {kind.value} {target_label}")
         if result.reason:
             print(f"  {result.reason}")
+        for name in result.unrecoverable:
+            print(f"  not recoverable from git: {name}")
         print("  pass --yes to delete (nothing removed)")
     elif result.deleted:
         print(f"context gc delete: removed {kind.value} {target_label}")
         if result.reason:
             print(f"  {result.reason}")
+        if result.restore_command:
+            print(f"  restore (in {context_dir.parent}): {result.restore_command}")
+            print("  size-ledger rows, if any, are in that commit too")
     elif result.refused:
         print(f"context gc delete: refused — {result.reason}")
     else:

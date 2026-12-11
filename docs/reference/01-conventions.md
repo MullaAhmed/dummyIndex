@@ -53,16 +53,15 @@ dummyindex/
 │   ├── codex_guidance.py    # Codex home/config/fallback-name policy shared across layers
 │   ├── versioning.py        # dotted-integer version comparison, no `dummyindex` imports
 │   │
-│   ├── shared/                  # primitives used by context and evolve
+│   ├── shared/                  # shared primitives, the lowest layer
 │   │   ├── __init__.py          # shared layer package
 │   │   ├── atomic_io.py         # atomic writes: `write_text_atomic`, `replace_bytes`
 │   │   ├── errors.py            # `EvolveError`
 │   │   ├── guard.py             # `safe_file` path guard, `project_lock` writer lock
 │   │   └── lesson/              # lesson contract
 │   │       ├── __init__.py
-│   │       ├── enums.py         # `LearningStatus`
-│   │       ├── models.py
-│   │       └── rules.py         # `rules_in`
+│   │       ├── enums.py         # lesson alphabets
+│   │       └── models.py        # lesson record and `validate_lesson`
 │   │
 │   ├── installer/               # `dummyindex install` / `uninstall`
 │   │   ├── __init__.py          # public installer surface + Claude/Codex skill paths
@@ -72,7 +71,7 @@ dummyindex/
 │   │   └── uninstall.py         # scoped, ownership-aware removal
 │   │
 │   ├── cli/                     # `dummyindex context <subcommand>` dispatch
-│   │   ├── __init__.py          # public: dispatch, resolve_context_root + handlers table; composition root
+│   │   ├── __init__.py          # public: dispatch, resolve_context_root + handlers table
 │   │   ├── help.py              # `USAGE` help text
 │   │   ├── common.py            # arg parsing + scope/root resolution
 │   │   ├── migrate.py           # legacy `.context/` layout migrations
@@ -251,25 +250,6 @@ dummyindex/
 │           ├── writers.py   # write_catalog (INDEX.json + INDEX.md)
 │           └── readers.py   # read_catalog
 │
-├── evolve/                  # self-evolve loop
-│   ├── __init__.py
-│   ├── evolve.py
-│   ├── evolve_experiments.py
-│   ├── evolve_gate.py
-│   ├── evolve_learning.py
-│   ├── evolve_native.py
-│   ├── evolve_native_response.py
-│   ├── evolve_native_snapshot.py
-│   ├── evolve_promotion.py
-│   ├── evidence.py
-│   ├── living_rules.py
-│   ├── observe/
-│   ├── probation/
-│   └── cli/                 # evolve CLI verbs (see §2.1, exception 2)
-│       ├── __init__.py
-│       ├── evolve.py
-│       └── evolve_probation.py
-│
 └── skills/                  # bundled markdown for /dummyindex or $dummyindex + siblings
     ├── skill.md             # main host-neutral orchestrator (installed as SKILL.md)
     ├── council/ retrieval/ agents/  # companion procedures + persona prompts
@@ -300,41 +280,29 @@ outgrows a flat folder (≳ 10 modules), nest it by concern the way
 
 ## 2. Layering rules
 
-### 2.1 Three layers
+### 2.1 Two layers
 
-The package has three layers. Each module belongs to one layer.
+The package has two layers. Each module belongs to one layer.
 
 | Layer | Path | Contents |
 |---|---|---|
-| shared | `dummyindex/context/shared/` | Primitives that context and evolve both use. It sits inside the context package but stays the lowest layer. |
-| evolve | `dummyindex/evolve/` | The self-evolve loop, its evidence, living rules, observe, probation and CLI verbs. |
+| shared | `dummyindex/context/shared/` | Atomic writes, errors, the path guard, the writer lock and the lesson contract. It sits inside the context package but stays the lowest layer. |
 | context | `dummyindex/context/`, except `shared/` | Creates, manages and updates `.context/`. |
 
 "Context" includes `context/cli/`, `context/installer/`, `context/pipeline/`, `context/analysis/`, `context/export/`, `context/usage/`, `context/versioning.py` and `context/codex_guidance.py`. It also includes the root `dummyindex/__init__.py` and `dummyindex/__main__.py`.
 
-`dummyindex/` holds only `context/`, `evolve/` and `skills/`, plus `__init__.py` and `__main__.py`. Rule R8 of the boundary test checks this.
+`dummyindex/` holds only `context/` and `skills/`, plus `__init__.py` and `__main__.py`. Rule R8 of the boundary test checks this.
 
 Import rules. The boundary test enforces them:
 
 | Layer | Can import | Cannot import |
 |---|---|---|
-| shared | shared, standard library | context, evolve |
-| context | context, shared | evolve |
-| evolve | evolve, shared, public context names | private context names |
+| shared | shared, standard library | context, third-party packages |
+| context | context, shared, third-party packages | removed module paths |
 
 A name that starts with `_` stays inside its layer. A cross-layer import or attribute read must not use one.
 
-Exceptions:
-
-1. **Composition root.** `dummyindex/context/cli/__init__.py` may import three evolve modules. It imports each one inside a function:
-   - `dummyindex.evolve.cli.evolve` (`run`)
-   - `dummyindex.evolve.evolve_learning` (`learn_after_closeout`)
-   - `dummyindex.evolve.probation` (`session_block`)
-
-   `evolve/cli/evolve.py` imports `dummyindex.context.cli.common`. That import runs `dummyindex/context/cli/__init__.py`. A module-level evolve import there causes an import cycle. Context code receives evolve behavior through parameters, such as `after_closeout` and `session_block`. The root injects them.
-2. **Evolve CLI verbs.** They live in `dummyindex/evolve/cli/`. §3 lists this as the only exception to `context/cli/<subcommand>.py`.
-
-The boundary test is `tests/test_import_boundaries.py`. It scans every module with the `ast` module. Rules R1–R8 cover direction, root pairs, private names, moved symbols, old paths, unresolved imports, dynamic imports and the top-level layout.
+The boundary test is `tests/test_import_boundaries.py`. It scans every module with the `ast` module. Rules R1 and R3 to R8 cover direction, private names, moved symbols and old paths. They also cover unresolved imports, dynamic imports and the top-level layout.
 
 ### 2.2 Rules inside the context layer
 
@@ -366,8 +334,8 @@ usage      → (stdlib only)
 
 > There was once a `runtime/` layer (stdlib-only cross-cutting helpers). Its
 > only member — `security.py`'s `sanitize_label` — was removed with the
-> legacy `export.to_html` path, so the package is gone. A primitive that
-> context and evolve both use belongs in `context/shared/` (§2.1).
+> legacy `export.to_html` path, so the package is gone. A stdlib-only primitive
+> for all context modules belongs in `context/shared/` (§2.1).
 
 **The CLI dispatcher is wire-only.** Each subcommand module parses its
 args, calls a domain function (under `context/` or `pipeline/`), and
@@ -383,12 +351,10 @@ prints/exits. No business logic in the dispatcher.
 | Cross-file resolution shared by N languages | `context/pipeline/extract/resolve.py` |
 | Output format (HTML/JSON/SVG/…) for graph/structure | `context/export/<format>.py` |
 | `.context/` domain logic (features, memory, equip, proposals, …) | `context/domains/<domain>.py` or `context/domains/<domain>/` |
-| CLI subcommand dispatcher | `context/cli/<subcommand>.py` (or `context/cli/<subcommand>/` once it needs private siblings). Evolve verbs are the exception: see below. |
-| Evolve CLI verb | `evolve/cli/<verb>.py` (§2.1, exception 2) |
-| Self-evolve code (loop, evidence, living rules, observe, probation) | `evolve/<file>.py` or `evolve/<package>/` |
+| CLI subcommand dispatcher | `context/cli/<subcommand>.py` (or `context/cli/<subcommand>/` once it needs private siblings) |
 | Skill install/uninstall surface | `context/installer/<file>.py` |
 | Pure analytics on the graph | `context/analysis/<file>.py` |
-| Primitive used by context and evolve (atomic I/O, errors, path guard, lock, lesson contract) | `context/shared/<file>.py` |
+| Shared primitive (atomic I/O, errors, path guard, lock, lesson contract) | `context/shared/<file>.py` |
 | Token reporting over Claude Code transcripts (`dummyindex usage`) | `context/usage/<file>.py` |
 | Bundled markdown shipped with the skill (incl. slash commands) | `skills/...` |
 
@@ -676,7 +642,7 @@ Each domain area that raises errors defines a typed exception in its
 package:
 
 ```
-context/shared/errors.py             # EvolveError: shared by context and evolve
+context/shared/errors.py             # EvolveError: guard, lock and lesson errors
 context/domains/features/errors.py    # FeatureRenameError
 context/domains/proposals/errors.py   # ProposalError → ProposalExistsError, ProposalSlugError
 context/domains/equip/errors.py       # EquipError → TemplateError, ResetError, PatchError, …
@@ -702,7 +668,7 @@ All `.context/` artefacts are JSON. Use the existing helpers in
 `context/pipeline/io/cache.py` and the per-domain serialisers — do not re-implement
 `json.dumps(..., default=...)` ad-hoc.
 
-The shared atomic-write helpers live in `context/shared/atomic_io.py`. Context and evolve both import them.
+The shared atomic-write helpers live in `context/shared/atomic_io.py`.
 
 When serialising a frozen dataclass, write a `_to_dict()` helper next to
 the class (or use `dataclasses.asdict`). When loading, use a sibling
@@ -773,7 +739,7 @@ sprinkle `logging.getLogger(__name__)` calls ad-hoc.
 - Tests mirror `dummyindex/` layout under `tests/` (`tests/context/cli/`,
   `tests/context/shared/`, `tests/context/pipeline/`, `tests/context/analysis/`,
   `tests/context/export/`, `tests/context/usage/`, `tests/context/build/`,
-  `tests/context/output/`, `tests/context/domains/…`, `tests/evolve/`).
+  `tests/context/output/`, `tests/context/domains/…`).
   A domain with two or more test files gets
   its own subdirectory (`domains/equip/`, `domains/memory/`, …); a
   single-file domain stays a flat `domains/test_<domain>.py`.

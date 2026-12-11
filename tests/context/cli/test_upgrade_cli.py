@@ -11,8 +11,9 @@ import pytest
 
 from dummyindex.context.build.context_upgrade import UpgradeReport
 from dummyindex.context.build.meta import SCHEMA_VERSION
-from dummyindex.context.cli import upgrade
+from dummyindex.context.cli import dispatch, upgrade
 from dummyindex.context.domains.config import current_dummyindex_version
+from dummyindex.context.output.bootstrap import BEGIN_MARKER, END_MARKER
 
 pytestmark = pytest.mark.unit
 
@@ -255,3 +256,18 @@ def test_missing_context_is_a_note_not_an_error(
 def test_unknown_argument_is_a_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
     assert upgrade.run(["--bogus"]) == 2
     assert "unknown argument" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("flags", [[], ["--if-stale"]], ids=["plain", "if-stale"])
+def test_upgrade_refreshes_the_managed_claude_md_block(
+    flags: list[str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _write_meta(tmp_path, "0.0.1")
+    path = tmp_path / ".claude" / "CLAUDE.md"
+    path.parent.mkdir()
+    path.write_text(f"{BEGIN_MARKER}\nold rule\n{END_MARKER}\n", encoding="utf-8")
+
+    assert dispatch(["upgrade", *flags, "--root", str(tmp_path)]) == 0
+
+    assert "old rule" not in path.read_text(encoding="utf-8")
+    assert "CLAUDE.md managed block" in capsys.readouterr().out

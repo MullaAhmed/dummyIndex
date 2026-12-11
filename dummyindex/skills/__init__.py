@@ -11,5 +11,7 @@ SIBLING_SKILLS = (
     ("gc", "dummyindex-gc"),
     ("fleet", "dummyindex-fleet"),
     ("update", "dummyindex-update"),
-    ("evolve", "dummyindex-evolve"),
 )
+
+# Installed names of removed skills: still cleaned up, never installed or linked.
+RETIRED_SKILLS: tuple[str, ...] = ("dummyindex-evolve",)

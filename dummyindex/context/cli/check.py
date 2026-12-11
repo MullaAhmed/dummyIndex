@@ -4,6 +4,10 @@
 running CLI, the Claude and Codex skill stamps at repo and user scope, and the
 ``.context/meta.json`` stamp, plus a PATH-shadowing venv binary. It never auto-fixes,
 never touches the network and always exits 0; remediation is ``dummyindex-update``.
+
+The default (drift) mode also fails on a structurally broken ``features/INDEX.json``
+(duplicate or absent ``feature_id``, folder and entry out of step); the fix is
+``dummyindex context refresh-indexes``.
 """
 
 from __future__ import annotations
@@ -96,6 +100,8 @@ def run(args: list[str]) -> int:
             )
         return 2
 
+    index_rc = _run_index_check(context_dir, quiet=quiet)
+
     extra_doc_roots = resolve_doc_paths(doc_values, base=Path.cwd())
 
     # Detect current source files. Use scope for the scan (matches build_all).
@@ -124,7 +130,7 @@ def run(args: list[str]) -> int:
     if drift.is_clean:
         if not quiet:
             print("context check: clean (no drift)")
-        return 0
+        return index_rc
 
     if not quiet:
         print(
@@ -158,7 +164,34 @@ def run(args: list[str]) -> int:
         ["--changed", str(scope)]
         + (["--root", str(explicit_root)] if explicit_root else [])
     )
-    return rc
+    return max(rc, index_rc)
+
+
+def _run_index_check(context_dir: Path, *, quiet: bool) -> int:
+    """rc 1 when ``features/INDEX.json`` has a duplicate or absent feature_id.
+
+    Read-only: ``rebuild_index(write=False)`` compares the file on disk with what
+    the ``feature.json`` files derive. Staleness of counts is not a failure
+    (``refresh-indexes`` fixes it); a spliced or incomplete index is.
+    """
+    from dummyindex.context.domains.features.indexes import rebuild_index
+
+    try:
+        problems = rebuild_index(context_dir, write=False).problems
+    except FileNotFoundError:  # no features/ yet: nothing to check
+        return 0
+    if not problems:
+        return 0
+    if not quiet:
+        print(
+            f"context check: features/INDEX.json is inconsistent ({len(problems)} "
+            "problem(s)); run `dummyindex context refresh-indexes`"
+        )
+        for problem in problems[:5]:
+            print(f"  - {problem}")
+        if len(problems) > 5:
+            print(f"  ... +{len(problems) - 5} more")
+    return 1
 
 
 # ----- ratchets (--budget, --style), disposable citations (--refs) -----------
@@ -273,7 +306,13 @@ def _run_ratchet_check(
                 f"{rel}: {len(result.ratchet)} entries, {len(result.lowered)} lowered"
             )
             for v in result.refused:
-                print(f"  refused: {v.path} grew {v.recorded} -> {v.words} {unit}")
+                if v.recorded is None:  # never recorded: nothing "grew"
+                    print(
+                        f"  refused: {v.path} has {v.words} {unit}, over the "
+                        "ceiling; not seeded"
+                    )
+                else:
+                    print(f"  refused: {v.path} grew {v.recorded} -> {v.words} {unit}")
                 rc = 1
             continue
         checked = True

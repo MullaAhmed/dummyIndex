@@ -532,9 +532,11 @@ def _load_toml(context_dir: Path) -> Requirements:
 
 
 def _wired_from_requirements(req: Requirements) -> tuple[WiredEntry, ...]:
+    from ...skills import RETIRED_SKILLS
     from .requirements.seed import _family_names
 
-    family = set(_family_names())
+    # A committed toml may still list a retired skill; nobody can install it.
+    hidden = {*_family_names(), *RETIRED_SKILLS}
     plugins = (
         WiredEntry(kind=WiredKind.PLUGIN, target=p.id, version=p.version)
         for p in req.plugins
@@ -542,7 +544,7 @@ def _wired_from_requirements(req: Requirements) -> tuple[WiredEntry, ...]:
     skills = (
         WiredEntry(kind=WiredKind.SKILL, target=s.name)
         for s in req.skills
-        if s.name not in family
+        if s.name not in hidden
     )
     return (*plugins, *skills)
 

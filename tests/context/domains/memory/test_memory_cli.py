@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import io
 import json
-from datetime import datetime, timezone
 
 import pytest
 
@@ -14,30 +13,8 @@ from dummyindex.context.domains.memory.miner import (
     skill_feedback_cache_path,
     write_skill_feedback,
 )
-from dummyindex.evolve.probation import store
-from dummyindex.evolve.probation.enums import State
-from dummyindex.evolve.probation.models import Item
 
 pytestmark = pytest.mark.integration
-
-
-def _probation_item() -> Item:
-    return Item(
-        id="r1",
-        target=".context/conventions/testing.md",
-        body="Keep the cache contract.",
-        applies_when="editing cache code",
-        prediction="",
-        probe=None,
-        sources={},
-        tests=(),
-        evidence=(),
-        origin_session=None,
-        learning_event="",
-        created=datetime.now(timezone.utc).isoformat(),
-        state=State.PROBATION,
-        harm=(),
-    )
 
 
 def test_memory_init_creates_store(tmp_path, capsys):
@@ -75,45 +52,9 @@ def test_memory_session_start_prints_block(tmp_path, capsys):
     now.write_text("# Now\n\n## 2026-06-05 10:00 | main\nhello\n", encoding="utf-8")
     rc = dispatch(["memory", "session-start", "--root", str(tmp_path)])
     assert rc == 0
-    assert "=== HANDOFF ===" in capsys.readouterr().out
-
-
-def test_session_start_prints_memory_then_probation_block(
-    monkeypatch: pytest.MonkeyPatch, tmp_path, capsys
-):
-    dispatch(["memory", "init", "--root", str(tmp_path)])
-    now = tmp_path / ".context" / "session-memory" / "now.md"
-    now.write_text("# Now\n\n## 2026-06-05 10:00 | main\nhello\n", encoding="utf-8")
-    store.save_item(tmp_path / ".context", _probation_item())
-    monkeypatch.setattr("sys.stdin", io.StringIO('{"session_id": "s1"}'))
-    rc = dispatch(["memory", "session-start", "--root", str(tmp_path)])
-    assert rc == 0
     out = capsys.readouterr().out
     assert "=== HANDOFF ===" in out
-    assert "[probation:r1]" in out
-    assert out.index("=== HANDOFF ===") < out.index("[probation:r1]")
-
-
-def test_session_start_raising_probation_block_is_silent(
-    monkeypatch: pytest.MonkeyPatch, tmp_path, capsys
-):
-    dispatch(["memory", "init", "--root", str(tmp_path)])
-    capsys.readouterr()
-    now = tmp_path / ".context" / "session-memory" / "now.md"
-    now.write_text("# Now\n\n## 2026-06-05 10:00 | main\nhello\n", encoding="utf-8")
-    monkeypatch.setattr("sys.stdin", io.StringIO('{"session_id": "s1"}'))
-    assert dispatch(["memory", "session-start", "--root", str(tmp_path)]) == 0
-    baseline = capsys.readouterr().out
-    assert "=== HANDOFF ===" in baseline
-
-    def boom(*_args, **_kwargs):
-        raise RuntimeError("probation broke")
-
-    monkeypatch.setattr("dummyindex.evolve.probation.session_block", boom)
-    monkeypatch.setattr("sys.stdin", io.StringIO('{"session_id": "s1"}'))
-    rc = dispatch(["memory", "session-start", "--root", str(tmp_path)])
-    assert rc == 0
-    assert capsys.readouterr().out == baseline
+    assert "probation" not in out.lower()
 
 
 def test_memory_no_verb_is_bad_args(capsys):
@@ -238,33 +179,3 @@ def test_prompt_context_is_fail_open_with_no_partial_json(
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == ""
-
-
-def test_session_start_without_probation_hook_prints_no_probation(
-    monkeypatch: pytest.MonkeyPatch, tmp_path, capsys
-) -> None:
-    from dummyindex.context.cli import memory
-
-    dispatch(["memory", "init", "--root", str(tmp_path)])
-    capsys.readouterr()
-    monkeypatch.setattr(
-        "dummyindex.evolve.probation.session_block", lambda *_a, **_k: "PROBATION-MARK"
-    )
-    monkeypatch.setattr("sys.stdin", io.StringIO('{"session_id": "s1"}'))
-    rc = memory.run(["session-start", "--root", str(tmp_path)], session_block=None)
-    assert rc == 0
-    assert "PROBATION-MARK" not in capsys.readouterr().out
-
-
-def test_session_start_dispatch_injects_probation_hook(
-    monkeypatch: pytest.MonkeyPatch, tmp_path, capsys
-) -> None:
-    dispatch(["memory", "init", "--root", str(tmp_path)])
-    capsys.readouterr()
-    monkeypatch.setattr(
-        "dummyindex.evolve.probation.session_block", lambda *_a, **_k: "PROBATION-MARK"
-    )
-    monkeypatch.setattr("sys.stdin", io.StringIO('{"session_id": "s1"}'))
-    rc = dispatch(["memory", "session-start", "--root", str(tmp_path)])
-    assert rc == 0
-    assert "PROBATION-MARK" in capsys.readouterr().out

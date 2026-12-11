@@ -1,15 +1,20 @@
 """Bounded, guarded deletion of one generated-doc workspace (GC's only destructive op).
 
 Removes exactly one ``.context/proposals/<slug>/`` or ``.context/audits/<slug>/``
-dir; the ``/dummyindex-gc`` skill picks it and gets user confirmation. In order:
+dir; the ``/dummyindex-gc`` skill picks it. The user confirms it, or ``auto``
+proves git can restore it. In order:
 
 1. Slug validation: the kind's ``validate_slug`` rejects traversal before path work.
 2. Sentinel reject: ``_archive``, leading ``_``, ``.``/``..``, empty. ``_archive``
    is charset-valid and inside the root, so only this guard stops it.
-3. Realpath containment: the target, symlinks resolved, must stay in the kind-root.
+3. Realpath containment: the target, symlinks resolved, must stay in the kind-root,
+   and the kind-root in ``.context/``. The target must also be one whole workspace,
+   never the root or a part of one.
 4. Liveness (proposal kinds): in-flight work is refused unless ``force_partial``.
 5. Recoverability: an untracked target is refused (returned, not raised) unless
    ``allow_untracked``, because its removal would be permanent.
+   With ``auto`` (no user confirmation) this guard is strict and raises: one
+   whole workspace, every file committed and unchanged, and no override flag.
 6. Knowledge lifecycle: needs a current closeout receipt, intact units/fixtures and
    no inbound durable dependencies; neither flag bypasses it.
 
@@ -23,13 +28,16 @@ dir; the ``/dummyindex-gc`` skill picks it and gets user confirmation. In order:
 3. **Realpath containment** — the target dir is resolved (following symlinks)
    and must be inside the resolved kind-root, else ``GcPathError``. Reachable
    via a symlinked workspace or an explicit ``path=`` — never via a clean slug.
+   It must then be a real directory directly under the root or ``_archive``,
+   else ``GcTargetError``: no kind root, container, nested folder, file or link.
 4. **Liveness** (proposals/archived only) — an ``in_progress`` proposal, or one
    whose checklist is partial, is refused with ``GcTargetError`` unless
    ``force_partial`` is given. A structural backstop against deleting a plan a
    ``/dummyindex-build`` is mid-flight on.
 5. **Recoverability** — a git-untracked target is refused (returning a
    ``DeleteResult``, not raising) unless ``allow_untracked`` is also given,
-   because its removal would be permanent.
+   because its removal would be permanent. ``auto`` replaces this with the
+   strict form (``recoverable.restore_command``) and refuses the override flags.
 6. **Knowledge lifecycle** — authored work needs a current closeout receipt,
    intact accepted units/fixtures and no inbound durable dependencies. Neither
    force_partial nor allow_untracked bypasses this guard.
@@ -49,8 +57,11 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from ...shared.atomic_io import is_link
 from ..audit.workspace import audits_root
 from ..audit.workspace import validate_slug as validate_audit_slug
+from ..docbudget import drop_entries
+from ..docbudget.constants import CONTEXT_RATCHET_REL, STYLE_RATCHET_REL
 from ..equip.enums import EquipmentKind, EquipmentScope
 from ..equip.errors import EquipError
 from ..equip.generate.grounding import contained_path, grounding_path
@@ -73,6 +84,7 @@ from .equipment import _refs_finished
 from .errors import GcPathError, GcTargetError
 from .liveness import _checklist_partial, _liveness_block, _proposal_status  # noqa: F401 — old names stay importable
 from .models import DeleteResult
+from .recoverable import holds_git, restore_command, unrecoverable_files
 
 
 def delete_workspace(
@@ -85,17 +97,26 @@ def delete_workspace(
     force_partial: bool = False,
     dry_run: bool = False,
     force: bool = False,
+    auto: bool = False,
 ) -> DeleteResult:
     """Hold the shared project writer lock across all guards and deletion.
 
     An active closeout, receipt or policy writer refuses deletion with a retry
     instruction. ``dry_run`` runs every guard, takes no lock, and deletes nothing.
     ``kind=EQUIPMENT`` routes to :func:`delete_equipment_item` (``force`` applies
-    only there); workspace kinds never see ``force``.
+    only there); workspace kinds never see ``force``. ``auto`` marks a delete
+    the user did not confirm; see guard 5.
     """
     from dummyindex.context.shared.errors import EvolveError
     from dummyindex.context.shared.guard import project_lock
 
+    if kind is CandidateKind.COUNCIL:
+        # No verb deletes council scratch yet; never fall through to ``audits/``.
+        raise GcTargetError(slug or path or "", "council scratch is not deletable yet")
+    if auto and (force or force_partial or allow_untracked or dry_run):
+        raise GcTargetError(slug or path or "", "--auto takes no override flag")
+    if auto and kind is CandidateKind.EQUIPMENT:
+        raise GcTargetError(slug or "", "--auto never deletes equipment")
     if kind is CandidateKind.EQUIPMENT:
         if slug is None or path is not None:
             raise GcTargetError(path or "", "equipment is deleted by --slug only")
@@ -121,6 +142,7 @@ def delete_workspace(
                 path=path,
                 allow_untracked=allow_untracked,
                 force_partial=force_partial,
+                auto=auto,
             )
     except EvolveError as exc:
         raise GcTargetError(slug or path or "", str(exc)) from exc
@@ -135,6 +157,7 @@ def _delete_workspace_locked(
     allow_untracked: bool = False,
     force_partial: bool = False,
     dry_run: bool = False,
+    auto: bool = False,
 ) -> DeleteResult:
     """Delete one generated-doc workspace dir behind the guards.
 
@@ -175,6 +198,11 @@ def _delete_workspace_locked(
     resolved_root = root.resolve()
     if not _is_relative_to(resolved_target, resolved_root):
         raise GcPathError(str(target), str(root))
+    if not _is_relative_to(resolved_root, context_dir.resolve()):
+        raise GcTargetError(
+            safe_slug or str(target),
+            f"{root.name}/ is a link that leads outside .context/; gc cannot delete there",
+        )
 
     # --- missing dir: idempotent no-op (NOT an error)
     if not target.exists():
@@ -182,18 +210,31 @@ def _delete_workspace_locked(
             deleted=False, refused=False, reason="nothing to delete", untracked=False
         )
 
+    # --- guard 3b: one whole workspace, never a root, container or part of one
+    _require_one_workspace(target, resolved_target, resolved_root)
+
     # --- guard 4: liveness (proposals/archived only) ------------------------
     if kind in PROPOSAL_KINDS and not force_partial:
         reason = _liveness_block(target)
         if reason is not None:
-            raise GcTargetError(
-                safe_slug or str(target),
-                f"{reason}; pass force_partial",
-            )
+            hint = _confirm_hint(context_dir, kind, resolved_target, partial=True)
+            raise GcTargetError(safe_slug or str(target), f"{reason}; {hint}")
 
     # --- guard 5: recoverability (git-tracked vs untracked)
-    tracked = _is_tracked(context_dir.parent, resolved_target)
-    untracked = not tracked
+    restore = None
+    if auto:
+        if holds_git(resolved_target):
+            raise GcTargetError(
+                safe_slug or str(target),
+                "holds a .git that git cannot restore; ask the user to move it out first",
+            )
+        restore = restore_command(context_dir.parent, resolved_target)
+        if restore is None:
+            hint = _confirm_hint(context_dir, kind, resolved_target)
+            raise GcTargetError(
+                safe_slug or str(target), f"not committed and clean in git; {hint}"
+            )
+    untracked = not auto and not _is_tracked(context_dir.parent, resolved_target)
     if untracked and not allow_untracked:
         return DeleteResult(
             deleted=False,
@@ -202,23 +243,83 @@ def _delete_workspace_locked(
             untracked=True,
         )
 
-    try:
-        reason = retirement_block(
-            context_dir,
-            resolved_target,
-            kind="proposal" if kind in PROPOSAL_KINDS else "audit",
-        )
-    except (CloseoutError, OSError, ValueError) as exc:
-        raise GcTargetError(safe_slug or str(target), str(exc)) from exc
+    reason = _knowledge_block(context_dir, kind, resolved_target)
     if reason:
         raise GcTargetError(safe_slug or str(target), reason)
 
     if dry_run:
-        return DeleteResult(would_delete=True, untracked=untracked)
+        return DeleteResult(
+            would_delete=True,
+            untracked=untracked,
+            unrecoverable=unrecoverable_files(context_dir.parent, resolved_target),
+        )
 
     # --- delete --------------------------------------------------------------
     shutil.rmtree(target)
-    return DeleteResult(deleted=True, refused=False, reason=None, untracked=untracked)
+    return DeleteResult(
+        deleted=True,
+        refused=False,
+        reason=_drop_ledger_rows(context_dir.parent, resolved_target),
+        untracked=untracked,
+        restore_command=restore,
+    )
+
+
+def _knowledge_block(
+    context_dir: Path, kind: CandidateKind, target: Path
+) -> str | None:
+    """Guard 6: why no flag can delete ``target``, or ``None``."""
+    try:
+        return retirement_block(
+            context_dir,
+            target,
+            kind="proposal" if kind in PROPOSAL_KINDS else "audit",
+        )
+    except (CloseoutError, OSError, ValueError) as exc:
+        return str(exc)
+
+
+def _confirm_hint(
+    context_dir: Path, kind: CandidateKind, target: Path, *, partial: bool = False
+) -> str:
+    """What the user can run after a refusal; never a ``--yes`` that cannot pass."""
+    blocked = _knowledge_block(context_dir, kind, target)
+    if blocked:
+        return blocked
+    flags = ["--yes"]
+    if partial:
+        flags.append("--force-partial")
+    if not _is_tracked(context_dir.parent, target):
+        flags.append("--allow-untracked")
+    return f"ask the user to confirm, then use {' '.join(flags)}"
+
+
+def _require_one_workspace(target: Path, resolved: Path, kind_root: Path) -> None:
+    """``--path`` skips the slug guards, so check the shape of every target here.
+
+    A workspace is a real directory directly under the kind root or ``_archive``.
+    """
+    if (
+        is_link(target)
+        or not resolved.is_dir()
+        or resolved.parent not in (kind_root, kind_root / ARCHIVE_SENTINEL)
+        or resolved.name.startswith("_")
+    ):
+        raise GcTargetError(
+            str(target),
+            f"delete takes one whole workspace directory under {kind_root}",
+        )
+
+
+def _drop_ledger_rows(repo_root: Path, target: Path) -> str | None:
+    """Remove the deleted workspace's ledger rows. Returns a warning on failure."""
+    prefix = target.relative_to(repo_root.resolve()).as_posix() + "/"
+    for rel in (STYLE_RATCHET_REL, CONTEXT_RATCHET_REL):
+        try:
+            drop_entries(repo_root / rel, prefix)
+        except OSError as exc:
+            return f"warning: {rel} rows not removed ({exc}); delete them by hand"
+    return None
 
 
 # --- guard helpers
@@ -226,9 +327,9 @@ def _delete_workspace_locked(
 
 def _kind_root(context_dir: Path, kind: CandidateKind) -> Path:
     """``.context/proposals`` or ``.context/audits`` for the candidate kind."""
-    if kind is CandidateKind.EQUIPMENT:
-        # Equipment never has a workspace dir; an equipment slug must not reach audits/.
-        raise GcTargetError("", "equipment has no workspace root")
+    if kind in (CandidateKind.EQUIPMENT, CandidateKind.COUNCIL):
+        # No workspace root: such a slug must never fall through to audits/.
+        raise GcTargetError("", f"{kind.value} has no workspace root")
     if kind in PROPOSAL_KINDS:
         return proposals_root(context_dir)
     return audits_root(context_dir)

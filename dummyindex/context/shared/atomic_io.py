@@ -1,6 +1,6 @@
 """Shared I/O helper for domain store modules.
 
-Lives in the shared layer, so context and evolve modules can both import it.
+Lives in the shared layer, so every context module can import it.
 """
 
 from __future__ import annotations
@@ -8,8 +8,49 @@ from __future__ import annotations
 import os
 import stat
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+
+@contextmanager
+def context_write_lock(
+    context_dir: Path, *, timeout: float = 30.0, stale_after: float = 600.0
+) -> Iterator[None]:
+    """Serialise multi-step writes to ``context_dir`` across processes.
+
+    Lock file: ``cache/.write.lock`` (gitignored). A lock older than
+    ``stale_after`` seconds is left by a crashed writer and is broken. Not
+    re-entrant.
+    """
+    lock = context_dir / "cache" / ".write.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                age = time.time() - lock.stat().st_mtime
+            except FileNotFoundError:
+                continue
+            if age > stale_after:
+                lock.unlink(missing_ok=True)
+                continue
+            if time.monotonic() >= deadline:
+                raise TimeoutError(
+                    f"{lock} held by another dummyindex writer; retry later"
+                ) from None
+            time.sleep(0.05)
+            continue
+        os.write(fd, str(os.getpid()).encode("ascii"))
+        os.close(fd)
+        break
+    try:
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
 
 
 def is_link(path: Path) -> bool:

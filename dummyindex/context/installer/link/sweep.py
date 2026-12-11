@@ -9,7 +9,7 @@ from pathlib import Path
 
 import dummyindex.context.installer.link as _link_pkg
 
-from ..common import skills_root_rel
+from ..common import _RETIRED_SKILLS, skills_root_rel
 from .families import _family_names
 from .models import FamilyLinkState
 
@@ -33,7 +33,7 @@ def remove_dangling_family_links(
     """
     claude_skills_root = scope_root / skills_root_rel("claude")
     removed: list[Path] = []
-    for family in _family_names():
+    for family in (*_family_names(), *_RETIRED_SKILLS):
         family_dir = claude_skills_root / family
         classification = _link_pkg.classify_family_link(
             family_dir, scope_root, allowed_symlinks=allowed_symlinks

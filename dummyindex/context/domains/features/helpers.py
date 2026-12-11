@@ -13,6 +13,8 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from dummyindex.context.shared.atomic_io import write_text_atomic
+
 from .constants import _MERGE_BEGIN, _MERGE_END
 from .errors import FeatureRenameError
 
@@ -73,9 +75,7 @@ def _append_section(target: Path, section: str, block: str) -> None:
         header = f"# {section.replace('-', ' ').title()}\n\n"
         new_content = header + block
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_suffix(target.suffix + ".tmp")
-    tmp.write_text(new_content, encoding="utf-8")
-    tmp.replace(target)
+    write_text_atomic(target, new_content)
 
 
 def _rmtree(path: Path) -> None:
@@ -165,15 +165,11 @@ def _indexed_root(context_dir: Path) -> Path:
 
 
 def _write_json(path: Path, payload: Any) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    write_text_atomic(path, json.dumps(payload, indent=2) + "\n")
 
 
 def _write_text(path: Path, body: str) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(body, encoding="utf-8")
-    tmp.replace(path)
+    write_text_atomic(path, body)
 
 
 # --- docs-link ranking

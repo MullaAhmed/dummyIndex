@@ -4,7 +4,8 @@ Every payload carries ``complete``; while work remains each item entry has its e
 mapping, ``dispatch`` (``subagent`` | ``main-session``), ``gate``/``via``, ``instruction``
 and ``upgrade_note``, beside the shared ``grounding``, ``equipped`` and ``routing``.
 ``--next-wave``'s ``group`` is the opaque 0-based id from ``parse_checklist``, not the
-``N`` in ``## Wave N``.
+``N`` in ``## Wave N``. Deferred items never enter a frontier; an all-done payload lists
+them under ``deferred``, and closeout carries them into ``pending_verification``.
 """
 
 from __future__ import annotations
@@ -19,7 +20,9 @@ from dummyindex.context.domains.buildloop import (
     BuildLoopError,
     ChecklistItem,
     DispatchMode,
+    deferred_items,
     dispatch_mode,
+    open_items,
     resolve_routing,
 )
 from dummyindex.context.domains.buildloop.checklist_lint import live_items
@@ -51,9 +54,11 @@ _NOT_EQUIPPED_WARNING = (
 
 # Conductor instruction for a GATE item: a human decision, never a Task unit.
 _GATE_INSTRUCTION = (
-    "GATE — a human decision item: never dispatch it to a subagent. Resolve "
-    "it with the user in the main session, then tick it (or record "
-    '`--skip <item> --reason "…"` if it is renegotiated).'
+    "GATE — a legacy decision item: never dispatch it to a subagent. Decide "
+    "it in this session (consult the `decisions` routing model when set), "
+    "record the ruling under ## Decisions in spec.md, then tick it. If it "
+    "needs a human action, defer it with `--defer <task_id> --reason \"…\"`. "
+    "Never wait for the user."
 )
 
 
@@ -80,8 +85,9 @@ def _via_instruction(tool: str) -> str:
     return (
         f"run `{tool}` from the main session — the `— via` tag is a binding "
         "directive, not a hint. If the tool is unavailable or fails, leave "
-        "the item unticked and report; never substitute hand-written output "
-        "for what the tool was supposed to produce."
+        "the item unticked, defer it with `--defer <task_id> --reason "
+        '"<tool> unavailable: <error>"`, and continue; never substitute '
+        "hand-written output for what the tool was supposed to produce."
     )
 
 
@@ -330,7 +336,17 @@ def _print_grounding(grounding: tuple[str, ...]) -> None:
         print("  grounding: (none found — read spec.md/plan.md if present)")
 
 
-def _print_all_done(proposal: str, verb: str, *, as_json: bool) -> int:
+def _print_all_done(
+    proposal: str,
+    verb: str,
+    *,
+    as_json: bool,
+    deferred: tuple[ChecklistItem, ...] = (),
+) -> int:
+    rows = [
+        {"task_id": it.item_id, "text": it.text, "reason": it.defer_reason}
+        for it in deferred
+    ]
     if as_json:
         print(
             json.dumps(
@@ -339,6 +355,7 @@ def _print_all_done(proposal: str, verb: str, *, as_json: bool) -> int:
                     "item": None,
                     "items": [],
                     "complete": True,
+                    "deferred": rows,
                     "next_step": RECONCILE_HINT,
                 },
                 indent=2,
@@ -346,6 +363,11 @@ def _print_all_done(proposal: str, verb: str, *, as_json: bool) -> int:
         )
         return 0
     print(f"build {verb} [{proposal}]: all items checked.")
+    if rows:
+        print(
+            f"{len(rows)} deferred item(s): closeout carries them into "
+            "pending_verification."
+        )
     print(
         "close the loop with the installed dummyindex skill's reconcile "
         f"procedure, starting from:\n  {RECONCILE_HINT}"
@@ -368,15 +390,16 @@ def _resolve_routing_or_report(
         return None
 
 
-def _refuse_live_items(items: tuple[ChecklistItem, ...]) -> bool:
+def _refuse_live_items(items: tuple[ChecklistItem, ...], proposal: str) -> bool:
     """Report live-testing/production checklist items; True when any exist."""
     flagged = live_items(items)
     if not flagged:
         return False
     print(
-        "error: checklist has live-testing/production items; move them to "
-        "closeout pending_verification or add a `<!-- live-ok: reason -->` "
-        "marker for a false positive:",
+        "error: checklist has live-testing/production items; defer each one "
+        f'(dummyindex context build --proposal {proposal} --defer <task_id> '
+        '--reason "<why>") or add a `<!-- live-ok: reason -->` marker for a '
+        "false positive:",
         file=sys.stderr,
     )
     for it in flagged:
@@ -394,11 +417,13 @@ def do_next(
     route_override: dict[str, str] | None = None,
 ) -> int:
     """Single-item frontier — the serial fallback verb."""
-    pending = next((it for it in items if not it.done), None)
+    pending = next(iter(open_items(items)), None)
     if pending is None:
-        return _print_all_done(proposal, "next", as_json=as_json)
+        return _print_all_done(
+            proposal, "next", as_json=as_json, deferred=deferred_items(items)
+        )
 
-    if _refuse_live_items(items):
+    if _refuse_live_items(items, proposal):
         return 2
 
     routing = _resolve_routing_or_report(proposal_dir, route_override)
@@ -474,9 +499,11 @@ def do_next_wave(
 
     wave = next_wave(items)
     if not wave:
-        return _print_all_done(proposal, "next-wave", as_json=as_json)
+        return _print_all_done(
+            proposal, "next-wave", as_json=as_json, deferred=deferred_items(items)
+        )
 
-    if _refuse_live_items(items):
+    if _refuse_live_items(items, proposal):
         return 2
 
     routing = _resolve_routing_or_report(proposal_dir, route_override)

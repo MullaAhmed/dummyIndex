@@ -90,6 +90,7 @@ def _run(args: list[str]) -> int:
             return 0
         if result.preserved_enriched:
             _print_enriched_summary(result)
+            _print_stamp_held(result, di_version)
             _fold_legacy_claude_md(out_root)
             return 0
         ch = result.changes
@@ -101,6 +102,10 @@ def _run(args: list[str]) -> int:
         )
         if result.build_result is not None:
             _print_migration(result.build_result.migration)
+            _print_template_notes(
+                result.build_result.needs_rewrite, result.build_result.replaced
+            )
+        _print_stamp_held(result, di_version)
         _fold_legacy_claude_md(out_root)
         return 0
 
@@ -131,6 +136,7 @@ def _run(args: list[str]) -> int:
     print(f"context rebuild: wrote {len(result.written)} files to {result.context_dir}")
     print(f"  files: {result.file_count}  symbols: {result.symbol_count}")
     _print_migration(result.migration)
+    _print_template_notes(result.needs_rewrite, result.replaced)
     _fold_legacy_claude_md(out_root)
     return 0
 
@@ -145,6 +151,21 @@ def _print_migration(
         print(line)
 
 
+def _print_template_notes(needs: tuple[str, ...], replaced: tuple[str, ...]) -> None:
+    for note in needs:
+        print(f"  needs rewrite: {note}")
+    for line in replaced:
+        print(f"  {line}")
+
+
+def _print_stamp_held(result: IncrementalResult, di_version: str) -> None:
+    if result.stamp_held:
+        print(
+            f"  version stamp held back: .context/ is older than CLI {di_version}; "
+            "run `dummyindex context upgrade` to finish the upgrade."
+        )
+
+
 def _print_enriched_summary(result: IncrementalResult) -> None:
     """Report the non-destructive enriched-index refresh + reconcile drift."""
     refresh = result.refresh_result
@@ -155,6 +176,7 @@ def _print_enriched_summary(result: IncrementalResult) -> None:
     )
     if refresh is not None:
         _print_migration(refresh.migration, refresh.failed)
+        _print_template_notes(refresh.needs_rewrite, refresh.replaced)
     if result.index_desync:
         print(
             "  warning: features/INDEX.json does not list the curated feature "

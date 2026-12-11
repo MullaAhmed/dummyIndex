@@ -8,6 +8,7 @@ import os
 import re
 from pathlib import Path
 
+from ..docbudget.constants import CONTEXT_RATCHET_REL, STYLE_RATCHET_REL
 from ..docguard.citations import cites_disposable
 from .errors import CloseoutError
 
@@ -42,10 +43,30 @@ _SKIP_DIRS = {
     ".agents",
     ".codex",
 }
+# Size ledgers list every measured doc. GC drops a workspace's rows on delete.
+_LEDGERS = frozenset({CONTEXT_RATCHET_REL, STYLE_RATCHET_REL})
 
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def same_content(data: bytes, sha256: str) -> bool:
+    """Whether ``data`` hashes to ``sha256``, ignoring a change of line endings.
+
+    git's autocrlf rewrites a checkout, so a recorded hash may be of either form.
+    Only UTF-8 text without NUL bytes gets this allowance.
+    """
+    if digest(data) == sha256:
+        return True
+    if b"\0" in data:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeError:
+        return False
+    lf = data.replace(b"\r\n", b"\n")
+    return sha256 in (digest(lf), digest(lf.replace(b"\n", b"\r\n")))
 
 
 def contained(path: Path, root: Path) -> Path:
@@ -64,6 +85,16 @@ def workspace_inventory(workspace: Path) -> dict[str, str]:
     if len(result) > 2000:
         raise CloseoutError("closeout exceeds 2000 files; split the workspace review")
     return result
+
+
+def _workspace_unchanged(workspace: Path, recorded: object) -> bool:
+    current = workspace_inventory(workspace)
+    if not isinstance(recorded, dict) or recorded.keys() != current.keys():
+        return False
+    return all(
+        same_content((workspace / name).read_bytes(), sha)
+        for name, sha in recorded.items()
+    )
 
 
 def receipt_path(context_dir: Path, kind: str, slug: str) -> Path:
@@ -108,6 +139,8 @@ def durable_references(context_dir: Path, workspace: Path) -> list[str]:
             # Generated index is navigation, not a durable reference.
             if parent == context_dir and name == "INDEX.md":
                 continue
+            if path.relative_to(root).as_posix() in _LEDGERS:
+                continue
             contained(path, root)
             try:
                 text = path.read_text(encoding="utf-8")
@@ -132,7 +165,7 @@ def unit_present(path: Path, unit: dict, *, data: bytes | None = None) -> bool:
             return False
         data = path.read_bytes()
     if unit["kind"] == "fixture":
-        return digest(data) == unit["sha256"]
+        return same_content(data, unit["sha256"])
     try:
         lines = text_unit(data).split(b"\n")
     except UnicodeError:
@@ -158,7 +191,7 @@ def durable_evidence(context_dir: Path, rows: list) -> list[dict]:
                 for family in ("cache", "proposals", "audits")
             )
             or cites_disposable(relative)
-            or digest(target.read_bytes()) != row["sha256"]
+            or not same_content(target.read_bytes(), row["sha256"])
         ):
             raise CloseoutError(
                 f"outcome evidence is missing/stale/disposable: {relative}"
@@ -188,7 +221,7 @@ def retirement_block(context_dir: Path, workspace: Path, *, kind: str) -> str | 
             or receipt.get("slug") != workspace.name
         ):
             return "closeout receipt identity does not match the workspace"
-        if receipt.get("workspace_files") != workspace_inventory(workspace):
+        if not _workspace_unchanged(workspace, receipt.get("workspace_files")):
             return "workspace changed after closeout; review the delta"
         durable_evidence(context_dir, receipt.get("evidence", []))
         for resolution in receipt.get("resolved_verification", {}).values():
@@ -211,7 +244,7 @@ def _has_material(workspace: Path) -> bool:
 
     try:
         head = json.loads((workspace / "proposal.json").read_text(encoding="utf-8"))
-        title = head.get("title", "")
+        title = head.get("title", "") if isinstance(head, dict) else ""
     except (OSError, ValueError):
         title = ""
     templates = {

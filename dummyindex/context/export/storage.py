@@ -5,6 +5,7 @@ content-addressed shards in ``symbol-graph.parts/``. A successful publish then d
 unreferenced shards older than ``SHARD_GRACE_SECONDS`` (a reader on a superseded
 manifest fails closed with ``GraphStorageError``) but never links, reparse points or
 foreign names. One manifest per directory: shards only a sibling uses get pruned.
+Shard cuts follow record content, so a small edit rewrites few shards.
 """
 
 from __future__ import annotations
@@ -31,6 +32,9 @@ _FAMILIES = ("nodes", "links", "hyperedges")
 HASH_RE = re.compile(r"[0-9a-f]{64}")
 _SHARD_NAME_RE = re.compile(r"[0-9a-f]{64}\.json")
 _REPORTED_FAILURES = 5
+# Average shard size. Cuts follow record content, not offsets, so one changed
+# record rewrites ~1 shard instead of every later one (git history growth).
+_CDC_TARGET_BYTES = 65_536
 
 
 class GraphStorageError(ValueError):
@@ -184,11 +188,19 @@ def _canonical_payload(payload: Mapping[str, Any]) -> dict[str, Any]:
     return data
 
 
+def _cuts_after(encoded: bytes) -> bool:
+    """Content-defined cut: chance grows with record size, ~1 cut per target bytes."""
+    digest = int.from_bytes(hashlib.sha256(encoded).digest()[:8], "big")
+    return digest * _CDC_TARGET_BYTES < len(encoded) << 64
+
+
 def _shards(records: list, family: str, cap: int):
     prefix = b'{"kind":' + json.dumps(family).encode() + b',"records":['
     suffix = b"]}\n"
     current = bytearray(prefix)
     count = 0
+    # A small cap keeps greedy packing: more shards would overflow the manifest cap.
+    content_cuts = cap >= 2 * _CDC_TARGET_BYTES
     for record in records:
         encoded = _json_bytes(record)[:-1]
         if len(prefix) + len(encoded) + len(suffix) > cap:
@@ -202,6 +214,9 @@ def _shards(records: list, family: str, cap: int):
             current.extend(b",")
         current.extend(encoded)
         count += 1
+        if content_cuts and _cuts_after(encoded):
+            yield bytes(current) + suffix, count
+            current, count = bytearray(prefix), 0
     if count:
         yield bytes(current) + suffix, count
 

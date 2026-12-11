@@ -26,8 +26,8 @@ ordering, and stdout/stderr policy (`dummyindex/context/cli/init.py:17-84`,
 - `dummyindex/context/cli/__init__.py` owns context dispatch: help interception, enum
   validation, and the complete handler table (`dummyindex/context/cli/__init__.py:64-166`).
 - `dummyindex/context/enums.py` owns `ContextSubcommand`, the closed command alphabet
-  (`dummyindex/context/enums.py:108-164`). That includes `MAINTAIN`, `FLEET`,
-  `DRIFT_ACK`, and `EVOLVE`. It also holds the scan wire-format enums `ScanEvidence`
+  (`dummyindex/context/enums.py:101-161`). That includes `MAINTAIN`, `FLEET`,
+  `DRIFT_ACK`, and the `EVOLVE` tombstone. It also holds the scan wire-format enums `ScanEvidence`
   and `ScanViolationSeverity` that `scan-check` consumes
   (`dummyindex/context/enums.py:74-105`).
 - `dummyindex/context/cli/common.py` owns cross-handler parsing primitives and the shared
@@ -35,15 +35,16 @@ ordering, and stdout/stderr policy (`dummyindex/context/cli/init.py:17-84`,
 - `dummyindex/context/cli/help.py` owns the canonical context usage template and derives
   exact subcommand slices from it (`dummyindex/context/cli/help.py:1-42`,
   `dummyindex/context/cli/help.py:789-797`). The `graph` help block is in that template
-  (`dummyindex/context/cli/help.py:267-293`). So are the `maintain`, `fleet`, and `evolve`
-  blocks (`dummyindex/context/cli/help.py:559-692`).
+  (`dummyindex/context/cli/help.py:267-293`). So are the `maintain`, `fleet`, and `drift-ack`
+  blocks (`dummyindex/context/cli/help.py:592-733`).
 - `dummyindex/context/cli/graph.py` owns the wire-only symbol-graph query surface: seven-verb
   parsing, per-verb arity and flag scoping, and exit mapping over
   `context.domains.graph_query`. It registers as `ContextSubcommand.GRAPH` in
   `_HANDLERS` (`dummyindex/context/cli/graph.py:23-184`, `dummyindex/context/cli/__init__.py:119`).
   The maintenance family follows the same one-row pattern. `maintain`, `fleet`,
-  `drift_ack`, and `evolve` register through `_HANDLERS` rows only
-  (`dummyindex/context/cli/__init__.py:135-144`).
+  and `drift_ack` register through `_HANDLERS` rows only
+  (`dummyindex/context/cli/__init__.py:135-145`). The `evolve` row points at
+  `_evolve_removed` (`dummyindex/context/cli/__init__.py:87-90,146`).
 - `dummyindex/context/cli/init.py` owns build and init parsing. It also owns the ordered
   reviewed-default post-build boundary. `dummyindex/context/cli/wire.py` owns nonblocking
   interactive resolution of `config.wired` (`dummyindex/context/cli/init.py:17-231`,
@@ -51,8 +52,8 @@ ordering, and stdout/stderr policy (`dummyindex/context/cli/init.py:17-84`,
 - `dummyindex/context/cli/check.py` owns `--budget`, `--style`, `--refs`, and
   `--update-ratchet`. Budget and style share `_run_ratchet_check`
   (`dummyindex/context/cli/check.py:196-260`).
-- `dummyindex/context/cli/memory.py` prints the SessionStart probation block after the memory
-  block (`dummyindex/context/cli/memory.py:59-70`, `:169`). Semantics live in `probation`.
+- `dummyindex/context/cli/memory.py` prints only the SessionStart memory block
+  (`dummyindex/context/cli/memory.py:145-149`).
 
 ## Architecture in three sentences
 
@@ -111,9 +112,9 @@ init, classifying the ledger read-only and passing one approved entry through th
 
 - **Closed-alphabet handler table.** `ContextSubcommand` is both validator and key type
   for `_HANDLERS`. Routing cannot reach an unregistered string command
-  (`dummyindex/context/enums.py:108-164`, `dummyindex/context/cli/__init__.py:94-166`). A new
+  (`dummyindex/context/enums.py:101-161`, `dummyindex/context/cli/__init__.py:94-166`). A new
   command costs one enum member, one import, one table row, and one help block. The
-  `maintain`, `fleet`, `drift-ack`, and `evolve` additions changed no dispatcher logic.
+  `maintain`, `fleet`, and `drift-ack` additions changed no dispatcher logic.
 - **Help-before-handler guard.** Central interception makes every context help path
   read-only, whatever the handler does (`dummyindex/context/cli/__init__.py:64-91`,
   `dummyindex/context/cli/__init__.py:163-165`).
@@ -186,7 +187,7 @@ Handlers define other codes. The dispatcher forwards codes unchanged (`dummyinde
   (`dummyindex/context/cli/__init__.py:64-91`, `dummyindex/context/cli/__init__.py:163-165`).
 - **Enum construction is command validation.** One alphabet drives routing and help
   identity. No duplicate string validator can drift (`dummyindex/context/cli/__init__.py:148-158`,
-  `dummyindex/context/enums.py:108-164`).
+  `dummyindex/context/enums.py:101-161`).
 - **The plugin opt-out gates plugin work, not indexing.** Init still builds and writes
   selected host guidance before the default step. The canonical help text promises only
   to skip default Claude plugins (`dummyindex/context/cli/help.py:21-42`,

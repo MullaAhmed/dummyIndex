@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from dummyindex.context.build.maps import FilesMap, SymbolsMap
+from dummyindex.context.shared.atomic_io import write_text_atomic
 
 SCHEMA_VERSION = 1
 
@@ -190,9 +191,7 @@ def write_naming_md(
             lines.append("")
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
-    tmp.replace(path)
+    write_text_atomic(path, "\n".join(lines).rstrip() + "\n")
 
 
 def write_convention_section(
@@ -219,9 +218,7 @@ def write_convention_section(
     target = context_dir / "conventions" / f"{section}.md"
     target.parent.mkdir(parents=True, exist_ok=True)
     content = source_file.read_text(encoding="utf-8")
-    tmp = target.with_suffix(target.suffix + ".tmp")
-    tmp.write_text(content, encoding="utf-8")
-    tmp.replace(target)
+    write_text_atomic(target, content)
     return target
 
 
@@ -239,6 +236,4 @@ def _rule_to_json(r: NamingRule) -> dict[str, Any]:
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    write_text_atomic(path, json.dumps(payload, indent=2) + "\n")

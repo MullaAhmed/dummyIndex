@@ -80,10 +80,7 @@ def test_sibling_companions_ship_owned_through_shared_references(
     project = tmp_path / "project"
     project.mkdir()
     install(scope="project", project_dir=project, skill_only=True)
-    for family, companion in (
-        ("audit", "closeout.md"),
-        ("evolve", "replay-protocol.md"),
-    ):
+    for family, companion in (("audit", "closeout.md"),):
         canonical = project / f".agents/skills/dummyindex-{family}"
         source = Path(__file__).parents[1] / f"dummyindex/skills/{family}/{companion}"
         installed = canonical / companion

@@ -11,12 +11,13 @@ decisions, evidence and fixtures, or records a discard reason. Accepted text
 appends to existing durable Markdown homes; fixtures copy into stable `tests/`
 locations without overwriting different content. Paths, hashes, inbound
 references and destination preimages are checked before writes.
-Source: `dummyindex/context/domains/proposals/closeout.py:59`, `dummyindex/context/domains/proposals/closeout.py:594`.
+Source: `dummyindex/context/domains/proposals/closeout.py:61`, `dummyindex/context/domains/proposals/closeout.py:490`.
 
 `context build --proposal S --closeout FILE` and `context gc closeout --kind audit`
-apply the same knowledge boundary. Neither deletes a workspace. Only a `failed`
-learning state exits 1; `blocked` and `pending` exit 0.
-Source: `dummyindex/context/domains/proposals/closeout.py:37`, `dummyindex/context/cli/gc.py:124`, `dummyindex/context/cli/build_loop/dispatch.py:228`.
+apply the same knowledge boundary. Neither deletes a workspace. Success exits 0 and
+an error exits 2. Closeout runs no learning step. It ignores a `learning_reflection`
+key and writes no `.context/gc/learning/` file.
+Source: `dummyindex/context/domains/proposals/closeout.py:32`, `dummyindex/context/cli/gc.py:72`, `dummyindex/context/cli/build_loop/dispatch.py:190`.
 
 A compact receipt under `.context/gc/closeouts/` keeps source revision and
 reviewed inventory. It also keeps unit hashes, task receipts, owned paths,
@@ -24,8 +25,6 @@ supersession reasons and pending verification. `implemented`, `evaluated`,
 `applied` and `verified` stay distinct.
 
 Live-only checklist items move to pending verification; they do not keep
-implemented work open. Learning runs after the writer lock releases, only with
-transfers or a reflection. A settled status is reused; `failed` or `pending`
-retries. A reflection must pass `validate_lesson` before any write. Templates
-forbid live-testing steps; `live-ok` marks false positives.
-Source: `dummyindex/context/domains/proposals/closeout.py:88`, `dummyindex/context/domains/proposals/closeout.py:150`, `dummyindex/context/domains/proposals/store.py:229`.
+implemented work open. Templates forbid live-testing steps; `live-ok` marks
+false positives.
+Source: `dummyindex/context/domains/proposals/closeout.py:71`, `dummyindex/context/domains/proposals/store.py:234`.

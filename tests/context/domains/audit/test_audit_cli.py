@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from dummyindex.context.cli import dispatch
+from dummyindex.context.domains.config import (
+    ModelChoice,
+    default_config,
+    write_config,
+)
 
 
 def _start(tmp_path: Path, *extra: str) -> None:
@@ -317,3 +323,24 @@ def test_audit_start_mode_alias_still_resolves(
     )
     assert rc == 0
     assert json.loads(capsys.readouterr().out)["mode"] == "light"
+
+
+def _write_model_config(tmp_path: Path, model: ModelChoice) -> None:
+    context_dir = tmp_path / ".context"
+    context_dir.mkdir()
+    write_config(context_dir, replace(default_config(), model=model))
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("flag", "expected"), [((), "haiku"), (("--model", "opus"), "opus")]
+)
+def test_audit_start_model_defaults_to_config(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    flag: tuple[str, ...],
+    expected: str,
+) -> None:
+    _write_model_config(tmp_path, ModelChoice.HAIKU)
+    _start(tmp_path, "--describe", "x", "--json", *flag)
+    assert json.loads(capsys.readouterr().out)["model"] == expected

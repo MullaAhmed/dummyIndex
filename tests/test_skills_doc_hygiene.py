@@ -157,6 +157,29 @@ def test_recouncil_never_presented_as_bare_cli_command() -> None:
 
 
 @pytest.mark.unit
+def test_no_doc_names_a_removed_evolve_verb() -> None:
+    """Skill and doc text must not send an agent to the removed evolve loop."""
+    removed = re.compile(
+        r"dummyindex\.evolve|dummyindex-evolve"
+        r"|evolve (?:learning|harvest|attribute|probation|evidence)\b"
+    )
+    allowed = {"docs/guide/07-cli.md"}  # the removal note
+    offenders: list[str] = []
+    for root in (_SKILLS_DIR, REPO_ROOT / "docs"):
+        for path in sorted(root.rglob("*.md")):
+            rel = path.relative_to(REPO_ROOT).as_posix()
+            if rel in allowed:
+                continue
+            lines = path.read_text(encoding="utf-8").splitlines()
+            offenders += [
+                f"{rel}:{number}"
+                for number, line in enumerate(lines, 1)
+                if removed.search(line)
+            ]
+    assert not offenders, f"text names the removed evolve loop: {offenders}"
+
+
+@pytest.mark.unit
 def test_no_stale_equipment_schema_version_in_skills() -> None:
     """equipment.json is schema v4. No skill may claim (v2)/(v3) or
     `schema_version 2`/`schema_version 3` as the live version."""
@@ -256,7 +279,7 @@ def test_plan_skill_step8_assertion_is_two_class() -> None:
     """The checklist-derivation step may not claim every `— via` item is
     main-session: only GATE + binding tool tags are; agent tags fan out."""
     text = _plan_skill()
-    assert "`**GATE**` items and *binding* via-tagged items" in text
+    assert "binding* via-tagged items" in text
     assert "dispatches as a subagent unit" in text
     # The blanket pre-fanout claim is gone.
     assert "classifies both `**GATE**` and `— via` items" not in text
@@ -283,9 +306,9 @@ def _gc_skill() -> str:
 
 
 @pytest.mark.unit
-def test_gc_skill_marks_confirm_and_gate_non_dispatchable() -> None:
-    """The user-confirm step (step 4) and the dogfood GATE are pinned as human
-    decisions, never handed to a subagent."""
+def test_gc_skill_marks_confirm_non_dispatchable() -> None:
+    """The user-confirm step (step 4) is pinned as a human decision, never handed
+    to a subagent. No repo is exempt from ``--auto``."""
     text = _gc_skill()
     # The non-dispatchable / human-decision markers must be present.
     assert "non-dispatchable" in text
@@ -293,10 +316,8 @@ def test_gc_skill_marks_confirm_and_gate_non_dispatchable() -> None:
     # Step 4 is explicitly the user-confirm gate, marked non-dispatchable.
     assert "CONFIRM WITH THE USER" in text
     assert "NOT dispatchable to a subagent" in text
-    # The dogfood GATE section is likewise a non-dispatchable human decision.
-    assert "GATE" in text
-    assert "not dispatchable to a subagent" in text.lower()
-    # And the discipline section pins step 4 + the GATE together.
+    assert "Dogfooding" not in text
+    # And the discipline section pins step 4.
     assert "user-confirm" in text
     assert "NOT dispatchable" in text
 
@@ -342,7 +363,7 @@ def test_gc_skill_states_never_a_bare_delete_sentinel() -> None:
 
 @pytest.mark.unit
 def test_gc_skill_no_runnable_gc_delete_without_yes() -> None:
-    """Every runnable `gc delete` in the skill carries `--yes` or says dry-run.
+    """Every runnable `gc delete` carries `--yes`, `--auto` or says dry-run.
 
     The real guard behind the "Never show a bare `gc delete`" sentinel. A line is
     runnable when `gc delete` is followed, past any args, by a `--flag` or a
@@ -357,13 +378,30 @@ def test_gc_skill_no_runnable_gc_delete_without_yes() -> None:
             continue  # a prose / pipeline reference, not a runnable command
         if "--yes" in line:
             continue  # carries the explicit confirm flag
+        if "--auto" in line:
+            continue  # the CLI refuses what git cannot restore
         if "dry-run" in line.lower():
             continue  # explicitly a dry-run, removes nothing
         offenders.append(line.strip())
     assert not offenders, (
-        "runnable `gc delete` invocation(s) lack `--yes` and are not marked a "
-        f"dry-run: {offenders}"
+        "runnable `gc delete` invocation(s) lack `--yes`/`--auto` and are not marked "
+        f"a dry-run: {offenders}"
     )
+
+
+@pytest.mark.unit
+def test_gc_skill_auto_deletes_only_what_git_restores() -> None:
+    text = _gc_skill()
+    assert "`--auto` removes only a committed, clean workspace" in text
+    assert (
+        "**Then confirm the rest:** refused doc rows, equipment and all code." in text
+    )
+    assert "A subagent never decides, confirms or runs a deletion." in text
+    assert "Requires explicit user confirmation before every deletion" not in text
+    # `--auto` never reaches code or equipment.
+    for line in text.splitlines():
+        if "gc delete" in line and "--auto" in line:
+            assert "equipment" not in line
 
 
 @pytest.mark.unit
@@ -460,7 +498,14 @@ def test_codex_onboarding_and_audit_use_current_without_claude_hooks() -> None:
 def test_plan_skill_keeps_open_decisions_out_of_checklist() -> None:
     text = _plan_skill()
     assert "Open decisions never become" in text
-    assert "**GATE**" in text
+    assert "## Decisions" in text
+    assert "<!-- check:" in text
+    assert "<!-- deferred:" in text
+    assert "--lint" in text
+    # No GATE items and no ask-the-user steps; the planner decides.
+    assert "**GATE**" not in text
+    assert "and ask the user" not in text
+    assert "escalates to the user" not in text
 
 
 @pytest.mark.unit

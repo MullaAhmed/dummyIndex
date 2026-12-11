@@ -9,11 +9,10 @@ from pathlib import Path
 
 from dummyindex.context.domains.source_docs import DocCatalog
 from dummyindex.context.output.docs import generate_project_md
-from dummyindex.context.output.instructions import generate_architecture_overview_md
 from dummyindex.context.shared.atomic_io import write_text_atomic
 
 from .maps import FilesMap, SymbolsMap
-from .meta import Meta
+from .meta import Meta, read_meta
 from .tree import _language_for_path, _node_to_json, tree_from_structure
 
 
@@ -176,9 +175,16 @@ def _refresh_sections(path: Path, generated: str, names: tuple[str, ...]) -> Non
     version = re.search(r"(?m)^_Version [^\n]+$", new_prefix)
     if version:
         prefix = re.sub(r"(?m)^_Version [^\n]+$", lambda _: version.group(), prefix)
+    else:
+        # The generator no longer emits a _Version line; a stale one would mislead.
+        prefix = re.sub(r"(?m)^_Version [^\n]+\n\n?", "", prefix)
     seen: set[str] = set()
     output: list[str] = []
     for name, section in sections:
+        if name in names and name not in fresh:
+            # Generator dropped this section: drop the stale copy too.
+            seen.add(name)
+            continue
         output.append(
             fresh[name]
             if name in names and name in fresh and name not in seen
@@ -197,6 +203,9 @@ def refresh_summaries(
     symbols_map: SymbolsMap,
     doc_catalog: DocCatalog,
 ) -> None:
+    # Lazy: output.instructions imports build.maps, so a top-level import cycles.
+    from dummyindex.context.output.instructions import generate_architecture_overview_md
+
     _refresh_sections(
         context_dir / "PROJECT.md",
         generate_project_md(root, meta, doc_catalog=doc_catalog),
@@ -207,5 +216,34 @@ def refresh_summaries(
         generate_architecture_overview_md(
             root, files_map, symbols_map, meta, doc_catalog=doc_catalog
         ),
-        ("Stack", "Top-level layout", "Documented architecture"),
+        (
+            "Stack",
+            "Top-level layout",
+            "Repo-root files",
+            "Documented architecture",
+            "How to use this file",
+        ),
     )
+
+
+_DI_VERSION_LINE = re.compile(r"(?m)^- \*\*dummyIndex version:\*\* .*$")
+
+
+def refresh_version_line(context_dir: Path) -> bool:
+    """Point PROJECT.md's dummyIndex version line at meta.json's stamp; True if rewritten."""
+    try:
+        stamp = read_meta(context_dir / "meta.json").dummyindex_version
+    except (OSError, ValueError):
+        return False
+    project = context_dir / "PROJECT.md"
+    try:
+        text = project.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return False
+    updated = _DI_VERSION_LINE.sub(
+        lambda _: f"- **dummyIndex version:** {stamp}", text, count=1
+    )
+    if updated == text:
+        return False
+    write_text_atomic(project, updated)
+    return True

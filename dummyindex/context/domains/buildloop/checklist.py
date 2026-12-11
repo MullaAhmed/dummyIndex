@@ -5,6 +5,8 @@ leading ``**GATE**``/``GATE`` marks a human-decision item and a trailing ``— v
 <tool>`` its binding tool; both are parsed out while ``text`` stays verbatim. A
 ``## Wave N``/``## Group N`` heading opens a parallel group (the plan only groups
 disjoint-file tasks); other headings close it, and unwaved items are singletons.
+A ``<!-- check: … -->`` marker names an auto item's proof command; a
+``<!-- deferred: … -->`` marker parks an item the agent cannot do.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from .errors import BuildLoopError
-from .models import ChecklistItem
+from .models import ChecklistItem, ItemKind
 
 # A checkbox line: optional indent, "- ", "[", a single fill char, "]",
 # a space, then the item text. The fill char is " " (unchecked) or any
@@ -40,11 +42,18 @@ _GATE_RE = re.compile(r"^(?:\*{1,2})?GATE\b")
 _VIA_RE = re.compile(r"\s+—\s+via\s+(\S+)\s*$")
 _TASK_ID_RE = re.compile(r"\s*<!--\s*task:([A-Za-z0-9_-]+)\s*-->")
 
+# `<!-- check: <cmd> -->` names the command that proves an auto item; `<!-- deferred:
+# <reason> -->` parks work the agent cannot do. Both stay in the item text.
+_CHECK_RE = re.compile(r"<!--\s*check:\s*(.*?)\s*-->")
+_DEFERRED_RE = re.compile(r"\s*<!--\s*deferred:\s*(.*?)\s*-->")
+_COMMENT_RE = re.compile(r"\s*<!--.*?-->")
+
 
 def _item_identity(raw_text: str) -> tuple[str, str]:
     marker = _TASK_ID_RE.search(raw_text)
     text = _TASK_ID_RE.sub("", raw_text).strip()
-    original = text.split(" — skipped:", 1)[0].strip()
+    # A runtime defer must keep the task ID the frontier already printed.
+    original = _DEFERRED_RE.sub("", text.split(" — skipped:", 1)[0]).strip()
     item_id = (
         marker.group(1)
         if marker
@@ -86,7 +95,13 @@ def parse_checklist(path: Path) -> tuple[ChecklistItem, ...]:
         # Any non-space mark closes the box: "x" (done) or "~" (skipped).
         done = m.group("mark").strip() != ""
         text, item_id = _item_identity(m.group("text"))
-        via_match = _VIA_RE.search(text)
+        # Markers must not hide a trailing via tag, so match on the comment-free text.
+        via_match = _VIA_RE.search(_COMMENT_RE.sub("", text))
+        # An empty marker is not a deferral: the item stays open for the agent.
+        deferred = _DEFERRED_RE.search(text)
+        if deferred is not None and not deferred.group(1).strip():
+            deferred = None
+        check = _CHECK_RE.search(text)
         items.append(
             ChecklistItem(
                 index=len(items),
@@ -96,23 +111,43 @@ def parse_checklist(path: Path) -> tuple[ChecklistItem, ...]:
                 gate=bool(_GATE_RE.match(text)),
                 via=via_match.group(1) if via_match else None,
                 item_id=item_id,
+                kind=ItemKind.DEFERRED if deferred else ItemKind.AUTO,
+                check=check.group(1) if check else None,
+                defer_reason=deferred.group(1) if deferred else None,
             )
         )
     return tuple(items)
 
 
+def open_items(items: tuple[ChecklistItem, ...]) -> tuple[ChecklistItem, ...]:
+    """Unticked items that block the build. Deferred items never do."""
+    return tuple(it for it in items if not it.done and it.kind is not ItemKind.DEFERRED)
+
+
+def deferred_items(items: tuple[ChecklistItem, ...]) -> tuple[ChecklistItem, ...]:
+    """Unticked items parked for a human or live environment; closeout carries them."""
+    return tuple(it for it in items if not it.done and it.kind is ItemKind.DEFERRED)
+
+
+def find_item(items: tuple[ChecklistItem, ...], key: int | str) -> ChecklistItem:
+    """The item ``key`` names (task ID, index or unique text), without writing."""
+    return items[_resolve_index(items, key)]
+
+
 def next_wave(items: tuple[ChecklistItem, ...]) -> tuple[ChecklistItem, ...]:
-    """Every unchecked item sharing the first unchecked item's group.
+    """Every open item sharing the first open item's group.
 
     This is the parallel-dispatch frontier: groups are monotonic in
-    document order, so the first unchecked item always belongs to the
+    document order, so the first open item always belongs to the
     earliest incomplete group — and that group must finish before any
-    later one starts. Returns ``()`` when everything is ticked.
+    later one starts. Deferred items never enter it. Returns ``()`` when
+    no open item is left.
     """
-    first = next((it for it in items if not it.done), None)
-    if first is None:
+    open_ = open_items(items)
+    if not open_:
         return ()
-    return tuple(it for it in items if not it.done and it.group == first.group)
+    first = open_[0]
+    return tuple(it for it in open_ if it.group == first.group)
 
 
 def counts(items: tuple[ChecklistItem, ...]) -> tuple[int, int]:
@@ -180,7 +215,9 @@ def _resolve_index(items: tuple[ChecklistItem, ...], key: int | str) -> int:
     return idx
 
 
-def _rewrite_item_line(path: Path, idx: int, *, mark: str, suffix: str = "") -> None:
+def _rewrite_item_line(
+    path: Path, idx: int, *, mark: str, suffix: str = "", drop_deferred: bool = False
+) -> None:
     """Atomically rewrite the ``idx``-th checkbox line as ``- [<mark>]``.
 
     ``suffix`` is appended after the item text; every other line is kept verbatim.
@@ -196,8 +233,11 @@ def _rewrite_item_line(path: Path, idx: int, *, mark: str, suffix: str = "") -> 
             seen += 1
             if seen == idx:
                 newline = "\n" if line.endswith("\n") else ""
+                text = m.group("text")
+                if drop_deferred:
+                    text = _DEFERRED_RE.sub("", text).strip()
                 rewritten.append(
-                    f"{m.group('indent')}- [{mark}] {m.group('text')}{suffix}{newline}"
+                    f"{m.group('indent')}- [{mark}] {text}{suffix}{newline}"
                 )
                 found = True
                 continue
@@ -216,9 +256,16 @@ def flip_item(path: Path, key: int | str) -> ChecklistItem:
 
     Returns the resulting (ticked) item. Idempotent: if the target is
     already ticked, the file is left untouched and the existing item is
-    returned.
+    returned. An open item that declares a check is refused: only a measured
+    run ticks it (``receipts``).
     """
     with _mutation_lock(path):
+        items = parse_checklist(path)
+        target = items[_resolve_index(items, key)]
+        if not target.done and target.check:
+            raise BuildLoopError(
+                "item declares a check; tick it with `build --check`, which runs it"
+            )
         return _flip_item_unlocked(path, key)
 
 
@@ -231,8 +278,57 @@ def _flip_item_unlocked(path: Path, key: int | str) -> ChecklistItem:
         # No-op: already ticked. Don't rewrite the file (keeps mtime and
         # makes the operation truly idempotent).
         return target
-    _rewrite_item_line(path, idx, mark="x")
+    # Only a measured pass reaches here with a check: it ends the deferral.
+    unpark = target.kind is ItemKind.DEFERRED and bool(target.check)
+    _rewrite_item_line(path, idx, mark="x", drop_deferred=unpark)
+    if unpark:
+        return parse_checklist(path)[idx]
     return replace(target, done=True)
+
+
+def defer_item(path: Path, key: int | str, reason: str) -> ChecklistItem:
+    """Park an open item as ``<!-- deferred: <reason> -->``; the box stays ``- [ ]``.
+
+    For work the agent cannot do (a human action, a live environment, a missing
+    tool). Refuses an empty reason, a reason that would close the HTML comment,
+    and an already ticked item. Re-deferring an item is a no-op.
+    """
+    # Lazy: docguard imports proposals, which imports this package.
+    from ..docguard.citations import cites_disposable
+
+    clean_reason = " ".join(str(reason).split())
+    if not clean_reason:
+        raise BuildLoopError("defer requires a non-empty reason")
+    if "-->" in clean_reason:
+        raise BuildLoopError("defer reason must not contain '-->'")
+    if cites_disposable(clean_reason):
+        raise BuildLoopError(
+            "defer reason cites a .context/proposals or .context/audits path; "
+            "closeout cannot carry it"
+        )
+    with _mutation_lock(path):
+        items = parse_checklist(path)
+        idx = _resolve_index(items, key)
+        target = items[idx]
+        if target.done:
+            raise BuildLoopError(
+                f"checklist item {idx} is already closed — cannot defer it"
+            )
+        if target.kind is ItemKind.DEFERRED:
+            return target
+        if cites_disposable(target.text):
+            raise BuildLoopError(
+                "item cites a .context/proposals or .context/audits path; "
+                "closeout cannot carry it"
+            )
+        suffix = f" <!-- deferred: {clean_reason} -->"
+        _rewrite_item_line(path, idx, mark=" ", suffix=suffix)
+        return replace(
+            target,
+            kind=ItemKind.DEFERRED,
+            defer_reason=clean_reason,
+            text=f"{target.text}{suffix}",
+        )
 
 
 def skip_item(path: Path, key: int | str, reason: str) -> ChecklistItem:

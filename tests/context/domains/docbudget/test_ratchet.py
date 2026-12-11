@@ -76,12 +76,12 @@ def test_deterministic_sort_and_lf(tmp_path: Path) -> None:
     assert format_ratchet(read_ratchet(out)) == text
 
 
-def test_oversized_unrecorded_seeded_then_passes(tmp_path: Path) -> None:
+def test_oversized_unrecorded_is_refused_not_grandfathered(tmp_path: Path) -> None:
     _write(tmp_path, DOC, CONTEXT_CEILING + 50)
     res = update_ratchet(tmp_path, {})
-    assert res.ratchet == {DOC: CONTEXT_CEILING + 50}
-    assert res.refused == ()
-    assert check(tmp_path, res.ratchet) == ()
+    assert res.ratchet == {}
+    assert [v.path for v in res.refused] == [DOC]
+    assert [v.path for v in check(tmp_path, res.ratchet)] == [DOC]
 
 
 def test_malformed_ratchet_line_raises(tmp_path: Path) -> None:

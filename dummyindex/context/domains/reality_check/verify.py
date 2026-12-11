@@ -21,7 +21,12 @@ from dummyindex.context.pipeline.io import (
     resolve_under_root,
 )
 
-from .extract import _CANONICAL_DOCS, _extract_claims
+from .extract import (
+    _CANONICAL_DOCS,
+    _LINE_ONLY_DOCS,
+    _LINE_ONLY_KINDS,
+    _extract_claims,
+)
 from .models import SCHEMA_VERSION, Claim, RealityReport
 
 # Largest file the verifier will line-count: a citation pointing at a huge
@@ -80,6 +85,15 @@ def reality_check_feature(
         except OSError:
             continue
         claims.extend(_extract_claims(text, doc_name))
+    for doc_name in _LINE_ONLY_DOCS:
+        path = feat_dir / doc_name
+        if not path.exists():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        claims.extend(_extract_claims(text, doc_name, kinds=_LINE_ONLY_KINDS))
 
     verified_claims: list[Claim] = []
     for c in claims:
@@ -162,7 +176,9 @@ def _verify_claim(
     if claim.kind == "file:line":
         path_str = claim.subject
         try:
-            line_n = int(claim.object)
+            first_s, _, last_s = claim.object.partition("-")
+            line_n = int(first_s)
+            last_n = int(last_s) if last_s else line_n
         except ValueError:
             return _with_status(claim, "contradicted", "line number not an int")
         resolved = _resolve_cited_path(
@@ -188,11 +204,15 @@ def _verify_claim(
             line_count = sum(1 for _ in resolved.open("rb"))
         except OSError:
             return _with_status(claim, "ambiguous", "could not read file")
-        if line_n < 1 or line_n > line_count:
+        if line_n < 1 or last_n < line_n:
+            return _with_status(
+                claim, "contradicted", f"claim cites an empty range {claim.object}"
+            )
+        if last_n > line_count:
             return _with_status(
                 claim,
                 "contradicted",
-                f"file has {line_count} line(s), claim cites line {line_n}",
+                f"file has {line_count} line(s), claim cites line {last_n}",
             )
         return _with_status(claim, "verified", None)
 

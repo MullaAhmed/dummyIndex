@@ -80,6 +80,13 @@ _GATE_BODY = (
 )
 
 
+# Printed by the SessionStart hook when the upgrade fails, so the agent sees it.
+UPGRADE_FAILED_LINE = (
+    "dummyindex: context upgrade failed; the version stamp is held back. "
+    "Run: dummyindex context upgrade"
+)
+
+
 def _upgrade_body(cli_version: str) -> str:
     # Version pattern is regex-escaped for grep -E; the stamp check stays in shell.
     pattern = (
@@ -90,7 +97,10 @@ def _upgrade_body(cli_version: str) -> str:
         '[ -f "$ROOT/.context/meta.json" ] || exit 0\n'
         f'grep -qsE {shlex.quote(pattern)} "$ROOT/.context/meta.json" && exit 0\n'
         "command -v dummyindex >/dev/null 2>&1 || exit 0\n"
-        'dummyindex context upgrade --if-stale --root "$ROOT" 2>/dev/null || true\n'
+        'if ! out=$(dummyindex context upgrade --if-stale --root "$ROOT" 2>&1); then\n'
+        f"  echo {shlex.quote(UPGRADE_FAILED_LINE)}\n"
+        "fi\n"
+        '[ -z "$out" ] || printf \'%s\\n\' "$out" | tail -n 5\n'
         'dummyindex context requirements sync --local-only --root "$ROOT" '
         ">/dev/null 2>&1 || true\n"
         "exit 0\n"

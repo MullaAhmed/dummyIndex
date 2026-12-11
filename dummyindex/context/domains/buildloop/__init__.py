@@ -9,10 +9,26 @@ build reconciles into ``.context/``: a bare rebuild leaves its new files unassig
 
 from __future__ import annotations
 
-from .checklist import counts, flip_item, next_wave, parse_checklist, skip_item
+from .checklist import (
+    counts,
+    defer_item,
+    deferred_items,
+    flip_item,
+    next_wave,
+    open_items,
+    parse_checklist,
+    skip_item,
+)
 from .errors import BuildLoopError
 from .mapping import map_task_to_equipment
-from .models import AGENT_VIA_PREFIX, ChecklistItem, Choice, DispatchMode, dispatch_mode
+from .models import (
+    AGENT_VIA_PREFIX,
+    ChecklistItem,
+    Choice,
+    DispatchMode,
+    ItemKind,
+    dispatch_mode,
+)
 from .routing import parse_route_flags, resolve_routing
 
 __all__ = [
@@ -21,11 +37,15 @@ __all__ = [
     "ChecklistItem",
     "Choice",
     "DispatchMode",
+    "ItemKind",
     "counts",
+    "deferred_items",
+    "defer_item",
     "dispatch_mode",
     "flip_item",
     "map_task_to_equipment",
     "next_wave",
+    "open_items",
     "parse_checklist",
     "parse_route_flags",
     "resolve_routing",
