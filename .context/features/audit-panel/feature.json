@@ -31,7 +31,8 @@
     "tests/context/domains/audit/test_audit_domain.py",
     "tests/context/domains/equip/test_equip.py",
     "tests/context/domains/equip/test_equip_manifest_v3.py",
-    "tests/context/domains/test_config.py"
+    "tests/context/domains/test_config.py",
+    "tests/test_skills_audit_model.py"
   ],
   "flow_ids": [],
   "kind": "community",
@@ -367,6 +368,7 @@
     "test_equip_test_verify_skill_uses_portable_agent_skills_frontmatter",
     "test_equip_write_files_map",
     "test_equip_write_map_paths",
+    "test_skills_audit_model_test_audit_skill_asks_for_a_model_only_when_the_cli_needs_one",
     "workspace_audit_dir",
     "workspace_audits_root",
     "workspace_description_template",

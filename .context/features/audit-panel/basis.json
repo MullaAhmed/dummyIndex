@@ -1,0 +1,29 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "bbba56702b98861b7f2f0a4265b05a71c73b6068",
+    "plan.md": "393a45da62f5b464fa49594d0527f6440f8f6042",
+    "spec.md": "ae092a2da95b4b7a8b94f9e6d3e1188bb38a7295"
+  },
+  "feature_id": "audit-panel",
+  "files": {
+    "dummyindex/context/cli/onboard.py": "e1294c963749282dcd853d650165c363a5063a78",
+    "dummyindex/context/domains/audit/__init__.py": "3d557b2446f451f63027190f7c7dfa02ff1e69c0",
+    "dummyindex/context/domains/audit/catalog.py": "2b3e4a6369f7db42de2eca38729df7c1a4d2be08",
+    "dummyindex/context/domains/audit/enums.py": "f8bedd70537c125ce7645aeea869b4ee142b5e7c",
+    "dummyindex/context/domains/audit/errors.py": "4dde367f1b7c334635a03415616ff2ca0addca5d",
+    "dummyindex/context/domains/audit/models.py": "a6f09810812896f800ab164bb1fd867c8208bc08",
+    "dummyindex/context/domains/audit/workspace.py": "9d932c9a90c641ae6ede92bfb09dcb16dd3f0e4a",
+    "dummyindex/context/domains/config.py": "38f4c4b0feca20381fc42071f3fe64ad2988813b",
+    "dummyindex/context/domains/source_docs/models.py": "b5d6b3ab54ad4062df90846115e68641aa1dced3",
+    "dummyindex/context/pipeline/extract/config.py": "bb002e2f0778d7685b578ebf8c47d216c310a13e",
+    "dummyindex/context/usage/models.py": "43ed2f0b9599020afbf1eb7c9b6cb5ec0b86db4d",
+    "dummyindex/skills/audit/closeout.md": "9b2dcfff7538a90c0a57134538e52ef245be59f4",
+    "tests/context/domains/audit/test_audit_domain.py": "c6ebb060472cf211c5833470e5f4044a355f9df2",
+    "tests/context/domains/equip/test_equip.py": "c4f61c2d4c394f52a61b8f60ad35b11123e74313",
+    "tests/context/domains/equip/test_equip_manifest_v3.py": "e6a2e09aaf7ba325ae77a20a47f8cbf44ea1e230",
+    "tests/context/domains/test_config.py": "d4b98d34cee903c46d269a42d0646fa65f6a50c0",
+    "tests/test_skills_audit_model.py": "f7a68b5361c28455698c414639002c17c3c972c2"
+  },
+  "verified_commit": "7a45e9e3c89e5c40eaa38bcc9b40c1658637949a"
+}

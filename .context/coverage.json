@@ -7455,7 +7455,9 @@
       "path": "tests/test_skills_audit_model.py",
       "language": "python",
       "symbols": 1,
-      "owners": [],
+      "owners": [
+        "audit-panel"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7593,7 +7595,6 @@
     "tests/context/test_reconcile_gate_wording.py",
     "tests/context/test_update_path_hook.py",
     "tests/test_repo_doc_style.py",
-    "tests/test_skills_audit_model.py",
     "tests/test_skills_build_autonomy.py"
   ],
   "excluded": [

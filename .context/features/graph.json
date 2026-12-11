@@ -49,7 +49,7 @@
         "id": "audit-panel",
         "label": "Audit panel & onboarding",
         "kind": "service",
-        "sub": "16 files",
+        "sub": "17 files",
         "detail": "The `context/domains/audit/` adversarial audit-panel domain (catalog, workspace, personas, log) together with the `cli/onboard.py` onboarding flow and config domain it shares.",
         "sourceRef": "dummyindex/context/cli/onboard.py",
         "symbolRef": "config_configerror",
