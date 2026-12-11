@@ -7,16 +7,21 @@ dominant style hits the confidence threshold. No LLM in v0.
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from dummyindex.context.build.maps import FilesMap, SymbolsMap
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import (
+    write_text_atomic,
+    write_text_unless_stamp_only,
+)
 
 SCHEMA_VERSION = 1
 
+_GENERATED_LINE = re.compile(r"(?m)^_Generated [^\n]*_$")
 _MIN_CONFIDENCE = 0.80
 
 # Convention docs authored by council subagents, not Python; the `/dummyindex` skill
@@ -191,7 +196,8 @@ def write_naming_md(
             lines.append("")
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    write_text_atomic(path, "\n".join(lines).rstrip() + "\n")
+    text = "\n".join(lines).rstrip() + "\n"
+    write_text_unless_stamp_only(path, text, _GENERATED_LINE)
 
 
 def write_convention_section(

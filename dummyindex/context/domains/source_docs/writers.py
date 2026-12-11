@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from dummyindex.context.enums import DocConfidence
+from dummyindex.context.shared.atomic_io import write_text_unless_stamp_only
 
 from .constants import _ADVISORY_BANNER
 from .models import DocCatalog, DocEntry, _confidence_breakdown
+
+
+_GENERATED_AT = re.compile(r'(?m)^  "generated_at": "[^"]*",?$')
 
 
 def write_catalog(context_dir: Path, catalog: DocCatalog) -> tuple[Path, Path]:
@@ -20,7 +25,8 @@ def write_catalog(context_dir: Path, catalog: DocCatalog) -> tuple[Path, Path]:
     md_path = out_dir / "INDEX.md"
 
     payload = catalog.to_dict()
-    _atomic_write(json_path, json.dumps(payload, indent=2, sort_keys=False) + "\n")
+    text = json.dumps(payload, indent=2, sort_keys=False) + "\n"
+    write_text_unless_stamp_only(json_path, text, _GENERATED_AT)
     _atomic_write(md_path, _render_catalog_md(catalog))
     return json_path, md_path
 

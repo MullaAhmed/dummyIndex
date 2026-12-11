@@ -9,12 +9,13 @@ deterministic refresh moves 1 → 2 only after its required artifacts were writt
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import write_text_unless_stamp_only
 
 SCHEMA_VERSION = 2
 
@@ -26,6 +27,9 @@ def resolve_recorded_root(recorded: object, context_dir: Path) -> Path:
         return fallback
     path = Path(recorded)
     return path if path.is_absolute() else (fallback / path).resolve()
+
+
+_UPDATED_AT = re.compile(r'(?m)^  "updated_at": "[^"]*",?$')
 
 
 @dataclass(frozen=True)
@@ -111,7 +115,9 @@ def _opt_int(value: Any) -> int | None:
 
 
 def write_meta(path: Path, meta: Meta) -> None:
+    """Write ``meta``; a change of ``updated_at`` alone is not written."""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = asdict(meta)
     payload["languages"] = list(meta.languages)  # JSON has no tuple type
-    write_text_atomic(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    write_text_unless_stamp_only(path, text, _UPDATED_AT)
