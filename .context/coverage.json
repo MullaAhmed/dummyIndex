@@ -6679,7 +6679,9 @@
       "path": "tests/context/output/test_instructions_import.py",
       "language": "python",
       "symbols": 1,
-      "owners": [],
+      "owners": [
+        "agent-instructions"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6715,7 +6717,9 @@
       "path": "tests/context/output/test_update_path_gc_context.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "agent-instructions"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6723,7 +6727,9 @@
       "path": "tests/context/output/test_update_path_ledger_fixes.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "agent-instructions"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6731,7 +6737,9 @@
       "path": "tests/context/output/test_update_path_templates.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "agent-instructions"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7577,11 +7585,7 @@
     "tests/context/domains/toolkit/test_tree_snapshot.py",
     "tests/context/export/test_shard_stability.py",
     "tests/context/output/test_equip_template_style.py",
-    "tests/context/output/test_instructions_import.py",
     "tests/context/output/test_template_style.py",
-    "tests/context/output/test_update_path_gc_context.py",
-    "tests/context/output/test_update_path_ledger_fixes.py",
-    "tests/context/output/test_update_path_templates.py",
     "tests/context/pipeline/test_cache_prune.py",
     "tests/context/shared/test_atomic_io_lock.py",
     "tests/context/test_drift_basis_v2.py",

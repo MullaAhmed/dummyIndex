@@ -658,6 +658,11 @@ aside li.member .ref {
         "to": "source-docs"
       },
       {
+        "from": "agent-instructions",
+        "kind": "calls",
+        "to": "index-lifecycle"
+      },
+      {
         "from": "evolution",
         "kind": "calls",
         "to": "equip"
@@ -721,11 +726,6 @@ aside li.member .ref {
         "from": "fleet",
         "kind": "calls",
         "to": "cli-dispatch"
-      },
-      {
-        "from": "agent-instructions",
-        "kind": "calls",
-        "to": "index-lifecycle"
       },
       {
         "from": "extraction-pipeline",
@@ -816,6 +816,11 @@ aside li.member .ref {
         "from": "doc-reorg",
         "kind": "calls",
         "to": "cli-dispatch"
+      },
+      {
+        "from": "index-lifecycle",
+        "kind": "calls",
+        "to": "agent-instructions"
       },
       {
         "from": "install-surface",
@@ -981,11 +986,6 @@ aside li.member .ref {
         "from": "gc",
         "kind": "calls",
         "to": "evolution"
-      },
-      {
-        "from": "index-lifecycle",
-        "kind": "calls",
-        "to": "agent-instructions"
       },
       {
         "from": "index-lifecycle",
@@ -1163,6 +1163,11 @@ aside li.member .ref {
         "to": "audit-panel"
       },
       {
+        "from": "agent-instructions",
+        "kind": "calls",
+        "to": "feature-taxonomy"
+      },
+      {
         "from": "audit-panel",
         "kind": "calls",
         "to": "index-lifecycle"
@@ -1306,6 +1311,26 @@ aside li.member .ref {
         "from": "tree-enrich",
         "kind": "calls",
         "to": "probation"
+      },
+      {
+        "from": "agent-instructions",
+        "kind": "calls",
+        "to": "bootstrap"
+      },
+      {
+        "from": "agent-instructions",
+        "kind": "calls",
+        "to": "doc-budget"
+      },
+      {
+        "from": "agent-instructions",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
+        "from": "agent-instructions",
+        "kind": "calls",
+        "to": "extraction-pipeline"
       },
       {
         "from": "audit-panel",
@@ -1820,6 +1845,16 @@ aside li.member .ref {
         "symbolRef": "release_main"
       },
       {
+        "detail": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
+        "evidence": "EXTRACTED",
+        "id": "agent-instructions",
+        "kind": "service",
+        "label": "Agent-facing instruction do…",
+        "sourceRef": "dummyindex/context/output/instructions.py",
+        "sub": "7 files",
+        "symbolRef": "instructions_write_template_docs"
+      },
+      {
         "detail": "Report maintenance and drift acknowledgements without taking ownership of unrelated session work.",
         "evidence": "EXTRACTED",
         "id": "maintenance",
@@ -1854,15 +1889,6 @@ aside li.member .ref {
         "label": "Correctness-gated retrieval…",
         "sourceRef": "tests/eval/BASELINE.md",
         "sub": "4 files"
-      },
-      {
-        "detail": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
-        "evidence": "EXTRACTED",
-        "id": "agent-instructions",
-        "kind": "service",
-        "label": "Agent-facing instruction do…",
-        "sourceRef": "dummyindex/context/output/instructions.py",
-        "sub": "3 files"
       }
     ]
   },
@@ -8800,6 +8826,64 @@ aside li.member .ref {
         "id": "test_audit_cli_test_audit_log_validates_status",
         "label": "test_audit_log_validates_status()",
         "path": "tests/context/domains/audit/test_audit_cli.py:156",
+        "relation": "calls"
+      }
+    ],
+    "instructions_write_template_docs": [
+      {
+        "dir": "out",
+        "id": "atomic_io_write_text_atomic",
+        "label": "write_text_atomic()",
+        "path": "dummyindex/context/shared/atomic_io.py:120",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "enriched_refresh_refresh_deterministic_artifacts",
+        "label": "refresh_deterministic_artifacts()",
+        "path": "dummyindex/context/build/enriched_refresh.py:82",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "dummyindex_context_output_instructions_py",
+        "label": "instructions.py",
+        "path": "dummyindex/context/output/instructions.py:1",
+        "relation": "contains"
+      },
+      {
+        "dir": "out",
+        "id": "instructions_atomic_write",
+        "label": "_atomic_write()",
+        "path": "dummyindex/context/output/instructions.py:821",
+        "relation": "calls"
+      },
+      {
+        "dir": "out",
+        "id": "instructions_disk_hash",
+        "label": "_disk_hash()",
+        "path": "dummyindex/context/output/instructions.py:686",
+        "relation": "calls"
+      },
+      {
+        "dir": "out",
+        "id": "instructions_doc_hash",
+        "label": "_doc_hash()",
+        "path": "dummyindex/context/output/instructions.py:679",
+        "relation": "calls"
+      },
+      {
+        "dir": "out",
+        "id": "instructions_generate_how_to_use_md",
+        "label": "generate_how_to_use_md()",
+        "path": "dummyindex/context/output/instructions.py:185",
+        "relation": "calls"
+      },
+      {
+        "dir": "out",
+        "id": "instructions_generate_playbook_md",
+        "label": "generate_playbook_md()",
+        "path": "dummyindex/context/output/instructions.py:625",
         "relation": "calls"
       }
     ],

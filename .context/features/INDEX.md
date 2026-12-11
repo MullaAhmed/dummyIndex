@@ -4,7 +4,7 @@ _36 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 
 | Feature | Members | Files | Entry points | Flows | Confidence |
 |---|---|---|---|---|---|
-| [`Agent-facing instruction docs`](./agent-instructions/) | 79 | 3 | 5 | 0 | INFERRED |
+| [`Agent-facing instruction docs`](./agent-instructions/) | 130 | 7 | 5 | 0 | INFERRED |
 | [`Audit panel & onboarding`](./audit-panel/) | 341 | 16 | 12 | 0 | INFERRED |
 | [`Behavior gate`](./behavior-gate/) | 65 | 6 | 0 | 0 | EXTRACTED |
 | [`Bootstrap renderer`](./bootstrap/) | 161 | 10 | 3 | 0 | INFERRED |

@@ -326,6 +326,16 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "agent-instructions",
+        "label": "Agent-facing instruction do\u2026",
+        "kind": "service",
+        "sub": "7 files",
+        "detail": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
+        "sourceRef": "dummyindex/context/output/instructions.py",
+        "symbolRef": "instructions_write_template_docs",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "maintenance",
         "label": "Scoped maintenance",
         "kind": "service",
@@ -359,15 +369,6 @@
         "sub": "4 files",
         "detail": "Deterministic benchmark over the SAMPLE_REPO index gating context-query retrieval on hit-rate@3 + MRR against a committed baseline, with a negative control proving the gate is non-vacuous.",
         "sourceRef": "tests/eval/BASELINE.md",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "agent-instructions",
-        "label": "Agent-facing instruction do\u2026",
-        "kind": "service",
-        "sub": "3 files",
-        "detail": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
-        "sourceRef": "dummyindex/context/output/instructions.py",
         "evidence": "EXTRACTED"
       }
     ],
@@ -493,6 +494,11 @@
         "kind": "calls"
       },
       {
+        "from": "agent-instructions",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
         "from": "evolution",
         "to": "equip",
         "kind": "calls"
@@ -555,11 +561,6 @@
       {
         "from": "fleet",
         "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "agent-instructions",
-        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -650,6 +651,11 @@
       {
         "from": "doc-reorg",
         "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "index-lifecycle",
+        "to": "agent-instructions",
         "kind": "calls"
       },
       {
@@ -815,11 +821,6 @@
       {
         "from": "gc",
         "to": "evolution",
-        "kind": "calls"
-      },
-      {
-        "from": "index-lifecycle",
-        "to": "agent-instructions",
         "kind": "calls"
       },
       {
@@ -998,6 +999,11 @@
         "kind": "calls"
       },
       {
+        "from": "agent-instructions",
+        "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
         "from": "audit-panel",
         "to": "index-lifecycle",
         "kind": "calls"
@@ -1140,6 +1146,26 @@
       {
         "from": "tree-enrich",
         "to": "probation",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "bootstrap",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "doc-budget",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
