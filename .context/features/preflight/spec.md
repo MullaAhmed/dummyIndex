@@ -21,7 +21,7 @@ The domain answers three questions:
 - **Warnings**, only when the list is not empty (`render.py:56-60,79-107`). The cases are a foreign `.context/`, an unparseable `settings.json`, a dirty tree, an unknown git state, and no git repo.
 - **State**: one line each for `.context`, `CLAUDE.md`, `settings.json`, and git (`render.py:62-66,123-157`).
 
-The JSON form is `report.to_dict()` (`models.py:51-63`). It nests `SettingsState.to_dict()` (`models.py:24-30`).
+The JSON form is `report.to_dict()` (`dummyindex/context/domains/preflight/models.py:51-63`). It nests `SettingsState.to_dict()` (`dummyindex/context/domains/preflight/models.py:24-30`).
 
 ## Contracts
 
@@ -30,8 +30,8 @@ The domain package re-exports the public surface (`__init__.py:10-22`):
 - `build_preflight_report(project_root: Path) -> PreflightReport` (`inventory.py:29-63`) is the entry point. It inspects `settings.json`, rules, agents, `CLAUDE.md`, git state, and `.context/` ownership.
 - `render_preflight_md(report: PreflightReport) -> str` (`render.py:28-68`) returns the markdown summary.
 - `context_ownership(context_dir: Path) -> ContextOwnership` (`ownership.py:28-42`) returns `ABSENT`, `OURS`, or `FOREIGN` (`ownership.py:20-25`). It never raises (`ownership.py:34`).
-- `PreflightReport` (`models.py:33-63`) is a frozen dataclass. Its fields cover the root, git state, settings, rule files, project agents, `CLAUDE.md`, and `.context/` state.
-- `SettingsState` (`models.py:15-30`) has `exists`, `parseable`, `user_hook_events`, and `dummyindex_hook_present`.
+- `PreflightReport` (`dummyindex/context/domains/preflight/models.py:33-63`) is a frozen dataclass. Its fields cover the root, git state, settings, rule files, project agents, `CLAUDE.md`, and `.context/` state.
+- `SettingsState` (`dummyindex/context/domains/preflight/models.py:15-30`) has `exists`, `parseable`, `user_hook_events`, and `dummyindex_hook_present`.
 
 Equip uses two functions that read `preflight.project_agents`:
 

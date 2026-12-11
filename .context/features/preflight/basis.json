@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "f2375afbb14aab0c723ab808bc53297feccd1d6b",
-    "plan.md": "a14abd6cabe385f412b488723c0a7b004a212eae",
-    "spec.md": "aeea83464a522d5501c192e414517cf2ebc1ae96"
+    "concerns.md": "5ba76aef05836264385bcb2841d431fc4ee3493f",
+    "plan.md": "adaa1ea6887b0ae9e251965882fb4a135d218941",
+    "spec.md": "7280464bab1d2a87367ded336510fa53315cb3e5"
   },
   "feature_id": "preflight",
   "files": {
@@ -17,5 +17,5 @@
     "tests/context/domains/equip/test_equip_adopt.py": "58eabf7fd3610efbf37862d0c4fe7539e4318afd",
     "tests/context/domains/test_preflight.py": "b4886e83f67f7002872dcad35021173819e01b6b"
   },
-  "verified_commit": "317cbd0a5831810ef12de975b4db1564a6a19718"
+  "verified_commit": "a085cf4ffdc98a164f144dc56b281529cda4b73a"
 }

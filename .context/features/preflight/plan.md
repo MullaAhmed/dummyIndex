@@ -9,7 +9,7 @@ The domain answers one question before any write. What will dummyindex touch, an
 All code lives under `dummyindex/context/domains/preflight/`:
 
 - `inventory.py` holds the census and the git probe. `build_preflight_report` is the entry point (`inventory.py:29-63`).
-- `models.py` holds two frozen, data-only dataclasses with `to_dict()` (`models.py:15-63`).
+- `models.py` holds two frozen, data-only dataclasses with `to_dict()` (`dummyindex/context/domains/preflight/models.py:15-63`).
 - `ownership.py` holds the `.context/` ownership enum and the tolerant probe (`ownership.py:20-59`).
 - `render.py` projects the report to markdown (`render.py:28-68`).
 - `__init__.py` re-exports the public surface (`__init__.py:10-22`).
@@ -28,8 +28,8 @@ The feature also owns `equip/generate/adopt.py`, which consumes the report. It o
 
 ## Data model
 
-- `SettingsState(exists, parseable, user_hook_events, dummyindex_hook_present)` is frozen. `parseable=False` means no valid JSON object, so dummyindex will not touch the file (`models.py:15-30`).
-- `PreflightReport` is frozen. Its collection fields are tuples. `context_exists` and `context_owned` carry defaults, so older direct constructions still work (`models.py:33-63`).
+- `SettingsState(exists, parseable, user_hook_events, dummyindex_hook_present)` is frozen. `parseable=False` means no valid JSON object, so dummyindex will not touch the file (`dummyindex/context/domains/preflight/models.py:15-30`).
+- `PreflightReport` is frozen. Its collection fields are tuples. `context_exists` and `context_owned` carry defaults, so older direct constructions still work (`dummyindex/context/domains/preflight/models.py:33-63`).
 - `ContextOwnership(str, Enum)` has three members (`ownership.py:20-25`). `ABSENT` means missing or empty. `OURS` means `meta.json` is a JSON object with `dummyindex_version`. `FOREIGN` means content without the marker, or an unreadable marker.
 
 ## Dependencies surfaced
@@ -44,15 +44,15 @@ The feature also owns `equip/generate/adopt.py`, which consumes the report. It o
 **Consumed by**, through `PreflightReport`:
 
 - **equip adopt.** `resolve_coverage` reads `preflight.project_agents` through `_project_specs` (`adopt.py:62-117,131-146`). `adopt_existing` is the thin wrapper (`adopt.py:120-128`). The type import sits at `adopt.py:15`.
-- **equip CLI.** `cli/equip/dispatch.py` builds the report and passes it on (`dispatch.py:333-341`).
+- **equip CLI.** `cli/equip/dispatch.py` builds the report and passes it on (`dummyindex/context/cli/equip/dispatch.py:333-341`).
 - **equip refresh and reset.** `fresh.py` builds the report, then drops generated agent stems (`fresh.py:147-150`).
 - **gc equipment.** `domains/gc/equipment.py` builds the report the same way (`equipment.py:37,130`).
-- **equip catalog.** `catalog.py` imports the type only (`catalog.py:27`).
+- **equip catalog.** `catalog.py` imports the type only (`dummyindex/context/domains/equip/generate/catalog.py:27`).
 - **The `/dummyindex` skill, Phase 0.** It runs `dummyindex context preflight <root>` before any write and honors the warnings (`dummyindex/skills/skill.md:104,199-234`). Preflight reports and never blocks.
 
 ## Decisions promoted
 
-- **Read-only and additive.** The whole promise is to show what dummyindex will touch before it touches it. The `.context/` fields carry defaults, so older constructions keep working (`models.py:45-49`).
+- **Read-only and additive.** The whole promise is to show what dummyindex will touch before it touches it. The `.context/` fields carry defaults, so older constructions keep working (`dummyindex/context/domains/preflight/models.py:45-49`).
 - **Never raise.** A preflight that crashes cannot preflight. Unreadable ownership reads as `FOREIGN` (`ownership.py:53-59`). Odd hook shapes cause no crash (`inventory.py:112-120`). A git failure gives `None`.
 - **Newer-schema tolerance.** A `.context/` from a newer dummyindex is still ours. The probe avoids the strict `read_meta` loader, which raises on a higher `schema_version` (`ownership.py:6-7`).
 - **Required-setup hooks are neither user nor ours.** Install writes them next to the managed hooks. A user must not see them as user hooks. They also must not mark the managed hook as present (`inventory.py:121-123`).
