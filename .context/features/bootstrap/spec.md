@@ -108,7 +108,7 @@ the region (`tests/context/output/test_bootstrap.py:68-103`,
 `tests/context/output/test_bootstrap.py:223-245`).
 
 Reads disable universal-newline translation, so CRLF and mixed endings outside
-the region survive. The block itself takes the file's main line ending. Writes use an exclusive unique sibling temp. They keep the target's mode, replace a symlink's target rather than the link,
+the region survive. The block itself takes the file's main line ending (`tests/context/output/test_managed_block_line_endings.py`). Writes use an exclusive unique sibling temp. They keep the target's mode, replace a symlink's target rather than the link,
 and respect the umask for new files. The temp is removed on success or
 failure
 (`dummyindex/context/output/bootstrap.py:506-552`,

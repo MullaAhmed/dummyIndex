@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "90ce69a7809e3ed8581138790cff6fd2e42f45f5",
+    "concerns.md": "26a4caa500e5d9fb3d4a4536f65a0f7f363c49ac",
     "plan.md": "71cca692319d2d2d8746235ca75085c6f2df90f4",
-    "spec.md": "ab934216750c2398f21f48d6b92775a0db10a9bb"
+    "spec.md": "52c085ae5535b9f8c0dc7e670b6a31f3bdb2c2ae"
   },
   "feature_id": "bootstrap",
   "files": {
@@ -18,5 +18,5 @@
     "tests/context/output/test_managed_block_line_endings.py": "349796fa6e7fc79f0158179ee222e90c9b89c5fc",
     "tests/test_skills_doc_hygiene.py": "bf16ca0b59dd0729769e915300876333867911c9"
   },
-  "verified_commit": "7236c60ad174a739055e2b99c2480a46760b134c"
+  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
 }
