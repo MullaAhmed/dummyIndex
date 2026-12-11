@@ -155,7 +155,7 @@ The nudge reads `N commits since last hygiene sweep — run /dummyindex-gc`. Cod
 - `install` and `context init` run the upgrade in-process. The Claude SessionStart hook runs `dummyindex context upgrade --if-stale`.
 - `.context/config.toml` declares the required setup. Its gate applies only when the file exists.
 - `dummyindex context requirements check|sync` reports and fixes gaps. Run `sync` in another terminal.
-- Unmet requirements block the prompt. `requirements bypass --hours N` allows a temporary exception.
+- Unmet requirements only warn. `requirements bypass --hours N` mutes the warning.
 - `.context/equipment/grounding/<name>.md` is generated. Never edit it. Read it before `dummyindex context query "<focus>"`.
 
 ## CI, linting & secret scanners

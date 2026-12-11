@@ -162,7 +162,7 @@ A capability a project agent already covers is **adopted, not regenerated**. An 
 
 - `.context/config.toml` declares the required setup. Its gate applies only when the file exists.
 - `dummyindex context requirements check|sync` reports and fixes gaps.
-- Unmet requirements block the prompt. `requirements bypass --hours N` allows a temporary exception.
+- Unmet requirements only warn. `requirements bypass --hours N` mutes the warning.
 - `.context/equipment/grounding/<name>.md` is generated. Never edit it.
 - `equip apply --for-proposal <slug>` marks non-baseline items `scope=task`. They become GC candidates once their refs end.
 

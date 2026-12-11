@@ -1,8 +1,8 @@
-"""Hard gate for the required-setup manifest: decides one ``UserPromptSubmit``.
+"""Warn-only gate for the required-setup manifest: decides one ``UserPromptSubmit``.
 
-Fail-open by design. A broken gate must not lock a developer out of their
-own prompt, so unknown, invalid or erroring states pass with a warning.
-Only a row proven ``missing`` or ``version-mismatch`` blocks.
+Never blocks. Every prompt passes. Unmet rows (missing, version-mismatch,
+unknown, invalid) and internal errors only produce a warning, shown to the
+user (``systemMessage``) and given to the model (``additionalContext``).
 """
 
 from __future__ import annotations
@@ -23,40 +23,27 @@ from .models import RequirementRow
 from .toml_io import read_requirements
 
 _PASS_PREFIXES = ("/dummyindex", "/plugin", "/clear", "/exit")
-_BLOCKING = frozenset({RequirementStatus.MISSING, RequirementStatus.VERSION_MISMATCH})
-_SOFT = frozenset({RequirementStatus.UNKNOWN, RequirementStatus.INVALID})
 _MAX_BYPASS_HOURS = 24
-_BYPASS_HINT = (
-    f"Bypass: `dummyindex context requirements bypass --hours N` (1-24), "
+_MUTE_HINT = (
+    f"Mute this warning: `dummyindex context requirements bypass --hours N` (1-24), "
     f"or set {BYPASS_ENV}=1."
 )
 
 
 @dataclass(frozen=True)
 class GateDecision:
-    block: bool
-    reason: str
+    """``warning`` is ``None`` when the prompt needs no message."""
+
     warning: str | None
 
 
 def gate_decision(
     rows: tuple[RequirementRow, ...], *, prompt: str, bypass: bool
 ) -> GateDecision:
-    if prompt.lstrip().startswith(_PASS_PREFIXES):
-        return GateDecision(block=False, reason="", warning=None)
-    if bypass:
-        return GateDecision(
-            block=False,
-            reason="",
-            warning="requirements bypass active: unmet setup is not enforced",
-        )
-    blocking = [row for row in rows if row.status in _BLOCKING]
-    if blocking:
-        return GateDecision(block=True, reason=_block_reason(blocking), warning=None)
-    soft = [row for row in rows if row.status in _SOFT]
-    if soft:
-        return GateDecision(block=False, reason="", warning=_soft_warning(soft))
-    return GateDecision(block=False, reason="", warning=None)
+    if bypass or prompt.lstrip().startswith(_PASS_PREFIXES):
+        return GateDecision(warning=None)
+    unmet = [row for row in rows if row.status is not RequirementStatus.SATISFIED]
+    return GateDecision(warning=_unmet_warning(unmet) if unmet else None)
 
 
 def read_bypass(project_root: Path, *, env: Mapping[str, str], now: datetime) -> bool:
@@ -101,7 +88,7 @@ def run_gate(
     env: Mapping[str, str],
     now: datetime | None = None,
 ) -> str:
-    """Hook output for one prompt: block JSON, warning JSON, or ``""``."""
+    """Hook output for one prompt: warning JSON or ``""``. Never a block."""
     config = project_root / CONFIG_TOML_REL
     if not config.exists():
         return ""
@@ -134,10 +121,8 @@ def run_gate(
     except Exception as exc:  # noqa: BLE001
         # Fail-open is the contract: any internal error passes the prompt with a warning.
         return _context_json(f"requirements gate error, prompt passed: {exc}")
-    if decision.block:
-        return json.dumps({"decision": "block", "reason": decision.reason})
     if decision.warning:
-        return _context_json(decision.warning)
+        return _context_json(decision.warning, to_user=True)
     return ""
 
 
@@ -163,35 +148,29 @@ def _parse_utc(value: object) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
-def _block_reason(rows: list[RequirementRow]) -> str:
-    lines = ["Required dummyindex setup is not met (.context/config.toml):"]
+def _unmet_warning(rows: list[RequirementRow]) -> str:
+    lines = ["Required dummyindex setup is not met (.context/config.toml). Prompt passed:"]
     for row in rows:
         fix = row.fix or SYNC_FIX
         detail = f": {row.reason}" if row.reason else ""
-        lines.append(f"- {row.kind.value} {row.name}{detail}. Fix: {fix}")
+        lines.append(
+            f"- {row.kind.value} {row.name} is {row.status.value}{detail}. Fix: {fix}"
+        )
     lines.append(
-        f"Run `{SYNC_FIX}` in another terminal, then resend. "
+        f"Run `{SYNC_FIX}` in another terminal. "
         f"If the CLI is outdated, install it: {CLI_FIX}."
     )
-    lines.append(_BYPASS_HINT)
+    lines.append(_MUTE_HINT)
     return "\n".join(lines)
 
 
-def _soft_warning(rows: list[RequirementRow]) -> str:
-    items = "; ".join(
-        f"{row.kind.value} {row.name} is {row.status.value}"
-        + (f" ({row.reason})" if row.reason else "")
-        for row in rows
-    )
-    return f"requirements not verified, prompt passed: {items}"
-
-
-def _context_json(text: str) -> str:
-    return json.dumps(
-        {
-            "hookSpecificOutput": {
-                "hookEventName": "UserPromptSubmit",
-                "additionalContext": text,
-            }
+def _context_json(text: str, *, to_user: bool = False) -> str:
+    out: dict[str, object] = {
+        "hookSpecificOutput": {
+            "hookEventName": "UserPromptSubmit",
+            "additionalContext": text,
         }
-    )
+    }
+    if to_user:
+        out["systemMessage"] = text
+    return json.dumps(out)

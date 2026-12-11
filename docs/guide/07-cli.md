@@ -387,8 +387,8 @@ The required-setup manifest lives in `.context/config.toml`. These verbs read it
 
 - `check` prints one row per requirement with its status and fix. It exits 0 when all rows are met and 3 when one is missing. An invalid config prints one `invalid` row and exits 0. A missing config prints a note and exits 0.
 - `sync` restores local files first. It then installs trusted plugins. `--yes` approves untrusted plugins. `--local-only` installs no plugins. It prints a restart hint when it writes agents. It exits 1 on any error.
-- `gate` is the UserPromptSubmit hook. It reads the prompt on stdin and blocks it while requirements are unmet. It fails open and always exits 0.
-- `bypass --hours N` allows prompts for N hours. N must be 1 to 24, else it exits 2.
+- `gate` is the UserPromptSubmit hook. It reads the prompt on stdin and warns while requirements are unmet. It never blocks the prompt and always exits 0.
+- `bypass --hours N` mutes the warning for N hours. N must be 1 to 24, else it exits 2.
 
 ### `dummyindex context requirements check [--json] [--root DIR]`
 
@@ -400,11 +400,11 @@ Restores local files and installs trusted plugins. Exits 1 on any error.
 
 ### `dummyindex context requirements gate [--root DIR]`
 
-Reads the prompt on stdin. Prints a block decision while requirements are unmet. Always exits 0.
+Reads the prompt on stdin. Prints a warning while requirements are unmet. The warning names each unmet item and its fix command. It never blocks the prompt. Always exits 0.
 
 ### `dummyindex context requirements bypass --hours N [--root DIR]`
 
-Allows prompts for N hours. N must be 1 to 24.
+Mutes the warning for N hours. N must be 1 to 24.
 
 ## Upgrade (`upgrade`)
 

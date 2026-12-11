@@ -11,12 +11,18 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from dummyindex.context.build.context_upgrade import _refresh_hooks
 from dummyindex.context.claude_settings import load_settings
+from dummyindex.context.domains.requirements import (
+    PluginRequirement,
+    Requirements,
+    write_requirements,
+)
 from dummyindex.context.hooks import install, uninstall
 from dummyindex.context.hooks_requirements import (
     REQUIREMENTS_SENTINEL,
@@ -178,7 +184,7 @@ def test_gate_without_config_toml_exits_silently(
 
 
 @pytest.mark.integration
-def test_gate_without_cli_blocks_with_install_command(
+def test_gate_without_cli_warns_with_install_command_never_blocks(
     tmp_path: Path, native_sh: str
 ) -> None:
     (tmp_path / ".context").mkdir()
@@ -190,9 +196,57 @@ def test_gate_without_cli_blocks_with_install_command(
     result = _run(native_sh, _gate_command(settings), tmp_path, path="/usr/bin:/bin")
     assert result.returncode == 0
     payload = json.loads(result.stdout)
-    assert payload["decision"] == "block"
-    assert "pip install --user dummyindex" in payload["reason"]
-    assert "uv tool install dummyindex" in payload["reason"]
+    assert "decision" not in payload
+    text = payload["hookSpecificOutput"]["additionalContext"]
+    assert payload["hookSpecificOutput"]["hookEventName"] == "UserPromptSubmit"
+    assert payload["systemMessage"] == text
+    assert "pip install --user dummyindex" in text
+    assert "uv tool install dummyindex" in text
+
+
+@pytest.mark.integration
+def test_gate_with_unmet_requirement_exits_zero_warns_never_blocks(
+    tmp_path: Path, native_sh: str
+) -> None:
+    """The real CLI behind the hook: unmet plugin warns, names it, gives the fix."""
+    plugin = "superpowers@claude-plugins-official"
+    (tmp_path / ".context").mkdir()
+    write_requirements(
+        tmp_path / ".context" / "config.toml",
+        Requirements(plugins=(PluginRequirement(id=plugin),)),
+    )
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    exe = bin_dir / "dummyindex"
+    exe.write_text(
+        f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" -m dummyindex "$@"\n',
+        encoding="utf-8",
+        newline="",
+    )
+    exe.chmod(0o755)
+    settings = tmp_path / "settings.json"
+    install_requirements_hooks(settings, cli_version=_CLI_VERSION)
+    extra = {
+        k: os.environ[k]
+        for k in ("SYSTEMROOT", "USERPROFILE", "VIRTUAL_ENV")
+        if k in os.environ
+    }
+
+    result = _run(
+        native_sh,
+        _gate_command(settings),
+        tmp_path,
+        path="./bin:/usr/bin:/bin",
+        stdin=json.dumps({"prompt": "implement it"}),
+        extra_env={"PYTHONPATH": str(Path(__file__).parents[2]), **extra},
+    )
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert "decision" not in payload
+    text = payload["systemMessage"]
+    assert plugin in text
+    assert f"/plugin install {plugin}" in text
+    assert "dummyindex context requirements sync" in text
 
 
 @pytest.mark.integration
@@ -405,7 +459,7 @@ def test_gate_bypass_env_passes_without_cli(tmp_path: Path, native_sh: str) -> N
 def test_gate_bypass_env_with_cli_defers_to_gate(
     tmp_path: Path, native_sh: str
 ) -> None:
-    """With the CLI present the bypass is the CLI's job (it adds the warning)."""
+    """With the CLI present the mute is the CLI's job (it stays silent)."""
     (tmp_path / ".context").mkdir()
     (tmp_path / ".context" / "config.toml").write_text(
         "schema_version = 1\n", encoding="utf-8"

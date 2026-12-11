@@ -528,9 +528,9 @@ Subcommands:
                                       sync   - restore local files, then install trusted
                                                plugins. --yes approves untrusted plugins.
                                                --local-only installs no plugins.
-                                      gate   - UserPromptSubmit hook. Blocks a prompt while
-                                               requirements are unmet. Always exit 0.
-                                      bypass - allow prompts for --hours N (1-24).
+                                      gate   - UserPromptSubmit hook. Warns while requirements
+                                               are unmet. Never blocks. Always exit 0.
+                                      bypass - mute the warning for --hours N (1-24).
   upgrade [--if-stale] [--root DIR]
                                     Bring .context/ forward to the installed CLI: refresh
                                     deterministic maps, backfill config, sync equipment

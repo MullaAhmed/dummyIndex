@@ -3,10 +3,10 @@
 Two Claude Code hooks, kept apart from :mod:`context.hooks` because they have their
 own sentinel and never go through its ``_guard_body``:
 
-- **UserPromptSubmit gate** blocks a prompt while ``.context/config.toml`` requirements
-  are unmet. A missing ``dummyindex`` CLI blocks with the install command;
-  ``DUMMYINDEX_ALLOW_UNMET_REQUIREMENTS=1`` lets the prompt through. A CLI error
-  (non-zero exit) fails open.
+- **UserPromptSubmit gate** warns while ``.context/config.toml`` requirements are
+  unmet. It never blocks a prompt. A missing ``dummyindex`` CLI warns with the install
+  command; ``DUMMYINDEX_ALLOW_UNMET_REQUIREMENTS=1`` mutes the warning. A CLI error
+  (non-zero exit) is silent.
 - **SessionStart upgrade** runs ``context upgrade --if-stale`` when the stamped
   ``.context/`` version differs from the CLI version baked in at install time.
 
@@ -66,16 +66,18 @@ _GATE_BODY = (
     '  [ "$stale" = 0 ] && exit 0\n'
     "fi\n"
     "if ! command -v dummyindex >/dev/null 2>&1; then\n"
-    # Bypass applies only here: with the CLI present, `requirements gate` honours it
-    # and emits its warning.
+    # Mute applies here too: with the CLI present, `requirements gate` honours it.
     '  [ "${DUMMYINDEX_ALLOW_UNMET_REQUIREMENTS:-}" = 1 ] && exit 0\n'
+    # Same JSON shape as `requirements gate`: `systemMessage` for the user,
+    # `additionalContext` for the model. No decision field: the prompt always passes.
+    "  msg='dummyindex CLI not found. Install: pip install --user dummyindex "
+    "(or uv tool install dummyindex). Prompt passed.'\n"
     "  printf '%s\\n' "
-    '\'{"decision":"block","reason":"dummyindex CLI not found. Install: '
-    "pip install --user dummyindex (or uv tool install dummyindex), then "
-    "resend.\"}'\n"
+    '"{\\"systemMessage\\":\\"$msg\\",\\"hookSpecificOutput\\":'
+    '{\\"hookEventName\\":\\"UserPromptSubmit\\",\\"additionalContext\\":\\"$msg\\"}}"\n'
     "  exit 0\n"
     "fi\n"
-    # Fail open: a non-zero exit (missing verb, internal error) would block the prompt.
+    # Never block: a non-zero CLI exit (exit 2 blocks the prompt) must not leak out.
     "dummyindex context requirements gate || exit 0\n"
 )
 
