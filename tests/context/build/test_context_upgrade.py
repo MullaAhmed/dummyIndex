@@ -809,7 +809,7 @@ def test_upgrade_rewrites_only_the_managed_block(tmp_path: Path, newline: str):
     first = run()
     after = path.read_bytes()
 
-    assert after == head + _block(generate_managed_block().rstrip()) + tail
+    assert after == head + _block(generate_managed_block().rstrip(), newline) + tail
     assert "claude-md" in first.steps
     assert first.changed
     assert "claude-md" not in run().steps
@@ -890,7 +890,8 @@ def test_upgrade_rewrites_only_the_agents_block(
     first = run()
     after = path.read_bytes()
 
-    assert after == head + _agents_block(_render_project_block(owner)) + tail
+    block = _agents_block(_render_project_block(owner), newline)
+    assert after == head + block + tail
     assert "agents-md" in first.steps
     assert first.changed
     assert "agents-md" not in run().steps
