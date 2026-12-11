@@ -14,7 +14,7 @@ _34 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Context retrieval query`](./context-query/) | 65 | 4 | 10 | 0 | INFERRED |
 | [`Multi-agent council`](./council/) | 242 | 15 | 23 | 0 | INFERRED |
 | [`Technical-debt ledger`](./debt-ledger/) | 44 | 7 | 0 | 0 | INFERRED |
-| [`Doc budget ratchet`](./doc-budget/) | 111 | 12 | 0 | 0 | EXTRACTED |
+| [`Doc budget ratchet`](./doc-budget/) | 252 | 28 | 0 | 0 | EXTRACTED |
 | [`Documentation reorganizer`](./doc-reorg/) | 33 | 8 | 0 | 0 | INFERRED |
 | [`Project equipment toolkit`](./equip/) | 959 | 113 | 39 | 0 | INFERRED |
 | [`Extraction & graph backbone`](./extraction-pipeline/) | 313 | 50 | 9 | 0 | INFERRED |

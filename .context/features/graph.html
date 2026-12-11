@@ -658,6 +658,11 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "index-lifecycle"
+      },
+      {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "source-docs"
@@ -943,6 +948,11 @@ aside li.member .ref {
         "to": "council"
       },
       {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "fleet"
+      },
+      {
         "from": "equip",
         "kind": "calls",
         "to": "index-lifecycle"
@@ -976,6 +986,11 @@ aside li.member .ref {
         "from": "council",
         "kind": "calls",
         "to": "audit-panel"
+      },
+      {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "cli-dispatch"
       },
       {
         "from": "equip",
@@ -1071,6 +1086,16 @@ aside li.member .ref {
         "from": "context-query",
         "kind": "calls",
         "to": "cli-dispatch"
+      },
+      {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "agent-instructions"
+      },
+      {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "equip"
       },
       {
         "from": "extraction-pipeline",
@@ -1300,7 +1325,17 @@ aside li.member .ref {
       {
         "from": "doc-budget",
         "kind": "calls",
-        "to": "equip"
+        "to": "audit-panel"
+      },
+      {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "proposals"
+      },
+      {
+        "from": "doc-budget",
+        "kind": "calls",
+        "to": "source-docs"
       },
       {
         "from": "doc-reorg",
@@ -1575,6 +1610,16 @@ aside li.member .ref {
         "symbolRef": "council_batch_councilmode"
       },
       {
+        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
+        "evidence": "EXTRACTED",
+        "id": "doc-budget",
+        "kind": "service",
+        "label": "Doc budget ratchet",
+        "sourceRef": "dummyindex/context/cli/restyle.py",
+        "sub": "28 files",
+        "symbolRef": "errors_doctokenlosserror"
+      },
+      {
         "detail": "The `context/domains/preflight/` domain that inventories repo files and computes ownership ahead of equip/adopt decisions.",
         "evidence": "EXTRACTED",
         "id": "preflight",
@@ -1683,16 +1728,6 @@ aside li.member .ref {
         "sourceRef": "dummyindex/context/cli/__init__.py",
         "sub": "36 files",
         "symbolRef": "init_dispatch"
-      },
-      {
-        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
-        "evidence": "EXTRACTED",
-        "id": "doc-budget",
-        "kind": "service",
-        "label": "Doc budget ratchet",
-        "sourceRef": "dummyindex/context/domains/docbudget/__init__.py",
-        "sub": "12 files",
-        "symbolRef": "models_budgetviolation"
       },
       {
         "detail": "Canonical cue/lesson/evidence/confidence record and its validation, used by the equip lesson library.",
@@ -8531,6 +8566,64 @@ aside li.member .ref {
         "relation": "calls"
       }
     ],
+    "errors_doctokenlosserror": [
+      {
+        "dir": "out",
+        "id": "errors_restyleerror",
+        "label": "RestyleError",
+        "path": "dummyindex/context/domains/restyle/errors.py:6",
+        "relation": "inherits"
+      },
+      {
+        "dir": "in",
+        "id": "run_done",
+        "label": "done()",
+        "path": "dummyindex/context/domains/restyle/run.py:245",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "dummyindex_context_domains_restyle_errors_py",
+        "label": "errors.py",
+        "path": "dummyindex/context/domains/restyle/errors.py:1",
+        "relation": "contains"
+      },
+      {
+        "dir": "out",
+        "id": "errors_doctokenlosserror_init",
+        "label": ".__init__()",
+        "path": "dummyindex/context/domains/restyle/errors.py:27",
+        "relation": "method"
+      },
+      {
+        "dir": "in",
+        "id": "run_planunit",
+        "label": "PlanUnit",
+        "path": "dummyindex/context/domains/restyle/run.py:85",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "run_restylebegin",
+        "label": "RestyleBegin",
+        "path": "dummyindex/context/domains/restyle/run.py:103",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "run_restyledone",
+        "label": "RestyleDone",
+        "path": "dummyindex/context/domains/restyle/run.py:117",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "run_restylenext",
+        "label": "RestyleNext",
+        "path": "dummyindex/context/domains/restyle/run.py:110",
+        "relation": "uses"
+      }
+    ],
     "errors_evolveerror": [
       {
         "dir": "in",
@@ -8738,36 +8831,6 @@ aside li.member .ref {
         "id": "instructions_generate_playbook_md",
         "label": "generate_playbook_md()",
         "path": "dummyindex/context/output/instructions.py:625",
-        "relation": "calls"
-      }
-    ],
-    "models_budgetviolation": [
-      {
-        "dir": "in",
-        "id": "dummyindex_context_domains_docbudget_models_py",
-        "label": "models.py",
-        "path": "dummyindex/context/domains/docbudget/models.py:1",
-        "relation": "contains"
-      },
-      {
-        "dir": "out",
-        "id": "models_budgetviolation_to_dict",
-        "label": ".to_dict()",
-        "path": "dummyindex/context/domains/docbudget/models.py:19",
-        "relation": "method"
-      },
-      {
-        "dir": "in",
-        "id": "ratchet_check",
-        "label": "check()",
-        "path": "dummyindex/context/domains/docbudget/ratchet.py:179",
-        "relation": "calls"
-      },
-      {
-        "dir": "in",
-        "id": "ratchet_update_ratchet",
-        "label": "update_ratchet()",
-        "path": "dummyindex/context/domains/docbudget/ratchet.py:197",
         "relation": "calls"
       }
     ],

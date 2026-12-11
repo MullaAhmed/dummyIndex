@@ -126,6 +126,16 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "doc-budget",
+        "label": "Doc budget ratchet",
+        "kind": "service",
+        "sub": "28 files",
+        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
+        "sourceRef": "dummyindex/context/cli/restyle.py",
+        "symbolRef": "errors_doctokenlosserror",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "preflight",
         "label": "Preflight inventory & owner\u2026",
         "kind": "service",
@@ -233,16 +243,6 @@
         "detail": "Plans and applies LLM enrichment of `.context/tree.json` abstracts (EXTRACTED -> INFERRED), driving the `enrich` CLI and the broad end-to-end CLI test surface.",
         "sourceRef": "dummyindex/context/cli/__init__.py",
         "symbolRef": "init_dispatch",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "doc-budget",
-        "label": "Doc budget ratchet",
-        "kind": "service",
-        "sub": "12 files",
-        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
-        "sourceRef": "dummyindex/context/domains/docbudget/__init__.py",
-        "symbolRef": "models_budgetviolation",
         "evidence": "EXTRACTED"
       },
       {
@@ -471,6 +471,11 @@
       {
         "from": "council",
         "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -759,6 +764,11 @@
         "kind": "calls"
       },
       {
+        "from": "doc-budget",
+        "to": "fleet",
+        "kind": "calls"
+      },
+      {
         "from": "equip",
         "to": "index-lifecycle",
         "kind": "calls"
@@ -791,6 +801,11 @@
       {
         "from": "council",
         "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
@@ -886,6 +901,16 @@
       {
         "from": "context-query",
         "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "agent-instructions",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "equip",
         "kind": "calls"
       },
       {
@@ -1115,7 +1140,17 @@
       },
       {
         "from": "doc-budget",
-        "to": "equip",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "proposals",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "source-docs",
         "kind": "calls"
       },
       {
