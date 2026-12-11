@@ -44,7 +44,7 @@ Guard tests (executable docs-consistency contracts, all `@pytest.mark.unit`):
 - Top-level `install`/`ingest --help` exit 0 with no side effects (`tests/context/cli/test_subcommand_help.py:155-206`).
 - The shipped `/dummyindex-update` SKILL.md must not reference the non-existent `.context/cache/_meta.json`. It must reference the real `.context/meta.json` (`tests/context/cli/test_update_skill_doc.py:19-30`).
 - It must drop the false non-destructive `build_all(bootstrap=True)` claim in favour of "curated"-preservation language (`tests/context/cli/test_update_skill_doc.py:45-53`).
-- `tests/test_import_boundaries.py` scans `dummyindex/**/*.py` with `ast`. It enforces the `shared`, `context` and `evolve` layer direction and the top-level layout. It imports each split package in a fresh interpreter.
+- `tests/test_import_boundaries.py` scans `dummyindex/**/*.py` with `ast`. It enforces the `shared` and `context` layer direction and the top-level layout. It imports each split package in a fresh interpreter.
 - `tests/test_home_isolation.py` proves that default user-config paths stay in pytest's temporary directories, also in a child process (`tests/test_home_isolation.py:17-40`).
 
 ## Examples
