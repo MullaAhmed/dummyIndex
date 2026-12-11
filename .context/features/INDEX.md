@@ -1,6 +1,6 @@
 # Features
 
-_36 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on Codex names, regroups, and summarizes — stub names are still `community-N` until enriched._
+_37 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on Codex names, regroups, and summarizes — stub names are still `community-N` until enriched._
 
 | Feature | Members | Files | Entry points | Flows | Confidence |
 |---|---|---|---|---|---|
@@ -35,6 +35,7 @@ _36 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Proposal store & scaffolding`](./proposals/) | 123 | 14 | 2 | 0 | INFERRED |
 | [`Reality-check verifier`](./reality-check/) | 89 | 8 | 2 | 0 | INFERRED |
 | [`Release & test scaffolding`](./repo-tooling/) | 109 | 29 | 10 | 0 | INFERRED |
+| [`Required-setup manifest and gate`](./required-setup/) | 293 | 21 | 0 | 0 | EXTRACTED |
 | [`Correctness-gated retrieval eval`](./retrieval-eval/) | 10 | 4 | 0 | 0 | INFERRED |
 | [`Session memory & drift signal`](./session-memory/) | 422 | 45 | 29 | 0 | INFERRED |
 | [`Prose source-doc catalog`](./source-docs/) | 143 | 20 | 15 | 0 | INFERRED |

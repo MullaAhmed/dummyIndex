@@ -338,6 +338,18 @@
       "path": "features/repo-tooling/"
     },
     {
+      "feature_id": "required-setup",
+      "kind": "community",
+      "name": "Required-setup manifest and gate",
+      "summary": "Required-setup manifest in .context/config.toml: model, TOML I/O, seeding, check and sync verbs, the prompt gate and the SessionStart upgrade hook.",
+      "member_count": 293,
+      "file_count": 21,
+      "entry_point_count": 0,
+      "flow_count": 0,
+      "confidence": "EXTRACTED",
+      "path": "features/required-setup/"
+    },
+    {
       "feature_id": "retrieval-eval",
       "kind": "community",
       "name": "Correctness-gated retrieval eval",

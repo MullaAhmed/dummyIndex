@@ -772,7 +772,9 @@
       "path": "dummyindex/context/cli/requirements.py",
       "language": "python",
       "symbols": 15,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2646,7 +2648,9 @@
       "path": "dummyindex/context/domains/requirements/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2654,7 +2658,9 @@
       "path": "dummyindex/context/domains/requirements/check.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2662,7 +2668,9 @@
       "path": "dummyindex/context/domains/requirements/constants.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2670,7 +2678,9 @@
       "path": "dummyindex/context/domains/requirements/enums.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2678,7 +2688,9 @@
       "path": "dummyindex/context/domains/requirements/errors.py",
       "language": "python",
       "symbols": 1,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2686,7 +2698,9 @@
       "path": "dummyindex/context/domains/requirements/gate.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2694,7 +2708,9 @@
       "path": "dummyindex/context/domains/requirements/models.py",
       "language": "python",
       "symbols": 4,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2702,7 +2718,9 @@
       "path": "dummyindex/context/domains/requirements/seed.py",
       "language": "python",
       "symbols": 4,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2710,7 +2728,9 @@
       "path": "dummyindex/context/domains/requirements/sync.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2718,7 +2738,9 @@
       "path": "dummyindex/context/domains/requirements/toml_io.py",
       "language": "python",
       "symbols": 32,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3054,7 +3076,9 @@
       "path": "dummyindex/context/hooks_requirements.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5105,7 +5129,9 @@
       "path": "tests/context/cli/test_requirements_cli.py",
       "language": "python",
       "symbols": 37,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6058,7 +6084,9 @@
       "path": "tests/context/domains/requirements/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -6066,7 +6094,9 @@
       "path": "tests/context/domains/requirements/test_check.py",
       "language": "python",
       "symbols": 37,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6074,7 +6104,9 @@
       "path": "tests/context/domains/requirements/test_gate.py",
       "language": "python",
       "symbols": 30,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6082,7 +6114,9 @@
       "path": "tests/context/domains/requirements/test_seed.py",
       "language": "python",
       "symbols": 7,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6090,7 +6124,9 @@
       "path": "tests/context/domains/requirements/test_sync.py",
       "language": "python",
       "symbols": 37,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6098,7 +6134,9 @@
       "path": "tests/context/domains/requirements/test_toml_io.py",
       "language": "python",
       "symbols": 19,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6992,7 +7030,9 @@
       "path": "tests/context/test_hooks_requirements.py",
       "language": "python",
       "symbols": 26,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7028,7 +7068,9 @@
       "path": "tests/context/test_update_path_hook.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "required-setup"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7494,7 +7536,6 @@
   "source_count": 763,
   "symbol_count": 8574,
   "unassigned": [
-    "dummyindex/context/cli/requirements.py",
     "dummyindex/context/cli/restyle.py",
     "dummyindex/context/cli/sessions.py",
     "dummyindex/context/cli/toolkit.py",
@@ -7506,16 +7547,6 @@
     "dummyindex/context/domains/gc/equipment.py",
     "dummyindex/context/domains/gc/liveness.py",
     "dummyindex/context/domains/gc/recoverable.py",
-    "dummyindex/context/domains/requirements/__init__.py",
-    "dummyindex/context/domains/requirements/check.py",
-    "dummyindex/context/domains/requirements/constants.py",
-    "dummyindex/context/domains/requirements/enums.py",
-    "dummyindex/context/domains/requirements/errors.py",
-    "dummyindex/context/domains/requirements/gate.py",
-    "dummyindex/context/domains/requirements/models.py",
-    "dummyindex/context/domains/requirements/seed.py",
-    "dummyindex/context/domains/requirements/sync.py",
-    "dummyindex/context/domains/requirements/toml_io.py",
     "dummyindex/context/domains/restyle/__init__.py",
     "dummyindex/context/domains/restyle/constants.py",
     "dummyindex/context/domains/restyle/errors.py",
@@ -7535,14 +7566,12 @@
     "dummyindex/context/domains/toolkit/mutate.py",
     "dummyindex/context/domains/toolkit/paths.py",
     "dummyindex/context/domains/toolkit/source.py",
-    "dummyindex/context/hooks_requirements.py",
     "tests/context/cli/equip/test_equip_install_writeback.py",
     "tests/context/cli/test_build_cli_deferred.py",
     "tests/context/cli/test_check_index.py",
     "tests/context/cli/test_check_refused_message.py",
     "tests/context/cli/test_features_list_cli.py",
     "tests/context/cli/test_features_lock_cli.py",
-    "tests/context/cli/test_requirements_cli.py",
     "tests/context/cli/test_restyle.py",
     "tests/context/cli/test_sessions_cli.py",
     "tests/context/cli/test_toolkit_cli.py",
@@ -7556,12 +7585,6 @@
     "tests/context/domains/gc/test_equipment_delete.py",
     "tests/context/domains/reality_check/__init__.py",
     "tests/context/domains/reality_check/test_line_citations.py",
-    "tests/context/domains/requirements/__init__.py",
-    "tests/context/domains/requirements/test_check.py",
-    "tests/context/domains/requirements/test_gate.py",
-    "tests/context/domains/requirements/test_seed.py",
-    "tests/context/domains/requirements/test_sync.py",
-    "tests/context/domains/requirements/test_toml_io.py",
     "tests/context/domains/restyle/__init__.py",
     "tests/context/domains/restyle/test_run.py",
     "tests/context/domains/restyle/test_snapshot.py",
@@ -7591,9 +7614,7 @@
     "tests/context/pipeline/test_cache_prune.py",
     "tests/context/shared/test_atomic_io_lock.py",
     "tests/context/test_drift_basis_v2.py",
-    "tests/context/test_hooks_requirements.py",
     "tests/context/test_reconcile_gate_wording.py",
-    "tests/context/test_update_path_hook.py",
     "tests/test_repo_doc_style.py",
     "tests/test_skills_build_autonomy.py"
   ],

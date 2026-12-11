@@ -156,6 +156,16 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "required-setup",
+        "label": "Required-setup manifest and\u2026",
+        "kind": "service",
+        "sub": "21 files",
+        "detail": "Required-setup manifest in .context/config.toml: model, TOML I/O, seeding, check and sync verbs, the prompt gate and the SessionStart upgrade hook.",
+        "sourceRef": "dummyindex/context/cli/requirements.py",
+        "symbolRef": "models_requirements",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "proposals",
         "label": "Proposal store & scaffolding",
         "kind": "service",
@@ -394,6 +404,11 @@
         "kind": "calls"
       },
       {
+        "from": "required-setup",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "gc",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -436,6 +451,16 @@
       {
         "from": "session-memory",
         "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "audit-panel",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -694,6 +719,11 @@
         "kind": "calls"
       },
       {
+        "from": "required-setup",
+        "to": "install-surface",
+        "kind": "calls"
+      },
+      {
         "from": "council",
         "to": "feature-taxonomy",
         "kind": "calls"
@@ -746,6 +776,11 @@
       {
         "from": "fleet",
         "to": "council",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -880,6 +915,11 @@
       },
       {
         "from": "index-lifecycle",
+        "to": "required-setup",
+        "kind": "calls"
+      },
+      {
+        "from": "index-lifecycle",
         "to": "session-memory",
         "kind": "calls"
       },
@@ -906,6 +946,11 @@
       {
         "from": "reality-check",
         "to": "extraction-pipeline",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -1040,6 +1085,11 @@
       },
       {
         "from": "cli-dispatch",
+        "to": "required-setup",
+        "kind": "calls"
+      },
+      {
+        "from": "cli-dispatch",
         "to": "source-docs",
         "kind": "calls"
       },
@@ -1051,6 +1101,11 @@
       {
         "from": "equip",
         "to": "install-surface",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -1131,6 +1186,11 @@
       {
         "from": "reality-check",
         "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "session-memory",
         "kind": "calls"
       },
       {
@@ -1280,6 +1340,11 @@
       },
       {
         "from": "install-surface",
+        "to": "required-setup",
+        "kind": "calls"
+      },
+      {
+        "from": "install-surface",
         "to": "session-memory",
         "kind": "calls"
       },
@@ -1324,6 +1389,11 @@
         "kind": "calls"
       },
       {
+        "from": "preflight",
+        "to": "required-setup",
+        "kind": "calls"
+      },
+      {
         "from": "proposals",
         "to": "context-query",
         "kind": "calls"
@@ -1346,6 +1416,16 @@
       {
         "from": "repo-tooling",
         "to": "session-memory",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {

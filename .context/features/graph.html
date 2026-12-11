@@ -558,6 +558,11 @@ aside li.member .ref {
         "to": "equip"
       },
       {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "gc",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -601,6 +606,16 @@ aside li.member .ref {
         "from": "session-memory",
         "kind": "calls",
         "to": "index-lifecycle"
+      },
+      {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "cli-dispatch"
+      },
+      {
+        "from": "audit-panel",
+        "kind": "calls",
+        "to": "required-setup"
       },
       {
         "from": "tree-enrich",
@@ -858,6 +873,11 @@ aside li.member .ref {
         "to": "maintenance"
       },
       {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "install-surface"
+      },
+      {
         "from": "council",
         "kind": "calls",
         "to": "feature-taxonomy"
@@ -911,6 +931,11 @@ aside li.member .ref {
         "from": "fleet",
         "kind": "calls",
         "to": "council"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
+        "to": "required-setup"
       },
       {
         "from": "index-lifecycle",
@@ -1045,6 +1070,11 @@ aside li.member .ref {
       {
         "from": "index-lifecycle",
         "kind": "calls",
+        "to": "required-setup"
+      },
+      {
+        "from": "index-lifecycle",
+        "kind": "calls",
         "to": "session-memory"
       },
       {
@@ -1071,6 +1101,11 @@ aside li.member .ref {
         "from": "reality-check",
         "kind": "calls",
         "to": "extraction-pipeline"
+      },
+      {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "index-lifecycle"
       },
       {
         "from": "source-docs",
@@ -1205,6 +1240,11 @@ aside li.member .ref {
       {
         "from": "cli-dispatch",
         "kind": "calls",
+        "to": "required-setup"
+      },
+      {
+        "from": "cli-dispatch",
+        "kind": "calls",
         "to": "source-docs"
       },
       {
@@ -1216,6 +1256,11 @@ aside li.member .ref {
         "from": "equip",
         "kind": "calls",
         "to": "install-surface"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
+        "to": "required-setup"
       },
       {
         "from": "evolution",
@@ -1296,6 +1341,11 @@ aside li.member .ref {
         "from": "reality-check",
         "kind": "calls",
         "to": "equip"
+      },
+      {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "session-memory"
       },
       {
         "from": "tree-enrich",
@@ -1445,6 +1495,11 @@ aside li.member .ref {
       {
         "from": "install-surface",
         "kind": "calls",
+        "to": "required-setup"
+      },
+      {
+        "from": "install-surface",
+        "kind": "calls",
         "to": "session-memory"
       },
       {
@@ -1488,6 +1543,11 @@ aside li.member .ref {
         "to": "bootstrap"
       },
       {
+        "from": "preflight",
+        "kind": "calls",
+        "to": "required-setup"
+      },
+      {
         "from": "proposals",
         "kind": "calls",
         "to": "context-query"
@@ -1511,6 +1571,16 @@ aside li.member .ref {
         "from": "repo-tooling",
         "kind": "calls",
         "to": "session-memory"
+      },
+      {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "audit-panel"
+      },
+      {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "extraction-pipeline"
       },
       {
         "from": "session-memory",
@@ -1673,6 +1743,16 @@ aside li.member .ref {
         "sourceRef": "dummyindex/__main__.py",
         "sub": "15 files",
         "symbolRef": "models_turnusage"
+      },
+      {
+        "detail": "Required-setup manifest in .context/config.toml: model, TOML I/O, seeding, check and sync verbs, the prompt gate and the SessionStart upgrade hook.",
+        "evidence": "EXTRACTED",
+        "id": "required-setup",
+        "kind": "service",
+        "label": "Required-setup manifest and…",
+        "sourceRef": "dummyindex/context/cli/requirements.py",
+        "sub": "21 files",
+        "symbolRef": "models_requirements"
       },
       {
         "detail": "The `context/domains/proposals/` domain + `cli/propose.py` that scan, model and persist `.context/proposals/<slug>/` planning artifacts.",
@@ -9128,6 +9208,64 @@ aside li.member .ref {
         "label": "_summarize()",
         "path": "dummyindex/context/domains/reality_check/verify.py:344",
         "relation": "calls"
+      }
+    ],
+    "models_requirements": [
+      {
+        "dir": "in",
+        "id": "config_configerror",
+        "label": "ConfigError",
+        "path": "dummyindex/context/domains/config.py:105",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "config_councilmode",
+        "label": "CouncilMode",
+        "path": "dummyindex/context/domains/config.py:53",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "config_modelchoice",
+        "label": "ModelChoice",
+        "path": "dummyindex/context/domains/config.py:61",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "config_depthcommand",
+        "label": "DepthCommand",
+        "path": "dummyindex/context/domains/config.py:78",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "config_config",
+        "label": "Config",
+        "path": "dummyindex/context/domains/config.py:137",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "config_scopekind",
+        "label": "ScopeKind",
+        "path": "dummyindex/context/domains/config.py:45",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "config_buildpolicy",
+        "label": "BuildPolicy",
+        "path": "dummyindex/context/domains/config.py:110",
+        "relation": "uses"
+      },
+      {
+        "dir": "out",
+        "id": "enums_requirementstatus",
+        "label": "RequirementStatus",
+        "path": "dummyindex/context/domains/requirements/enums.py:8",
+        "relation": "uses"
       }
     ],
     "models_symbolgraph": [
