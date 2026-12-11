@@ -1,0 +1,35 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "20b9137f21a3a8157fd8597f8f48aa746b6fb637",
+    "plan.md": "55ac9a809e484a59543609c3ab50aa481677dbef",
+    "spec.md": "368fc33b24e3bcf58577c648139b85e9e1d944b2"
+  },
+  "feature_id": "managed-doc-homes",
+  "files": {
+    "dummyindex/context/cli/guard_doc_write.py": "05aea5ee96949b8cda70972663fe193a876e15fd",
+    "dummyindex/context/cli/migrate_docs.py": "22cf17d9bb4d43254871f93c5831f110c6a0c2f3",
+    "dummyindex/context/domains/docguard/__init__.py": "b1baa0f3879b06fac256c248c0511b7ea224ed9b",
+    "dummyindex/context/domains/docguard/citations.py": "a6f123fb6779eafc672070dcd87a71adb3bd6b13",
+    "dummyindex/context/domains/docguard/classify.py": "de295b8bead030643f68700fc0a9b51dadb9f643",
+    "dummyindex/context/domains/docguard/constants.py": "a4344191ef0ab7626dabe9e86419d964ea85ae29",
+    "dummyindex/context/domains/docguard/decision.py": "e6f39758f938a0f81bc0b8be0f71088e02df8fc4",
+    "dummyindex/context/domains/docguard/enums.py": "eca283da65467b5a80c645f078ea928ba53358b0",
+    "dummyindex/context/domains/docguard/errors.py": "b5bf1ac2e8c4bf4999a7c6c474d739288ee9017a",
+    "dummyindex/context/domains/docguard/language.py": "9b8e0353753b7582f6ba4d7fc13a1b798f638e3d",
+    "dummyindex/context/domains/docguard/migrate.py": "99482a2cfb0158ae15ae44aae827198b61c55be2",
+    "dummyindex/context/domains/docguard/models.py": "b0e02f792db3ccd4f27bbe1dd67609d0cb00c47b",
+    "dummyindex/context/git.py": "efc6f0ca182885a38cbbd9b1daee71d372726994",
+    "tests/context/cli/test_check_refs.py": "ab4731f6ff52f1585f542cbe59a325357c05d450",
+    "tests/context/cli/test_guard_doc_write.py": "8f3f245908967898e5b6ee9d9d2b2152d7f7a9e4",
+    "tests/context/cli/test_guard_doc_write_e2e.py": "6774bde186ec8cf56560fe1c69d15c66319a8a98",
+    "tests/context/cli/test_migrate_docs_cli.py": "191a65de8bfc12fff1df4e14bae251d458b7bf6a",
+    "tests/context/domains/docguard/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tests/context/domains/docguard/test_citations.py": "013611004fc3f74e5636cc7924e02c6b5d3baf91",
+    "tests/context/domains/docguard/test_classify.py": "8f2dee4ec7e3882dcfa0673bf6f5be082406eb9d",
+    "tests/context/domains/docguard/test_language.py": "4a4902bce916cf1f74c738d9ca7b5e683febe632",
+    "tests/context/domains/docguard/test_migrate.py": "600600ac9b8c7ded980382195e9adc8329b7955f",
+    "tests/context/test_git.py": "55688b809bdd5b317067b22c1f2010ca8f1186e7"
+  },
+  "verified_commit": "27a2de2d3f6807e55373036727782f99b0453fac"
+}
