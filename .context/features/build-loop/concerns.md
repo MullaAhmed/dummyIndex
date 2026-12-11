@@ -4,18 +4,19 @@
 
 ## Data integrity
 
-- `dummyindex/context/domains/buildloop/checklist.py:72-80` — fallback task IDs hash task wording, so editing the text changes the reference. Positional selectors also change meaning after reordering. Use explicit task markers for durable references. Resolve the current checklist before completing a dispatched task.
-- `dummyindex/context/domains/buildloop/receipts.py:38-49` — `checks.json` is written before the checkbox rewrite. A later rewrite failure can leave a valid stored receipt beside an unfinished task. Receipt presence alone is not completion. Recovery must inspect both artifacts.
+- `dummyindex/context/domains/buildloop/checklist.py:52-62` — Fallback task IDs hash the wording. Editing the text changes the ID, and a stale receipt is refused. Positional selectors shift after reordering. Use explicit `task:` markers for durable references.
+- `dummyindex/context/domains/buildloop/receipts.py:80-86` — `_store` writes `checks.json` before the tick. A failed tick leaves a record beside an open box. A record alone is not completion.
+- `dummyindex/context/cli/build_loop/dispatch.py:242-243` — `_record_ruling` rewrites `checks.json` after the lock is released (`dummyindex/context/cli/build_loop/dispatch.py:277-285`). A parallel tick can lose one record.
+- `dummyindex/context/domains/buildloop/receipts.py:62` — The code assumes `.context/proposals/<slug>/checklist.md` for the repo root. `_mutation_lock` falls back to the parent folder (`dummyindex/context/domains/buildloop/checklist.py:364-369`). A checklist elsewhere runs checks in the wrong folder or fails with `IndexError`.
 
 ## Security
 
-- `dummyindex/context/domains/buildloop/receipts.py:54-96` — A forged, stale or out-of-project completion receipt must not authorize checking another task. Enforced mitigations bind task ID/text, current source commit and artifact bytes. They reject conflicting identity aliases. They resolve evidence paths inside the repository and reject disposable evidence locations. These are content checks, not authentication of the executor or proof that its reported tests ran.
-- `dummyindex/context/domains/buildloop/envelopes.py:49-105` — Proposal policies and legacy role paths are owner-trusted guidance inputs. Policy paths may be absolute. Their bytes are read before the 8,192-byte envelope limit. A substituted proposal can select an unintended local file or cause an oversized read. The sixteen-policy/envelope limits bound references and output, not file sizes or trust. Mitigation: review owner-selected proposal/manifest guidance. Hashes record loaded identity but do not approve instructions.
+- `dummyindex/context/domains/buildloop/check_runner.py:94-127` — A `<!-- check: -->` marker is a command that runs with the user rights. POSIX uses a shell. A substituted checklist runs arbitrary code. No sandbox exists. Review the checklist before `--check`.
+- `dummyindex/context/domains/buildloop/receipts.py:134-177` — Receipt checks bind task ID, text, commit and artifact bytes. They do not authenticate the executor or prove that its tests ran.
+- `dummyindex/context/domains/buildloop/envelopes.py:62-75` — Policy paths may be absolute. Their bytes are read before the 8,192-byte limit. A substituted proposal can read an unintended file.
 
 ## Product surface
 
-- **Editing a task without an explicit marker** — the fallback ID hashes its text, so rewording changes identity. Reordering, checking, and skipping do not. Use the existing `<!-- task:ID -->` contract when wording must evolve. A stale receipt is refused rather than silently applied (`dummyindex/context/domains/buildloop/checklist.py:72-81`, `dummyindex/context/domains/buildloop/receipts.py:63-69`).
-- **Retrying an ambiguous substring** — the error shows five candidates and an omitted count. A bare numeric retry can still hit the numeric-label guard. `index:N` is unambiguous (`dummyindex/context/domains/buildloop/checklist.py:166-202`).
-- **Dispatching a large wave** — output contains at most eight items. It is reduced further to fit 65,536 bytes, with `group_total`/`truncated`. Callers must finish the returned batch and request the frontier again. Receiving a wave is not evidence that every group item was launched (`dummyindex/context/cli/build_loop/waves.py:484-549`).
-- **Reading a checked box or capability hash as verified execution** — receipt validation proves matching bytes, not real tool execution. The host still judges outcomes. No model-quality guarantee is delivered (`dummyindex/context/domains/buildloop/receipts.py:54-96`).
-- **Live-item lint** — keyword match on unticked items; paraphrases pass and ticked items are unchecked. `live-ok` is the only opt-out (`dummyindex/context/domains/buildloop/checklist_lint.py:18-33`).
+- `dummyindex/context/domains/buildloop/check_runner.py:119-127` — Without Git Bash, a shell-syntax check exits 2. A missing plain program exits 1. A restrictive job can refuse the Job Object. Then `taskkill` misses detached grandchildren (`dummyindex/context/domains/buildloop/windows_job.py:62-75`).
+- `dummyindex/context/domains/buildloop/checklist_lint.py:22-41` — Live-step lint is a keyword match on unticked items. Paraphrases pass. A deferred item is exempt.
+- `dummyindex/context/cli/build_loop/waves.py:536-546` — A large wave is cut to fit 65,536 bytes. Callers finish the batch and request the frontier again. A returned wave does not prove that every item launched.
