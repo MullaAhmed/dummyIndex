@@ -2,7 +2,7 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "0c725ee1df14023239b44d0bfe4ddc9cbfc25b59",
-    "plan.md": "c3f6fa4d1ae966688709db9b2b80bf90cef84413",
+    "plan.md": "a5bb86a88b8382bc60324a9e97dd0c380dc9f102",
     "spec.md": "7110ebea2b80662c11dc2be0a46c26e9df5bb939"
   },
   "feature_id": "index-lifecycle",
@@ -85,5 +85,5 @@
     "tests/fixtures/retired_equipment_evals/python-implementer.suite.json": "0d0d44a678e4903fa894e0fdd00b2bf8c23778d5",
     "tests/fixtures/retired_equipment_evals/python-tester.suite.json": "fba3fcd305d739e3d189d387bd4d5d60df790a58"
   },
-  "verified_commit": "f3f69cd69416ee225b32b64e098cba3debdb6e5e"
+  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
 }
