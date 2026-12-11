@@ -4,11 +4,9 @@ confidence: INFERRED
 
 ## Intent
 
-This is cross-cutting repo plumbing, not a product domain. It pools what lets `dummyindex` *ship and test itself*. The pool holds a release driver, shared pytest fixtures, a frozen TypeScript fixture, a PowerShell statusline and guard tests.
+This is cross-cutting repo plumbing, not a product domain. It lets `dummyindex` *ship and test itself*. It holds a release driver, shared pytest fixtures, a frozen TypeScript fixture, a PowerShell statusline and guard tests. It also holds `EvolveError` and `project_lock` (`context/shared/errors.py`, `guard.py`).
 
-It also holds `EvolveError` and `project_lock` (`context/shared/errors.py`, `guard.py`).
-
-The members share no business logic. They are grouped because each is repo or test machinery.
+The members share no business logic.
 
 ## User-visible behavior
 
