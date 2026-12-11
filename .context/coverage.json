@@ -6016,7 +6016,9 @@
       "path": "tests/context/domains/reality_check/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "reality-check"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -6024,7 +6026,9 @@
       "path": "tests/context/domains/reality_check/test_line_citations.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "reality-check"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7537,8 +7541,6 @@
     "tests/context/domains/gc/test_enumerate_families.py",
     "tests/context/domains/gc/test_equipment_candidates.py",
     "tests/context/domains/gc/test_equipment_delete.py",
-    "tests/context/domains/reality_check/__init__.py",
-    "tests/context/domains/reality_check/test_line_citations.py",
     "tests/context/domains/restyle/__init__.py",
     "tests/context/domains/restyle/test_run.py",
     "tests/context/domains/restyle/test_snapshot.py",

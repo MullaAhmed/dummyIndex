@@ -219,7 +219,7 @@
         "id": "reality-check",
         "label": "Reality-check verifier",
         "kind": "service",
-        "sub": "8 files",
+        "sub": "10 files",
         "detail": "The `context/domains/reality_check.py` domain + CLI that checks feature-doc claims against the real on-disk source tree and reports divergences.",
         "sourceRef": "dummyindex/context/cli/reality_check.py",
         "symbolRef": "models_realityreport",

@@ -19,6 +19,14 @@
     "reality_check_run",
     "render_render_report_md",
     "render_write_report__8ca189b16f0450e0",
+    "test_line_citations_repo",
+    "test_line_citations_statuses",
+    "test_line_citations_test_extract_keeps_single_line_claims_unchanged",
+    "test_line_citations_test_extract_line_only_filters_other_kinds",
+    "test_line_citations_test_range_citations_are_extracted_and_verified",
+    "test_line_citations_test_range_end_equal_to_line_count_is_in_range",
+    "test_line_citations_test_spec_md_line_citations_are_checked",
+    "test_line_citations_test_spec_md_prose_claims_stay_unchecked",
     "test_reality_check_add_repo_file",
     "test_reality_check_add_repo_file_register_only",
     "test_reality_check_fake_context",
@@ -103,6 +111,8 @@
     "dummyindex/context/domains/reality_check/models.py",
     "dummyindex/context/domains/reality_check/render.py",
     "dummyindex/context/domains/reality_check/verify.py",
+    "tests/context/domains/reality_check/__init__.py",
+    "tests/context/domains/reality_check/test_line_citations.py",
     "tests/context/domains/test_reality_check.py"
   ],
   "entry_points": [
