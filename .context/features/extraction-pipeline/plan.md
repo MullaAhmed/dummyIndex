@@ -4,87 +4,55 @@
 
 ## Where it lives
 
-- `dummyindex/context/pipeline/extract/` — the tree-sitter front end. `__init__.py` is the public surface (`extract`, `collect_files`).
+- `dummyindex/context/pipeline/extract/` is the tree-sitter front end. `__init__.py` is the public surface (`extract`, `collect_files`).
 - `generic.py` holds `_extract_generic`, the parametric driver. `config.py` defines `LanguageConfig`.
-- `common.py` has `_make_id`, `_read_text`, `_find_body`. `imports.py` and `helpers.py` hold import handlers and extra-walk helpers.
-- `language_configs.py` instantiates one `LanguageConfig` per language.
-- `languages/` wraps each `extract_<lang>`. Most are thin `_extract_generic` calls (`languages/wrappers.py`).
-- A few are custom walks: Go, Rust, Julia, Elixir, Verilog, Zig, Dart, PowerShell, and Blade.
-- `python_rationale.py` is the Python docstring/rationale post-pass. `resolve.py` holds the two cross-file resolvers.
-- `python_dispatch.py` is the narrow Python dispatch-idiom post-pass: enum-keyed dict handlers and function-body imports.
-- `dummyindex/context/pipeline/io/` — `cache.py` (content-hash per-file cache) and `git.py` (pure-filesystem repo detection).
-- `dummyindex/context/analysis/cluster.py` — community detection. Committed path: NetworkX-Louvain. Leiden is off-path.
-- `dummyindex/context/export/graph.py` + `export/common.py` — node-link JSON serialisation.
-- `dummyindex/context/build/communities.py` — derived graph artifacts. It holds the personalized-PageRank `features/seed-rank.json` shortlist and the `features/graph-communities.json` roll-up.
-- This feature owns that module. `write_graph_artifacts` writes both after the symbol-graph export.
-- Its wiring hosts stay unowned: `context/build/graph.py` (`build_graph` calls `write_graph_artifacts`), `enriched_refresh.py`, and `runner.py`. See concerns, "Ownership & coverage".
-- Tests: `tests/context/pipeline/extract/test_python_rationale.py`, `tests/context/pipeline/extract/test_python_dispatch.py`, `tests/context/pipeline/extract/test_extract_hardening.py`, `tests/context/pipeline/io/test_git.py`, `tests/context/pipeline/io/test_cache.py`, `tests/context/pipeline/io/test_paths.py`, `tests/context/analysis/test_cluster_determinism.py`, `tests/context/export/test_graph_determinism.py`, `tests/context/pipeline/build/test_references.py`, `tests/context/pipeline/build/test_p2_read_counter.py`, `tests/context/build/test_communities.py`.
+- `common.py` has `_make_id`, `_read_text`, and `_find_body`. `imports.py` and `helpers.py` hold import handlers and extra-walk helpers. `language_configs.py` builds one `LanguageConfig` per language.
+- `languages/` wraps each `extract_<lang>`. Most wrappers are thin `_extract_generic` calls in `wrappers.py`. Blade, Dart, Elixir, Go, Julia, PowerShell, Rust, Verilog, and Zig have custom walks.
+- `python_rationale.py` is the docstring and rationale post-pass. `resolve.py` holds the Python and Java import resolvers. `python_dispatch.py` is the narrow dispatch-idiom post-pass.
+- `dummyindex/context/pipeline/io/` holds `cache.py` (read seam, content-hash cache, pruning), `git.py` (pure-filesystem repo detection), and `paths.py` (path guards).
+- `dummyindex/context/analysis/cluster.py` does community detection. The committed path is NetworkX-Louvain. Leiden is off the path.
+- `dummyindex/context/export/` holds `graph.py` (`to_json`), `common.py` (small helpers), and `storage.py` (plain or sharded JSON storage).
+- `dummyindex/context/build/communities.py` derives `features/seed-rank.json` and `features/graph-communities.json`. This feature owns that module only.
+- The `index-lifecycle` feature owns the wiring hosts: `dummyindex/context/build/graph.py`, `dummyindex/context/build/runner.py`, `dummyindex/context/build/incremental.py`, `dummyindex/context/build/enriched_refresh.py`, `dummyindex/context/pipeline/build/references.py`, and `dummyindex/context/pipeline/build/structure.py`. The `source-docs` feature owns `dummyindex/context/pipeline/io/detect.py`.
+- Tests sit under `tests/context/pipeline/extract`, `tests/context/pipeline/io`, `tests/context/pipeline/build`, `tests/context/analysis`, `tests/context/export`, and `tests/context/build/test_communities.py`. `tests/context/pipeline/test_cache_prune.py` covers pruning, and `tests/context/export/test_shard_stability.py` covers shard cuts.
 
 ## Architecture
 
-- `extract()` runs two passes.
-- Pass one, per file, maps each extension to an extractor (`_extract_generic` or custom walk) and caches by content hash.
-- Pass two synthesises cross-file edges: dispatch-idiom post-pass, Python and Java import resolution, global-label call resolution.
-- `cluster()` consumes that graph. It runs seeded NetworkX-Louvain on the committed path (`_RANDOM_SEED=42`, GATE strategy (b)), re-indexed by `(-size, smallest-member)`. Leiden stays off-path.
-- `to_json()` serialises a sorted, `sort_keys=True` node-link document.
-- `context/build/communities.py` derives `features/seed-rank.json` (pure-Python personalized PageRank) and `features/graph-communities.json` (community cards). It reads the same in-memory graph in `build_graph`.
-- The chain is LLM-free and deterministic, so artifacts are byte-identical run to run.
+- `extract()` runs per-file extraction and then cross-file synthesis inside one `build_read_cache()` block (`dummyindex/context/pipeline/extract/__init__.py:147-281`).
+- The per-file pass maps each extension to an extractor and caches the result by content hash.
+- The cross-file pass runs the dispatch post-pass, the `id_remap` step, the Python and Java import resolvers, and the global-label call resolution, in that order (`dummyindex/context/pipeline/extract/__init__.py:193-318`).
+- `cluster()` runs seeded NetworkX-Louvain on the committed path, and re-indexes by `(-size, smallest member)` (`dummyindex/context/analysis/cluster.py:80-125`).
+- `to_json()` hands the graph to `write_graph_payload`. That writer sorts every record and publishes plain JSON or a manifest with shards (`dummyindex/context/export/storage.py:347-417`).
+- `dummyindex/context/build/communities.py` reads the same in-memory graph in `build_graph` and writes the two derived files (`dummyindex/context/build/graph.py:64-74`).
+- The chain has no LLM and is deterministic, so the artifacts are byte-identical run to run.
 
 ## Data model
 
-- **Node** (`dict`): `{id, label, file_type, source_file, source_location}`. `id` comes from `_make_id` (`common.py:12-16`). `source_location` is `"L<line>"`.
-- Class, function, and method labels carry shape markers: `"Foo"`, `"bar()"`, `".method()"`. Resolvers skip labels ending in `")"` or `".py"`.
-- **Edge** (`dict`): `{source, target, relation, confidence, source_file, source_location, weight}`, sometimes with `confidence_score`.
-- `confidence` is a `ConfidenceLevel` enum (`EXTRACTED` / `INFERRED` / `AMBIGUOUS`).
-- Relations include `contains`, `method`, `calls`, `inherits`/`extends`/`implements`, `imports`/`imports_from`, `uses`, `uses_static_prop`, `references_constant`, `bound_to`, `listened_by`, `references`.
-- **`extract()` return**: `{"nodes": [...], "edges": [...], "file_bytes": {str(path): bytes}, "input_tokens": 0, "output_tokens": 0}`. `file_bytes` feeds the later textual-reference pass (see spec, P2).
-- The per-file return also carries `raw_calls` (`generic.py:650`): unresolved in-file calls for the cross-file loop.
-- **`LanguageConfig`** (`config.py:12-47`): node-type frozensets (`class_types`, `function_types`, `import_types`, `call_types`, …) and field names (`name_field`, `body_field`, `call_function_field`).
-- Two callables, `import_handler` and `resolve_function_name_fn`, parametrise `_extract_generic`.
-- **Communities**: `dict[int, list[str]]`. Key 0 is the largest. Each value is a sorted node-id list (`cluster.py:110`).
-- **Cache entry**: `.context/cache/<sha256-of-content>.json`. It holds one file's result (`cache.py:80-108`).
-- **`symbol-graph.json`**: networkx node-link data. It adds `community` and `norm_label` per node, and `confidence_score` per link. A top-level `hyperedges` list comes from `G.graph` (`graph.py:29-41`).
-- **`seed-rank.json`**: `SeedRank.to_dict()`, an ordered list of `RankEntry{id, score}`. It keeps the top 500. Scores round to 8 decimals. Rationale nodes are dropped. Sort is `(-score, id)`. The scan seed consumes it (`context/domains/features/scan/rank.py`).
-- **`graph-communities.json`**: `rollup_communities(...).to_dict()` (`context/domains/features/communities.py`). It has one card per Louvain community.
-- Features claim members from the on-disk taxonomy, in sorted-`feature_id` order. Members are unowned when no taxonomy exists yet.
-- Each symbol gets rationale quotes from `rationale_for` edges. The earliest source line wins, so the docstring beats later `# NOTE:` comments.
+- **Node** (`dict`): `{id, label, file_type, source_file, source_location}`. `source_location` is `"L<line>"` (`dummyindex/context/pipeline/extract/generic.py:60-71`). The ID comes from `_make_id` (`dummyindex/context/pipeline/extract/common.py:15-19`).
+- **Edge** (`dict`): `{source, target, relation, confidence, source_file, source_location, weight}` (`dummyindex/context/pipeline/extract/generic.py:73-91`). Later passes add `confidence_score`. `confidence` is a `ConfidenceLevel` value: `EXTRACTED`, `INFERRED`, or `AMBIGUOUS`.
+- **`extract()` return**: `nodes`, `edges`, `file_status`, `file_bytes`, and two zero token counts (`dummyindex/context/pipeline/extract/__init__.py:322-329`). The per-file result also carries `raw_calls` for the global-label loop (`dummyindex/context/pipeline/extract/generic.py:432,773`).
+- **`file_status`** maps `str(path)` to `{state, reason}`. The state is `parsed`, `unsupported`, or `pending` (`dummyindex/context/pipeline/extract/__init__.py:158-181`).
+- **Communities**: `dict[int, list[str]]`. Key 0 is the largest. Each value is a sorted node-ID list (`dummyindex/context/analysis/cluster.py:125`).
+- **Cache entry**: `.context/cache/<sha256>.json`, one per file content (`dummyindex/context/pipeline/io/cache.py:389-408`).
+- **`symbol-graph.json`** is node-link JSON. Nodes gain `community` and `norm_label`, and links gain `confidence_score` (`dummyindex/context/export/graph.py:30-42`). Past the byte cap, the file is a manifest with `format`, `version`, `max_file_bytes`, `graph_sha256`, `counts`, `metadata`, and `shards` (`dummyindex/context/export/storage.py:392-400`). Each shard is `{kind, records}` under `symbol-graph.parts/<sha256>.json` (`dummyindex/context/export/storage.py:197-221,381`).
+- **`seed-rank.json`** is `SeedRank.to_dict()`, the top 500 `RankEntry{id, score}` rows (`dummyindex/context/build/communities.py:116-132`). The scan seed consumes it.
+- **`graph-communities.json`** has one card per Louvain community, built by `rollup_communities` (`dummyindex/context/build/communities.py:135-171`). The owning feature comes from the on-disk taxonomy and is absent on a fresh ingest.
 
 ## Key decisions
 
-- **Determinism is enforced at three seams, not assumed.** Clustering seeds both the Leiden and Louvain paths with `_RANDOM_SEED=42` (`cluster.py:11,42,52`).
-- It breaks size ties on the lexicographically smallest member (`cluster.py:109`). So community IDs depend on content, not partition order.
-- The exporter sorts nodes by `id` and links by `(source, target, relation)`, then dumps with `sort_keys=True` (`graph.py:40-43`). The committed JSON is byte-identical.
-- `collect_files` returns sorted paths (`__init__.py:276,293`). Node IDs are normalised slugs (`common.py:12-16`). These were the most recent hardened seams.
-- **One parametric driver over twelve hand-written extractors.** `_extract_generic` (`generic.py:23-650`) absorbs the common tree-walk and call-graph logic.
-- Per-language differences go into `LanguageConfig` data. A few inline `if config.ts_module == ...` branches remain: Python inheritance, Swift conformance, C#/Java base lists, PHP listeners and bindings.
-- The docstring concedes it is ~600 lines. It calls itself "indivisible — splitting it would require threading too much state across modules" (`generic.py:6-13`). An accepted exception to the file-size convention.
-- **Cache key is content, not path.** `file_hash` ignores its `root` argument. The argument stays only for API compatibility. It hashes file bytes.
-- So re-runs from a different cwd, subagent absolute-vs-relative paths, and `mv` or repo moves all hit one entry (`cache.py:20-40`).
-- `.md` frontmatter is stripped first. So metadata-only edits do not bust the cache.
-- **Errors are isolated, never fatal.** A per-file parse failure returns an `error` result: not cached, no nodes or edges. It does not abort `extract`.
-- Cross-file resolution is wrapped in try/except. It degrades to a logged warning (`__init__.py:202-214`).
-- Git helpers treat malformed input as "not a repo" and never raise (`git.py:11-14`). They gate optional installs.
-- **graspologic output is muted.** `_partition` redirects stdout and stderr around the Leiden call (`cluster.py:38-44`).
-- graspologic emits ANSI sequences that corrupt the PowerShell 5.1 scroll buffer (issue #19).
-- **Dispatch-idiom resolution is precision-first and fails soft.** `_resolve_python_dispatch` emits an edge only when the dict value matches a known extracted symbol.
-- For `module.attr` values, the object name must be import-bound in the same file. Resolution keys on that binding's *real* imported module stem, not the bound name. So an aliased import resolves too.
-- A `(stem, name)` key claimed by more than one source file is ambiguous. It is skipped (`python_dispatch.py:77-103`).
-- Nested `a.b.c` and call-result values are never guessed (`python_dispatch.py:298-331`).
-- `extract()` runs the pass **before** `id_remap`. So file-node-sourced edges remap with the rest.
-- It dedupes against extracted edges by `(source, target, relation)`. It degrades any failure, including a missing `tree_sitter_python`, to a warning or empty result (`extract/__init__.py:211-235`).
-- **Committed rank bytes never depend on an optional numeric backend.** `compute_symbol_rank` is pure-Python power iteration. It is not `networkx.pagerank`, because NetworkX 3.x delegates that to scipy.
-- This is the same GATE reasoning that pinned committed communities to always-Louvain (`communities.py:66-86`).
-- Iteration follows graph insertion order, so float sums reproduce.
-- Scores round to 8 decimals to kill float-noise churn. Non-convergence returns the last deterministic iterate. It does not raise.
-- A failure in `write_graph_artifacts` warns and never blocks `symbol-graph.json` itself (`context/build/graph.py:68-78`).
-- **Textual references are a single regex pass.** `_derive_textual_references` (`references.py:16-103`) builds one combined lookahead alternation.
-- It covers every rel-path and eligible-basename needle (`_build_matcher`, `references.py:106-125`). It scans each file once.
-- This replaces the old O(F²) per-pair `str.find`. It is behaviour-preserving: a constant-factor win, not an asymptotic one (`references.py:62-66`).
-- Basename fallback needs length ≥5 and uniqueness, limiting false positives.
+- **Determinism is enforced at named seams.** Both partition paths take `_RANDOM_SEED` (`dummyindex/context/analysis/cluster.py:19,41,61`). Size ties break on the smallest member (`dummyindex/context/analysis/cluster.py:124`). The storage writer sorts all records (`dummyindex/context/export/storage.py:144-188`). `collect_files` returns sorted paths (`dummyindex/context/pipeline/extract/__init__.py:382,415`).
+- **One parametric driver over many extractors.** `_extract_generic` absorbs the common tree walk and call-graph logic. The module keeps it whole on purpose, because a split would thread too much state (`dummyindex/context/pipeline/extract/generic.py:1-7`).
+- **The cache key is content, not path.** `file_hash` ignores its `root` argument (`dummyindex/context/pipeline/io/cache.py:132-146`). A move or a different working directory hits the same entry.
+- **The cache cleans itself.** A build prunes stale and oversize entries at its end and spares what it used. Pruning is best effort, so it never fails a build (`dummyindex/context/pipeline/io/cache.py:207-274`).
+- **Errors stay local.** A parse error gives a `pending` entry. A resolver error gives a logged warning (`dummyindex/context/pipeline/extract/__init__.py:173-181,195-216`).
+- **Committed bytes never depend on an optional backend.** Communities use Louvain only. Rank uses pure-Python power iteration. The reason is that a backend whose presence varies per machine would change the bytes.
+- **Dispatch resolution favors precision and fails soft.** An edge appears only when the value matches a known symbol. A key claimed by several sources is skipped (`dummyindex/context/pipeline/extract/python_dispatch.py:62-86`).
+- **Shard cuts follow content.** A changed record rewrites about one shard, so git history grows slowly (`dummyindex/context/export/storage.py:191-221`). Pruning waits `SHARD_GRACE_SECONDS`, so a reader on an older manifest can finish. After the grace it fails closed (`dummyindex/context/export/storage.py:27,291-344`).
+- **Storage refuses linked paths.** Every storage path goes through `_plain_path`, and reads use `O_NOFOLLOW` (`dummyindex/context/export/storage.py:72-131`).
+- **Textual references use one regex pass.** `_build_matcher` joins escaped needles into one lookahead alternation (`dummyindex/context/pipeline/build/references.py:100-116`). Each file is scanned once.
 
 ## Open questions
 
-- **[RESOLVED — GATE strategy (b), `b157a1c`; see concerns]** Leiden-vs-Louvain byte-stability. The committed `community` path is NetworkX-Louvain only (`_partition` → `_louvain_partition`, `cluster.py:77-84`).
-- Leiden (`_leiden_partition`) stays off the committed path. Docstrings match.
-- **[RESOLVED — P2, `b157a1c`; see concerns]** The cross-file resolvers no longer issue an independent disk read.
-- All in-build reads go through the memoized `read_source_bytes` seam in one `build_read_cache()`. A fully cached re-run reuses bytes the hash read captured.
+- The cache limits are fixed constants: 30 days and 64 MiB (`dummyindex/context/pipeline/io/cache.py:41-42`). Decide whether a user needs a setting.
+- `_write_bytes_atomic` repeats `shared/atomic_io.replace_bytes` and says so (`dummyindex/context/pipeline/io/cache.py:169-175`). Merge them when the retry rules agree.
+- `is_safe_read_target` is not on the extractor read path. Only `domains/reality_check/verify.py` uses it. A read-time guard would belong in `generic.py` (`dummyindex/context/pipeline/io/paths.py:37-53`).
