@@ -1,15 +1,7 @@
 # Index lifecycle — implementation
 
-`dummyindex/context/build/runner.py` builds maps, tree, summaries, coverage and
-graph artifacts. `scope.py` keeps scanning inside the chosen output root and
-remembers the source subtree for later refreshes.
+`runner.py` builds every artifact from the `pipeline/build/` structure. `incremental.py` exits early when no hash changed. A curated index goes to `enriched_refresh.py`, which writes deterministic artifacts only. A stale stamp stays for `context upgrade`. `scope.py` keeps scans inside the output root. `navigation_refresh.py` keeps annotations.
 
-`enriched_refresh.py` refreshes curated indexes without replacing their feature
-taxonomy or authored specifications. `navigation_refresh.py` carries matching
-annotations, updates topology and flags summaries whose source hashes changed.
-Mechanical summary sections update while other sections, including repeated
-headings, survive.
+`context_upgrade.py` runs the upgrade steps in order under `cache/upgrade.lock`. `upgrade.py` backs up and retires old paths. `cli/upgrade.py` exits early on a current index.
 
-`reconcile.py` reports ownership gaps and missing source. An unavailable commit
-anchor requires full scoped inventory and explicit re-baselining after review.
-`tests/context/build/test_index_repair.py` covers these repair boundaries.
+`reconcile.py` reports drift and stamps. `doc_basis.py` hashes files and docs for `basis.json` and ignores CRLF. Tests: `test_update_path_*`, `test_first_verify_*`, `test_index_repair.py`.

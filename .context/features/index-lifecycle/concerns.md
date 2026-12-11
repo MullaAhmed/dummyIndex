@@ -1,15 +1,8 @@
 # Index lifecycle — limits
 
-Source-stale labels request semantic review; deterministic refresh cannot write
-new semantic summaries. `coverage.json` distinguishes file navigation from
-extracted symbols and records exclusions with reasons. It does not prove that
-every parser understood every construct.
-
-Graph files are bounded; graph consumers currently reconstruct the graph in RAM.
-Distinct emitted definitions survive source-ID collisions. Affected IDs receive
-suffixes when another collision enters the scan; unique legacy IDs stay compatible.
-Unknown call targets remain explicit candidate sets. The existing undirected graph
-still aggregates repeated edge observations. Parser coverage is not a proof
-that every possible AST construct was extracted.
-Missing or corrupt curated tree data is preserved through a failed refresh,
-rather than silently replaced with an empty tree.
+- The first-verify gate passes when any one core doc changed (`reconcile.py:689`). A small edit can prove a large source change.
+- A verify clears the acks of its feature (`reconcile.py:590`). Their reasons go with them unless a commit holds them.
+- A second run takes an upgrade lock older than 600 seconds (`context_upgrade.py:319`). A slow upgrade can run twice.
+- `rebuild --changed` leaves a stale stamp for `context upgrade` (`incremental.py:153`). Without the SessionStart hook the stamp stays old.
+- The `enriched_refresh.py:7` docstring says feature docs are never rewritten. The code regenerates `docs.md` and the index (`enriched_refresh.py:212`).
+- `source-stale` labels request review (`navigation_refresh.py:154`). Coverage does not prove a parser read every construct.
