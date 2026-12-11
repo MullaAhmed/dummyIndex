@@ -276,7 +276,7 @@ def _knowledge_block(
             kind="proposal" if kind in PROPOSAL_KINDS else "audit",
         )
     except (CloseoutError, OSError, ValueError) as exc:
-        return str(exc)
+        return str(exc) or type(exc).__name__
 
 
 def _confirm_hint(

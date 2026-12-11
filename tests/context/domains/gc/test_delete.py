@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 from dummyindex.context.domains.audit.errors import AuditSlugError
+from dummyindex.context.domains.gc import delete as gc_delete
 from dummyindex.context.domains.gc.delete import delete_workspace
 from dummyindex.context.domains.gc.enums import CandidateKind
 from dummyindex.context.domains.gc.errors import GcPathError, GcTargetError
@@ -681,8 +682,9 @@ def test_auto_refuses_a_proposal_json_it_cannot_read(
         b"  * [ ] open\n",
         b"\xef\xbb\xbf- [ ] open\n",
         b"- [x] done\n\xff\n",
+        b"- [ ] open <!-- deferred: never closed\n",
     ],
-    ids=["star", "plus", "indented-star", "bom", "not-utf8"],
+    ids=["star", "plus", "indented-star", "bom", "not-utf8", "unclosed-defer"],
 )
 def test_auto_refuses_an_open_box_on_any_bullet(
     tmp_path: Path, checklist: bytes
@@ -855,6 +857,32 @@ def test_dry_run_lists_only_what_git_cannot_restore(
     (workspace / ".git" / "HEAD").write_text("x\n", encoding="utf-8")
     root = (repo / package).resolve()
     assert f"{rel}/.git" in unrecoverable_files(root, workspace.resolve())
+
+
+@pytest.mark.unit
+def test_an_unlistable_target_is_named_not_crashed_on(tmp_path: Path) -> None:
+    context_dir = _init_repo(tmp_path)
+
+    assert unrecoverable_files(context_dir.parent, tmp_path.resolve()) == (
+        str(tmp_path.resolve()),
+    )
+
+
+@pytest.mark.unit
+def test_a_guard_error_without_a_message_still_blocks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    context_dir, workspace = _committed(tmp_path)
+
+    def fail(*args, **kwargs):
+        raise OSError
+
+    monkeypatch.setattr(gc_delete, "retirement_block", fail)
+
+    with pytest.raises(GcTargetError, match="OSError"):
+        _auto(context_dir)
+
+    assert workspace.is_dir()
 
 
 def _run_hint(context_dir: Path, message: str):

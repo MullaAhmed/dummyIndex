@@ -22,7 +22,7 @@ _FINISHED_PROPOSAL_STATUSES = frozenset({"done", "superseded"})
 
 # Wider than the buildloop parser on purpose: any bullet's open box blocks a delete.
 _OPEN_BOX_RE = re.compile(r"^\s*[-*+]\s+\[\s\]")
-_DEFERRED_RE = re.compile(r"<!--\s*deferred:\s*(?!-->)\S")
+_DEFERRED_RE = re.compile(r"<!--\s*deferred:\s*(?!-->)\S.*?-->")
 
 
 def ref_resolvable(ref: str) -> bool:

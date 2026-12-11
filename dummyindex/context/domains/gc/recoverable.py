@@ -44,10 +44,15 @@ def restore_command(repo_root: Path, target: Path) -> str | None:
 def unrecoverable_files(repo_root: Path, target: Path) -> tuple[str, ...]:
     """Repo-relative files under ``target`` that no commit can bring back.
 
-    ``target`` is resolved and inside ``repo_root``. Off-git, that is every file.
+    ``target`` is resolved. Off-git, that is every file. A target that cannot be
+    listed is named whole, since nothing under it is proven restorable.
     """
     root = repo_root.resolve()
-    rel = target.relative_to(root).as_posix()
+    try:
+        rel = target.relative_to(root).as_posix()
+        entries = list(_walk(target))
+    except (OSError, ValueError):
+        return (str(target),)
     index = _git(repo_root, "ls-files", "-v", "-z", "--", rel)
     # --relative: match ls-files, which names paths from repo_root, not the top.
     changed = _git(
@@ -67,7 +72,7 @@ def unrecoverable_files(repo_root: Path, target: Path) -> tuple[str, ...]:
         clean = tracked - set(changed.split("\0"))
     files = (
         path.relative_to(root).as_posix()
-        for path in _walk(target)
+        for path in entries
         if path.name.lower() == ".git" or is_link(path) or not path.is_dir()
     )
     return tuple(name for name in files if name not in clean)
