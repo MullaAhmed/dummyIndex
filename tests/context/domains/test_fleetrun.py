@@ -419,6 +419,7 @@ def test_lock_retries_windows_permission_error_then_acquires(
             raise PermissionError(13, "lock being removed")
         return real_open(path, flags, *args, **kwargs)
 
+    monkeypatch.setattr(os, "name", "nt")
     monkeypatch.setattr(os, "open", racing_open)
     monkeypatch.setattr(fr, "_LOCK_RETRY_SECONDS", 0.0)
     lock = fr._acquire_lock(run_dir)
@@ -442,12 +443,33 @@ def test_lock_persistent_permission_error_times_out_loudly(
         calls["n"] += 1
         raise PermissionError(13, "denied")
 
+    monkeypatch.setattr(os, "name", "nt")
     monkeypatch.setattr(os, "open", denied_open)
     monkeypatch.setattr(fr, "_LOCK_ATTEMPTS", 3)
     monkeypatch.setattr(fr, "_LOCK_RETRY_SECONDS", 0.0)
     with pytest.raises(fr.FleetLockError, match="could not acquire"):
         fr._acquire_lock(run_dir)
     assert calls["n"] == 3
+
+
+@pytest.mark.unit
+def test_lock_permission_error_is_raised_directly_off_windows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os
+
+    from dummyindex.context.domains import fleetrun as fr
+
+    run_dir = _init(tmp_path, _specs(("a", ("a.py",))))
+
+    def denied_open(path, flags, *args, **kwargs):  # type: ignore[no-untyped-def]
+        raise PermissionError(13, "denied")
+
+    monkeypatch.setattr(os, "name", "posix")
+    monkeypatch.setattr(os, "open", denied_open)
+    monkeypatch.setattr(fr, "_LOCK_RETRY_SECONDS", 0.0)
+    with pytest.raises(PermissionError):
+        fr._acquire_lock(run_dir)
 
 
 # --- loud failure on corruption
