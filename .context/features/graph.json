@@ -26,6 +26,16 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "feature-taxonomy",
+        "label": "Feature taxonomy engine",
+        "kind": "service",
+        "sub": "44 files",
+        "detail": "The `context/domains/features/` domain that builds, validates, places and renders per-feature `.context/features/<id>/` docs and indexes, plus the bundled HTML graph viewer shipped beside `features/g\u2026",
+        "sourceRef": "dummyindex/context/domains/features/__init__.py",
+        "symbolRef": "enums_confidencelevel",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "cli-dispatch",
         "label": "CLI command dispatch",
         "kind": "service",
@@ -33,16 +43,6 @@
         "detail": "The wire-only `cli/<sub>.py` dispatcher layer (parse argv, lazy-import a domain function, print/exit) plus shared CLI helpers, help, and doc-sync/statusline-dispatch wiring.",
         "sourceRef": "dummyindex/context/cli/__init__.py",
         "symbolRef": "enums_equipmentkind",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "feature-taxonomy",
-        "label": "Feature taxonomy engine",
-        "kind": "service",
-        "sub": "34 files",
-        "detail": "The `context/domains/features/` domain that builds, validates, places and renders per-feature `.context/features/<id>/` docs and indexes, plus the bundled HTML graph viewer shipped beside `features/g\u2026",
-        "sourceRef": "dummyindex/context/domains/features/__init__.py",
-        "symbolRef": "enums_confidencelevel",
         "evidence": "EXTRACTED"
       },
       {
@@ -469,6 +469,16 @@
         "kind": "calls"
       },
       {
+        "from": "feature-taxonomy",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
         "from": "cli-dispatch",
         "to": "equip",
         "kind": "calls"
@@ -476,11 +486,6 @@
       {
         "from": "cli-dispatch",
         "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
-        "from": "feature-taxonomy",
-        "to": "equip",
         "kind": "calls"
       },
       {
@@ -549,11 +554,6 @@
         "kind": "calls"
       },
       {
-        "from": "feature-taxonomy",
-        "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
         "from": "gc",
         "to": "equip",
         "kind": "calls"
@@ -589,6 +589,11 @@
         "kind": "calls"
       },
       {
+        "from": "cli-dispatch",
+        "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
         "from": "extraction-pipeline",
         "to": "index-lifecycle",
         "kind": "calls"
@@ -606,11 +611,6 @@
       {
         "from": "bootstrap",
         "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "cli-dispatch",
-        "to": "feature-taxonomy",
         "kind": "calls"
       },
       {
@@ -744,6 +744,11 @@
         "kind": "calls"
       },
       {
+        "from": "index-lifecycle",
+        "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
         "from": "lesson",
         "to": "evolution",
         "kind": "calls"
@@ -771,6 +776,11 @@
       {
         "from": "evolution",
         "to": "lesson",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -849,18 +859,8 @@
         "kind": "calls"
       },
       {
-        "from": "feature-taxonomy",
-        "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
         "from": "gc",
         "to": "evolution",
-        "kind": "calls"
-      },
-      {
-        "from": "index-lifecycle",
-        "to": "feature-taxonomy",
         "kind": "calls"
       },
       {
@@ -901,6 +901,16 @@
       {
         "from": "evolution",
         "to": "proposals",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "source-docs",
         "kind": "calls"
       },
       {
@@ -1125,17 +1135,7 @@
       },
       {
         "from": "feature-taxonomy",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "feature-taxonomy",
         "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "feature-taxonomy",
-        "to": "source-docs",
         "kind": "calls"
       },
       {

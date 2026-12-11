@@ -19,7 +19,7 @@ _37 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Project equipment toolkit`](./equip/) | 959 | 113 | 39 | 0 | INFERRED |
 | [`Evidence and bounded evolution`](./evolution/) | 317 | 23 | 6 | 0 | EXTRACTED |
 | [`Extraction & graph backbone`](./extraction-pipeline/) | 285 | 48 | 9 | 0 | INFERRED |
-| [`Feature taxonomy engine`](./feature-taxonomy/) | 390 | 34 | 6 | 0 | INFERRED |
+| [`Feature taxonomy engine`](./feature-taxonomy/) | 497 | 44 | 6 | 0 | INFERRED |
 | [`Fleet orchestration`](./fleet/) | 147 | 6 | 2 | 0 | EXTRACTED |
 | [`Context freshness statusline`](./freshness-statusline/) | 22 | 6 | 0 | 0 | INFERRED |
 | [`Context-hygiene GC`](./gc/) | 218 | 20 | 0 | 0 | EXTRACTED |
