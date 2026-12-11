@@ -2,8 +2,8 @@
 
 Resume feature maintenance and record explicit drift acknowledgements.
 
-`dummyindex/context/cli/maintain.py` plans, starts, advances and resumes the persisted maintenance units supplied by `dummyindex/context/domains/fleet.py`. Completing a unit and advancing the index anchor are separate operations.
+`dummyindex/context/cli/maintain.py` plans, starts, advances and resumes the maintenance units from `dummyindex/context/domains/fleet.py`. Its `stamp` verb verifies one feature. A finished unit does not move the index anchor.
 
-`dummyindex/context/domains/drift_acks.py` stores per-feature acknowledgements of the current source fingerprint in a local cache. Acknowledgement does not rewrite source or establish that changed behavior was tested. Changed fingerprints invalidate previous acknowledgement.
+`dummyindex/context/cli/drift_ack.py` records, lists and clears acknowledgements. `dummyindex/context/domains/drift_acks.py` keeps each one in the committed `.context/drift-acks.json`. An edit to the file ends its acknowledgement. A verify of the feature drops them.
 
-The Stop gate attributes maintenance to the source paths changed in the current session; unrelated drift remains a separate backlog. See `dummyindex/context/reconcile_gate.py`.
+The Stop gate links maintenance to the paths changed in the session. See `dummyindex/context/reconcile_gate.py`.
