@@ -33,8 +33,8 @@ Shared test scaffolding (the contract every other test module depends on):
 - `.gitattributes` keeps shipped shell scripts in LF form.
 - Explicit filesystem capability fixtures skip only tests that require unavailable real symlinks or POSIX permission bits. Portable fallback checks remain active.
 - `_isolate_user_config`: autouse fixture that sets `HOME` and `USERPROFILE` to a temporary home and clears `CODEX_HOME` and `CLAUDE_CONFIG_DIR` (`tests/conftest.py:11-20`).
-- `tmp_repo`: thin alias for pytest's `tmp_path`, for filesystem isolation (`tests/conftest.py:9-11`).
-- `_no_real_plugin_install`: autouse fixture that sets `SKIP_INSTALL_ENV=1`, so no test ever shells out to the real `claude` CLI by accident. Unit tests that inject a runner bypass it (`tests/conftest.py:14-21`).
+- `tmp_repo`: thin alias for pytest's `tmp_path`, for filesystem isolation (`tests/conftest.py:24-25`).
+- `_no_real_plugin_install`: autouse fixture that sets `SKIP_INSTALL_ENV=1`, so no test ever shells out to the real `claude` CLI by accident. Unit tests that inject a runner bypass it (`tests/conftest.py:29-35`).
 - Filesystem anchors `TESTS_DIR`, `REPO_ROOT`, `FIXTURES_DIR`, `SAMPLE_REPO`:
   import these instead of chaining `Path(__file__).parent.parent`, so deep modules stay correct (`tests/paths.py:11-14`).
 - `usage_corpus`: builds a synthetic `~/.claude/projects/` JSONL corpus under `tmp_path/projects` with fixed timestamps and token counts. It covers a cross-file duplicate turn, a `<synthetic>` placeholder, a non-assistant line and subagent turns. It also covers two sessions, projects and days, and a >5h idle gap. Usage tests assert exact counts (`tests/context/usage/conftest.py:51-145`).

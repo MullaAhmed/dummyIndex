@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "0983769544c975bd410674d5322ae47869b177c8",
+    "concerns.md": "e79f158d05164d4f3fc860f56ea187caa5bc306f",
     "plan.md": "0a60978cc53484179268f9c769a3dc382f4a6c11",
-    "spec.md": "c01b35c12a8087f9da28a12a5898edf8999fe43f",
+    "spec.md": "c39888604709d2def933296e6eb89bfc23f06f24",
     "supporting.md": "8cd0c48e56e11fd15754a86ef94ae8f89929c0bd"
   },
   "feature_id": "repo-tooling",
@@ -38,5 +38,5 @@
     "tests/test_import_boundaries.py": "9ed972f6ff43efa71be28ffa3a87d194105180d0",
     "tests/test_release_script.py": "2321b836dea3d684f88b9c8a870726d86b73402f"
   },
-  "verified_commit": "ba6828085725c65afd2824d8244cc94a63813136"
+  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
 }
