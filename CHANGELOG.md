@@ -1,5 +1,120 @@
 # Changelog
 
+## 0.40.0 (2026-12-11)
+
+### Added
+
+- **buildloop:** add deferred item kind and check markers
+- **buildloop:** add structural lint_items and deferred live-step exemption
+- **buildloop:** bind receipts to the declared check command
+- **proposals:** carry deferred items into pending_verification
+- **gc:** ignore deferred items in liveness and add mark_in_progress
+- **reconcile:** add per-feature doc basis module
+- **drift:** commit ack store with legacy read
+- **buildloop:** add build --defer, --lint and deferred-aware frontier
+- **output:** rewrite unedited template docs on upgrade
+- **gc:** council scratch dirs as review candidates
+- **upgrade:** version-keyed migrations and needs-rewrite notes
+- **check:** fail on duplicate or absent feature_id in features INDEX.json
+- **cli:** report held stamp and needs-rewrite on rebuild
+- **cli:** reconcile-stamp --feature verify, drift-ack lock
+- **buildloop:** build --check runs the declared check itself
+- **audit:** use configured model without asking
+- **build:** take the sole open proposal without asking
+- **gc:** delete committed clean docs without a prompt
+- **gc:** drop the dogfood gate so --auto applies everywhere
+- **gc:** dry-run marks files git cannot restore
+- **cli:** keep the evolve verb for one release as a no-op
+- **installer:** clean up retired skill families on install, uninstall and sweep
+- **evolve:** remove the self-evolving subsystem
+- **upgrade:** retire the local evolve cache with no backup
+
+### Fixed
+
+- **io:** unique tmp writes + context write lock
+- **features:** derive INDEX.json from feature.json, regen docs.md, check spec line citations
+- **features:** find catalog docs by repo path, not stale abs_path
+- **update:** point stamp failure at context upgrade
+- **update:** drop dead summary sections, sync PROJECT.md version
+- **reconcile:** gate text routes to per-feature verify
+- **hooks:** announce failed SessionStart upgrade
+- **output:** break instructions/build import cycle
+- **reconcile:** content drift per feature, owned-only removals
+- **features:** backfill legacy index metadata, warn on skipped features, graph skips corrupt record
+- **context:** regenerate features INDEX from feature.json; keep retrieval-eval metadata
+- **refresh:** rewrite template docs, hold files.json on failure
+- **build:** full build writes template docs via shared writer
+- **docbudget:** widen word budget, stop oversize self-grandfathering
+- **export:** content-defined shard cuts, stop git churn
+- **cache:** prune stale extraction entries, unique tmp write
+- **reconcile:** per-feature verify, stamp refuses on drift
+- **incremental:** hold stale stamp for context upgrade
+- **drift:** v2 basis rows, oldest core doc mtime, unreadable records
+- **check:** say an unrecorded over-ceiling doc was not seeded
+- **refresh:** regenerate feature docs and index on update
+- **refresh:** mark only basis-less features as pending
+- **cache:** save_cached best-effort on write failure
+- **cache:** prune spares entries hit or written this build
+- **cache:** prune orphan atomic-write tmp files
+- **gc:** settled in_progress checklist is not in flight
+- **gc:** settled in_progress proposal recommends close; deferred counts complete
+- **buildloop:** refuse disposable defer; empty deferred marker stays open; find_item
+- **closeout:** refuse done when every item is deferred
+- **build:** --check on GATE needs --reason ruling, recorded
+- **gc:** in_progress stays in flight until closeout settles it
+- **templates:** keep malformed ledger entries, skip no-op ledger writes
+- **features:** refresh-indexes creates a missing INDEX.json
+- **features:** report a busy write lock in one line, exit 1
+- **features:** scaffold checks id under the lock, cleans its half-made dir
+- **build:** keep newer stamp on older CLI, report template notes
+- **drift-ack:** import context_write_lock at module top
+- **reconcile:** deleted owned file drifts until acked
+- **reconcile:** first verify needs a doc change since anchor
+- **templates:** keep hand-authored gc-context playbook on legacy path
+- **gc:** budget ledger rows no longer block retirement
+- **reconcile:** non-list feature files is unreadable
+- **buildloop:** bare --check retries a deferred item and unparks it
+- **reconcile:** drift-ack exits first verify and clears row
+- **buildloop:** empty check marker does not unpark a deferred item
+- **reconcile:** first verify judges docs against last source commit
+- **reconcile:** legacy docs prove first verify without core doc
+- **closeout:** line-ending checkout is not a change
+- **reconcile:** batch git log paths in first verify
+- **gc:** --auto refuses a linked proposals dir, hints --yes only for git
+- **reconcile:** drift-ack hints name --path
+- **gc:** delete takes one whole workspace, never a kind root
+- **gc:** liveness blocks on an unreadable proposal and on any bullet's open box
+- **build:** windows checks skip cmd.exe, shell syntax runs in git bash
+- **gc:** --auto refuses a workspace that holds a .git
+- **drift-ack:** normalize --path and refuse a path with no drift
+- **reconcile:** name an unreadable feature record, not unknown feature
+- **gc:** refusal hints name only flags that can delete, linked kind root refused clearly
+- **reconcile:** count a doc changed in the source commit as first-verify proof
+- **build:** send escaped dollar to bash, keep the direct env untouched
+- **upgrade:** refresh the CLAUDE.md managed block where it exists
+- **buildloop:** stop Git Bash rewriting slash arguments of checks
+
+### Changed
+
+- **memory:** drop the probation session-block seam
+- **closeout:** remove the dead learning seam and unused lesson helpers
+
+### Documentation
+
+- **skills:** build close-out runs maintain stamp per feature
+- **skills:** plan writes typed items, decides open questions
+- **skills:** tighten build close-out maintain stamp text
+- **skills:** build defers blocked and tool-failed items
+- **update:** name stamp-held failure and upgrade command
+- **output:** describe per-feature reconcile-stamp and basis files
+- **skills:** per-feature verify in reconcile procedure
+- **build:** say the CLI runs declared checks
+- **gc:** commit a closeout before --auto
+- **gc:** guides state the delete confirmation policy
+- **skills:** replace closeout learning with the lesson habit in build and gc
+- drop the evolve layer and the closeout learning sections
+- **skills:** audit closes out with the lesson habit, recipe takes only discarded
+
 ## 0.39.0 (2026-12-08)
 
 ### Added
