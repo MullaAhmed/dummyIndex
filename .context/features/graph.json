@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "project": {
-    "name": "dummyindex",
-    "slug": "dummyindex"
+    "name": "rebase-wt",
+    "slug": "rebase-wt"
   },
   "stats": {
     "agents": 0,
@@ -39,7 +39,7 @@
         "id": "cli-dispatch",
         "label": "CLI command dispatch",
         "kind": "service",
-        "sub": "37 files",
+        "sub": "39 files",
         "detail": "The wire-only `cli/<sub>.py` dispatcher layer (parse argv, lazy-import a domain function, print/exit) plus shared CLI helpers, help, and doc-sync/statusline-dispatch wiring.",
         "sourceRef": "dummyindex/context/cli/__init__.py",
         "symbolRef": "enums_equipmentkind",
@@ -66,20 +66,10 @@
         "evidence": "EXTRACTED"
       },
       {
-        "id": "evolution",
-        "label": "Evidence and bounded evolut\u2026",
-        "kind": "service",
-        "sub": "23 files",
-        "detail": "Learn from attributable outcomes, replay exact candidates and promote reviewed guidance with recoverable receipts.",
-        "sourceRef": "dummyindex/context/shared/errors.py",
-        "symbolRef": "errors_evolveerror",
-        "evidence": "EXTRACTED"
-      },
-      {
         "id": "install-surface",
         "label": "Install surface",
         "kind": "service",
-        "sub": "34 files",
+        "sub": "35 files",
         "detail": "The `installer/` package (args, install, uninstall, common) plus default-plugin enable/install, equipment refresh, and the managed Claude hook set it wires at install time.",
         "sourceRef": "dummyindex/__main__.py",
         "symbolRef": "default_plugins_wiredentry",
@@ -103,6 +93,16 @@
         "detail": "The `context/domains/source_docs/` catalog (discovery, readers, refs, writers, confidence keys) that grades prose docs and detects broken references, plus the doc-confidence rendering and the shared\u2026",
         "sourceRef": "dummyindex/context/domains/debt/__init__.py",
         "symbolRef": "enums_scannodekind",
+        "evidence": "EXTRACTED"
+      },
+      {
+        "id": "repo-tooling",
+        "label": "Release & test scaffolding",
+        "kind": "service",
+        "sub": "29 files",
+        "detail": "Cross-cutting repo plumbing with no single product domain: the release script, shared pytest fixtures/conftest, path helpers, the TS web fixture, the PowerShell statusline script, and the skill-doc/s\u2026",
+        "sourceRef": ".gitattributes",
+        "symbolRef": "errors_evolveerror",
         "evidence": "EXTRACTED"
       },
       {
@@ -169,7 +169,7 @@
         "id": "proposals",
         "label": "Proposal store & scaffolding",
         "kind": "service",
-        "sub": "14 files",
+        "sub": "13 files",
         "detail": "The `context/domains/proposals/` domain + `cli/propose.py` that scan, model and persist `.context/proposals/<slug>/` planning artifacts.",
         "sourceRef": "dummyindex/context/cli/propose.py",
         "symbolRef": "errors_closeouterror",
@@ -203,26 +203,6 @@
         "detail": "The context/domains/graph_query/ package + cli/graph.py: bounded, file:line-cited query verbs (callers-of, callees-of, impact, path, neighbors, dead-code, community) over features/symbol-graph.json,\u2026",
         "sourceRef": "dummyindex/context/cli/graph.py",
         "symbolRef": "models_symbolgraph",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "probation",
-        "label": "Evolution probation lifecyc\u2026",
-        "kind": "service",
-        "sub": "14 files",
-        "detail": "Probation state machine for promoted evolve rules: enter, probe, sync, render and session blocks.",
-        "sourceRef": "dummyindex/evolve/cli/evolve_probation.py",
-        "symbolRef": "models_item",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "observe",
-        "label": "Evolution observation ledger",
-        "kind": "service",
-        "sub": "11 files",
-        "detail": "Keyed ledger of corrections and exposures, scanned for injection markers, feeding evolve evidence and probation.",
-        "sourceRef": "dummyindex/evolve/observe/__init__.py",
-        "symbolRef": "enums_correctionstatus",
         "evidence": "EXTRACTED"
       },
       {
@@ -269,8 +249,8 @@
         "id": "lesson",
         "label": "Lesson records",
         "kind": "service",
-        "sub": "5 files",
-        "detail": "Canonical cue/lesson/evidence/confidence record: validation, learning-status enum, and conversion to evolve deltas.",
+        "sub": "4 files",
+        "detail": "Canonical cue/lesson/evidence/confidence record and its validation, used by the equip lesson library.",
         "sourceRef": "dummyindex/context/shared/lesson/__init__.py",
         "symbolRef": "enums_learningstatus",
         "evidence": "EXTRACTED"
@@ -323,16 +303,6 @@
         "detail": "Resolves Codex instruction-file locations and renders, preserves, and removes managed AGENTS.md guidance for project and user scopes.",
         "sourceRef": "dummyindex/context/codex_guidance.py",
         "symbolRef": "agents_md_bootstrap_project_agents_md",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "repo-tooling",
-        "label": "Release & test scaffolding",
-        "kind": "service",
-        "sub": "29 files",
-        "detail": "Cross-cutting repo plumbing with no single product domain: the release script, shared pytest fixtures/conftest, path helpers, the TS web fixture, the PowerShell statusline script, and the skill-doc/s\u2026",
-        "sourceRef": ".gitattributes",
-        "symbolRef": "release_main",
         "evidence": "EXTRACTED"
       },
       {
@@ -424,22 +394,7 @@
         "kind": "calls"
       },
       {
-        "from": "probation",
-        "to": "observe",
-        "kind": "calls"
-      },
-      {
         "from": "index-lifecycle",
-        "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "probation",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
-        "from": "evolution",
         "to": "cli-dispatch",
         "kind": "calls"
       },
@@ -474,6 +429,11 @@
         "kind": "calls"
       },
       {
+        "from": "cli-dispatch",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
         "from": "feature-taxonomy",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -481,11 +441,6 @@
       {
         "from": "cli-dispatch",
         "to": "equip",
-        "kind": "calls"
-      },
-      {
-        "from": "cli-dispatch",
-        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -526,11 +481,6 @@
       {
         "from": "agent-instructions",
         "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
-        "from": "evolution",
-        "to": "equip",
         "kind": "calls"
       },
       {
@@ -575,6 +525,11 @@
       },
       {
         "from": "cli-dispatch",
+        "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
+        "from": "cli-dispatch",
         "to": "session-memory",
         "kind": "calls"
       },
@@ -586,11 +541,6 @@
       {
         "from": "fleet",
         "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "cli-dispatch",
-        "to": "feature-taxonomy",
         "kind": "calls"
       },
       {
@@ -614,11 +564,6 @@
         "kind": "calls"
       },
       {
-        "from": "evolution",
-        "to": "observe",
-        "kind": "calls"
-      },
-      {
         "from": "build-loop",
         "to": "equip",
         "kind": "calls"
@@ -626,11 +571,6 @@
       {
         "from": "cli-dispatch",
         "to": "install-surface",
-        "kind": "calls"
-      },
-      {
-        "from": "evolution",
-        "to": "probation",
         "kind": "calls"
       },
       {
@@ -649,11 +589,6 @@
         "kind": "calls"
       },
       {
-        "from": "equip",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
         "from": "tree-enrich",
         "to": "index-lifecycle",
         "kind": "calls"
@@ -661,16 +596,6 @@
       {
         "from": "equip",
         "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "evolution",
-        "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "observe",
-        "to": "evolution",
         "kind": "calls"
       },
       {
@@ -701,11 +626,6 @@
       {
         "from": "source-docs",
         "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "evolution",
-        "to": "usage-report",
         "kind": "calls"
       },
       {
@@ -749,18 +669,13 @@
         "kind": "calls"
       },
       {
-        "from": "lesson",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
         "from": "managed-doc-homes",
         "to": "proposals",
         "kind": "calls"
       },
       {
-        "from": "build-loop",
-        "to": "evolution",
+        "from": "repo-tooling",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
@@ -771,11 +686,6 @@
       {
         "from": "codex-guidance",
         "to": "bootstrap",
-        "kind": "calls"
-      },
-      {
-        "from": "evolution",
-        "to": "lesson",
         "kind": "calls"
       },
       {
@@ -791,11 +701,6 @@
       {
         "from": "gc",
         "to": "required-setup",
-        "kind": "calls"
-      },
-      {
-        "from": "index-lifecycle",
-        "to": "evolution",
         "kind": "calls"
       },
       {
@@ -821,11 +726,6 @@
       {
         "from": "proposals",
         "to": "build-loop",
-        "kind": "calls"
-      },
-      {
-        "from": "proposals",
-        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
@@ -860,7 +760,7 @@
       },
       {
         "from": "gc",
-        "to": "evolution",
+        "to": "repo-tooling",
         "kind": "calls"
       },
       {
@@ -899,11 +799,6 @@
         "kind": "calls"
       },
       {
-        "from": "evolution",
-        "to": "proposals",
-        "kind": "calls"
-      },
-      {
         "from": "feature-taxonomy",
         "to": "audit-panel",
         "kind": "calls"
@@ -934,13 +829,8 @@
         "kind": "calls"
       },
       {
-        "from": "observe",
-        "to": "equip",
-        "kind": "calls"
-      },
-      {
-        "from": "probation",
-        "to": "equip",
+        "from": "lesson",
+        "to": "repo-tooling",
         "kind": "calls"
       },
       {
@@ -999,11 +889,6 @@
         "kind": "calls"
       },
       {
-        "from": "evolution",
-        "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
         "from": "extraction-pipeline",
         "to": "equip",
         "kind": "calls"
@@ -1014,38 +899,18 @@
         "kind": "calls"
       },
       {
-        "from": "observe",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
         "from": "preflight",
         "to": "cli-dispatch",
         "kind": "calls"
       },
       {
-        "from": "probation",
-        "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "probation",
-        "to": "lesson",
-        "kind": "calls"
-      },
-      {
         "from": "proposals",
-        "to": "evolution",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
         "from": "proposals",
         "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "session-memory",
-        "to": "evolution",
         "kind": "calls"
       },
       {
@@ -1080,17 +945,7 @@
       },
       {
         "from": "cli-dispatch",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
-        "from": "cli-dispatch",
         "to": "preflight",
-        "kind": "calls"
-      },
-      {
-        "from": "cli-dispatch",
-        "to": "probation",
         "kind": "calls"
       },
       {
@@ -1119,16 +974,6 @@
         "kind": "calls"
       },
       {
-        "from": "evolution",
-        "to": "session-memory",
-        "kind": "calls"
-      },
-      {
-        "from": "extraction-pipeline",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
         "from": "extraction-pipeline",
         "to": "reality-check",
         "kind": "calls"
@@ -1154,23 +999,8 @@
         "kind": "calls"
       },
       {
-        "from": "install-surface",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
-        "from": "observe",
-        "to": "session-memory",
-        "kind": "calls"
-      },
-      {
         "from": "preflight",
         "to": "equip",
-        "kind": "calls"
-      },
-      {
-        "from": "probation",
-        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
@@ -1201,11 +1031,6 @@
       {
         "from": "tree-enrich",
         "to": "install-surface",
-        "kind": "calls"
-      },
-      {
-        "from": "tree-enrich",
-        "to": "probation",
         "kind": "calls"
       },
       {
@@ -1246,6 +1071,11 @@
       {
         "from": "build-loop",
         "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "build-loop",
+        "to": "repo-tooling",
         "kind": "calls"
       },
       {
@@ -1304,11 +1134,6 @@
         "kind": "calls"
       },
       {
-        "from": "evolution",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
         "from": "feature-taxonomy",
         "to": "lesson",
         "kind": "calls"
@@ -1354,11 +1179,6 @@
         "kind": "calls"
       },
       {
-        "from": "lesson",
-        "to": "index-lifecycle",
-        "kind": "calls"
-      },
-      {
         "from": "maintenance",
         "to": "audit-panel",
         "kind": "calls"
@@ -1366,21 +1186,6 @@
       {
         "from": "maintenance",
         "to": "equip",
-        "kind": "calls"
-      },
-      {
-        "from": "maintenance",
-        "to": "evolution",
-        "kind": "calls"
-      },
-      {
-        "from": "observe",
-        "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "observe",
-        "to": "lesson",
         "kind": "calls"
       },
       {
@@ -1400,7 +1205,7 @@
       },
       {
         "from": "proposals",
-        "to": "lesson",
+        "to": "repo-tooling",
         "kind": "calls"
       },
       {
