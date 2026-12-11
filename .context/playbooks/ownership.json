@@ -1,0 +1,29 @@
+{
+  "playbooks": {
+    "add-endpoint": {
+      "file": "sha256:db18b95651246d7276992302c87b37ce5fc2c4dd46629eedbc9db52a65ddf166",
+      "template": "sha256:db18b95651246d7276992302c87b37ce5fc2c4dd46629eedbc9db52a65ddf166"
+    },
+    "add-feature": {
+      "file": "sha256:17c8c93b4698c7bd96c06f55f35fb70dad15ad1f6c6826cea045e8678b0265ae",
+      "template": "sha256:17c8c93b4698c7bd96c06f55f35fb70dad15ad1f6c6826cea045e8678b0265ae"
+    },
+    "add-migration": {
+      "file": "sha256:a00c208966e0463710293b1a9bb5296009b18743d0a22a557a7ea743301d213b",
+      "template": "sha256:a00c208966e0463710293b1a9bb5296009b18743d0a22a557a7ea743301d213b"
+    },
+    "fix-bug": {
+      "file": "sha256:7589ac8e0a4dcd0d4da41a4c68d51b06ab2696bde5b30d8dba49e639d5e0b27c",
+      "template": "sha256:7589ac8e0a4dcd0d4da41a4c68d51b06ab2696bde5b30d8dba49e639d5e0b27c"
+    },
+    "gc-context": {
+      "file": "sha256:c6c3eb803bba47f561ff69022daf547fdb353133f8382346d5b1c46e72cb8189",
+      "template": "sha256:049c3a4cb5c2fdd5c68ceb8c19a7092bf3fd8cf9ba3ef24fdf1b03584f2d8b7c",
+      "edited": true
+    },
+    "refactor": {
+      "file": "sha256:081b48d7cd83b0bfd6464e58b3fdde3b3662a34415df3c3591593dceee20127f",
+      "template": "sha256:081b48d7cd83b0bfd6464e58b3fdde3b3662a34415df3c3591593dceee20127f"
+    }
+  }
+}

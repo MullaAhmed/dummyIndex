@@ -22,11 +22,11 @@
     {
       "path": "dummyindex/context/__init__.py",
       "language": "python",
-      "size_bytes": 3033,
-      "loc": 125,
+      "size_bytes": 4104,
+      "loc": 149,
       "role": null,
       "summary": null,
-      "sha256": "c6e9d7b9110ec1676d89bc111ccb032c8d15b70537acb36c31df241e90431542"
+      "sha256": "26246b7391a3f25e26f78f125b7fab887ed7ab34fbd6776a79860cbadec725c1"
     },
     {
       "path": "dummyindex/context/analysis/__init__.py",
@@ -76,20 +76,20 @@
     {
       "path": "dummyindex/context/build/context_upgrade.py",
       "language": "python",
-      "size_bytes": 16426,
-      "loc": 473,
+      "size_bytes": 19732,
+      "loc": 575,
       "role": null,
       "summary": null,
-      "sha256": "fc956a39f5c9285250ed46ebc53735c2b9e59604b6265d9ab1d9b24fd60e0e84"
+      "sha256": "d9d6013c3026bcd44b9364e1f8f7e42eec1893b5d214c5336d33913824c24fb0"
     },
     {
       "path": "dummyindex/context/build/conventions.py",
       "language": "python",
-      "size_bytes": 8262,
-      "loc": 244,
+      "size_bytes": 8240,
+      "loc": 245,
       "role": null,
       "summary": null,
-      "sha256": "a2e67071c0c40366f0b83f51d9e57c72c89ced7b92e603bea444e8168e966160"
+      "sha256": "36fc9519410b34ae3505de6b539a2b7bbfad1ca642318279a81d692d8129b79c"
     },
     {
       "path": "dummyindex/context/build/coverage.py",
@@ -101,13 +101,22 @@
       "sha256": "c64f47af0c18dff5c823210c5319bca6a73c83c55d978fcee3ac82678f7b39fd"
     },
     {
-      "path": "dummyindex/context/build/enriched_refresh.py",
+      "path": "dummyindex/context/build/doc_basis.py",
       "language": "python",
-      "size_bytes": 13695,
-      "loc": 352,
+      "size_bytes": 5351,
+      "loc": 157,
       "role": null,
       "summary": null,
-      "sha256": "54732f59158670dca914c960282b0648e3b448e258069a039bdd30bd87d9df10"
+      "sha256": "0e976db2e283e301d0b11c998dfe2226ba9207a5f2dd771eb340b9b2b98d5eee"
+    },
+    {
+      "path": "dummyindex/context/build/enriched_refresh.py",
+      "language": "python",
+      "size_bytes": 16027,
+      "loc": 411,
+      "role": null,
+      "summary": null,
+      "sha256": "e0320bbc394e335045b26b3e37440d86a13269f6c992a3d4113bf36526ce8b10"
     },
     {
       "path": "dummyindex/context/build/git_delta.py",
@@ -130,47 +139,47 @@
     {
       "path": "dummyindex/context/build/incremental.py",
       "language": "python",
-      "size_bytes": 14148,
-      "loc": 353,
+      "size_bytes": 14966,
+      "loc": 383,
       "role": null,
       "summary": null,
-      "sha256": "b307422846ab4cfd7ea577205ebc63c16054014b657a2a031f7dda972089d728"
+      "sha256": "ee34b82a086b7f08f646056cb46c8e311bf7cd9b0725b30e3728fe07b1415d67"
     },
     {
       "path": "dummyindex/context/build/manifest.py",
       "language": "python",
-      "size_bytes": 5567,
-      "loc": 180,
+      "size_bytes": 5530,
+      "loc": 178,
       "role": null,
       "summary": null,
-      "sha256": "a7415e9c796c06ccc696438e7728175277d8a1fa794a629a381e50411e70ccc2"
+      "sha256": "8485926617c53538045c383d1cfcb969a3c15b7fbf17d2c5a8b4e8b008cf036e"
     },
     {
       "path": "dummyindex/context/build/maps.py",
       "language": "python",
-      "size_bytes": 8416,
-      "loc": 293,
+      "size_bytes": 8401,
+      "loc": 292,
       "role": null,
       "summary": null,
-      "sha256": "171c29a95d499822c8b43d94e852c50838bc465f52473812e3949d5d19f38026"
+      "sha256": "6dfdf96e8bb2ff910c604ca490bd6ed3231cd4d2ebd44da510d5daa821b9aeac"
     },
     {
       "path": "dummyindex/context/build/meta.py",
       "language": "python",
-      "size_bytes": 4439,
-      "loc": 119,
+      "size_bytes": 4615,
+      "loc": 123,
       "role": null,
       "summary": null,
-      "sha256": "ab0def0bb01d2b8db216c247bd1f49d5e4450ef816d7426a8c8028284a0b5ce1"
+      "sha256": "2db7a1daacdedba92771c3bf4d791f088234c647e3ae7d5ddd761a8216e6af81"
     },
     {
       "path": "dummyindex/context/build/navigation_refresh.py",
       "language": "python",
-      "size_bytes": 7851,
-      "loc": 211,
+      "size_bytes": 9065,
+      "loc": 256,
       "role": null,
       "summary": null,
-      "sha256": "a72a30b0fb1c627934cf449ad3b98f9f7cb2f7f4dbcc35d3abc791fba5319c68"
+      "sha256": "c19fbe1f340815023df5fe6de91b56e80e8ca1d46dbb4334e9fe6b045553fbf1"
     },
     {
       "path": "dummyindex/context/build/portable_graph.py",
@@ -184,20 +193,20 @@
     {
       "path": "dummyindex/context/build/reconcile.py",
       "language": "python",
-      "size_bytes": 19501,
-      "loc": 491,
+      "size_bytes": 30021,
+      "loc": 792,
       "role": null,
       "summary": null,
-      "sha256": "3a691df1d39ff5bfa6d20228a087f156156f439b4b1ac68dfe4959c95ae62b8f"
+      "sha256": "4583d46930cde0f98a5b28dfe71333709b3f33484b99f0c5e1f6e7e5f71b03c0"
     },
     {
       "path": "dummyindex/context/build/runner.py",
       "language": "python",
-      "size_bytes": 15875,
-      "loc": 408,
+      "size_bytes": 16293,
+      "loc": 429,
       "role": null,
       "summary": null,
-      "sha256": "7cc57086970db2c0fe253f2c08b70dd993dfb61c634e1efb81156b3a3bdb19df"
+      "sha256": "8470824c1650ce28215b974914ac80712881be7a109688644a24cb513cd58d71"
     },
     {
       "path": "dummyindex/context/build/scope.py",
@@ -211,20 +220,20 @@
     {
       "path": "dummyindex/context/build/tree.py",
       "language": "python",
-      "size_bytes": 10136,
-      "loc": 358,
+      "size_bytes": 10121,
+      "loc": 357,
       "role": null,
       "summary": null,
-      "sha256": "c8dd27cfab43173a347600aa5db224591c96247cf5e087a86d7503d543df993d"
+      "sha256": "570549357295d0b99e233b6f91b596d552d1bb89b792de56c5ce86adeafe5a79"
     },
     {
       "path": "dummyindex/context/build/upgrade.py",
       "language": "python",
-      "size_bytes": 24103,
-      "loc": 620,
+      "size_bytes": 23690,
+      "loc": 626,
       "role": null,
       "summary": null,
-      "sha256": "c63fd90a23f77fd51165b961e970936faf72df748b4903e427b62d0554695c44"
+      "sha256": "88e0faa17594232c1f050b01b2afa5103b20bcfba2488bbeafdffa7cfe394f44"
     },
     {
       "path": "dummyindex/context/claude_plugins.py",
@@ -238,11 +247,11 @@
     {
       "path": "dummyindex/context/claude_settings.py",
       "language": "python",
-      "size_bytes": 5942,
+      "size_bytes": 5911,
       "loc": 154,
       "role": null,
       "summary": null,
-      "sha256": "1894a75c51f5a117b4a7c90f0c68687f62cdb8653925fada610a227b825d2fdb"
+      "sha256": "f4d58c6c5cce46402eddd7b6142e09cb8280e1d524bcfd7505439a956270d045"
     },
     {
       "path": "dummyindex/context/cli/__init__.py",
@@ -283,29 +292,29 @@
     {
       "path": "dummyindex/context/cli/build_loop/dispatch.py",
       "language": "python",
-      "size_bytes": 11320,
-      "loc": 316,
+      "size_bytes": 17008,
+      "loc": 465,
       "role": null,
       "summary": null,
-      "sha256": "c3fbab67a7a64aa8c2d89120aa450d8e8893523861e3a37af077ec34f01eb528"
+      "sha256": "f7b5057559bbba7cf0087f22cce9eef2a43160c3091dae01ad8de59371632393"
     },
     {
       "path": "dummyindex/context/cli/build_loop/waves.py",
       "language": "python",
-      "size_bytes": 21194,
-      "loc": 552,
+      "size_bytes": 22197,
+      "loc": 579,
       "role": null,
       "summary": null,
-      "sha256": "0f498f0b699ffba579db4af1870ee7149461cf5f42d1bb022494d35e0035e3f0"
+      "sha256": "e723f8f952b3f7137d4828d9408ad81bce4084477b538b3cd73c960ccbc02131"
     },
     {
       "path": "dummyindex/context/cli/check.py",
       "language": "python",
-      "size_bytes": 19338,
-      "loc": 524,
+      "size_bytes": 20958,
+      "loc": 563,
       "role": null,
       "summary": null,
-      "sha256": "56de110b216604c94d540f940b061c43b5b6954b1ff609977c7afe40565d057e"
+      "sha256": "c5727ebd2b50a71b7bdefb02772283081fd15f046725e1d866389645a449bb62"
     },
     {
       "path": "dummyindex/context/cli/common.py",
@@ -382,11 +391,11 @@
     {
       "path": "dummyindex/context/cli/drift_ack.py",
       "language": "python",
-      "size_bytes": 5464,
-      "loc": 153,
+      "size_bytes": 7386,
+      "loc": 198,
       "role": null,
       "summary": null,
-      "sha256": "12c1f9cebc88549adfd2ec183d65271ef19e2153d2484921f5c26538910de16d"
+      "sha256": "08dca43e47760c8a44813c2832b790c84dafce657cf6311e248313a57aa17a16"
     },
     {
       "path": "dummyindex/context/cli/enrich.py",
@@ -481,11 +490,11 @@
     {
       "path": "dummyindex/context/cli/features.py",
       "language": "python",
-      "size_bytes": 20373,
-      "loc": 573,
+      "size_bytes": 21054,
+      "loc": 597,
       "role": null,
       "summary": null,
-      "sha256": "3630e38b45a8a2d700d68b884dd1918c9ece1e4a36a76af32c8e1a405beff1a5"
+      "sha256": "dbf4599c1d48b601a971fb21a165301a913814dac3e3a4b3cae8afcb31f24710"
     },
     {
       "path": "dummyindex/context/cli/fleet.py",
@@ -499,11 +508,11 @@
     {
       "path": "dummyindex/context/cli/gc.py",
       "language": "python",
-      "size_bytes": 18477,
-      "loc": 489,
+      "size_bytes": 19356,
+      "loc": 506,
       "role": null,
       "summary": null,
-      "sha256": "02bba9e178dfc5bdd73910e6a2409fef55114179ef8f801f59a0f7e842841dde"
+      "sha256": "b948dde3cf8c1cb543a9e2a0b2f3b21297ecfd082a013c8ac8819e2141021345"
     },
     {
       "path": "dummyindex/context/cli/graph.py",
@@ -526,11 +535,11 @@
     {
       "path": "dummyindex/context/cli/help.py",
       "language": "python",
-      "size_bytes": 65561,
-      "loc": 888,
+      "size_bytes": 66591,
+      "loc": 900,
       "role": null,
       "summary": null,
-      "sha256": "de7648a6375f87bfcbaffd3a0a70078cbac607ee0b45c94725f0ec29f6b496de"
+      "sha256": "bb822fedc273bb454905a849585e76707f1745b738872789b66662a87f95a46b"
     },
     {
       "path": "dummyindex/context/cli/hooks.py",
@@ -553,11 +562,11 @@
     {
       "path": "dummyindex/context/cli/maintain.py",
       "language": "python",
-      "size_bytes": 20209,
-      "loc": 587,
+      "size_bytes": 20163,
+      "loc": 585,
       "role": null,
       "summary": null,
-      "sha256": "fb49cab67105dbeb28a173684812e612f2197ff5f00b107810eac5f649df1ab3"
+      "sha256": "9ae8de409942caf720a8ec6bd6c7db3d1ef42c0546ac80f02eb54b6473b56b26"
     },
     {
       "path": "dummyindex/context/cli/memory.py",
@@ -643,20 +652,20 @@
     {
       "path": "dummyindex/context/cli/rebuild.py",
       "language": "python",
-      "size_bytes": 7086,
-      "loc": 183,
+      "size_bytes": 7753,
+      "loc": 205,
       "role": null,
       "summary": null,
-      "sha256": "ece30336373cc72f3ac696fbe09ebe627e32591108de51a412316c3aa291479e"
+      "sha256": "0fffeb492188b807cd791a70b7a31d765551bf71e26c7994f44b42061add43eb"
     },
     {
       "path": "dummyindex/context/cli/reconcile.py",
       "language": "python",
-      "size_bytes": 14388,
-      "loc": 363,
+      "size_bytes": 19761,
+      "loc": 495,
       "role": null,
       "summary": null,
-      "sha256": "a35dc980b3b4cb9bde7844009c1b0515e62ff44082815aba4a5be6d1b425f722"
+      "sha256": "4524ed4f9d58f43d5ff95e56b5aa64bb4d85d650fcb0a3667a7f90ddfc7d5240"
     },
     {
       "path": "dummyindex/context/cli/reconcile_gate.py",
@@ -742,11 +751,11 @@
     {
       "path": "dummyindex/context/cli/upgrade.py",
       "language": "python",
-      "size_bytes": 2162,
-      "loc": 56,
+      "size_bytes": 2386,
+      "loc": 60,
       "role": null,
       "summary": null,
-      "sha256": "5919e30b0d195de895500397575b6cbee4ef335ee33d96e2c0449c7a3c14799f"
+      "sha256": "641c99999e0838a01a88a5e92232ca93811e440ef86d24c6a558b36a911a4dd7"
     },
     {
       "path": "dummyindex/context/cli/wire.py",
@@ -850,29 +859,38 @@
     {
       "path": "dummyindex/context/domains/buildloop/__init__.py",
       "language": "python",
-      "size_bytes": 1163,
-      "loc": 33,
+      "size_bytes": 1373,
+      "loc": 53,
       "role": null,
       "summary": null,
-      "sha256": "06dcc98163f0bf2f1dfd253cac4a2b92b863c4ae381fd66315918e975d5393bb"
+      "sha256": "d8e2d2492aa48e1b59074e3b51f6756affec626aa761f18bcc8ae82f10b303ca"
+    },
+    {
+      "path": "dummyindex/context/domains/buildloop/check_runner.py",
+      "language": "python",
+      "size_bytes": 6591,
+      "loc": 190,
+      "role": null,
+      "summary": null,
+      "sha256": "d99ea3b60d26c6d633b1897fb007a89e9850f421b5a141312ad3a4d935755c28"
     },
     {
       "path": "dummyindex/context/domains/buildloop/checklist.py",
       "language": "python",
-      "size_bytes": 11653,
-      "loc": 287,
+      "size_bytes": 16147,
+      "loc": 383,
       "role": null,
       "summary": null,
-      "sha256": "f77596938d68422af512269b121e6aabd2a8be0418bf26635b464a8c011165a1"
+      "sha256": "39f1414fa6ce841f3387241b0c4deba211accb3ad9cc69fada7a58fdd919aa4a"
     },
     {
       "path": "dummyindex/context/domains/buildloop/checklist_lint.py",
       "language": "python",
-      "size_bytes": 1271,
-      "loc": 34,
+      "size_bytes": 2942,
+      "loc": 79,
       "role": null,
       "summary": null,
-      "sha256": "269c8abef33e20b260eb2d69c89876800a0847a8d28b43394e2e67616123c58e"
+      "sha256": "e9f6d1987db74a0262622fefef723f8eba3f72d907daedbcc462bcc90a9ad3b9"
     },
     {
       "path": "dummyindex/context/domains/buildloop/envelopes.py",
@@ -886,11 +904,11 @@
     {
       "path": "dummyindex/context/domains/buildloop/errors.py",
       "language": "python",
-      "size_bytes": 289,
-      "loc": 8,
+      "size_bytes": 408,
+      "loc": 12,
       "role": null,
       "summary": null,
-      "sha256": "1e437efdd6e3f67c0dbb6cbe2c559bea0738344fed770cf18f58bd96bac82f42"
+      "sha256": "6e845e9fc2c19b979006ff171886e9f05e940fd01a35a16ece5acdc2a5b45fe7"
     },
     {
       "path": "dummyindex/context/domains/buildloop/mapping.py",
@@ -904,20 +922,20 @@
     {
       "path": "dummyindex/context/domains/buildloop/models.py",
       "language": "python",
-      "size_bytes": 2352,
-      "loc": 68,
+      "size_bytes": 2605,
+      "loc": 78,
       "role": null,
       "summary": null,
-      "sha256": "e6333f282f539d6031a14a00d98d408d1f0fdb85719a28e9ec4bf0687ff4f5e1"
+      "sha256": "1dfb887f14ba53217f7b86e487efed67bbf1f9958d9ff137dcc6b9341af0fea0"
     },
     {
       "path": "dummyindex/context/domains/buildloop/receipts.py",
       "language": "python",
-      "size_bytes": 4286,
-      "loc": 97,
+      "size_bytes": 7768,
+      "loc": 194,
       "role": null,
       "summary": null,
-      "sha256": "9ad8a10df76540f5cbad41a82922232448423121a15fc631b46e24724d278fe3"
+      "sha256": "b7ac2b775c0dc0c8ea86729f38736d60dffc68c852b8a9291ecf45cffe840ae1"
     },
     {
       "path": "dummyindex/context/domains/buildloop/routing.py",
@@ -927,6 +945,15 @@
       "role": null,
       "summary": null,
       "sha256": "e5885aec4f5b02a0504c53b72367ae5541fc1691edf013a1375b1310a1255707"
+    },
+    {
+      "path": "dummyindex/context/domains/buildloop/windows_job.py",
+      "language": "python",
+      "size_bytes": 3022,
+      "loc": 95,
+      "role": null,
+      "summary": null,
+      "sha256": "3455cd5e8d4ff44940d5bbe2a39909635525eee5d22f86135813e35d5a91a028"
     },
     {
       "path": "dummyindex/context/domains/config.py",
@@ -1048,11 +1075,11 @@
     {
       "path": "dummyindex/context/domains/docbudget/__init__.py",
       "language": "python",
-      "size_bytes": 1097,
-      "loc": 43,
+      "size_bytes": 1155,
+      "loc": 45,
       "role": null,
       "summary": null,
-      "sha256": "8f7bf735939cd7b66313be20323ee7b4c61542cfd40c636b4044a0bbbea86a30"
+      "sha256": "c5bd27bb4bf29b966f1319d5a56187da04ae19c22adb206226c915d73323a784"
     },
     {
       "path": "dummyindex/context/domains/docbudget/constants.py",
@@ -1084,11 +1111,11 @@
     {
       "path": "dummyindex/context/domains/docbudget/ratchet.py",
       "language": "python",
-      "size_bytes": 8199,
-      "loc": 237,
+      "size_bytes": 9247,
+      "loc": 264,
       "role": null,
       "summary": null,
-      "sha256": "cf021eeceb2a4254a43767b39ffe60609632287ded067611b3dbf1f6c22529f1"
+      "sha256": "d34c230035a0bf0c88371ce3a6c629ef0804c5176945ab1a50cf336bb56d20f6"
     },
     {
       "path": "dummyindex/context/domains/docbudget/style.py",
@@ -1192,11 +1219,11 @@
     {
       "path": "dummyindex/context/domains/drift_acks.py",
       "language": "python",
-      "size_bytes": 3258,
-      "loc": 97,
+      "size_bytes": 3969,
+      "loc": 117,
       "role": null,
       "summary": null,
-      "sha256": "91b52c48078c714b5c56ecf8b972948aa6fd508ecfadac46304c1e53b9461704"
+      "sha256": "e28a71eeab46155a15e731133e7c6a92e18889c908e35435832728d55703f17c"
     },
     {
       "path": "dummyindex/context/domains/enrich.py",
@@ -1579,11 +1606,11 @@
     {
       "path": "dummyindex/context/domains/features/docs.py",
       "language": "python",
-      "size_bytes": 7057,
-      "loc": 194,
+      "size_bytes": 11982,
+      "loc": 325,
       "role": null,
       "summary": null,
-      "sha256": "c987b0ec3d88371c7c87ec92ec2ee1c3eb168190a2503190a77c4de5f9e36d05"
+      "sha256": "8f63724a7c1c753b3683d0156dcd6a34f5e11407999730cafe621a4330ccf5e2"
     },
     {
       "path": "dummyindex/context/domains/features/errors.py",
@@ -1597,20 +1624,20 @@
     {
       "path": "dummyindex/context/domains/features/helpers.py",
       "language": "python",
-      "size_bytes": 6222,
-      "loc": 187,
+      "size_bytes": 6041,
+      "loc": 183,
       "role": null,
       "summary": null,
-      "sha256": "977257bbe563a6a0beddf0192b22ef04c615858fa455b2054b33684e2605f54f"
+      "sha256": "97f2ac135a585e845e408e65316b8baceacd00e4e76d5585255e6e49f90d082a"
     },
     {
       "path": "dummyindex/context/domains/features/indexes.py",
       "language": "python",
-      "size_bytes": 8866,
-      "loc": 223,
+      "size_bytes": 19825,
+      "loc": 493,
       "role": null,
       "summary": null,
-      "sha256": "2ebbc3e75d6babaf3808792b0f7c31c3a16d7919278838aa6c7aa28bbd3c20b8"
+      "sha256": "6b23d810d7bda99e9bc77c3b8429b941758e04afcbfc27396b6508c8ca94186e"
     },
     {
       "path": "dummyindex/context/domains/features/models.py",
@@ -1624,20 +1651,20 @@
     {
       "path": "dummyindex/context/domains/features/ops.py",
       "language": "python",
-      "size_bytes": 16205,
-      "loc": 424,
+      "size_bytes": 13767,
+      "loc": 377,
       "role": null,
       "summary": null,
-      "sha256": "f2f42059a1fc728876bca633f1eecbaef7904f18fa1ae3bc542528d471ef0957"
+      "sha256": "2a7f9bd3994443e841a58e2f2d26aa1c0101fb128ede030fb3519d4b9a250613"
     },
     {
       "path": "dummyindex/context/domains/features/placement.py",
       "language": "python",
-      "size_bytes": 20199,
-      "loc": 542,
+      "size_bytes": 17296,
+      "loc": 454,
       "role": null,
       "summary": null,
-      "sha256": "ea6627d79452062eca9636e82b166b2537f7ee6151b91501db25cb5f33095a56"
+      "sha256": "ceaf49ac830e1f18edf9aff6ee674f8390add59d8e83e7e1955d09d0e8cc6a53"
     },
     {
       "path": "dummyindex/context/domains/features/render.py",
@@ -1732,11 +1759,11 @@
     {
       "path": "dummyindex/context/domains/fleetrun.py",
       "language": "python",
-      "size_bytes": 39798,
-      "loc": 1079,
+      "size_bytes": 40150,
+      "loc": 1086,
       "role": null,
       "summary": null,
-      "sha256": "715c91726c0d6db97b9129c0bfa05700d68dd3470569bea54092e4f2b7552e1f"
+      "sha256": "625404465c0eced30f674c6b1887e408c9ac8c49a36e16aa6b1ddd17b0279406"
     },
     {
       "path": "dummyindex/context/domains/gc/__init__.py",
@@ -1768,29 +1795,29 @@
     {
       "path": "dummyindex/context/domains/gc/delete.py",
       "language": "python",
-      "size_bytes": 21123,
-      "loc": 509,
+      "size_bytes": 25039,
+      "loc": 610,
       "role": null,
       "summary": null,
-      "sha256": "45af5cb21036a061c294e4197e72294d1d4f31827cda8ac0c9285ac748785ce9"
+      "sha256": "2150e8f16ab54ea1b60a23acbfbae6170da1102c177b61f694041ee5192e7bcc"
     },
     {
       "path": "dummyindex/context/domains/gc/enumerate.py",
       "language": "python",
-      "size_bytes": 7578,
-      "loc": 216,
+      "size_bytes": 8746,
+      "loc": 255,
       "role": null,
       "summary": null,
-      "sha256": "3c755a5e654000f62b10fe13a7217c7917008c3d272c17d9384ba4228cec6bd7"
+      "sha256": "edde62a9989cb38efb83e8a5e834061dc466eded99d868d9c77f6e492242ec5c"
     },
     {
       "path": "dummyindex/context/domains/gc/enums.py",
       "language": "python",
-      "size_bytes": 1188,
-      "loc": 42,
+      "size_bytes": 1161,
+      "loc": 43,
       "role": null,
       "summary": null,
-      "sha256": "5633efd78b6b2b78d0691389c456dad680bcae0fd8f7bd86ee3aaf7a9bfe3881"
+      "sha256": "e20d7c132a496b2f567e9c122446457ba5feae857f442bcb5203088be6cd3600"
     },
     {
       "path": "dummyindex/context/domains/gc/equipment.py",
@@ -1813,29 +1840,38 @@
     {
       "path": "dummyindex/context/domains/gc/liveness.py",
       "language": "python",
-      "size_bytes": 4272,
-      "loc": 120,
+      "size_bytes": 4856,
+      "loc": 131,
       "role": null,
       "summary": null,
-      "sha256": "1b0a49435c2d46140947fc9fedd4955acdd581a33a45e91b35489d747680ddda"
+      "sha256": "b02c0af20aa8525e324a587b6bf2f16e28b89b5720f4c42cf1528cc32e1799b4"
     },
     {
       "path": "dummyindex/context/domains/gc/models.py",
       "language": "python",
-      "size_bytes": 1982,
-      "loc": 62,
+      "size_bytes": 2202,
+      "loc": 66,
       "role": null,
       "summary": null,
-      "sha256": "b27643b26673024b577b498f6a4b8c45eec91a2e44691212028bfae4e7a5371f"
+      "sha256": "0c47d2233a1c2b46cca361c94c5108cbee7869e85da06ba135649864f68906c5"
     },
     {
       "path": "dummyindex/context/domains/gc/recommend.py",
       "language": "python",
-      "size_bytes": 2943,
-      "loc": 62,
+      "size_bytes": 3591,
+      "loc": 77,
       "role": null,
       "summary": null,
-      "sha256": "a902b921d61d1ee18f4993cc78d6188f7811b27e4d05a71d6523faa8f86d7ffc"
+      "sha256": "1b81db2954525fb76bf89d085c064960511c3168101a4b0bdbf27b2019c8ae67"
+    },
+    {
+      "path": "dummyindex/context/domains/gc/recoverable.py",
+      "language": "python",
+      "size_bytes": 3704,
+      "loc": 106,
+      "role": null,
+      "summary": null,
+      "sha256": "05c681183ab7a97c51021796992e6890273e1d0a82a01069e3621a2051cd67ba"
     },
     {
       "path": "dummyindex/context/domains/gc/scan.py",
@@ -1849,11 +1885,11 @@
     {
       "path": "dummyindex/context/domains/gc/signals.py",
       "language": "python",
-      "size_bytes": 4530,
-      "loc": 118,
+      "size_bytes": 4801,
+      "loc": 123,
       "role": null,
       "summary": null,
-      "sha256": "f249079a6d64acb355e341c8c3b28c0d3f29281f40e1ed8b3d052c07697024bd"
+      "sha256": "14029aeac10f51c8eeb1c23075e0c2edae0dc3095ca7e36589408410347161a2"
     },
     {
       "path": "dummyindex/context/domains/graph_query/__init__.py",
@@ -2200,11 +2236,11 @@
     {
       "path": "dummyindex/context/domains/proposals/closeout.py",
       "language": "python",
-      "size_bytes": 22373,
-      "loc": 555,
+      "size_bytes": 23708,
+      "loc": 585,
       "role": null,
       "summary": null,
-      "sha256": "1a6e9f385e5e86ebb3769d62556488e3818130dbfd44b580507306aed0e5f959"
+      "sha256": "4eca058f86f7bb2f5156ebcc6603c945f46c07bbb9e6e4def0b351829e258361"
     },
     {
       "path": "dummyindex/context/domains/proposals/constants.py",
@@ -2218,11 +2254,11 @@
     {
       "path": "dummyindex/context/domains/proposals/draft.py",
       "language": "python",
-      "size_bytes": 2499,
+      "size_bytes": 2502,
       "loc": 66,
       "role": null,
       "summary": null,
-      "sha256": "e182dc9dfeb5fc2978d69b6b87b9df8f62b2683f5210b809b6ffcc6b29f0b332"
+      "sha256": "97beaa9cbe0e9b5565383edc836f2d0e74560136119c9778265ab0a4df092e28"
     },
     {
       "path": "dummyindex/context/domains/proposals/enums.py",
@@ -2254,11 +2290,11 @@
     {
       "path": "dummyindex/context/domains/proposals/retirement.py",
       "language": "python",
-      "size_bytes": 8612,
-      "loc": 246,
+      "size_bytes": 9903,
+      "loc": 279,
       "role": null,
       "summary": null,
-      "sha256": "286470657bb1be4169a827359ca477f153a32343bc79cb8c4c5699bf1126fe68"
+      "sha256": "823c9e76862f0679ef42989b0afb6ce80c561e5d7a1ab064d576a36a383dbcb1"
     },
     {
       "path": "dummyindex/context/domains/proposals/scan.py",
@@ -2272,11 +2308,11 @@
     {
       "path": "dummyindex/context/domains/proposals/store.py",
       "language": "python",
-      "size_bytes": 9926,
-      "loc": 261,
+      "size_bytes": 10739,
+      "loc": 281,
       "role": null,
       "summary": null,
-      "sha256": "c1800ecdc637f94a0318e7ea938da981e7f1c1905861eb047ae5f2847743f2da"
+      "sha256": "9123e5ba6e24c162518cd079491ee867bdadfe66b219305ba106e5db2ee213ca"
     },
     {
       "path": "dummyindex/context/domains/query.py",
@@ -2290,11 +2326,11 @@
     {
       "path": "dummyindex/context/domains/reality_check/__init__.py",
       "language": "python",
-      "size_bytes": 3431,
-      "loc": 86,
+      "size_bytes": 3513,
+      "loc": 87,
       "role": null,
       "summary": null,
-      "sha256": "541fa044c84810e7879a91fa0c8b8d71d2131302d1938689cbb5d33727f7c46b"
+      "sha256": "b2143988cd13e61e08dbbac82902d11f11aeb64e88ac3ee464da07e88dfd856c"
     },
     {
       "path": "dummyindex/context/domains/reality_check/confidence.py",
@@ -2308,20 +2344,20 @@
     {
       "path": "dummyindex/context/domains/reality_check/extract.py",
       "language": "python",
-      "size_bytes": 2248,
-      "loc": 71,
+      "size_bytes": 2941,
+      "loc": 90,
       "role": null,
       "summary": null,
-      "sha256": "2fe4a9c5ad5645a0cc7a3d3f0ad72af017d28ec30f1c7a97f11d2457a4e203ec"
+      "sha256": "c40c8159f8a1c9797a52b87be2f39061a89a45034ced4f43360d23f38e9da7ae"
     },
     {
       "path": "dummyindex/context/domains/reality_check/models.py",
       "language": "python",
-      "size_bytes": 1656,
+      "size_bytes": 1655,
       "loc": 56,
       "role": null,
       "summary": null,
-      "sha256": "b6484779e47e13167bf6a13cba93a6371c1b0c3553fc3fe6d6123d73ecee5e5e"
+      "sha256": "1af9689c11a9d870e22efbb6ddad50d0e8e185dd820f1b648cf42f04ec105702"
     },
     {
       "path": "dummyindex/context/domains/reality_check/render.py",
@@ -2335,11 +2371,11 @@
     {
       "path": "dummyindex/context/domains/reality_check/verify.py",
       "language": "python",
-      "size_bytes": 18488,
-      "loc": 488,
+      "size_bytes": 19163,
+      "loc": 508,
       "role": null,
       "summary": null,
-      "sha256": "9bfd988ce52e09726d04205020df8336ea7002e70fb03bb32b686686e5cd1a19"
+      "sha256": "e67d2296c222abab2937040b22bf32fdab8df361703ca993b96c95d8f10d48f2"
     },
     {
       "path": "dummyindex/context/domains/requirements/__init__.py",
@@ -2389,11 +2425,11 @@
     {
       "path": "dummyindex/context/domains/requirements/gate.py",
       "language": "python",
-      "size_bytes": 6998,
-      "loc": 197,
+      "size_bytes": 6216,
+      "loc": 176,
       "role": null,
       "summary": null,
-      "sha256": "0acd4fe143f1e048c5afee96d603e4fb3e1a5f4386f4759a66c656085fccb64c"
+      "sha256": "4d81a356c69e9c9f33fa76eddfcaf7c2e4dfe55bc92fbeb426c00e67ea8f6667"
     },
     {
       "path": "dummyindex/context/domains/requirements/models.py",
@@ -2569,11 +2605,11 @@
     {
       "path": "dummyindex/context/domains/source_docs/writers.py",
       "language": "python",
-      "size_bytes": 4378,
-      "loc": 118,
+      "size_bytes": 4584,
+      "loc": 124,
       "role": null,
       "summary": null,
-      "sha256": "51c38686370020e6c5a9c78f2da38aa89b9536ee5e8a1d959ff90bcb41af362e"
+      "sha256": "6cf577964bdfef5ac26b56160bdaa50d0685be684aa346e18eac0635289dee20"
     },
     {
       "path": "dummyindex/context/domains/toolkit/__init__.py",
@@ -2668,11 +2704,11 @@
     {
       "path": "dummyindex/context/domains/toolkit/paths.py",
       "language": "python",
-      "size_bytes": 5379,
-      "loc": 144,
+      "size_bytes": 5319,
+      "loc": 142,
       "role": null,
       "summary": null,
-      "sha256": "9ee6277e152ae89de48e65aa0da004f8a93e9c86a734835e6e4be98cd501d23c"
+      "sha256": "3b37bb24507f36ab191ccd2f2bc2c07ea9fe6d597b57896307f64fbff0a94af2"
     },
     {
       "path": "dummyindex/context/domains/toolkit/source.py",
@@ -2686,11 +2722,11 @@
     {
       "path": "dummyindex/context/drift.py",
       "language": "python",
-      "size_bytes": 19687,
-      "loc": 518,
+      "size_bytes": 20682,
+      "loc": 534,
       "role": null,
       "summary": null,
-      "sha256": "182d2c708e180a6f488b54362e9b6c3312c5f9df0979c33087f75be7009602ef"
+      "sha256": "385513326b98711460571191b23783b556fbcbf751398e8212b707b423b95889"
     },
     {
       "path": "dummyindex/context/enums.py",
@@ -2731,11 +2767,11 @@
     {
       "path": "dummyindex/context/export/storage.py",
       "language": "python",
-      "size_bytes": 19817,
-      "loc": 503,
+      "size_bytes": 20628,
+      "loc": 518,
       "role": null,
       "summary": null,
-      "sha256": "512e736a4cf87423339e8e281e1ab7269e9fb85c6772461fb958de296c188dc4"
+      "sha256": "956513ed1ea6f87b0eb356a4d99bca941084a33a0cf52c1b9bc41bc9a7c52454"
     },
     {
       "path": "dummyindex/context/git.py",
@@ -2758,11 +2794,11 @@
     {
       "path": "dummyindex/context/hooks_requirements.py",
       "language": "python",
-      "size_bytes": 6101,
-      "loc": 149,
+      "size_bytes": 6570,
+      "loc": 161,
       "role": null,
       "summary": null,
-      "sha256": "4037beb05f2e12afb0d7491ce36865dabed66c536248da414f5680f40e750a3b"
+      "sha256": "deef0e7638d771321cb1fddc02bafb2652c7e039c6430d12b9109a9fecece9b9"
     },
     {
       "path": "dummyindex/context/installer/__init__.py",
@@ -2947,20 +2983,20 @@
     {
       "path": "dummyindex/context/output/agents_md.py",
       "language": "python",
-      "size_bytes": 16466,
-      "loc": 451,
+      "size_bytes": 17478,
+      "loc": 479,
       "role": null,
       "summary": null,
-      "sha256": "fceeb4423066ccd11b0a48ea019051d1bc759a78c290ecf5df37eee842976b99"
+      "sha256": "60141145d7a83fdc7c27b4b48e2136b7b5ac68b155ac0f66f792e51c699e6c14"
     },
     {
       "path": "dummyindex/context/output/bootstrap.py",
       "language": "python",
-      "size_bytes": 21087,
-      "loc": 511,
+      "size_bytes": 22673,
+      "loc": 552,
       "role": null,
       "summary": null,
-      "sha256": "b193f104f938f3e0b4a3f613956366b178fd7cd6a11721c990cf632f8692976f"
+      "sha256": "360bdb67256bcfbdbfdee2c1cd3e25e732d198ea3d1ca314b4d5a980ff0fa688"
     },
     {
       "path": "dummyindex/context/output/claude_md.py",
@@ -2983,11 +3019,11 @@
     {
       "path": "dummyindex/context/output/instructions.py",
       "language": "python",
-      "size_bytes": 33488,
-      "loc": 655,
+      "size_bytes": 40486,
+      "loc": 825,
       "role": null,
       "summary": null,
-      "sha256": "7189970808572f9b4ffb28f06d16127a415fe72de619e34d40fd4203f9577477"
+      "sha256": "ea21bdea37bb41dc296afd28cf0e9c95a6ce35057ad43e29442abfb5bdc92df4"
     },
     {
       "path": "dummyindex/context/output/viewer/__init__.py",
@@ -3298,11 +3334,11 @@
     {
       "path": "dummyindex/context/pipeline/io/cache.py",
       "language": "python",
-      "size_bytes": 12114,
-      "loc": 311,
+      "size_bytes": 15467,
+      "loc": 408,
       "role": null,
       "summary": null,
-      "sha256": "798443568a33ff72fd0c2c33a91b164d507a21ec6f8ab59391b28a8770dca57e"
+      "sha256": "80b68af926d45284bfca6d9c2e40fa5165a24ffa8d0f93d91e249ee466e0aeb9"
     },
     {
       "path": "dummyindex/context/pipeline/io/detect.py",
@@ -3334,11 +3370,11 @@
     {
       "path": "dummyindex/context/reconcile_gate.py",
       "language": "python",
-      "size_bytes": 16615,
-      "loc": 388,
+      "size_bytes": 17218,
+      "loc": 394,
       "role": null,
       "summary": null,
-      "sha256": "86bc36c76922c9f929c2442bdb203416782fe99592bbe013b882c2f8620c491b"
+      "sha256": "02180072ebe92d15c2370ada5377a62d8808e42ee0838836f25e571f51ba369f"
     },
     {
       "path": "dummyindex/context/reconcile_scope.py",
@@ -3361,11 +3397,11 @@
     {
       "path": "dummyindex/context/shared/atomic_io.py",
       "language": "python",
-      "size_bytes": 3582,
-      "loc": 97,
+      "size_bytes": 6040,
+      "loc": 165,
       "role": null,
       "summary": null,
-      "sha256": "e52cd4cdd51085d2d9b1df187b6d72cef218aefa271c6881872c828df906f327"
+      "sha256": "8e3e4c2dff1aca6f50cd6c88184e52826e27c77058805ba762dd7b4fd2bcdde3"
     },
     {
       "path": "dummyindex/context/shared/errors.py",
@@ -3874,11 +3910,11 @@
     {
       "path": "tests/context/build/test_context_upgrade.py",
       "language": "python",
-      "size_bytes": 26436,
-      "loc": 759,
+      "size_bytes": 32078,
+      "loc": 966,
       "role": null,
       "summary": null,
-      "sha256": "bd53ba79706119f3c223e18ecaade34e35f02cda68cb71436130b29b107ea547"
+      "sha256": "527188762b49fada04ae0860667f6f6152100a79adcdf459d5605b33f370cd7d"
     },
     {
       "path": "tests/context/build/test_conventions.py",
@@ -3890,6 +3926,15 @@
       "sha256": "11067a8e8390e79be908252d1da03b5c1d5563f292f2f561db59a74ec4755742"
     },
     {
+      "path": "tests/context/build/test_doc_basis.py",
+      "language": "python",
+      "size_bytes": 3555,
+      "loc": 116,
+      "role": null,
+      "summary": null,
+      "sha256": "c9371cf130a3615fc3992642f5b91d11c4a78be6f14e59faf91b2c003af092bf"
+    },
+    {
       "path": "tests/context/build/test_enriched_refresh_stamp.py",
       "language": "python",
       "size_bytes": 2314,
@@ -3897,6 +3942,33 @@
       "role": null,
       "summary": null,
       "sha256": "13a3ab22c90c8e3d5f8657a3db50caa37c87162e1ac2ac7ffa314da657458800"
+    },
+    {
+      "path": "tests/context/build/test_first_verify_docs_proof.py",
+      "language": "python",
+      "size_bytes": 3115,
+      "loc": 85,
+      "role": null,
+      "summary": null,
+      "sha256": "07a0d27f88c9e07de36dbe2cd1db95f04ae58ab848d0c41bd718f4d4d825970a"
+    },
+    {
+      "path": "tests/context/build/test_first_verify_many_paths.py",
+      "language": "python",
+      "size_bytes": 1704,
+      "loc": 48,
+      "role": null,
+      "summary": null,
+      "sha256": "98b3d7bb20aeb28e3e5b854d38ab61bec78f37b40959995478e8659381deffce"
+    },
+    {
+      "path": "tests/context/build/test_first_verify_source_commit.py",
+      "language": "python",
+      "size_bytes": 6086,
+      "loc": 185,
+      "role": null,
+      "summary": null,
+      "sha256": "960e16d5c1f6a3cb30fe7708db09288b88c46fb0aac4215217dabc861612126d"
     },
     {
       "path": "tests/context/build/test_git_delta.py",
@@ -3919,11 +3991,11 @@
     {
       "path": "tests/context/build/test_incremental.py",
       "language": "python",
-      "size_bytes": 29554,
-      "loc": 758,
+      "size_bytes": 28797,
+      "loc": 759,
       "role": null,
       "summary": null,
-      "sha256": "3bbe12e84c1056abef9fc7c5bf61ad00b0185c2ac298fbc6f66210061e62624e"
+      "sha256": "8f27bf2e29287b21bf6d015f76cfe3acfbb036d439ab4a2936a07f83958131ec"
     },
     {
       "path": "tests/context/build/test_index_repair.py",
@@ -4000,11 +4072,47 @@
     {
       "path": "tests/context/build/test_reconcile.py",
       "language": "python",
-      "size_bytes": 36748,
-      "loc": 953,
+      "size_bytes": 36597,
+      "loc": 948,
       "role": null,
       "summary": null,
-      "sha256": "163a7e0cdd6eed5cd0f4b921c5e2be27cf7b3a3ebce84e23b40a57749ed7b317"
+      "sha256": "cc15b2582f8b394c459d1e455727ef6ed3bc2e52a8b0575dc77df0b043a70f4a"
+    },
+    {
+      "path": "tests/context/build/test_reconcile_orphan_content.py",
+      "language": "python",
+      "size_bytes": 5959,
+      "loc": 164,
+      "role": null,
+      "summary": null,
+      "sha256": "66cc4cdd6082d1a6f947347865e50def7e39e9d6af9b1e0c7d47334378e0a089"
+    },
+    {
+      "path": "tests/context/build/test_reconcile_per_feature_basis.py",
+      "language": "python",
+      "size_bytes": 7847,
+      "loc": 206,
+      "role": null,
+      "summary": null,
+      "sha256": "0671977803b05e810db289702059afce38dc29cbca19ea37a5f5295e7bcacf13"
+    },
+    {
+      "path": "tests/context/build/test_refresh_stamp_churn.py",
+      "language": "python",
+      "size_bytes": 4374,
+      "loc": 131,
+      "role": null,
+      "summary": null,
+      "sha256": "d49e66323fcb9515c8419305b97cb6ef402fb4baeda634ecf2764ed9f2643026"
+    },
+    {
+      "path": "tests/context/build/test_removed_owned_basis.py",
+      "language": "python",
+      "size_bytes": 3534,
+      "loc": 110,
+      "role": null,
+      "summary": null,
+      "sha256": "f1aa0b2ec3b202faffb61da72ffa927d687b5038112e0be6c910143ff55de87a"
     },
     {
       "path": "tests/context/build/test_runner.py",
@@ -4025,13 +4133,103 @@
       "sha256": "4731226cc8230fe03c8faeb70f08f92fa6fcf621420cd0bfd59b609d9f5e31b1"
     },
     {
+      "path": "tests/context/build/test_update_path_feature_docs.py",
+      "language": "python",
+      "size_bytes": 2162,
+      "loc": 68,
+      "role": null,
+      "summary": null,
+      "sha256": "21d73fcafb7e0f2fb6da924e90d8cd9446bb358eab0b9a3410222ac335ffc982"
+    },
+    {
+      "path": "tests/context/build/test_update_path_fix_round.py",
+      "language": "python",
+      "size_bytes": 3422,
+      "loc": 102,
+      "role": null,
+      "summary": null,
+      "sha256": "9e7663b34425d43e649791bcee5b1de4c149a5d6f2f731805ee16fd68fa4f9ca"
+    },
+    {
+      "path": "tests/context/build/test_update_path_full_build.py",
+      "language": "python",
+      "size_bytes": 1593,
+      "loc": 49,
+      "role": null,
+      "summary": null,
+      "sha256": "9973f4775b80a0aab08cdcfb094db18dfef67deb05f440f07302dab3c3b47e26"
+    },
+    {
+      "path": "tests/context/build/test_update_path_gitattributes.py",
+      "language": "python",
+      "size_bytes": 847,
+      "loc": 30,
+      "role": null,
+      "summary": null,
+      "sha256": "cade34c0c1ed1c243da44e017d676a37474d1688895da835933d6b058bef75dd"
+    },
+    {
+      "path": "tests/context/build/test_update_path_incremental.py",
+      "language": "python",
+      "size_bytes": 3306,
+      "loc": 104,
+      "role": null,
+      "summary": null,
+      "sha256": "45c5f858c73859d3058d56d9d9660a81187a71442079a1ea1cdd78dfcb6770b4"
+    },
+    {
+      "path": "tests/context/build/test_update_path_pending_marker.py",
+      "language": "python",
+      "size_bytes": 2007,
+      "loc": 61,
+      "role": null,
+      "summary": null,
+      "sha256": "4dc7699e7f694bfbf690729da0ae3437fbbcbd7ad1ae4121ccb4a6122ef74935"
+    },
+    {
+      "path": "tests/context/build/test_update_path_refresh.py",
+      "language": "python",
+      "size_bytes": 4603,
+      "loc": 127,
+      "role": null,
+      "summary": null,
+      "sha256": "21a2946487b22eca400c734ab3cf428da0280169fc5288f68ea5d768e46fed12"
+    },
+    {
+      "path": "tests/context/build/test_update_path_skill_text.py",
+      "language": "python",
+      "size_bytes": 965,
+      "loc": 28,
+      "role": null,
+      "summary": null,
+      "sha256": "9331e20a93445309bff73126a779bf6bbdd43e048637ac5612e3cd54a21f7611"
+    },
+    {
+      "path": "tests/context/build/test_update_path_summaries.py",
+      "language": "python",
+      "size_bytes": 1719,
+      "loc": 50,
+      "role": null,
+      "summary": null,
+      "sha256": "7c6ad535ecc15a15fba31468864c2953d009d31d3f6d7852b4a13b54ae97693d"
+    },
+    {
+      "path": "tests/context/build/test_update_path_upgrade.py",
+      "language": "python",
+      "size_bytes": 4220,
+      "loc": 137,
+      "role": null,
+      "summary": null,
+      "sha256": "232ea91b9688fe3856d2c8a8d50e3afae7ae86ba5323f9708c907593092ac2b8"
+    },
+    {
       "path": "tests/context/build/test_upgrade.py",
       "language": "python",
-      "size_bytes": 21059,
+      "size_bytes": 20471,
       "loc": 578,
       "role": null,
       "summary": null,
-      "sha256": "501e4a67683b1d6bf704170204c2aa94f636e6894b424337cb3fb496f01b3c1d"
+      "sha256": "23ce2f36de82ce17fedc7cb68882085489f26b8fe26606ef34325ef3dba4a07d"
     },
     {
       "path": "tests/context/cli/__init__.py",
@@ -4106,6 +4304,15 @@
       "sha256": "0042b81d38f1cd5adcc68ef1bd3b0338c6155a15ec1094afd8b2e17b21174b4f"
     },
     {
+      "path": "tests/context/cli/test_build_cli_deferred.py",
+      "language": "python",
+      "size_bytes": 6541,
+      "loc": 184,
+      "role": null,
+      "summary": null,
+      "sha256": "94e3741aa730ded5a1394fa267dbacbbc18f80ec236dd99c3635f395e0a7aaf3"
+    },
+    {
       "path": "tests/context/cli/test_check_budget.py",
       "language": "python",
       "size_bytes": 6071,
@@ -4115,6 +4322,15 @@
       "sha256": "2af2dc180ace4bece6357efc765420d48c485eddb2e17172715b625065d1ae93"
     },
     {
+      "path": "tests/context/cli/test_check_index.py",
+      "language": "python",
+      "size_bytes": 5601,
+      "loc": 180,
+      "role": null,
+      "summary": null,
+      "sha256": "ca77fa3db29f4ec0846cdf50718cc6ed7b5c5af20db7e53e249098ad4062da24"
+    },
+    {
       "path": "tests/context/cli/test_check_refs.py",
       "language": "python",
       "size_bytes": 1285,
@@ -4122,6 +4338,15 @@
       "role": null,
       "summary": null,
       "sha256": "cefff38c40445174d695cf24376ce57dfc8f421e3f932822ca321c74a5eea65e"
+    },
+    {
+      "path": "tests/context/cli/test_check_refused_message.py",
+      "language": "python",
+      "size_bytes": 1465,
+      "loc": 49,
+      "role": null,
+      "summary": null,
+      "sha256": "94c5aba5d8c213d1cbd2ac75708e11781fa6a1c2cd1ab637cf8bdc3d5debb1de"
     },
     {
       "path": "tests/context/cli/test_check_versions.py",
@@ -4196,6 +4421,15 @@
       "sha256": "5eaa4dacfcc53011a3bc1805cec26a0f375dae2b9f92f2885a2323fd01bae33f"
     },
     {
+      "path": "tests/context/cli/test_drift_ack_clear_cli.py",
+      "language": "python",
+      "size_bytes": 721,
+      "loc": 24,
+      "role": null,
+      "summary": null,
+      "sha256": "08839f9001aa18bcfdda0c6509afe463cbdc97da61aeb1e9a5725deb93833fc1"
+    },
+    {
       "path": "tests/context/cli/test_equip_verb_required.py",
       "language": "python",
       "size_bytes": 2724,
@@ -4205,6 +4439,15 @@
       "sha256": "ecf5c552f91a1cd6389cda7292386856914721914c8cd2da34a2e5e674d84c6f"
     },
     {
+      "path": "tests/context/cli/test_feature_files_not_a_list.py",
+      "language": "python",
+      "size_bytes": 2224,
+      "loc": 62,
+      "role": null,
+      "summary": null,
+      "sha256": "ad64a92815c5f8681611b205f03032e2a43e22ab0f787299a6dad698fe42de6e"
+    },
+    {
       "path": "tests/context/cli/test_features_list_cli.py",
       "language": "python",
       "size_bytes": 4317,
@@ -4212,6 +4455,24 @@
       "role": null,
       "summary": null,
       "sha256": "deafd2d09981bc1f79c6ff674056884ffed43be163f0cc141bf75aa7299f8bd6"
+    },
+    {
+      "path": "tests/context/cli/test_features_lock_cli.py",
+      "language": "python",
+      "size_bytes": 3056,
+      "loc": 94,
+      "role": null,
+      "summary": null,
+      "sha256": "5774b21050bf99d45517d0f2b142c361ea9623f29ae83d10d78044f771e55098"
+    },
+    {
+      "path": "tests/context/cli/test_first_verify_ack_exit.py",
+      "language": "python",
+      "size_bytes": 6516,
+      "loc": 198,
+      "role": null,
+      "summary": null,
+      "sha256": "d53d4f1ff6bf5213a34fd9fa68ec5e3be2a3a2fa82a834484761dd6e4418ae0a"
     },
     {
       "path": "tests/context/cli/test_fleet_cli.py",
@@ -4225,11 +4486,11 @@
     {
       "path": "tests/context/cli/test_gc_cli.py",
       "language": "python",
-      "size_bytes": 36535,
-      "loc": 1226,
+      "size_bytes": 38962,
+      "loc": 1347,
       "role": null,
       "summary": null,
-      "sha256": "112c2ed6b1ae8cbd3da10d728ef737360338566599ecb6f8f74046bb336327a8"
+      "sha256": "fe2e13354c021086add11ad25c7a03b2c0d3e28476a455a46f7ae0747416f2b3"
     },
     {
       "path": "tests/context/cli/test_graph_command.py",
@@ -4288,11 +4549,11 @@
     {
       "path": "tests/context/cli/test_maintain.py",
       "language": "python",
-      "size_bytes": 8059,
-      "loc": 213,
+      "size_bytes": 8449,
+      "loc": 219,
       "role": null,
       "summary": null,
-      "sha256": "5abe81bd500f6cb9ffcdc943f1a410e3a54e90437eb651e1f2ef33ad7b8776bb"
+      "sha256": "c4675f185a821e1b6cb347011afba5f496476ff5ea8ea1e84f168d80d94b457b"
     },
     {
       "path": "tests/context/cli/test_migrate.py",
@@ -4365,6 +4626,15 @@
       "role": null,
       "summary": null,
       "sha256": "77c6948b59fee347fcf3d49af8a9ad1577b4763cf70793b9c932af413e286bb5"
+    },
+    {
+      "path": "tests/context/cli/test_reconcile_stamp_feature_cli.py",
+      "language": "python",
+      "size_bytes": 5693,
+      "loc": 163,
+      "role": null,
+      "summary": null,
+      "sha256": "b81eafa9406e6ebe577a244dce11e291c81b9b1913332d70459fba12789ce1a2"
     },
     {
       "path": "tests/context/cli/test_requirements_cli.py",
@@ -4448,6 +4718,15 @@
       "sha256": "708bab3f4d86daee61a5287ca39b45350adab12bedd5f11023f764b72261986e"
     },
     {
+      "path": "tests/context/cli/test_update_path_rebuild_cli.py",
+      "language": "python",
+      "size_bytes": 2347,
+      "loc": 69,
+      "role": null,
+      "summary": null,
+      "sha256": "96ab6ff0237b377444c94a9fd8799abb3f93c07cf667bf7182e7e1454b1a0c16"
+    },
+    {
       "path": "tests/context/cli/test_update_skill_doc.py",
       "language": "python",
       "size_bytes": 2161,
@@ -4459,11 +4738,11 @@
     {
       "path": "tests/context/cli/test_upgrade_cli.py",
       "language": "python",
-      "size_bytes": 8158,
-      "loc": 257,
+      "size_bytes": 9300,
+      "loc": 293,
       "role": null,
       "summary": null,
-      "sha256": "6a18c64ec9ff565900b7d8f4d415b230b6e3e48e5d54de077daa7a4c12335e85"
+      "sha256": "c6c0ab15eacaca6a1f16106ec925ce3c8b48d9299bcc0d797fd2fec2ce7fe2ad"
     },
     {
       "path": "tests/context/cli/test_usage_errors.py",
@@ -4513,11 +4792,11 @@
     {
       "path": "tests/context/domains/audit/test_audit_cli.py",
       "language": "python",
-      "size_bytes": 8690,
-      "loc": 319,
+      "size_bytes": 9183,
+      "loc": 346,
       "role": null,
       "summary": null,
-      "sha256": "937a868ed207a69d073944833bd1686215979a1c8382bc31abffea15947aaaa7"
+      "sha256": "cb672a6c5d3ad3ba13c7e7bd1f231c0cb36340225bd59c818fab8c99fef547e8"
     },
     {
       "path": "tests/context/domains/audit/test_audit_domain.py",
@@ -4558,11 +4837,20 @@
     {
       "path": "tests/context/domains/docbudget/test_ratchet.py",
       "language": "python",
-      "size_bytes": 4513,
+      "size_bytes": 4409,
       "loc": 131,
       "role": null,
       "summary": null,
-      "sha256": "12fe1eeac7dc64d879cae44b3137eb307962789564a42e91a4f2c9fcb8cd9c8a"
+      "sha256": "2eccc849a0c136a9516ee64259ab6fca7ff755305c77eda5001177811a0f82b1"
+    },
+    {
+      "path": "tests/context/domains/docbudget/test_ratchet_families.py",
+      "language": "python",
+      "size_bytes": 4186,
+      "loc": 115,
+      "role": null,
+      "summary": null,
+      "sha256": "3523ce487c1f8f624e6e69a6b3f502a8d7e58427f9cc50d7720da818a9cf0624"
     },
     {
       "path": "tests/context/domains/docbudget/test_style.py",
@@ -4907,6 +5195,15 @@
       "sha256": "2d8a33852c74a02d8c42be9389f59a7f4fa2fec025f8c2ad561655ccecc2de83"
     },
     {
+      "path": "tests/context/domains/features/test_docs_regen.py",
+      "language": "python",
+      "size_bytes": 8802,
+      "loc": 265,
+      "role": null,
+      "summary": null,
+      "sha256": "9d15f05fbade2c88b79791ab71dc849bea6a9f7c717ef8b35bd7a86ed4ddff42"
+    },
+    {
       "path": "tests/context/domains/features/test_features.py",
       "language": "python",
       "size_bytes": 30776,
@@ -4914,6 +5211,24 @@
       "role": null,
       "summary": null,
       "sha256": "c29fba06ebf6856a36830eb39cca69a02be5e6be5a047e484d93f3fb0b44e6c1"
+    },
+    {
+      "path": "tests/context/domains/features/test_index_rebuild.py",
+      "language": "python",
+      "size_bytes": 22568,
+      "loc": 698,
+      "role": null,
+      "summary": null,
+      "sha256": "f0d5de0f288ea68905b04f63a270fe9d3b6198234b2c26a8f828b58849259afe"
+    },
+    {
+      "path": "tests/context/domains/features/test_lock_safety.py",
+      "language": "python",
+      "size_bytes": 6126,
+      "loc": 199,
+      "role": null,
+      "summary": null,
+      "sha256": "f6af19257f1828d9f7bd1c874b645e14532c8151043e84cad9902c720871a4d7"
     },
     {
       "path": "tests/context/domains/features/test_placement.py",
@@ -4981,11 +5296,11 @@
     {
       "path": "tests/context/domains/gc/test_delete.py",
       "language": "python",
-      "size_bytes": 15740,
-      "loc": 460,
+      "size_bytes": 34878,
+      "loc": 1062,
       "role": null,
       "summary": null,
-      "sha256": "823c3f9018fdadce9b046019469edba4697887b592f5c6fd098a0cfafdc0351c"
+      "sha256": "105bcd7717aac682cc9a34cca0e167f46c3b15c7d08df3dfb8ade8b5840622f8"
     },
     {
       "path": "tests/context/domains/gc/test_enumerate.py",
@@ -4995,6 +5310,15 @@
       "role": null,
       "summary": null,
       "sha256": "9d178f8585814cd0f41a782892b5aed49f5f134fd11002a13986249fef2db745"
+    },
+    {
+      "path": "tests/context/domains/gc/test_enumerate_families.py",
+      "language": "python",
+      "size_bytes": 5642,
+      "loc": 148,
+      "role": null,
+      "summary": null,
+      "sha256": "f8372ae10181a32221b965d051d5f1390ca8c332bfb11c8fba3a5b6006b57714"
     },
     {
       "path": "tests/context/domains/gc/test_equipment_candidates.py",
@@ -5168,6 +5492,24 @@
       "sha256": "51769c82af91f9eff3fe1a53d6e65ae8c49d6d909d26237916af67652f02e1f9"
     },
     {
+      "path": "tests/context/domains/reality_check/__init__.py",
+      "language": "python",
+      "size_bytes": 0,
+      "loc": 0,
+      "role": null,
+      "summary": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/context/domains/reality_check/test_line_citations.py",
+      "language": "python",
+      "size_bytes": 3424,
+      "loc": 111,
+      "role": null,
+      "summary": null,
+      "sha256": "1015172a2786dd414bc7903c14aedfef017c5211e8de48a05763b0469c24c15a"
+    },
+    {
       "path": "tests/context/domains/requirements/__init__.py",
       "language": "python",
       "size_bytes": 0,
@@ -5188,11 +5530,11 @@
     {
       "path": "tests/context/domains/requirements/test_gate.py",
       "language": "python",
-      "size_bytes": 8971,
-      "loc": 273,
+      "size_bytes": 9330,
+      "loc": 285,
       "role": null,
       "summary": null,
-      "sha256": "d5c0b8645817651d48131bc7d0536ea12b02843ee4a89108a42e025526d30e4e"
+      "sha256": "b9b757681f21d9427406e30c324b0a30e5aee1770ad375ed248f31e2fda7895d"
     },
     {
       "path": "tests/context/domains/requirements/test_seed.py",
@@ -5215,11 +5557,11 @@
     {
       "path": "tests/context/domains/requirements/test_toml_io.py",
       "language": "python",
-      "size_bytes": 8426,
-      "loc": 259,
+      "size_bytes": 8547,
+      "loc": 262,
       "role": null,
       "summary": null,
-      "sha256": "9de471c7a866a24de32c7dc7a6f5e090753ddaea5c0c51b66a51176c5a2bc3e1"
+      "sha256": "2c54b1497571efac0b943ea5b54fcc45f148ed4cc1c15c169d5eb0de01b3181d"
     },
     {
       "path": "tests/context/domains/restyle/__init__.py",
@@ -5276,6 +5618,60 @@
       "sha256": "6d4274fc5026c182c927bb69f824bb94113e3276d676c8efb1108cc63c108b56"
     },
     {
+      "path": "tests/context/domains/test_buildloop_check_runner.py",
+      "language": "python",
+      "size_bytes": 19412,
+      "loc": 580,
+      "role": null,
+      "summary": null,
+      "sha256": "8d9cb72fc96f5093ed29c4fd9b6b7d66cbbf469a3c0b42240ab52ef340eb2789"
+    },
+    {
+      "path": "tests/context/domains/test_buildloop_deferred.py",
+      "language": "python",
+      "size_bytes": 5864,
+      "loc": 192,
+      "role": null,
+      "summary": null,
+      "sha256": "ce0cbba32e28685f6559b23ac893e6c3af48cfb7afe4620f86d906f8f15df0ce"
+    },
+    {
+      "path": "tests/context/domains/test_buildloop_fix_round.py",
+      "language": "python",
+      "size_bytes": 7666,
+      "loc": 220,
+      "role": null,
+      "summary": null,
+      "sha256": "0929b9e9c57d1e2fc8de1988e5e96abcbc53cbccc7a093805f48a683cb77c60e"
+    },
+    {
+      "path": "tests/context/domains/test_buildloop_lint_structural.py",
+      "language": "python",
+      "size_bytes": 3672,
+      "loc": 123,
+      "role": null,
+      "summary": null,
+      "sha256": "1d167723a2ac1c98eca7fb9f7f20e239522f894e4220f16e68d112676ec7e35e"
+    },
+    {
+      "path": "tests/context/domains/test_buildloop_liveness.py",
+      "language": "python",
+      "size_bytes": 3434,
+      "loc": 94,
+      "role": null,
+      "summary": null,
+      "sha256": "f867f670128075ba85f7c8249acc30f80ab39ad17a27233181919c8788d33031"
+    },
+    {
+      "path": "tests/context/domains/test_buildloop_receipt_check.py",
+      "language": "python",
+      "size_bytes": 5076,
+      "loc": 145,
+      "role": null,
+      "summary": null,
+      "sha256": "bdde40a22595388d343f6099e197ecbf6b3b77a4aaec96ece2fc5753fa513dfd"
+    },
+    {
       "path": "tests/context/domains/test_checklist_lint.py",
       "language": "python",
       "size_bytes": 1834,
@@ -5287,11 +5683,11 @@
     {
       "path": "tests/context/domains/test_closeout.py",
       "language": "python",
-      "size_bytes": 37696,
-      "loc": 999,
+      "size_bytes": 41408,
+      "loc": 1105,
       "role": null,
       "summary": null,
-      "sha256": "ce4eebd4b6965c9c47f8ac532db30bc0f37342e834d96dcff8142b6b44a2ea31"
+      "sha256": "47be345eb938b50b0a1760a712bf6b5b0cb6552f7cd6f0ddfe6ffe4003fe1f5b"
     },
     {
       "path": "tests/context/domains/test_closeout_draft.py",
@@ -5366,6 +5762,15 @@
       "sha256": "c1101f9aaae368164b68e1f5b98e24229af284073584906cd76ff79e2a75ee7a"
     },
     {
+      "path": "tests/context/domains/test_drift_acks_committed.py",
+      "language": "python",
+      "size_bytes": 2643,
+      "loc": 76,
+      "role": null,
+      "summary": null,
+      "sha256": "6dec968698a7db5a12d8c79b4f705acbb67e750eb7e0226996cef071979487db"
+    },
+    {
       "path": "tests/context/domains/test_enrich.py",
       "language": "python",
       "size_bytes": 10439,
@@ -5395,11 +5800,11 @@
     {
       "path": "tests/context/domains/test_fleetrun.py",
       "language": "python",
-      "size_bytes": 18173,
-      "loc": 519,
+      "size_bytes": 20475,
+      "loc": 590,
       "role": null,
       "summary": null,
-      "sha256": "ca2d276dff56654c7eca14252528427eead24d922e2033c8b4d06be4e509a0a5"
+      "sha256": "8b4c4467af92e8c191d4e1553df2921daa478825b167b47932357f46c91af3cd"
     },
     {
       "path": "tests/context/domains/test_graph_query.py",
@@ -5454,6 +5859,15 @@
       "role": null,
       "summary": null,
       "sha256": "d7b6de1a9be5c62378b140ef251afc3ab388673fdea92891ee81dc1fb446961d"
+    },
+    {
+      "path": "tests/context/domains/test_proposals_deferred_closeout.py",
+      "language": "python",
+      "size_bytes": 3672,
+      "loc": 113,
+      "role": null,
+      "summary": null,
+      "sha256": "6edc559e26b0df3c2fbab5842cfffb407740ae754e9b65c8d86be3b02be3e7b9"
     },
     {
       "path": "tests/context/domains/test_propose.py",
@@ -5627,6 +6041,15 @@
       "sha256": "6274de1e6f28608a184fba2c2587904f314d05c24e28a2d9ca4df8b7c3d581ee"
     },
     {
+      "path": "tests/context/export/test_shard_stability.py",
+      "language": "python",
+      "size_bytes": 3593,
+      "loc": 95,
+      "role": null,
+      "summary": null,
+      "sha256": "eabb588d50cddaa0e2d66ded93c0c2556207b55bcc6d57e2e9877a21d1aaaf6f"
+    },
+    {
       "path": "tests/context/output/__init__.py",
       "language": "python",
       "size_bytes": 0,
@@ -5647,11 +6070,11 @@
     {
       "path": "tests/context/output/test_bootstrap.py",
       "language": "python",
-      "size_bytes": 9399,
-      "loc": 267,
+      "size_bytes": 9437,
+      "loc": 268,
       "role": null,
       "summary": null,
-      "sha256": "5d75095d7c3cb411e534c870b960ad0c0690093ea88bd04e0f7d52c6d6657e25"
+      "sha256": "f02e330a91772aef6be7298e843f8062695777be0b7e5027b6a96e608f16a387"
     },
     {
       "path": "tests/context/output/test_claude_md.py",
@@ -5692,11 +6115,29 @@
     {
       "path": "tests/context/output/test_instructions.py",
       "language": "python",
-      "size_bytes": 12018,
-      "loc": 356,
+      "size_bytes": 12150,
+      "loc": 376,
       "role": null,
       "summary": null,
-      "sha256": "1154c7a03f6f86b75e3ec2d102e689aacd05be702f8b463a6fd1112df085b203"
+      "sha256": "9c2c39acf97522b344b05aad9cae1ecacd312260fe96da1feff1a3375f76c09a"
+    },
+    {
+      "path": "tests/context/output/test_instructions_import.py",
+      "language": "python",
+      "size_bytes": 589,
+      "loc": 24,
+      "role": null,
+      "summary": null,
+      "sha256": "de641a08d015d708ff5253282e93a2dfeb7c06182732310102acd80e9d9a0713"
+    },
+    {
+      "path": "tests/context/output/test_managed_block_line_endings.py",
+      "language": "python",
+      "size_bytes": 2931,
+      "loc": 93,
+      "role": null,
+      "summary": null,
+      "sha256": "9bd07c153e638832075e616c9cd1cf37df6eaafa8e7fddcfe52fb0397e5c3320"
     },
     {
       "path": "tests/context/output/test_refresh_indexes.py",
@@ -5715,6 +6156,33 @@
       "role": null,
       "summary": null,
       "sha256": "941467bc407b30e5e6a37026fd20eb39be6a8d867ca883a3e75074e9230b596d"
+    },
+    {
+      "path": "tests/context/output/test_update_path_gc_context.py",
+      "language": "python",
+      "size_bytes": 3083,
+      "loc": 90,
+      "role": null,
+      "summary": null,
+      "sha256": "e47f576bb74609b38c38d42446a4dddb0854355522beeeb040c5ed0c070978c5"
+    },
+    {
+      "path": "tests/context/output/test_update_path_ledger_fixes.py",
+      "language": "python",
+      "size_bytes": 3203,
+      "loc": 101,
+      "role": null,
+      "summary": null,
+      "sha256": "9e8a0be8ab593fff9068f8e6c600806c0c1715b8fc4c96ff2056fc8ed5454461"
+    },
+    {
+      "path": "tests/context/output/test_update_path_templates.py",
+      "language": "python",
+      "size_bytes": 4861,
+      "loc": 144,
+      "role": null,
+      "summary": null,
+      "sha256": "8532b3c270d984b0e57258559dcb8383cdd30ca6e78a159ed817aa28d2ef194b"
     },
     {
       "path": "tests/context/output/test_viewer_extras.py",
@@ -5834,6 +6302,15 @@
       "sha256": "4cb43592aa6b8cfb37eddbefebb14061b384d5d2c8eae3a4f4b4f9c6f4eab035"
     },
     {
+      "path": "tests/context/pipeline/test_cache_prune.py",
+      "language": "python",
+      "size_bytes": 7373,
+      "loc": 210,
+      "role": null,
+      "summary": null,
+      "sha256": "abf112e58ff9fcd0f445fc7fc7730f1c9f6257648ef8d0e667a29c730a56a292"
+    },
+    {
       "path": "tests/context/shared/__init__.py",
       "language": "python",
       "size_bytes": 0,
@@ -5850,6 +6327,15 @@
       "role": null,
       "summary": null,
       "sha256": "2ccb7d4fbd9fc686eabc0b4632c1f083432318a39bc03c0f1d3b049f97bb6691"
+    },
+    {
+      "path": "tests/context/shared/test_atomic_io_lock.py",
+      "language": "python",
+      "size_bytes": 4203,
+      "loc": 143,
+      "role": null,
+      "summary": null,
+      "sha256": "5794c1fd86f2e4b1a1d1f01cc9f868dfd64290dbe72bb3aedb0e0d31d1038f87"
     },
     {
       "path": "tests/context/shared/test_lesson.py",
@@ -5890,11 +6376,20 @@
     {
       "path": "tests/context/test_drift.py",
       "language": "python",
-      "size_bytes": 32554,
-      "loc": 849,
+      "size_bytes": 32861,
+      "loc": 858,
       "role": null,
       "summary": null,
-      "sha256": "62c9b9e0c1a927715554a72903c2e55f6a126e8762625632f3f5194b24ca331e"
+      "sha256": "f100be3646deb68a7bf03b24580982d029afcece94564485ef7c051e60600ba1"
+    },
+    {
+      "path": "tests/context/test_drift_basis_v2.py",
+      "language": "python",
+      "size_bytes": 5682,
+      "loc": 156,
+      "role": null,
+      "summary": null,
+      "sha256": "b122d061061729f8961702db6332906101658851a64016c1e79e4630093b5f11"
     },
     {
       "path": "tests/context/test_git.py",
@@ -5917,11 +6412,11 @@
     {
       "path": "tests/context/test_hooks_requirements.py",
       "language": "python",
-      "size_bytes": 17414,
-      "loc": 511,
+      "size_bytes": 18708,
+      "loc": 565,
       "role": null,
       "summary": null,
-      "sha256": "9a899d880016c5c30059de22e152f8c7783f4a673ff81cf5b8a5f27004a5a015"
+      "sha256": "8105caacdb1675ca3b7f2eb71c00fedcbe6f79ab3cf4c29731d5f8658fe2f578"
     },
     {
       "path": "tests/context/test_reconcile_gate.py",
@@ -5933,6 +6428,15 @@
       "sha256": "100514804e73f64de0fc472420f77b19c02976b40d7e25b6d7e83bc6347d0d34"
     },
     {
+      "path": "tests/context/test_reconcile_gate_wording.py",
+      "language": "python",
+      "size_bytes": 1322,
+      "loc": 44,
+      "role": null,
+      "summary": null,
+      "sha256": "b66bb17f32d9ceab811410f16db6e9fbffdc9a1866c94842848cd42ac0d47db3"
+    },
+    {
       "path": "tests/context/test_reconcile_scope.py",
       "language": "python",
       "size_bytes": 3721,
@@ -5940,6 +6444,15 @@
       "role": null,
       "summary": null,
       "sha256": "2fda778107c023ab85b5c482c87dfef57d0b2c7446838adefcc1516e3c91fb84"
+    },
+    {
+      "path": "tests/context/test_update_path_hook.py",
+      "language": "python",
+      "size_bytes": 2978,
+      "loc": 102,
+      "role": null,
+      "summary": null,
+      "sha256": "9c0545961e71e3025e05e060183cef5b8da7087ef8e901ec3e98f2e953741d93"
     },
     {
       "path": "tests/context/usage/__init__.py",
@@ -6241,20 +6754,20 @@
     {
       "path": "tests/test_import_boundaries.py",
       "language": "python",
-      "size_bytes": 30452,
-      "loc": 849,
+      "size_bytes": 31819,
+      "loc": 892,
       "role": null,
       "summary": null,
-      "sha256": "929a6b24130096e3cb4c1bbf055f7b4675aad024c1cfbaeaa19fba0406354742"
+      "sha256": "f050f2e00baa832a7710bfce72ff1105bd382c1a3264029a8b6a95ac1232fa34"
     },
     {
       "path": "tests/test_install.py",
       "language": "python",
-      "size_bytes": 121100,
+      "size_bytes": 117773,
       "loc": 3317,
       "role": null,
       "summary": null,
-      "sha256": "6e470b485b996414327d7f8915268d31c83ae02e2a8e0dd262030d607d6b4e6c"
+      "sha256": "dce8a6bcc6b992845610d63b83a33b90fae2ca4dcca114311df74facc9988878"
     },
     {
       "path": "tests/test_install_link.py",
@@ -6320,13 +6833,31 @@
       "sha256": "127aa7a02ec3993a0ce5f8efa6704076bb67a2e98c593d9b6e6fb4149277b193"
     },
     {
-      "path": "tests/test_skills_doc_hygiene.py",
+      "path": "tests/test_skills_audit_model.py",
       "language": "python",
-      "size_bytes": 31494,
-      "loc": 814,
+      "size_bytes": 647,
+      "loc": 20,
       "role": null,
       "summary": null,
-      "sha256": "408b8e4db6e2643281211d189ff3ec0f8912dd7100e0990f6d44a123c72d2b2c"
+      "sha256": "b15f19f7f74c9a84e0fc485ff1764575f01627e51d8fa0e5e958014340b916bc"
+    },
+    {
+      "path": "tests/test_skills_build_autonomy.py",
+      "language": "python",
+      "size_bytes": 2033,
+      "loc": 71,
+      "role": null,
+      "summary": null,
+      "sha256": "dc88c675dcdaca4bf6951f6a08667c2ce6d26cf89ca75ab7d2acae00f51a6415"
+    },
+    {
+      "path": "tests/test_skills_doc_hygiene.py",
+      "language": "python",
+      "size_bytes": 32366,
+      "loc": 836,
+      "role": null,
+      "summary": null,
+      "sha256": "ead90fcaa245f80553568492b633533756eb94fb287c040580ee5135b50578ac"
     },
     {
       "path": "tests/test_versioning.py",

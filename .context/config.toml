@@ -1,0 +1,60 @@
+# Required setup for every dev on this repo. Extras are allowed.
+schema_version = 1
+
+[dummyindex]
+min_version = "0.39.0"
+
+[[plugins]]
+id = "superpowers@claude-plugins-official"
+
+[[plugins]]
+id = "caveman@caveman"
+
+[[plugins]]
+id = "i-have-adhd@i-have-adhd"
+
+[[plugins]]
+id = "ponytail@ponytail"
+
+[[skills]]
+name = "dummyindex"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-remember"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-plan"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-equip"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-build"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-audit"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-gc"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-fleet"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-update"
+from = "dummyindex"
+
+[[skills]]
+name = "dummyindex-evolve"
+from = "dummyindex"
+
+[equipment]
+require_native_adapters = true

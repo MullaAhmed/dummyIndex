@@ -18,16 +18,16 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "python-implementer",
-      "version": "1.0.0",
-      "origin_hash": "sha256:3372f222faa84c4871bffe5df78d95a3fb1f9f7b2886e0c7cf6b9e2e00f76c8c",
+      "version": "1.1.0",
+      "origin_hash": "sha256:1b066403f6333d8c6feccae7848cda7c34f1f072ea6febe83cf72933bd71d8b1",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
       "mechanism": null,
       "capability_id": "dummyindex/implementer-agent",
-      "package_version": "4c2eb544028b",
+      "package_version": "9f87e277c5a6",
       "package_source": "dummyindex/skills/equip/templates/implementer-agent.md.tmpl",
-      "package_sha256": "4c2eb544028bf46ced29abd3c36fec5afd0487f254bd38ee8acf4ca6fb91953c",
+      "package_sha256": "9f87e277c5a6b11b2aa706c5c0f7e2857c7324faface4c0da54e5570bd755cd6",
       "required_tools": [
         "pytest",
         "ruff"
@@ -71,16 +71,16 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "python-tester",
-      "version": "1.0.0",
-      "origin_hash": "sha256:de14fbe89edc0a27c1b2ad6589fb89fe896aa5b5615f8b335ba23796890404a6",
+      "version": "1.1.0",
+      "origin_hash": "sha256:e709a05e0eb5d7bff260ea8967c0056e474e4ccb748e20e5ea38f3e02a923138",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
       "mechanism": null,
       "capability_id": "dummyindex/tester-agent",
-      "package_version": "66fa9256e90f",
+      "package_version": "0281998832ef",
       "package_source": "dummyindex/skills/equip/templates/tester-agent.md.tmpl",
-      "package_sha256": "66fa9256e90ff796e99940ce07c55af27e58ff7a0dd7c67b1e3aa15e3f6a4e09",
+      "package_sha256": "0281998832ef3725be815ba2668a0d5d1fd223397b5f6862fe61dbf50c17f8ad",
       "required_tools": [
         "pytest",
         "ruff"
@@ -124,16 +124,16 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "dummyindex-reviewer",
-      "version": "1.0.0",
-      "origin_hash": "sha256:024d9f3b46cf4fcd4650f5c4d522d87391186a284d99655469454a485dd7a406",
+      "version": "1.1.0",
+      "origin_hash": "sha256:10f8bab01a460cf7e497d5e0a419899cddc986422781c86710afc0738e312ceb",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
       "mechanism": null,
       "capability_id": "dummyindex/reviewer-agent",
-      "package_version": "e5fe3096f0ef",
+      "package_version": "cd29ec5278ba",
       "package_source": "dummyindex/skills/equip/templates/reviewer-agent.md.tmpl",
-      "package_sha256": "e5fe3096f0ef668f5b4c74ca5cb264320956df0bcf34dcc3cff1d2b73f773caf",
+      "package_sha256": "cd29ec5278ba0a23903a46db260285524ac29c50d36b801f34e8726701744c00",
       "required_tools": [
         "pytest",
         "ruff"
@@ -178,16 +178,16 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": null,
-      "version": "1.0.0",
-      "origin_hash": "sha256:e7afe8741f0c6a9ebb9ead17a6aa1e80c8729216d318e7f3893c3fb1d5c73a5f",
+      "version": "1.1.0",
+      "origin_hash": "sha256:64796a52c5ec9a8b2c75d31e4b23efd4f87f8de3280a2ba48a7b06efc4ecfe8e",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
       "mechanism": null,
       "capability_id": "dummyindex/verify-skill",
-      "package_version": "5a31d811c9a9",
+      "package_version": "3e5c868d7e09",
       "package_source": "dummyindex/skills/equip/templates/verify-skill.md.tmpl",
-      "package_sha256": "5a31d811c9a9e82f37ef45759ee2838ab5349c8c8f8d92bd46bf8e9602935722",
+      "package_sha256": "3e5c868d7e090c8567078b68efef7323f0112917502ef766d21b263e4f4e0d86",
       "required_tools": [
         "pytest",
         "ruff"
@@ -232,8 +232,8 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "dummyindex-security-specialist",
-      "version": "1.0.0",
-      "origin_hash": "sha256:c77c8e7b0787b3a69b5f9fec0e224b9f21aeb0830c368dece41199f4c9bc291c",
+      "version": "1.1.0",
+      "origin_hash": "sha256:517b6aa19551c13820ed533ba07219397007d5c8c71b5a1979eed503248cf441",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
@@ -244,9 +244,9 @@
         "Never assert \"secure\" without the evidence to back it."
       ],
       "capability_id": "dummyindex/security-specialist-agent",
-      "package_version": "7e47ba5b395f",
+      "package_version": "fba5cfde70ca",
       "package_source": "dummyindex/skills/equip/templates/security-specialist-agent.md.tmpl",
-      "package_sha256": "7e47ba5b395f63018eb9a702776d22cdff31c8416c03942cde3b0fb0a5d19385",
+      "package_sha256": "fba5cfde70ca7da580bb09e84eb0da17417079c5794ddf14fc384802073042f4",
       "required_tools": [
         "pytest",
         "ruff"
@@ -271,7 +271,8 @@
           "typecheck_command": null,
           "format_command": "uv run ruff format <changed-paths>"
         }
-      }
+      },
+      "requested_by": "legacy"
     },
     {
       "kind": "agent",
@@ -292,8 +293,8 @@
         ".context/INDEX.md"
       ],
       "subagent_type": "dummyindex-docs-specialist",
-      "version": "1.0.0",
-      "origin_hash": "sha256:cf31265cda78abce98ed970a797d6ec895cbeb8b43adba49851a26e3bc1a15c5",
+      "version": "1.1.0",
+      "origin_hash": "sha256:16fe90c6726b7deadd90d198c60a3ef91ab5af1dd048fc1115b253191b645b37",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
@@ -304,9 +305,9 @@
         "No aspirational or speculative documentation"
       ],
       "capability_id": "dummyindex/docs-specialist-agent",
-      "package_version": "8bfc8fe9446c",
+      "package_version": "f0313a6154c9",
       "package_source": "dummyindex/skills/equip/templates/docs-specialist-agent.md.tmpl",
-      "package_sha256": "8bfc8fe9446c14f0a7b2dbc8d0a1cc762255ed4f6041a8e9bd1306c19d089be8",
+      "package_sha256": "f0313a6154c9ad4e2a70b27b4c903279247b66ca3f19cc6c12f2c9d603373d1f",
       "required_tools": [
         "pytest",
         "ruff"
@@ -331,7 +332,8 @@
           "typecheck_command": null,
           "format_command": "uv run ruff format <changed-paths>"
         }
-      }
+      },
+      "requested_by": "legacy"
     },
     {
       "kind": "agent",
@@ -350,8 +352,8 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "dummyindex-db-specialist",
-      "version": "1.0.0",
-      "origin_hash": "sha256:6c239bbbcf6f3567adc63f56381076ff3ec94995b2b2b05f06f2394445e9dfb3",
+      "version": "1.1.0",
+      "origin_hash": "sha256:feffe1cdb03aa65b8a5a1d232213b4fd9cb9527b206cdd304731abd788fbbeb4",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
@@ -362,9 +364,9 @@
         "Stay inside the planned scope."
       ],
       "capability_id": "dummyindex/db-specialist-agent",
-      "package_version": "d4e7845bead1",
+      "package_version": "41857800f944",
       "package_source": "dummyindex/skills/equip/templates/db-specialist-agent.md.tmpl",
-      "package_sha256": "d4e7845bead1e92f22d6c94f28648f3068ba2f5e71f5829e7da5ccd8094ced37",
+      "package_sha256": "41857800f94409898fe0daf7d30369e9f71c0829ebe01aec7ee3d45ac452988d",
       "required_tools": [
         "pytest",
         "ruff"
@@ -389,7 +391,8 @@
           "typecheck_command": null,
           "format_command": "uv run ruff format <changed-paths>"
         }
-      }
+      },
+      "requested_by": "legacy"
     },
     {
       "kind": "agent",
@@ -408,8 +411,8 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "dummyindex-search-specialist",
-      "version": "1.0.0",
-      "origin_hash": "sha256:943be127f2c39da82eaa1edd4c2839a9880894fa3616d99ad3e46d515128488b",
+      "version": "1.1.0",
+      "origin_hash": "sha256:4e5bc0dcef5cffddc3f15cebdbf14fa222c4d966cb6403751370640f09c1e61a",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
@@ -420,9 +423,9 @@
         "Stay inside the planned scope; a new retrieval backend gets its own plan."
       ],
       "capability_id": "dummyindex/search-specialist-agent",
-      "package_version": "2e5ed7c9f4a2",
+      "package_version": "76fef4af74e7",
       "package_source": "dummyindex/skills/equip/templates/search-specialist-agent.md.tmpl",
-      "package_sha256": "2e5ed7c9f4a202f4eb07dd7e93df325a674b9b80f774a0d2c3ab9574e72257b7",
+      "package_sha256": "76fef4af74e70728f2dc00c546cd0ce1279d523e3ff45735cd3909cd433dc072",
       "required_tools": [
         "pytest",
         "ruff"
@@ -447,7 +450,8 @@
           "typecheck_command": null,
           "format_command": "uv run ruff format <changed-paths>"
         }
-      }
+      },
+      "requested_by": "legacy"
     },
     {
       "kind": "agent",
@@ -466,8 +470,8 @@
         ".context/conventions/testing.md"
       ],
       "subagent_type": "dummyindex-performance-specialist",
-      "version": "1.0.0",
-      "origin_hash": "sha256:06ecc8c85f9a3142a1603d2841c26894e93cbb2d00acafba1b0c2d1af172ebc2",
+      "version": "1.1.0",
+      "origin_hash": "sha256:210baccda1ef04e441e2ebeedf00cb2f97fd4d55562a46f30be5a15eeebc085c",
       "marketplace": null,
       "origin_repo": null,
       "origin_ref": null,
@@ -478,9 +482,9 @@
         "Correctness first: never change observable behavior to win a benchmark."
       ],
       "capability_id": "dummyindex/performance-specialist-agent",
-      "package_version": "4a3327a4e12a",
+      "package_version": "7fc3dd6e9943",
       "package_source": "dummyindex/skills/equip/templates/performance-specialist-agent.md.tmpl",
-      "package_sha256": "4a3327a4e12a5f6616447bdfcbd206bde72efcb8a68bef1237e4bf64de45d005",
+      "package_sha256": "7fc3dd6e99439e54cbce96fd96ac9365eb9a32165f00ec0a413939094edeb1d5",
       "required_tools": [
         "pytest",
         "ruff"
@@ -505,7 +509,8 @@
           "typecheck_command": null,
           "format_command": "uv run ruff format <changed-paths>"
         }
-      }
+      },
+      "requested_by": "legacy"
     },
     {
       "kind": "hook",

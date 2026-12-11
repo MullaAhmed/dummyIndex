@@ -1,39 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-16T05:39:27+00:00",
-  "repo_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl",
+  "generated_at": "2026-12-11T19:22:21+00:00",
+  "repo_root": "D:\\Projects\\dummyindex",
   "default_discovery_used": true,
   "extra_doc_roots": [],
   "doc_count": 82,
   "by_confidence": {
-    "high": 21,
-    "medium": 23,
+    "high": 15,
+    "medium": 29,
     "low": 38
   },
   "docs": [
     {
-      "path": "docs/EVOLUTION.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\EVOLUTION.md",
-      "doc_type": "markdown",
-      "title": "Optional runtime replay and learning",
-      "headings": [
-        "Optional runtime replay and learning"
-      ],
-      "sha256": "6887df3fea31af01a4c5737ecd0df8c201267ee1b879b16e673646d8d114a67e",
-      "size_bytes": 204,
-      "mtime": 1794806886.4926355,
-      "age_delta_seconds": 0.3569619655609131,
-      "age_bucket": "recent",
-      "referenced_count": 0,
-      "broken_refs": [],
-      "broken_ratio": 0.0,
-      "confidence": "high",
-      "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
-    },
-    {
       "path": "docs/guide/01-purpose.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\01-purpose.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\01-purpose.md",
       "doc_type": "markdown",
       "title": "01 \u2014 Purpose",
       "headings": [
@@ -48,21 +28,21 @@
         "v0.15: grounded build loop + session memory",
         "The bet"
       ],
-      "sha256": "59616cdeacf5da0d0c719252cdae1983878939b4392dfd24c5b3c061d6694f59",
-      "size_bytes": 5296,
-      "mtime": 1794806886.4926355,
-      "age_delta_seconds": 0.3569619655609131,
+      "sha256": "c5e627563acd532baaf0101d6f0af3840189b645957586ea8ecb8a7d0dd18b8d",
+      "size_bytes": 5324,
+      "mtime": 1797003622.0718358,
+      "age_delta_seconds": 12055.774799108505,
       "age_bucket": "recent",
       "referenced_count": 6,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/05-council.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\05-council.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\05-council.md",
       "doc_type": "markdown",
       "title": "05 \u2014 Multi-agent council",
       "headings": [
@@ -80,8 +60,8 @@
       ],
       "sha256": "dd05857dc67600b7c58238d2308aff089e7c0204acb8e3bce829ed440302d457",
       "size_bytes": 9574,
-      "mtime": 1794806886.4946356,
-      "age_delta_seconds": 0.3549618721008301,
+      "mtime": 1794581492.0747187,
+      "age_delta_seconds": 2434185.771916151,
       "age_bucket": "recent",
       "referenced_count": 19,
       "broken_refs": [
@@ -90,11 +70,11 @@
       "broken_ratio": 0.0526,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/10-non-goals.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\10-non-goals.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\10-non-goals.md",
       "doc_type": "markdown",
       "title": "10 \u2014 Non-goals",
       "headings": [
@@ -116,19 +96,19 @@
       ],
       "sha256": "04d3f1b1d39d603e0c641b4ec673043c6c469fcf4d2de5dfc8bbd3bb7d5a35e0",
       "size_bytes": 4690,
-      "mtime": 1794806886.4966354,
-      "age_delta_seconds": 0.35296201705932617,
+      "mtime": 1794581492.080241,
+      "age_delta_seconds": 2434185.7663939,
       "age_bucket": "recent",
       "referenced_count": 2,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/12-retrieval.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\12-retrieval.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\12-retrieval.md",
       "doc_type": "markdown",
       "title": "12 \u2014 Retrieval model",
       "headings": [
@@ -145,8 +125,8 @@
       ],
       "sha256": "f0121e0e49b7f23268e94f5f03040f35f6222b84d35dad2eaba1e88392ee5565",
       "size_bytes": 5815,
-      "mtime": 1794806886.497638,
-      "age_delta_seconds": 0.3519594669342041,
+      "mtime": 1794581492.0832634,
+      "age_delta_seconds": 2434185.7633714676,
       "age_bucket": "recent",
       "referenced_count": 21,
       "broken_refs": [
@@ -156,11 +136,11 @@
       "broken_ratio": 0.0952,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/architecture.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\architecture.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\architecture.md",
       "doc_type": "markdown",
       "title": "Architecture auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -174,19 +154,19 @@
       ],
       "sha256": "502f61af7d1ad6a7e77cb707d9f23ff66cbbfbb7799a2d7c3c99fa0e212c5125",
       "size_bytes": 2733,
-      "mtime": 1794806886.676199,
-      "age_delta_seconds": 0.17339849472045898,
+      "mtime": 1794581492.1580708,
+      "age_delta_seconds": 2434185.688564062,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/correctness.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\correctness.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\correctness.md",
       "doc_type": "markdown",
       "title": "Correctness auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -200,19 +180,19 @@
       ],
       "sha256": "b9ba6f1b61e7210062c820cea44e4e38b5a439299981c6972ff65198d2087472",
       "size_bytes": 2591,
-      "mtime": 1794806886.676199,
-      "age_delta_seconds": 0.17339849472045898,
+      "mtime": 1794581492.1580708,
+      "age_delta_seconds": 2434185.688564062,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/data-integrity.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\data-integrity.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\data-integrity.md",
       "doc_type": "markdown",
       "title": "Data-integrity auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -226,19 +206,19 @@
       ],
       "sha256": "435e7d344aedfcfb9256c23f013d07422604d9e477eb8b7f8793d31e279eaf60",
       "size_bytes": 2609,
-      "mtime": 1794806886.6772003,
-      "age_delta_seconds": 0.17239713668823242,
+      "mtime": 1794581492.1595836,
+      "age_delta_seconds": 2434185.6870512962,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/maintainability.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\maintainability.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\maintainability.md",
       "doc_type": "markdown",
       "title": "Maintainability auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -252,19 +232,19 @@
       ],
       "sha256": "45ab12277366f246bfd77d9493a53af78c141aa0291f55435df50f78dc772949",
       "size_bytes": 2601,
-      "mtime": 1794806886.6772003,
-      "age_delta_seconds": 0.17239713668823242,
+      "mtime": 1794581492.1617146,
+      "age_delta_seconds": 2434185.684920311,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/over-engineering.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\over-engineering.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\over-engineering.md",
       "doc_type": "markdown",
       "title": "Over-engineering auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -277,19 +257,19 @@
       ],
       "sha256": "6d393b08459b16d4bb43c0a8ddb8ed73f94906ff5f92d36e574988371d9e4fcc",
       "size_bytes": 4448,
-      "mtime": 1794806886.6772003,
-      "age_delta_seconds": 0.17239713668823242,
+      "mtime": 1794581492.1632464,
+      "age_delta_seconds": 2434185.6833884716,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/performance.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\performance.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\performance.md",
       "doc_type": "markdown",
       "title": "Performance auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -303,19 +283,19 @@
       ],
       "sha256": "4c74321bc05cbcfaad64bf7007b5b06cedbb1b46b6d6494ec97c7046dc44fe37",
       "size_bytes": 2609,
-      "mtime": 1794806886.6787038,
-      "age_delta_seconds": 0.17089366912841797,
+      "mtime": 1794581492.1647763,
+      "age_delta_seconds": 2434185.6818585396,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/security.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\security.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\security.md",
       "doc_type": "markdown",
       "title": "Security auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -329,19 +309,19 @@
       ],
       "sha256": "4068c630a60f633d4d87100a97f79911a0449628b64edc90da7d6ccf3f3c6ece",
       "size_bytes": 2665,
-      "mtime": 1794806886.6787038,
-      "age_delta_seconds": 0.17089366912841797,
+      "mtime": 1794581492.1657841,
+      "age_delta_seconds": 2434185.6808507442,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/19-resume.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\19-resume.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\19-resume.md",
       "doc_type": "markdown",
       "title": "Resumption \u2014 pick up where we left off",
       "headings": [
@@ -359,19 +339,19 @@
       ],
       "sha256": "1124ebdbc3eab4a5c4d0977d6bec3e63d7dd22f0494a6a85ef618db6155e88d1",
       "size_bytes": 3108,
-      "mtime": 1794806886.6838486,
-      "age_delta_seconds": 0.16574883460998535,
+      "mtime": 1794581492.181915,
+      "age_delta_seconds": 2434185.66471982,
       "age_bucket": "recent",
       "referenced_count": 1,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/22-parallel-dispatch.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\22-parallel-dispatch.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\22-parallel-dispatch.md",
       "doc_type": "markdown",
       "title": "Parallel dispatch \u2014 the council batch loop",
       "headings": [
@@ -392,45 +372,19 @@
       ],
       "sha256": "c0a45c237d975c6ef3073fecb3e2f2ae31958aa3e469999a7e397131c87a2660",
       "size_bytes": 2584,
-      "mtime": 1794806886.6848521,
-      "age_delta_seconds": 0.16474533081054688,
+      "mtime": 1794581492.1879697,
+      "age_delta_seconds": 2434185.65866518,
       "age_bucket": "recent",
       "referenced_count": 1,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
-    },
-    {
-      "path": "dummyindex/skills/equip/sourcing.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\equip\\sourcing.md",
-      "doc_type": "markdown",
-      "title": "Sourcing specialists from catalogs",
-      "headings": [
-        "Sourcing specialists from catalogs",
-        "Channels (per target, in order)",
-        "Procedure",
-        "Scan codes",
-        "Offline and degraded runs",
-        "Lifecycle",
-        "Trust"
-      ],
-      "sha256": "97b7b4288edab223c8c026817b13d0bd5a34a38f2565a49c4f9ad05f30090ebb",
-      "size_bytes": 1819,
-      "mtime": 1794806886.6903598,
-      "age_delta_seconds": 0.15923762321472168,
-      "age_bucket": "recent",
-      "referenced_count": 0,
-      "broken_refs": [],
-      "broken_ratio": 0.0,
-      "confidence": "high",
-      "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "tests/data/repo-style-budget.txt",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\data\\repo-style-budget.txt",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\data\\repo-style-budget.txt",
       "doc_type": "text",
       "title": "ruleset 1",
       "headings": [
@@ -438,122 +392,37 @@
       ],
       "sha256": "b138a165143c9859fa067464c008cd82fe17486feb3013bb5027eddda7520124",
       "size_bytes": 2739,
-      "mtime": 1794806886.8142283,
-      "age_delta_seconds": 0.035369157791137695,
+      "mtime": 1794581492.3202145,
+      "age_delta_seconds": 2434185.526420355,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "tests/data/skill-budget.txt",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\data\\skill-budget.txt",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\data\\skill-budget.txt",
       "doc_type": "text",
       "title": "dummyindex/skills/audit/SKILL.md\t1057",
       "headings": [],
       "sha256": "48576ab7bb5529d7a8285298846770519a1175207d9b4a4541bfc943f79fd311",
       "size_bytes": 349,
-      "mtime": 1794806886.8142283,
-      "age_delta_seconds": 0.035369157791137695,
+      "mtime": 1795041295.2683048,
+      "age_delta_seconds": 1974382.57833004,
       "age_bucket": "recent",
       "referenced_count": 0,
       "broken_refs": [],
       "broken_ratio": 0.0,
       "confidence": "high",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
-    },
-    {
-      "path": "tests/fixtures/evolve/audit-report.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\fixtures\\evolve\\audit-report.md",
-      "doc_type": "markdown",
-      "title": "Audit report \u2014 fixture snippet",
-      "headings": [
-        "Audit report \u2014 fixture snippet",
-        "Executive summary",
-        "Findings"
-      ],
-      "sha256": "07023af9d8a343ee694f56892c6ea38c5e9bdc4236f33935e7222f3f6a561dfd",
-      "size_bytes": 628,
-      "mtime": 1794806886.827459,
-      "age_delta_seconds": 0.022138357162475586,
-      "age_bucket": "recent",
-      "referenced_count": 0,
-      "broken_refs": [],
-      "broken_ratio": 0.0,
-      "confidence": "high",
-      "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
-    },
-    {
-      "path": "tests/fixtures/evolve/session-now.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\fixtures\\evolve\\session-now.md",
-      "doc_type": "markdown",
-      "title": "Now",
-      "headings": [
-        "Now",
-        "2026-08-21 \u2014 handoff"
-      ],
-      "sha256": "0f6145cb166ee39be51cd9bd97db27072fc15740441d726795db1ee85244d51b",
-      "size_bytes": 265,
-      "mtime": 1794806886.8284585,
-      "age_delta_seconds": 0.021138906478881836,
-      "age_bucket": "recent",
-      "referenced_count": 0,
-      "broken_refs": [],
-      "broken_ratio": 0.0,
-      "confidence": "high",
-      "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
-    },
-    {
-      "path": "tests/fixtures/evolve/session-recent.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\fixtures\\evolve\\session-recent.md",
-      "doc_type": "markdown",
-      "title": "Recent",
-      "headings": [
-        "Recent",
-        "2026-08-12 \u2014 audit follow-through"
-      ],
-      "sha256": "93c719564f5abc9ebdbb5c8e7fe0dbab01c77015f0c8819260cc736fb957f085",
-      "size_bytes": 237,
-      "mtime": 1794806886.8284585,
-      "age_delta_seconds": 0.021138906478881836,
-      "age_bucket": "recent",
-      "referenced_count": 0,
-      "broken_refs": [],
-      "broken_ratio": 0.0,
-      "confidence": "high",
-      "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
-    },
-    {
-      "path": "tests/fixtures/legacy_skill_md/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\fixtures\\legacy_skill_md\\SKILL.md",
-      "doc_type": "markdown",
-      "title": "/dummyindex \u2014 index this repo",
-      "headings": [
-        "Codex host compatibility",
-        "/dummyindex \u2014 index this repo"
-      ],
-      "sha256": "3e3ee7e19390f58459451d844fd8250cc7b1560fc45c40e27ab5427990d83bcd",
-      "size_bytes": 628,
-      "mtime": 1794806886.832112,
-      "age_delta_seconds": 0.017485380172729492,
-      "age_bucket": "recent",
-      "referenced_count": 1,
-      "broken_refs": [],
-      "broken_ratio": 0.0,
-      "confidence": "high",
-      "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "CONTRIBUTING.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\CONTRIBUTING.md",
+      "abs_path": "D:\\Projects\\dummyindex\\CONTRIBUTING.md",
       "doc_type": "markdown",
       "title": "Contributing to dummyindex",
       "headings": [
@@ -565,8 +434,8 @@
       ],
       "sha256": "76ea5a475ca92962e7c287dfcaa4f9ecde22e9b156fbca745568a1917597acae",
       "size_bytes": 2738,
-      "mtime": 1794806886.4900465,
-      "age_delta_seconds": 0.35955095291137695,
+      "mtime": 1795041295.1544604,
+      "age_delta_seconds": 1974382.6921744347,
       "age_bucket": "recent",
       "referenced_count": 2,
       "broken_refs": [
@@ -576,11 +445,31 @@
       "broken_ratio": 1.0,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
+    },
+    {
+      "path": "docs/EVOLUTION.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\EVOLUTION.md",
+      "doc_type": "markdown",
+      "title": "Optional runtime replay and learning",
+      "headings": [
+        "Optional runtime replay and learning"
+      ],
+      "sha256": "6887df3fea31af01a4c5737ecd0df8c201267ee1b879b16e673646d8d114a67e",
+      "size_bytes": 204,
+      "mtime": 1794066738.1434662,
+      "age_delta_seconds": 2948939.7031686306,
+      "age_bucket": "aging",
+      "referenced_count": 0,
+      "broken_refs": [],
+      "broken_ratio": 0.0,
+      "confidence": "medium",
+      "is_external": false,
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/README.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\README.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\README.md",
       "doc_type": "markdown",
       "title": "Documentation",
       "headings": [
@@ -589,10 +478,10 @@
         "Reference \u2014 the long-form contract",
         "Internal"
       ],
-      "sha256": "315995715930d104663e890f21a2801113eb347ff3d890239dd23cd2ca522f2c",
-      "size_bytes": 2890,
-      "mtime": 1794806886.4926355,
-      "age_delta_seconds": 0.3569619655609131,
+      "sha256": "d8d1c14c5c90c2aa27145e7bfa4f0277daec9248d0b369fb3be0d14d7dd5c6de",
+      "size_bytes": 2937,
+      "mtime": 1796997843.9467714,
+      "age_delta_seconds": 17833.89986348152,
       "age_bucket": "recent",
       "referenced_count": 1,
       "broken_refs": [
@@ -601,11 +490,11 @@
       "broken_ratio": 1.0,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/02-mental-model.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\02-mental-model.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\02-mental-model.md",
       "doc_type": "markdown",
       "title": "02 \u2014 Mental model",
       "headings": [
@@ -619,8 +508,8 @@
       ],
       "sha256": "c9ea52a64fbee99b78544dc45aae5894400f399ee94c40b9eec3a5bb9f04ec32",
       "size_bytes": 3086,
-      "mtime": 1794806886.493636,
-      "age_delta_seconds": 0.35596156120300293,
+      "mtime": 1794581492.0666623,
+      "age_delta_seconds": 2434185.7799725533,
       "age_bucket": "recent",
       "referenced_count": 1,
       "broken_refs": [
@@ -629,11 +518,11 @@
       "broken_ratio": 1.0,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/03-architecture.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\03-architecture.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\03-architecture.md",
       "doc_type": "markdown",
       "title": "03 \u2014 Architecture",
       "headings": [
@@ -649,8 +538,8 @@
       ],
       "sha256": "d7c6e46da7089036a1faed2cc25d7e11a1316946020219c2542c7d432337f340",
       "size_bytes": 13078,
-      "mtime": 1794806886.493636,
-      "age_delta_seconds": 0.35596156120300293,
+      "mtime": 1794581492.0696876,
+      "age_delta_seconds": 2434185.77694726,
       "age_bucket": "recent",
       "referenced_count": 26,
       "broken_refs": [
@@ -668,11 +557,11 @@
       "broken_ratio": 0.3846,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/04-data-model.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\04-data-model.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\04-data-model.md",
       "doc_type": "markdown",
       "title": "04 \u2014 `.context/` data model",
       "headings": [
@@ -685,8 +574,8 @@
       ],
       "sha256": "74ac114ce0106f373bd0171c764e1fac1a6eb2e8dc77497792bc60ea16a86ec7",
       "size_bytes": 14325,
-      "mtime": 1794806886.493636,
-      "age_delta_seconds": 0.35596156120300293,
+      "mtime": 1795041295.1554646,
+      "age_delta_seconds": 1974382.6911702156,
       "age_bucket": "recent",
       "referenced_count": 51,
       "broken_refs": [
@@ -703,11 +592,11 @@
       "broken_ratio": 0.1765,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/reference/01-conventions.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\reference\\01-conventions.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\reference\\01-conventions.md",
       "doc_type": "markdown",
       "title": "01 \u2014 Conventions",
       "headings": [
@@ -735,8 +624,8 @@
       ],
       "sha256": "48a927d27cf3861834ddd102cccc5e08c0baeb3ddfdd4994e21b0e341bd1e2a1",
       "size_bytes": 46367,
-      "mtime": 1794806886.4996552,
-      "age_delta_seconds": 0.3499422073364258,
+      "mtime": 1795041295.1569734,
+      "age_delta_seconds": 1974382.6896615028,
       "age_bucket": "recent",
       "referenced_count": 109,
       "broken_refs": [
@@ -785,11 +674,11 @@
       "broken_ratio": 0.3761,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/agents/architect.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\agents\\architect.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\agents\\architect.md",
       "doc_type": "markdown",
       "title": "Software Architect \u2014 dummyindex council persona",
       "headings": [
@@ -809,8 +698,8 @@
       ],
       "sha256": "900e763f22e498ed38e74d2848783f6b70048c0c7d175354c5048f1adfc2bec4",
       "size_bytes": 5811,
-      "mtime": 1794806886.6731815,
-      "age_delta_seconds": 0.17641592025756836,
+      "mtime": 1794581492.1474323,
+      "age_delta_seconds": 2434185.6992025375,
       "age_bucket": "recent",
       "referenced_count": 14,
       "broken_refs": [
@@ -820,11 +709,11 @@
       "broken_ratio": 0.1429,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/agents/critic-database.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\agents\\critic-database.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\agents\\critic-database.md",
       "doc_type": "markdown",
       "title": "Database critic \u2014 dummyindex concerns-only persona",
       "headings": [
@@ -840,8 +729,8 @@
       ],
       "sha256": "f64e45c0f8b48a2c266219c66ddc6653cb9b9898938cc4b0ebdf7021e827d6fa",
       "size_bytes": 3834,
-      "mtime": 1794806886.6741862,
-      "age_delta_seconds": 0.17541122436523438,
+      "mtime": 1794581492.1474323,
+      "age_delta_seconds": 2434185.6992025375,
       "age_bucket": "recent",
       "referenced_count": 7,
       "broken_refs": [
@@ -850,11 +739,11 @@
       "broken_ratio": 0.1429,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/agents/critic-product.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\agents\\critic-product.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\agents\\critic-product.md",
       "doc_type": "markdown",
       "title": "No PM-specific subagent is assumed on either host. The persona instructions",
       "headings": [
@@ -873,8 +762,8 @@
       ],
       "sha256": "281445e9b960362cd112ed03e4e44859bbb5cae7132a139916f0212b0045bf19",
       "size_bytes": 3062,
-      "mtime": 1794806886.6741862,
-      "age_delta_seconds": 0.17541122436523438,
+      "mtime": 1794581492.150441,
+      "age_delta_seconds": 2434185.6961939335,
       "age_bucket": "recent",
       "referenced_count": 6,
       "broken_refs": [
@@ -883,11 +772,11 @@
       "broken_ratio": 0.1667,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/agents/dev.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\agents\\dev.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\agents\\dev.md",
       "doc_type": "markdown",
       "title": "subagent_type resolved per-feature via `dummyindex context dev-pick`;",
       "headings": [
@@ -923,8 +812,8 @@
       ],
       "sha256": "67a600b76ec706ec2d20c54abcae7b56653633f907e124499dbc55c5bf38dd4a",
       "size_bytes": 6435,
-      "mtime": 1794806886.6746902,
-      "age_delta_seconds": 0.17490720748901367,
+      "mtime": 1794581492.1555507,
+      "age_delta_seconds": 2434185.6910841465,
       "age_bucket": "recent",
       "referenced_count": 9,
       "broken_refs": [
@@ -933,11 +822,11 @@
       "broken_ratio": 0.1111,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/agents/tests.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\agents\\tests.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\agents\\tests.md",
       "doc_type": "markdown",
       "title": "Test-coverage auditor \u2014 dummyindex audit panel",
       "headings": [
@@ -951,8 +840,8 @@
       ],
       "sha256": "fcf601f035dc2ad09a342f01a5c242eb4ff116bbc1dc535f86dfa049732ba252",
       "size_bytes": 2586,
-      "mtime": 1794806886.6792755,
-      "age_delta_seconds": 0.17032194137573242,
+      "mtime": 1794581492.1672883,
+      "age_delta_seconds": 2434185.6793465614,
       "age_bucket": "recent",
       "referenced_count": 1,
       "broken_refs": [
@@ -961,11 +850,11 @@
       "broken_ratio": 1.0,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/closeout.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\closeout.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\closeout.md",
       "doc_type": "markdown",
       "title": "Audit closeout recipe",
       "headings": [
@@ -973,8 +862,8 @@
       ],
       "sha256": "2eda3c5bfe17f8d4f63d4f5bd7dd11a8d25591d8000377512f48d51778634404",
       "size_bytes": 4383,
-      "mtime": 1794806886.6792755,
-      "age_delta_seconds": 0.17032194137573242,
+      "mtime": 1794581492.1687934,
+      "age_delta_seconds": 2434185.677841425,
       "age_bucket": "recent",
       "referenced_count": 2,
       "broken_refs": [
@@ -984,11 +873,11 @@
       "broken_ratio": 1.0,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/10-structural-review.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\10-structural-review.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\10-structural-review.md",
       "doc_type": "markdown",
       "title": "Structural review (pre-stage)",
       "headings": [
@@ -1010,8 +899,8 @@
       ],
       "sha256": "120e69a39d61d3cd3fc7f36f578e59af1a9482a5fe8098a1559ed2fc54fda454",
       "size_bytes": 5275,
-      "mtime": 1794806886.682337,
-      "age_delta_seconds": 0.16726040840148926,
+      "mtime": 1794581492.1753733,
+      "age_delta_seconds": 2434185.671261549,
       "age_bucket": "recent",
       "referenced_count": 9,
       "broken_refs": [
@@ -1020,11 +909,11 @@
       "broken_ratio": 0.1111,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/18-filter-trivial.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\18-filter-trivial.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\18-filter-trivial.md",
       "doc_type": "markdown",
       "title": "Trivial-feature filter \u2192 consolidation decision",
       "headings": [
@@ -1044,8 +933,8 @@
       ],
       "sha256": "ced27a9c0fd323885e6a4202f2dd7e55f0f065b6a53b006d0d19cb7ca56fe1ec",
       "size_bytes": 10119,
-      "mtime": 1794806886.683344,
-      "age_delta_seconds": 0.16625356674194336,
+      "mtime": 1794581492.1798954,
+      "age_delta_seconds": 2434185.666739464,
       "age_bucket": "recent",
       "referenced_count": 28,
       "broken_refs": [
@@ -1061,11 +950,11 @@
       "broken_ratio": 0.2857,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/30-plan.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\30-plan.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\30-plan.md",
       "doc_type": "markdown",
       "title": "Stage 2 \u2014 `/plan` (architect reorganises plan.md)",
       "headings": [
@@ -1082,8 +971,8 @@
       ],
       "sha256": "2e780802d546efd465a92197d1eb31ec8cb8df31f911531761316eadedbdc951",
       "size_bytes": 3410,
-      "mtime": 1794806886.6848521,
-      "age_delta_seconds": 0.16474533081054688,
+      "mtime": 1794581492.189475,
+      "age_delta_seconds": 2434185.6571598053,
       "age_bucket": "recent",
       "referenced_count": 12,
       "broken_refs": [
@@ -1095,11 +984,11 @@
       "broken_ratio": 0.3333,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/50-flow-narrative.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\50-flow-narrative.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\50-flow-narrative.md",
       "doc_type": "markdown",
       "title": "Flow refinement \u2014 keep, discard, narrate",
       "headings": [
@@ -1116,8 +1005,8 @@
       ],
       "sha256": "ecb7e50e23cef3cd4b423566b35dff7776ac8b375ba9f1faba818cdd9a4861cf",
       "size_bytes": 3266,
-      "mtime": 1794806886.6858563,
-      "age_delta_seconds": 0.1637411117553711,
+      "mtime": 1794581492.1965246,
+      "age_delta_seconds": 2434185.6501102448,
       "age_bucket": "recent",
       "referenced_count": 9,
       "broken_refs": [
@@ -1127,11 +1016,11 @@
       "broken_ratio": 0.2222,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/60-doc-reorg.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\60-doc-reorg.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\60-doc-reorg.md",
       "doc_type": "markdown",
       "title": "Doc reorg \u2014 reorganise the repo's real docs in place (DESTRUCTIVE)",
       "headings": [
@@ -1143,8 +1032,8 @@
       ],
       "sha256": "76c4bd1106501b85844644bb25be8c54799227d414144d4f916f6edcb2005307",
       "size_bytes": 3031,
-      "mtime": 1794806886.6878562,
-      "age_delta_seconds": 0.1617412567138672,
+      "mtime": 1794581492.2106628,
+      "age_delta_seconds": 2434185.635972023,
       "age_bucket": "recent",
       "referenced_count": 6,
       "broken_refs": [
@@ -1153,11 +1042,37 @@
       "broken_ratio": 0.1667,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
+    },
+    {
+      "path": "dummyindex/skills/equip/sourcing.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\equip\\sourcing.md",
+      "doc_type": "markdown",
+      "title": "Sourcing specialists from catalogs",
+      "headings": [
+        "Sourcing specialists from catalogs",
+        "Channels (per target, in order)",
+        "Procedure",
+        "Scan codes",
+        "Offline and degraded runs",
+        "Lifecycle",
+        "Trust"
+      ],
+      "sha256": "97b7b4288edab223c8c026817b13d0bd5a34a38f2565a49c4f9ad05f30090ebb",
+      "size_bytes": 1819,
+      "mtime": 1794170334.6504576,
+      "age_delta_seconds": 2845343.196177244,
+      "age_bucket": "aging",
+      "referenced_count": 0,
+      "broken_refs": [],
+      "broken_ratio": 0.0,
+      "confidence": "medium",
+      "is_external": false,
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/evolve/native-protocol.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\evolve\\native-protocol.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\evolve\\native-protocol.md",
       "doc_type": "markdown",
       "title": "Native adaptive improvement",
       "headings": [
@@ -1165,8 +1080,8 @@
       ],
       "sha256": "146a36a7f455a6e392d9d586a0cdc093a6a4ebfeaa061b71c5d67a46b6cf24ec",
       "size_bytes": 6349,
-      "mtime": 1794806886.7009706,
-      "age_delta_seconds": 0.14862680435180664,
+      "mtime": 1794581492.2462444,
+      "age_delta_seconds": 2434185.6003904343,
       "age_bucket": "recent",
       "referenced_count": 2,
       "broken_refs": [
@@ -1176,11 +1091,11 @@
       "broken_ratio": 1.0,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/evolve/probation-protocol.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\evolve\\probation-protocol.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\evolve\\probation-protocol.md",
       "doc_type": "markdown",
       "title": "Probation protocol",
       "headings": [
@@ -1193,8 +1108,8 @@
       ],
       "sha256": "47d7f269fc460d9b4888303771d60fe39c09f275878c476fa3c3793d1273973b",
       "size_bytes": 2164,
-      "mtime": 1794806886.7009706,
-      "age_delta_seconds": 0.14862680435180664,
+      "mtime": 1794581492.2462444,
+      "age_delta_seconds": 2434185.6003904343,
       "age_bucket": "recent",
       "referenced_count": 4,
       "broken_refs": [
@@ -1205,41 +1120,41 @@
       "broken_ratio": 0.75,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/gc/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\gc\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\gc\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-gc / $dummyindex-gc \u2014 context-hygiene GC council sweep",
       "headings": [
         "/dummyindex-gc / $dummyindex-gc \u2014 context-hygiene GC council sweep",
         "The deterministic / LLM split (read this first)",
         "The orchestration contract (run it in THIS order)",
-        "Dogfooding this repo (GATE) \u2014 **non-dispatchable / human-decision**",
         "Discipline (non-negotiable)",
         "CLI reference (deterministic state only)"
       ],
-      "sha256": "c4c9cab17f8700030ed4de11e1c23436f0799e9a27af8c1cc997f989ccc4f0d8",
-      "size_bytes": 16304,
-      "mtime": 1794806886.7024772,
-      "age_delta_seconds": 0.14712023735046387,
+      "sha256": "353b0c1b0f9e943210156ded41212bf67853a986c76bcccac348a721fa41036b",
+      "size_bytes": 15687,
+      "mtime": 1797003555.8116481,
+      "age_delta_seconds": 12122.03498673439,
       "age_bucket": "recent",
-      "referenced_count": 20,
+      "referenced_count": 21,
       "broken_refs": [
         "checklist.md",
         "report.md",
+        "proposal.json",
         "docs/guide/closeout.md",
         "in_progress"
       ],
-      "broken_ratio": 0.2,
+      "broken_ratio": 0.2381,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/retrieval/00-overview.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\retrieval\\00-overview.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\retrieval\\00-overview.md",
       "doc_type": "markdown",
       "title": "Retrieval \u2014 PageIndex-style tree search",
       "headings": [
@@ -1254,8 +1169,8 @@
       ],
       "sha256": "2bb5025e7d082e47f87cded28728341ea653a3701c21af0b13d47def2925008f",
       "size_bytes": 3693,
-      "mtime": 1794806886.703477,
-      "age_delta_seconds": 0.14612054824829102,
+      "mtime": 1794581492.2513108,
+      "age_delta_seconds": 2434185.5953240395,
       "age_bucket": "recent",
       "referenced_count": 13,
       "broken_refs": [
@@ -1266,11 +1181,11 @@
       "broken_ratio": 0.2308,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/retrieval/10-feature-lookup.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\retrieval\\10-feature-lookup.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\retrieval\\10-feature-lookup.md",
       "doc_type": "markdown",
       "title": "Feature lookup",
       "headings": [
@@ -1288,8 +1203,8 @@
       ],
       "sha256": "c3e8c5f7a249fac7f261b00f71120daf7c095d5accbbd1474c94e5104b60bf5a",
       "size_bytes": 4343,
-      "mtime": 1794806886.704477,
-      "age_delta_seconds": 0.14512038230895996,
+      "mtime": 1794581492.2528348,
+      "age_delta_seconds": 2434185.593800068,
       "age_bucket": "recent",
       "referenced_count": 9,
       "broken_refs": [
@@ -1300,11 +1215,11 @@
       "broken_ratio": 0.3333,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/retrieval/20-symbol-lookup.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\retrieval\\20-symbol-lookup.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\retrieval\\20-symbol-lookup.md",
       "doc_type": "markdown",
       "title": "Symbol lookup",
       "headings": [
@@ -1321,8 +1236,8 @@
       ],
       "sha256": "2aa271fabcea855b41fba83ddd60e869171b461b15a81996ac36592d012b6542",
       "size_bytes": 3380,
-      "mtime": 1794806886.704477,
-      "age_delta_seconds": 0.14512038230895996,
+      "mtime": 1795041295.230488,
+      "age_delta_seconds": 1974382.616146803,
       "age_bucket": "recent",
       "referenced_count": 7,
       "broken_refs": [
@@ -1333,15 +1248,101 @@
       "broken_ratio": 0.4286,
       "confidence": "medium",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
+    },
+    {
+      "path": "tests/fixtures/evolve/audit-report.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\fixtures\\evolve\\audit-report.md",
+      "doc_type": "markdown",
+      "title": "Audit report \u2014 fixture snippet",
+      "headings": [
+        "Audit report \u2014 fixture snippet",
+        "Executive summary",
+        "Findings"
+      ],
+      "sha256": "07023af9d8a343ee694f56892c6ea38c5e9bdc4236f33935e7222f3f6a561dfd",
+      "size_bytes": 628,
+      "mtime": 1793828120.555474,
+      "age_delta_seconds": 3187557.291160822,
+      "age_bucket": "aging",
+      "referenced_count": 0,
+      "broken_refs": [],
+      "broken_ratio": 0.0,
+      "confidence": "medium",
+      "is_external": false,
+      "source_root": "D:\\Projects\\dummyindex"
+    },
+    {
+      "path": "tests/fixtures/evolve/session-now.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\fixtures\\evolve\\session-now.md",
+      "doc_type": "markdown",
+      "title": "Now",
+      "headings": [
+        "Now",
+        "2026-08-21 \u2014 handoff"
+      ],
+      "sha256": "0f6145cb166ee39be51cd9bd97db27072fc15740441d726795db1ee85244d51b",
+      "size_bytes": 265,
+      "mtime": 1793828120.555474,
+      "age_delta_seconds": 3187557.291160822,
+      "age_bucket": "aging",
+      "referenced_count": 0,
+      "broken_refs": [],
+      "broken_ratio": 0.0,
+      "confidence": "medium",
+      "is_external": false,
+      "source_root": "D:\\Projects\\dummyindex"
+    },
+    {
+      "path": "tests/fixtures/evolve/session-recent.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\fixtures\\evolve\\session-recent.md",
+      "doc_type": "markdown",
+      "title": "Recent",
+      "headings": [
+        "Recent",
+        "2026-08-12 \u2014 audit follow-through"
+      ],
+      "sha256": "93c719564f5abc9ebdbb5c8e7fe0dbab01c77015f0c8819260cc736fb957f085",
+      "size_bytes": 237,
+      "mtime": 1793828120.555474,
+      "age_delta_seconds": 3187557.291160822,
+      "age_bucket": "aging",
+      "referenced_count": 0,
+      "broken_refs": [],
+      "broken_ratio": 0.0,
+      "confidence": "medium",
+      "is_external": false,
+      "source_root": "D:\\Projects\\dummyindex"
+    },
+    {
+      "path": "tests/fixtures/legacy_skill_md/SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\fixtures\\legacy_skill_md\\SKILL.md",
+      "doc_type": "markdown",
+      "title": "/dummyindex \u2014 index this repo",
+      "headings": [
+        "Codex host compatibility",
+        "/dummyindex \u2014 index this repo"
+      ],
+      "sha256": "3e3ee7e19390f58459451d844fd8250cc7b1560fc45c40e27ab5427990d83bcd",
+      "size_bytes": 628,
+      "mtime": 1793828120.5600529,
+      "age_delta_seconds": 3187557.286581993,
+      "age_bucket": "aging",
+      "referenced_count": 1,
+      "broken_refs": [],
+      "broken_ratio": 0.0,
+      "confidence": "medium",
+      "is_external": false,
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "CHANGELOG.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\CHANGELOG.md",
+      "abs_path": "D:\\Projects\\dummyindex\\CHANGELOG.md",
       "doc_type": "markdown",
       "title": "Changelog",
       "headings": [
         "Changelog",
+        "0.39.0 (2026-12-11)",
         "0.38.0 (2026-11-09)",
         "0.37.0 (2026-11-06)",
         "Unreleased",
@@ -1391,10 +1392,10 @@
         "0.12.0 \u2014 source-docs + retrieval + viewer + reality-check",
         "0.5.0 \u2014 Claude Code only"
       ],
-      "sha256": "92eb0fd59aaa90b898707a3a95ec1e4dea20447046a760e57b549a020b3357d5",
-      "size_bytes": 104844,
-      "mtime": 1794806886.4890466,
-      "age_delta_seconds": 0.3605508804321289,
+      "sha256": "5b38bc4af2cdc579c15efff4cd51ee026f892a62376a6b841cb3612013220490",
+      "size_bytes": 109843,
+      "mtime": 1797015543.765462,
+      "age_delta_seconds": 134.08117294311523,
       "age_bucket": "recent",
       "referenced_count": 303,
       "broken_refs": [
@@ -1544,11 +1545,11 @@
       "broken_ratio": 0.4686,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "README.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\README.md",
+      "abs_path": "D:\\Projects\\dummyindex\\README.md",
       "doc_type": "markdown",
       "title": "dummyindex",
       "headings": [
@@ -1571,8 +1572,8 @@
       ],
       "sha256": "f0df9f4d01a69042a02958989ae77dba9411132ccc7e6d3bdd74d99629bec08e",
       "size_bytes": 11732,
-      "mtime": 1794806886.4910457,
-      "age_delta_seconds": 0.3585517406463623,
+      "mtime": 1794581492.0626204,
+      "age_delta_seconds": 2434185.7840144634,
       "age_bucket": "recent",
       "referenced_count": 6,
       "broken_refs": [
@@ -1584,11 +1585,11 @@
       "broken_ratio": 0.6667,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "SECURITY.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\SECURITY.md",
+      "abs_path": "D:\\Projects\\dummyindex\\SECURITY.md",
       "doc_type": "markdown",
       "title": "Security Policy",
       "headings": [
@@ -1600,9 +1601,9 @@
       ],
       "sha256": "3d0bcc68c4bde27fc078b84eb5658b20400d66040c55f043b734d2ef4a5a4a7d",
       "size_bytes": 4127,
-      "mtime": 1794806886.4916313,
-      "age_delta_seconds": 0.35796618461608887,
-      "age_bucket": "recent",
+      "mtime": 1793828120.3632967,
+      "age_delta_seconds": 3187557.4833381176,
+      "age_bucket": "aging",
       "referenced_count": 8,
       "broken_refs": [
         "context/output/viewer.py",
@@ -1614,11 +1615,11 @@
       "broken_ratio": 0.625,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/COMMANDS.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\COMMANDS.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\COMMANDS.md",
       "doc_type": "markdown",
       "title": "Commands",
       "headings": [
@@ -1626,12 +1627,12 @@
         "Agent commands",
         "CLI commands (the agent's backbone)"
       ],
-      "sha256": "8c477f8840baf759fcae0e1ef645f8b72d86a64d92e35ea4469e727d8203a878",
-      "size_bytes": 37061,
-      "mtime": 1794806886.4916313,
-      "age_delta_seconds": 0.35796618461608887,
+      "sha256": "113dcb14ad378b02ab0b17dba02e2d24d5ac35be506bb8a700ae73c5e07ac0cc",
+      "size_bytes": 37439,
+      "mtime": 1797015543.2160685,
+      "age_delta_seconds": 134.63056635856628,
       "age_bucket": "recent",
-      "referenced_count": 46,
+      "referenced_count": 47,
       "broken_refs": [
         ".caveman.json",
         ".caveman/config.json",
@@ -1639,7 +1640,7 @@
         "default_plugins_enabled",
         ".context/config.json",
         "AGENTS.md",
-        "cache/drift-acks.json",
+        ".context/drift-acks.json",
         "acked_sha",
         "stop_hook_active",
         ".context/doc-budget.txt",
@@ -1664,14 +1665,14 @@
         ".context/gc/state.json",
         "doc_guard_allow"
       ],
-      "broken_ratio": 0.6522,
+      "broken_ratio": 0.6383,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/06-personas.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\06-personas.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\06-personas.md",
       "doc_type": "markdown",
       "title": "06 \u2014 Personas",
       "headings": [
@@ -1684,8 +1685,8 @@
       ],
       "sha256": "71f4840248079370a958348ccec73169532fb8d5a7b5051c75ddb31555d514f7",
       "size_bytes": 6705,
-      "mtime": 1794806886.4946356,
-      "age_delta_seconds": 0.3549618721008301,
+      "mtime": 1794581492.075727,
+      "age_delta_seconds": 2434185.770907879,
       "age_bucket": "recent",
       "referenced_count": 18,
       "broken_refs": [
@@ -1701,11 +1702,11 @@
       "broken_ratio": 0.4444,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/07-cli.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\07-cli.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\07-cli.md",
       "doc_type": "markdown",
       "title": "07 \u2014 CLI surface",
       "headings": [
@@ -1737,12 +1738,12 @@
         "Status \u2014 read-only overview",
         "What is NOT a CLI command"
       ],
-      "sha256": "6a444411ae9ac03b805d2cd54524d189244c7ac313b149b51d989ec05d2753b7",
-      "size_bytes": 84418,
-      "mtime": 1794806886.4956355,
-      "age_delta_seconds": 0.3539619445800781,
+      "sha256": "c33e986ef9d8efda65b2fb6f27587b7cbc161f21d033c0809c886e30df1e220e",
+      "size_bytes": 86361,
+      "mtime": 1797015529.9252336,
+      "age_delta_seconds": 147.92140126228333,
       "age_bucket": "recent",
-      "referenced_count": 124,
+      "referenced_count": 126,
       "broken_refs": [
         ".claude/settings.json",
         ".caveman.json",
@@ -1804,6 +1805,8 @@
         "origin_repo",
         "origin_ref",
         "upgrade_note",
+        "checks.json",
+        "cmd.exe",
         "report.md",
         "Path.replace",
         "playbooks/migrate-stray-docs.md",
@@ -1818,16 +1821,16 @@
         "evolution.jsonl",
         "config.wired",
         "statusline.sh",
-        ".context/cache/drift-acks.json"
+        ".context/drift-acks.json"
       ],
-      "broken_ratio": 0.6048,
+      "broken_ratio": 0.6111,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/08-skill.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\08-skill.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\08-skill.md",
       "doc_type": "markdown",
       "title": "08 \u2014 Skill orchestration",
       "headings": [
@@ -1844,10 +1847,10 @@
         "What lives where, restated",
         "Skill markdown style"
       ],
-      "sha256": "611a5e9a858673d64e3c7cff4a90048228ae3986102225045da4b79783a07c72",
-      "size_bytes": 14618,
-      "mtime": 1794806886.4956355,
-      "age_delta_seconds": 0.3539619445800781,
+      "sha256": "f9f76260cdcc0eb95067f1872508725b6d8e8b9c62074361abf6e7066f78d6a5",
+      "size_bytes": 14705,
+      "mtime": 1796997843.878142,
+      "age_delta_seconds": 17833.968492746353,
       "age_bucket": "recent",
       "referenced_count": 14,
       "broken_refs": [
@@ -1861,11 +1864,11 @@
       "broken_ratio": 0.4286,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/09-lifecycle.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\09-lifecycle.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\09-lifecycle.md",
       "doc_type": "markdown",
       "title": "09 \u2014 Lifecycle",
       "headings": [
@@ -1887,10 +1890,10 @@
         "Failure modes + recovery",
         "Costs over a year"
       ],
-      "sha256": "15375b2b8b8f3fa14cdc2115c2cfc6b9fdf7b215b4fe64a5f83e0ca34905312a",
-      "size_bytes": 22605,
-      "mtime": 1794806886.4966354,
-      "age_delta_seconds": 0.35296201705932617,
+      "sha256": "eef1786697ccae694fae4da94acf5e04550926254d6cfe724ef2ec67c9d163e5",
+      "size_bytes": 22641,
+      "mtime": 1797003651.292232,
+      "age_delta_seconds": 12026.554402828217,
       "age_bucket": "recent",
       "referenced_count": 29,
       "broken_refs": [
@@ -1911,11 +1914,11 @@
       "broken_ratio": 0.4483,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/11-roadmap.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\11-roadmap.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\11-roadmap.md",
       "doc_type": "markdown",
       "title": "11 \u2014 Roadmap",
       "headings": [
@@ -1942,8 +1945,8 @@
       ],
       "sha256": "76a58ef5fe58cbe806a0647faac15ca1dfb8c4309f11c080e11cdda6a967eb69",
       "size_bytes": 20973,
-      "mtime": 1794806886.4966354,
-      "age_delta_seconds": 0.35296201705932617,
+      "mtime": 1794581492.0822546,
+      "age_delta_seconds": 2434185.7643802166,
       "age_bucket": "recent",
       "referenced_count": 55,
       "broken_refs": [
@@ -1983,11 +1986,11 @@
       "broken_ratio": 0.5818,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/README.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\README.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\README.md",
       "doc_type": "markdown",
       "title": "dummyindex \u2014 Conceptual Guide",
       "headings": [
@@ -1996,10 +1999,10 @@
         "One-page summary",
         "Inspirations"
       ],
-      "sha256": "a294fb10b2ed46f803398620151ee995dbfca990d70636e64b1e0a2709b9651e",
-      "size_bytes": 5306,
-      "mtime": 1794806886.497638,
-      "age_delta_seconds": 0.3519594669342041,
+      "sha256": "0560c4f0696b80ea8c99a67289ed9a7fd0f27c9f151d75a903bd4675eed76603",
+      "size_bytes": 5307,
+      "mtime": 1796997949.2073276,
+      "age_delta_seconds": 17728.639307260513,
       "age_bucket": "recent",
       "referenced_count": 7,
       "broken_refs": [
@@ -2011,23 +2014,23 @@
       "broken_ratio": 0.5714,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/guide/closeout.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\guide\\closeout.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\guide\\closeout.md",
       "doc_type": "markdown",
       "title": "Close completed work without losing its lessons",
       "headings": [
         "Close completed work without losing its lessons",
         "Lesson records and learning status"
       ],
-      "sha256": "fdca04cd11b9315e1c35d6f11eddc95363ade8e412c36f313e69a955e0dddc73",
-      "size_bytes": 7001,
-      "mtime": 1794806886.497638,
-      "age_delta_seconds": 0.3519594669342041,
+      "sha256": "576cff7eb5efb21dfc5787c1da6dc79447469f101a762ac87cee4fc8c0c3a23b",
+      "size_bytes": 7328,
+      "mtime": 1796999070.6816978,
+      "age_delta_seconds": 16607.164937019348,
       "age_bucket": "recent",
-      "referenced_count": 11,
+      "referenced_count": 14,
       "broken_refs": [
         "reviewed_files",
         "task_id",
@@ -2035,20 +2038,22 @@
         "source_commit",
         "task_sha256",
         "checks.json",
+        "output_sha256",
+        "timed_out",
         "item_id",
         "item_sha256",
         "learning_reflection",
         "report.md",
         "legacy_shape"
       ],
-      "broken_ratio": 1.0,
+      "broken_ratio": 0.9286,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "docs/sources/installable-sources.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\docs\\sources\\installable-sources.md",
+      "abs_path": "D:\\Projects\\dummyindex\\docs\\sources\\installable-sources.md",
       "doc_type": "markdown",
       "title": "Installable sources catalog",
       "headings": [
@@ -2062,9 +2067,9 @@
       ],
       "sha256": "ae27acac7d0f3b35d560d5bf684499f9f6ce10b1dc5cfa76a27cb163627d0c31",
       "size_bytes": 11853,
-      "mtime": 1794806886.4996552,
-      "age_delta_seconds": 0.3499422073364258,
-      "age_bucket": "recent",
+      "mtime": 1793828120.382866,
+      "age_delta_seconds": 3187557.463768959,
+      "age_bucket": "aging",
       "referenced_count": 7,
       "broken_refs": [
         ".claude-plugin/marketplace.json",
@@ -2076,11 +2081,11 @@
       "broken_ratio": 0.7143,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/agents/critic-security.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\agents\\critic-security.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\agents\\critic-security.md",
       "doc_type": "markdown",
       "title": "Security critic \u2014 dummyindex concerns-only persona",
       "headings": [
@@ -2097,8 +2102,8 @@
       ],
       "sha256": "d80beffd8b706ea5db022a37ef11a12b6e223fbb048af9e3511ff29b677d203e",
       "size_bytes": 4817,
-      "mtime": 1794806886.6746902,
-      "age_delta_seconds": 0.17490720748901367,
+      "mtime": 1794581492.1514702,
+      "age_delta_seconds": 2434185.6951646805,
       "age_bucket": "recent",
       "referenced_count": 10,
       "broken_refs": [
@@ -2111,11 +2116,11 @@
       "broken_ratio": 0.5,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/audit/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\audit\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\audit\\SKILL.md",
       "doc_type": "markdown",
       "title": "Dummyindex audit",
       "headings": [
@@ -2127,13 +2132,14 @@
         "5. Close out one reusable lesson",
         "CLI reference"
       ],
-      "sha256": "ac95e6c2290fa6e6464747fb22de44f1a143342d9a05a3385906fc97b6241424",
-      "size_bytes": 7433,
-      "mtime": 1794806886.6756942,
-      "age_delta_seconds": 0.173903226852417,
+      "sha256": "b4a230eea22f8f6d8bb7b75310276dcb4a17ca889946458c9b12484af5bb47dc",
+      "size_bytes": 7424,
+      "mtime": 1796997928.3158169,
+      "age_delta_seconds": 17749.530817985535,
       "age_bucket": "recent",
-      "referenced_count": 7,
+      "referenced_count": 8,
       "broken_refs": [
+        ".context/config.json",
         "max_rounds",
         "../council/00-overview.md",
         "learning_reflection",
@@ -2141,14 +2147,14 @@
         "expected_sha256",
         "closeout.md"
       ],
-      "broken_ratio": 0.8571,
+      "broken_ratio": 0.875,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/build/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\build\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\build\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-build / $dummyindex-build \u2014 grounded execution of a proposal",
       "headings": [
@@ -2158,15 +2164,16 @@
         "Discipline (non-negotiable)",
         "CLI reference (deterministic state only)"
       ],
-      "sha256": "d7ddb4459ac46a6b34a48ca5b7817d9453a7e7722fbeb630eda68e9f4d6fad33",
-      "size_bytes": 22040,
-      "mtime": 1794806886.6792755,
-      "age_delta_seconds": 0.17032194137573242,
+      "sha256": "f076cf6bb42e310c6fd9047922a6e321d40b5ac34c15fe2610b5c3440fb366d8",
+      "size_bytes": 22115,
+      "mtime": 1797002764.2223265,
+      "age_delta_seconds": 12913.624308347702,
       "age_bucket": "recent",
-      "referenced_count": 15,
+      "referenced_count": 16,
       "broken_refs": [
         "checklist.md",
         "proposal.json",
+        "in_progress",
         ".context/equipment.json",
         "../dummyindex/council/65-reconcile.md",
         "SKILL.md",
@@ -2175,17 +2182,17 @@
         "task_id",
         "upgrade_note",
         "docs/guide/closeout.md",
-        "../council/00-overview.md",
-        "pending_verification"
+        "pending_verification",
+        "../council/00-overview.md"
       ],
-      "broken_ratio": 0.8,
+      "broken_ratio": 0.8125,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/00-overview.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\00-overview.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\00-overview.md",
       "doc_type": "markdown",
       "title": "Council overview",
       "headings": [
@@ -2201,8 +2208,8 @@
       ],
       "sha256": "5a2fce6044b595e3eddeab4045e42dcf4be63899d1541185dbb66f863b0c11f5",
       "size_bytes": 6710,
-      "mtime": 1794806886.6807938,
-      "age_delta_seconds": 0.16880369186401367,
+      "mtime": 1794581492.173354,
+      "age_delta_seconds": 2434185.6732809544,
       "age_bucket": "recent",
       "referenced_count": 17,
       "broken_refs": [
@@ -2220,11 +2227,11 @@
       "broken_ratio": 0.5882,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/05-onboarding.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\05-onboarding.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\05-onboarding.md",
       "doc_type": "markdown",
       "title": "Onboarding (first run only)",
       "headings": [
@@ -2237,8 +2244,8 @@
       ],
       "sha256": "30bceccec3f9e8d724d3c05f3c65a6b7bafff61f28d89c1b1addaf48c32d687a",
       "size_bytes": 6822,
-      "mtime": 1794806886.682337,
-      "age_delta_seconds": 0.16726040840148926,
+      "mtime": 1794581492.1743622,
+      "age_delta_seconds": 2434185.672272682,
       "age_bucket": "recent",
       "referenced_count": 6,
       "broken_refs": [
@@ -2251,11 +2258,11 @@
       "broken_ratio": 0.8333,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/15-conventions.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\15-conventions.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\15-conventions.md",
       "doc_type": "markdown",
       "title": "Phase 1.5 \u2014 Conventions (agent-derived)",
       "headings": [
@@ -2275,8 +2282,8 @@
       ],
       "sha256": "4b54b839a6c7fe8d4b77da0a7d59bcba4bc1f9a905460a56cf9b150a3c4d3d32",
       "size_bytes": 7576,
-      "mtime": 1794806886.682337,
-      "age_delta_seconds": 0.16726040840148926,
+      "mtime": 1794581492.1763825,
+      "age_delta_seconds": 2434185.670252323,
       "age_bucket": "recent",
       "referenced_count": 31,
       "broken_refs": [
@@ -2305,11 +2312,11 @@
       "broken_ratio": 0.6774,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/20-specify.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\20-specify.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\20-specify.md",
       "doc_type": "markdown",
       "title": "Stage 1 \u2014 `/specify` (dev drafts spec.md + plan.md)",
       "headings": [
@@ -2326,8 +2333,8 @@
       ],
       "sha256": "3536cb0416e0816372171e95e496b03952d9097e3312eafae4054f9964f56d5b",
       "size_bytes": 3669,
-      "mtime": 1794806886.6838486,
-      "age_delta_seconds": 0.16574883460998535,
+      "mtime": 1794581492.1829133,
+      "age_delta_seconds": 2434185.6637215614,
       "age_bucket": "recent",
       "referenced_count": 12,
       "broken_refs": [
@@ -2340,11 +2347,11 @@
       "broken_ratio": 0.4167,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/40-critique.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\40-critique.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\40-critique.md",
       "doc_type": "markdown",
       "title": "Stage 3 \u2014 `/critique` (critics file concerns, mode-gated)",
       "headings": [
@@ -2362,8 +2369,8 @@
       ],
       "sha256": "ec360e2000efede2e6eea1582d599b5c044af8a14904209f3e43f43eb2129c9f",
       "size_bytes": 3794,
-      "mtime": 1794806886.6858563,
-      "age_delta_seconds": 0.1637411117553711,
+      "mtime": 1794581492.189475,
+      "age_delta_seconds": 2434185.6571598053,
       "age_bucket": "recent",
       "referenced_count": 12,
       "broken_refs": [
@@ -2376,11 +2383,11 @@
       "broken_ratio": 0.4167,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/45-reality-check.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\45-reality-check.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\45-reality-check.md",
       "doc_type": "markdown",
       "title": "Phase 3.5 \u2014 Reality check",
       "headings": [
@@ -2395,8 +2402,8 @@
       ],
       "sha256": "2e064c2f33e79b1e20d9bc282da8155baca21bc5e5f3064a9010a86cf55336b2",
       "size_bytes": 5171,
-      "mtime": 1794806886.6858563,
-      "age_delta_seconds": 0.1637411117553711,
+      "mtime": 1794581492.1909819,
+      "age_delta_seconds": 2434185.655653,
       "age_bucket": "recent",
       "referenced_count": 14,
       "broken_refs": [
@@ -2411,11 +2418,11 @@
       "broken_ratio": 0.5,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/52-tree-enrich.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\52-tree-enrich.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\52-tree-enrich.md",
       "doc_type": "markdown",
       "title": "Phase 4.5 \u2014 Tree enrichment (node abstracts)",
       "headings": [
@@ -2427,8 +2434,8 @@
       ],
       "sha256": "ed30e5010126fd76cd6467484cf55a5e2add0b0307cd9eb166984b726cee4546",
       "size_bytes": 4741,
-      "mtime": 1794806886.686856,
-      "age_delta_seconds": 0.16274142265319824,
+      "mtime": 1794581492.20563,
+      "age_delta_seconds": 2434185.641004801,
       "age_bucket": "recent",
       "referenced_count": 12,
       "broken_refs": [
@@ -2444,11 +2451,11 @@
       "broken_ratio": 0.6667,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/55-context7.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\55-context7.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\55-context7.md",
       "doc_type": "markdown",
       "title": "Context7 lookup protocol (MCP companion)",
       "headings": [
@@ -2461,8 +2468,8 @@
       ],
       "sha256": "e5ecd1d70db890f9c3b9413ace531325b8080a09c4078be3cfd7c91494f20d49",
       "size_bytes": 4550,
-      "mtime": 1794806886.686856,
-      "age_delta_seconds": 0.16274142265319824,
+      "mtime": 1794581492.20663,
+      "age_delta_seconds": 2434185.6400048733,
       "age_bucket": "recent",
       "referenced_count": 16,
       "broken_refs": [
@@ -2484,11 +2491,11 @@
       "broken_ratio": 0.875,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/56-github.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\56-github.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\56-github.md",
       "doc_type": "markdown",
       "title": "GitHub release-check protocol (MCP companion)",
       "headings": [
@@ -2501,8 +2508,8 @@
       ],
       "sha256": "6ca30cfc67a513002300b0a33a92a474a5e1968bf7d7ba6438193faa2d744a26",
       "size_bytes": 4084,
-      "mtime": 1794806886.686856,
-      "age_delta_seconds": 0.16274142265319824,
+      "mtime": 1794581492.208137,
+      "age_delta_seconds": 2434185.6384978294,
       "age_bucket": "recent",
       "referenced_count": 12,
       "broken_refs": [
@@ -2522,11 +2529,11 @@
       "broken_ratio": 1.0,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/58-codebase-scan.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\58-codebase-scan.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\58-codebase-scan.md",
       "doc_type": "markdown",
       "title": "Codebase scan \u2014 author `features/graph.json`",
       "headings": [
@@ -2543,8 +2550,8 @@
       ],
       "sha256": "069a98e01148221d1b2b1e94b9b457a1a7b719f095167958b803e87ab3bb52a3",
       "size_bytes": 13097,
-      "mtime": 1794806886.6878562,
-      "age_delta_seconds": 0.1617412567138672,
+      "mtime": 1794581492.208137,
+      "age_delta_seconds": 2434185.6384978294,
       "age_bucket": "recent",
       "referenced_count": 26,
       "broken_refs": [
@@ -2568,11 +2575,11 @@
       "broken_ratio": 0.6154,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/council/65-reconcile.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\council\\65-reconcile.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\council\\65-reconcile.md",
       "doc_type": "markdown",
       "title": "Reconcile \u2014 fold a commit delta into the curated index",
       "headings": [
@@ -2580,15 +2587,16 @@
         "The anchor (Model B)",
         "Read the delta",
         "The loop",
+        "Orphaned anchor",
         "Why it's restart-safe",
         "Non-goals"
       ],
-      "sha256": "305c9b743d3b94c62495860efa2df4f08ad210ab7a1e2c1b80ef7ee2dbed5163",
-      "size_bytes": 10256,
-      "mtime": 1794806886.6888561,
-      "age_delta_seconds": 0.16074132919311523,
+      "sha256": "ef8eba39ec2ef507f32141ab881a66b4f8bbf83757eb5882001d45505113e523",
+      "size_bytes": 11805,
+      "mtime": 1796998923.579917,
+      "age_delta_seconds": 16754.266717910767,
       "age_bucket": "recent",
-      "referenced_count": 12,
+      "referenced_count": 18,
       "broken_refs": [
         "meta.indexed_commit",
         "indexed_commit",
@@ -2598,16 +2606,18 @@
         "removed_files",
         "18-filter-trivial.md",
         "00-overview.md",
-        "dirty_source"
+        "dirty_source",
+        "basis.json",
+        "drift-acks.json"
       ],
-      "broken_ratio": 0.75,
+      "broken_ratio": 0.6111,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/equip/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\equip\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\equip\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-equip / $dummyindex-equip \u2014 equip the project with a tuned, evolving toolkit",
       "headings": [
@@ -2626,10 +2636,10 @@
         "Discipline (spec-led)",
         "Checklist (verify before claiming done)"
       ],
-      "sha256": "e82d7f261afd084bf01f9ebc711604ee18fe75d67f89f9c413b2c78b4a57fed4",
-      "size_bytes": 26367,
-      "mtime": 1794806886.6888561,
-      "age_delta_seconds": 0.16074132919311523,
+      "sha256": "ef2f5071c144a07964b56bfd69d8e02adffffe2acc2fcb4e34e1a5b05fc468ce",
+      "size_bytes": 26349,
+      "mtime": 1797015677.8466349,
+      "age_delta_seconds": 0.0,
       "age_bucket": "recent",
       "referenced_count": 16,
       "broken_refs": [
@@ -2650,11 +2660,11 @@
       "broken_ratio": 0.8125,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/evolve/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\evolve\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\evolve\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-evolve / $dummyindex-evolve \u2014 evidence \u2192 diagnosis \u2192 gated edit \u2192 decision history",
       "headings": [
@@ -2669,8 +2679,8 @@
       ],
       "sha256": "ec69a570eefe2642afba87b43835dfb62fbc1424f4e7dd591d438751ea39178a",
       "size_bytes": 9851,
-      "mtime": 1794806886.6999707,
-      "age_delta_seconds": 0.1496267318725586,
+      "mtime": 1794581492.2452378,
+      "age_delta_seconds": 2434185.6013970375,
       "age_bucket": "recent",
       "referenced_count": 13,
       "broken_refs": [
@@ -2689,11 +2699,11 @@
       "broken_ratio": 0.8462,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/evolve/replay-protocol.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\evolve\\replay-protocol.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\evolve\\replay-protocol.md",
       "doc_type": "markdown",
       "title": "Optional runtime replay and learning",
       "headings": [
@@ -2701,8 +2711,8 @@
       ],
       "sha256": "976dfc167f6d95c0295f077c36613dd10af0ffbf50a310fc4dd1c63e0a25ce75",
       "size_bytes": 4774,
-      "mtime": 1794806886.7014756,
-      "age_delta_seconds": 0.14812183380126953,
+      "mtime": 1794581492.2477636,
+      "age_delta_seconds": 2434185.598871231,
       "age_bucket": "recent",
       "referenced_count": 5,
       "broken_refs": [
@@ -2715,11 +2725,11 @@
       "broken_ratio": 1.0,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/fleet/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\fleet\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\fleet\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-fleet / $dummyindex-fleet \u2014 fleet-run babysitter",
       "headings": [
@@ -2735,8 +2745,8 @@
       ],
       "sha256": "1bcc0250649d03520630887f5e6a7c539496b751400938d4f7b0e61c2d01fd3e",
       "size_bytes": 7283,
-      "mtime": 1794806886.7014756,
-      "age_delta_seconds": 0.14812183380126953,
+      "mtime": 1794581492.2482798,
+      "age_delta_seconds": 2434185.598355055,
       "age_bucket": "recent",
       "referenced_count": 4,
       "broken_refs": [
@@ -2748,11 +2758,11 @@
       "broken_ratio": 1.0,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/memory/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\memory\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\memory\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-remember / $dummyindex-remember \u2014 save the session into `.context/session-memory/`",
       "headings": [
@@ -2763,8 +2773,8 @@
       ],
       "sha256": "bd89c94a8d9780f2b46b904b585898db2451925082d19958dc4765acc4e71a61",
       "size_bytes": 2370,
-      "mtime": 1794806886.7024772,
-      "age_delta_seconds": 0.14712023735046387,
+      "mtime": 1794581492.2498043,
+      "age_delta_seconds": 2434185.5968306065,
       "age_bucket": "recent",
       "referenced_count": 5,
       "broken_refs": [
@@ -2777,11 +2787,11 @@
       "broken_ratio": 1.0,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/plan/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\plan\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\plan\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-plan / $dummyindex-plan \u2014 Grounded planning",
       "headings": [
@@ -2795,12 +2805,12 @@
         "Checklist + spec-led discipline (embed this in how you work)",
         "Done"
       ],
-      "sha256": "f74f85080c27a292940e143dcec25dec4afd981cdc33f6b5b6accb052592dacf",
-      "size_bytes": 15086,
-      "mtime": 1794806886.703477,
-      "age_delta_seconds": 0.14612054824829102,
+      "sha256": "9e43a546760f4433c12585c4605bacb5473860321971cc1323976af1bd0cd46c",
+      "size_bytes": 15064,
+      "mtime": 1796806909.9664538,
+      "age_delta_seconds": 208767.88018107414,
       "age_bucket": "recent",
-      "referenced_count": 17,
+      "referenced_count": 16,
       "broken_refs": [
         "checklist.md",
         "proposal.json",
@@ -2811,17 +2821,16 @@
         "SubagentStart",
         "Wave",
         "Group",
-        "DECISIONS.md",
         ".context/config.json"
       ],
-      "broken_ratio": 0.6471,
+      "broken_ratio": 0.625,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/retrieval/30-flow-trace.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\retrieval\\30-flow-trace.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\retrieval\\30-flow-trace.md",
       "doc_type": "markdown",
       "title": "Flow trace",
       "headings": [
@@ -2841,8 +2850,8 @@
       ],
       "sha256": "79f3512335f0357eb8181499a15741a9f69edebeab043817cc28d33ce917b1ad",
       "size_bytes": 3917,
-      "mtime": 1794806886.704477,
-      "age_delta_seconds": 0.14512038230895996,
+      "mtime": 1794581492.2553585,
+      "age_delta_seconds": 2434185.5912764072,
       "age_bucket": "recent",
       "referenced_count": 14,
       "broken_refs": [
@@ -2857,11 +2866,11 @@
       "broken_ratio": 0.5,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/skill.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\skill.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\skill.md",
       "doc_type": "markdown",
       "title": "/dummyindex / $dummyindex \u2014 The context engine orchestrator",
       "headings": [
@@ -2893,10 +2902,10 @@
         "Placement rule",
         "Final word"
       ],
-      "sha256": "8618c45102509b92d482a04b3302667ad58df35cf17dcc8bc89ac478b398839a",
-      "size_bytes": 38289,
-      "mtime": 1794806886.705477,
-      "age_delta_seconds": 0.144120454788208,
+      "sha256": "83f6dd2aaf654d6d669ba060005318b56208333e0fd229c5fb137073baf22e5c",
+      "size_bytes": 38446,
+      "mtime": 1796810542.1828883,
+      "age_delta_seconds": 205135.66374659538,
       "age_bucket": "recent",
       "referenced_count": 75,
       "broken_refs": [
@@ -2949,11 +2958,11 @@
       "broken_ratio": 0.6,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "dummyindex/skills/update/SKILL.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\dummyindex\\skills\\update\\SKILL.md",
+      "abs_path": "D:\\Projects\\dummyindex\\dummyindex\\skills\\update\\SKILL.md",
       "doc_type": "markdown",
       "title": "/dummyindex-update / $dummyindex-update [&lt;version|tag&gt;] \u2014 Update (or pin) dummyindex",
       "headings": [
@@ -2963,10 +2972,10 @@
         "Prefer gh; fall back to the public API; final fallback is the main branch.",
         "else: pip --user (the common default)"
       ],
-      "sha256": "3b0de250b68e40f1331ea17b6100eac189837e711daf17238d9bb2851339583e",
-      "size_bytes": 14190,
-      "mtime": 1794806886.7073028,
-      "age_delta_seconds": 0.14229464530944824,
+      "sha256": "be62f222518f4d06330da1ed9de2ae8f9706b04c7f033dc593e7a51c95309587",
+      "size_bytes": 13988,
+      "mtime": 1796807098.5409017,
+      "age_delta_seconds": 208579.3057332039,
       "age_bucket": "recent",
       "referenced_count": 11,
       "broken_refs": [
@@ -2983,11 +2992,11 @@
       "broken_ratio": 0.8182,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "tests/eval/BASELINE.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\eval\\BASELINE.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\eval\\BASELINE.md",
       "doc_type": "markdown",
       "title": "Retrieval eval baseline",
       "headings": [
@@ -2999,9 +3008,9 @@
       ],
       "sha256": "0887fc040c55da13619f958a53261b3f4244b9446ca77dc419d1e855766b5bc0",
       "size_bytes": 4264,
-      "mtime": 1794806886.815229,
-      "age_delta_seconds": 0.03436851501464844,
-      "age_bucket": "recent",
+      "mtime": 1793828120.555474,
+      "age_delta_seconds": 3187557.291160822,
+      "age_bucket": "aging",
       "referenced_count": 18,
       "broken_refs": [
         "BEHAVIOR_BASELINE.md",
@@ -3016,11 +3025,11 @@
       "broken_ratio": 0.4444,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "tests/eval/BEHAVIOR_BASELINE.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\eval\\BEHAVIOR_BASELINE.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\eval\\BEHAVIOR_BASELINE.md",
       "doc_type": "markdown",
       "title": "Behavior-gate two-arm baseline",
       "headings": [
@@ -3031,9 +3040,9 @@
       ],
       "sha256": "d795f0c303ccd45fbaa06d84b535504c5e717458521fa4337ee2809f1bf794da",
       "size_bytes": 4847,
-      "mtime": 1794806886.815229,
-      "age_delta_seconds": 0.03436851501464844,
-      "age_bucket": "recent",
+      "mtime": 1793828120.555474,
+      "age_delta_seconds": 3187557.291160822,
+      "age_bucket": "aging",
       "referenced_count": 13,
       "broken_refs": [
         "BASELINE.md",
@@ -3051,11 +3060,11 @@
       "broken_ratio": 0.8462,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     },
     {
       "path": "tests/fixtures/legacy_skill_md/remember_0_36.md",
-      "abs_path": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl\\tests\\fixtures\\legacy_skill_md\\remember_0_36.md",
+      "abs_path": "D:\\Projects\\dummyindex\\tests\\fixtures\\legacy_skill_md\\remember_0_36.md",
       "doc_type": "markdown",
       "title": "/dummyindex-remember / $dummyindex-remember \u2014 save the session into `.context/session-memory/`",
       "headings": [
@@ -3066,9 +3075,9 @@
       ],
       "sha256": "55e763cc3f77626caf824cfba525c3b06bfeb506d72a65f47dab8d5430d5d222",
       "size_bytes": 2169,
-      "mtime": 1794806886.832112,
-      "age_delta_seconds": 0.017485380172729492,
-      "age_bucket": "recent",
+      "mtime": 1794066738.1987805,
+      "age_delta_seconds": 2948939.647854328,
+      "age_bucket": "aging",
       "referenced_count": 5,
       "broken_refs": [
         "now.md",
@@ -3080,7 +3089,7 @@
       "broken_ratio": 1.0,
       "confidence": "low",
       "is_external": false,
-      "source_root": "D:\\Projects\\dummyindex.worktrees\\consolidate-context-batgirl"
+      "source_root": "D:\\Projects\\dummyindex"
     }
   ]
 }
