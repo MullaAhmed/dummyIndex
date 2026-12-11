@@ -87,3 +87,57 @@ def test_concurrent_write_json_never_loses_or_leaks(tmp_path: Path) -> None:
     assert errors == []
     assert list(tmp_path.glob("*.tmp")) == []
     assert target.exists()
+
+
+def _denied_open(monkeypatch: pytest.MonkeyPatch, os_name: str, failures: int) -> list:
+    """Make the first ``failures`` calls of ``os.open`` raise PermissionError."""
+    real_open = os.open
+    calls: list[object] = []
+
+    def fake_open(path, flags, *args, **kwargs):  # type: ignore[no-untyped-def]
+        calls.append(path)
+        if len(calls) <= failures:
+            raise PermissionError(13, "lock being removed")
+        return real_open(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "name", os_name)
+    monkeypatch.setattr(os, "open", fake_open)
+    return calls
+
+
+@pytest.mark.unit
+def test_lock_retries_windows_permission_error_then_acquires(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = _denied_open(monkeypatch, "nt", failures=2)
+
+    with context_write_lock(tmp_path, timeout=5.0):
+        assert _lock_path(tmp_path).is_file()
+
+    assert len(calls) == 3
+
+
+@pytest.mark.unit
+def test_lock_persistent_windows_permission_error_times_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = _denied_open(monkeypatch, "nt", failures=10_000)
+
+    with pytest.raises(TimeoutError, match="cannot create"):
+        with context_write_lock(tmp_path, timeout=0.2):
+            pass
+
+    assert len(calls) > 1
+
+
+@pytest.mark.unit
+def test_lock_permission_error_is_raised_directly_off_windows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = _denied_open(monkeypatch, "posix", failures=10_000)
+
+    with pytest.raises(PermissionError):
+        with context_write_lock(tmp_path, timeout=0.2):
+            pass
+
+    assert len(calls) == 1

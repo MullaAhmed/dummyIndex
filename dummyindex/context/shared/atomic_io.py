@@ -31,6 +31,15 @@ def context_write_lock(
     while True:
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except PermissionError as exc:
+            # Windows only: a `.lock` that is mid-delete raises this, not
+            # FileExistsError. Treat as busy; the timeout still applies.
+            if os.name != "nt":
+                raise
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"cannot create {lock}; retry later") from exc
+            time.sleep(0.05)
+            continue
         except FileExistsError:
             try:
                 age = time.time() - lock.stat().st_mtime
