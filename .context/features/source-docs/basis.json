@@ -1,7 +1,7 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "0ee2ef92b821b4ecfe770822d6a2423d53f5486d",
+    "concerns.md": "1c0e4b3dd1845c27f920aebdf1c1f5abb1e92b24",
     "plan.md": "0fb2137690252a146bf645c3f6ca9dc045790ab3",
     "spec.md": "817d3a8837113f58cb2de7bf68dd2005ac9be3ea",
     "supporting.md": "3cffa5b2de8b5877dec0471b928047c521027beb"
@@ -29,5 +29,5 @@
     "tests/context/output/test_docs.py": "517a108dd01bb07c249583112564058da7e11394",
     "tests/context/output/test_refresh_indexes.py": "b18b774d1ce463fa8c968725fec1c13e51b61a83"
   },
-  "verified_commit": "f9bbea7e188fe685cfea3a0ecaa48a6ce98811e5"
+  "verified_commit": "b00905596d290767d50c4d47fe21d1fe59af9f50"
 }
