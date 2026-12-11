@@ -2,7 +2,7 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "b217f1bffb27f64313f81950b3300924a8775bc5",
-    "spec.md": "ccf60ce780f116a588d4d8d50c517134238cc4ad"
+    "spec.md": "541179ea607c9e532065880e15d029372393e131"
   },
   "feature_id": "maintenance",
   "files": {
@@ -17,5 +17,5 @@
     "tests/context/domains/test_drift_acks_committed.py": "1f328069cd198d3a79d5e50ff05bfcaf2956844f",
     "tests/context/test_reconcile_scope.py": "02ce89ac6222f6177fe439f5096a8c51fe98c005"
   },
-  "verified_commit": "33d81e43894dd505226c5bb720ddc3a6911cd52e"
+  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
 }
