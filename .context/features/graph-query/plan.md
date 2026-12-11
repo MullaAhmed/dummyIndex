@@ -37,7 +37,7 @@ Tests pin both halves: `tests/context/domains/test_graph_query.py` (synthetic fi
 
 ## Load path (the wire subtlety)
 
-`features/symbol-graph.json` is written by `context/build/graph.py:25-29` as an **undirected** NetworkX node-link export.
+`features/symbol-graph.json` is written by `context/build/graph.py:58-62` as an **undirected** NetworkX node-link export.
 Links live under `links`.
 NetworkX normalises `source`/`target` on undirected graphs.
 So the true direction of every link rides in its `_src`/`_tgt` attributes: `_src calls _tgt`, `_src rationale_for _tgt`.
@@ -120,7 +120,7 @@ The same posture covers `features/graph-communities.json`, A2 output written by 
   The side table costs one pass over the links (`load.py:105,120-135`).
 - **Decided every hop/row annotation is picked by lexicographic minimum** because multigraph edge iteration order is not a contract.
   `_edge_between` sorts `(relation, direction, site)` (`verbs.py:228-244`).
-  `impact`/`neighbors` keep the min relation per node (`verbs.py:213-216,305-319`).
+  `impact`/`neighbors` keep the min relation per node (`verbs.py:211-212,305-319`).
 - **Decided the domain import is lazy inside `run()`** so `dispatch --help` paths stay import-light.
   NetworkX is only paid for when a graph verb runs (`cli/graph.py:20-42`).
 

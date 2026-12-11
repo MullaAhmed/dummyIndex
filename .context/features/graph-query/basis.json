@@ -2,7 +2,7 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "bd266e7f5835d99fc3c2c8c350c083535a2bea19",
-    "plan.md": "9a3c3f2da91a3b6e3e744aa9c75f75ed73f2a643",
+    "plan.md": "4842e1633bb5052a5e03ccb7378a7f1218dbc24c",
     "spec.md": "5a602aa75168050af9c061e29ef6be8e2e846548"
   },
   "feature_id": "graph-query",
@@ -20,5 +20,5 @@
     "tests/context/cli/test_graph_command.py": "131d08a0f9dad8484ac6b455d42dfb99a170a767",
     "tests/context/domains/test_graph_query.py": "d0703a6df2df2fad712a8e7b6ae901af7f321fe5"
   },
-  "verified_commit": "5a19a06a54f28f792c7fbb258c194298d2c1a9ca"
+  "verified_commit": "b00905596d290767d50c4d47fe21d1fe59af9f50"
 }
