@@ -401,6 +401,55 @@ def test_lock_timeout_raises_instead_of_writing_blind(
         add_spend(run_dir, "u01", 1.0)
 
 
+@pytest.mark.unit
+def test_lock_retries_windows_permission_error_then_acquires(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os
+
+    from dummyindex.context.domains import fleetrun as fr
+
+    run_dir = _init(tmp_path, _specs(("a", ("a.py",))))
+    real_open = os.open
+    calls = {"n": 0}
+
+    def racing_open(path, flags, *args, **kwargs):  # type: ignore[no-untyped-def]
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            raise PermissionError(13, "lock being removed")
+        return real_open(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", racing_open)
+    monkeypatch.setattr(fr, "_LOCK_RETRY_SECONDS", 0.0)
+    lock = fr._acquire_lock(run_dir)
+    assert calls["n"] == 3
+    assert lock.is_file()
+    lock.unlink()
+
+
+@pytest.mark.unit
+def test_lock_persistent_permission_error_times_out_loudly(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os
+
+    from dummyindex.context.domains import fleetrun as fr
+
+    run_dir = _init(tmp_path, _specs(("a", ("a.py",))))
+    calls = {"n": 0}
+
+    def denied_open(path, flags, *args, **kwargs):  # type: ignore[no-untyped-def]
+        calls["n"] += 1
+        raise PermissionError(13, "denied")
+
+    monkeypatch.setattr(os, "open", denied_open)
+    monkeypatch.setattr(fr, "_LOCK_ATTEMPTS", 3)
+    monkeypatch.setattr(fr, "_LOCK_RETRY_SECONDS", 0.0)
+    with pytest.raises(fr.FleetLockError, match="could not acquire"):
+        fr._acquire_lock(run_dir)
+    assert calls["n"] == 3
+
+
 # --- loud failure on corruption
 
 
