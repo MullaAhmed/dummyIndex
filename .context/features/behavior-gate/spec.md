@@ -22,7 +22,7 @@ Ported from `DietrichGebert/ponytail` (MIT, © 2026 DietrichGebert):
 
 Scores one response against four observable rules of `ALWAYS_ON_OUTPUT_POLICY`: `action_first`, `numbered_steps`, `specific_quantities`, `closing_action`. Pure functions over a string. No model, no network, no third-party dependency.
 
-`grade_response` returns a frozen `BehaviorVerdict` (`tests/eval/behavior_gate.py:413-422`). `pass_rate` reduces a batch to a per-check rate. An arm-vs-arm delta is computed from that rate.
+`grade_response` returns a frozen `BehaviorVerdict` (`tests/eval/behavior_gate.py:416-425`). `pass_rate` reduces a batch to a per-check rate. An arm-vs-arm delta is computed from that rate.
 
 The load-bearing design constraint is that it must measure **shape, not vocabulary**. An earlier cut treated any inline backtick as a "concrete artifact". A reply could then pass by backticking the policy's own words while being verbose, unstructured, and open-ended. That reintroduced the defect the feature exists to catch. An artifact now requires a slash, a dot-extension, or a `file:line` shape.
 

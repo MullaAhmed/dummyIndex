@@ -1,9 +1,9 @@
 ## Correctness of the instrument
 
-- **The grader is a regex heuristic, and its ceiling is real.** It reliably detects a rule being *dropped*. It detects a rule being *contradicted* only for a named set of inversions (`tests/eval/behavior_gate.py:177-185`, `tests/eval/behavior_gate.py:327-335`). The trim of the module docstring removed the note that says so (`tests/eval/behavior_gate.py:1-8`). Restore it, and do not claim wider coverage.
+- **The grader is a regex heuristic, and its ceiling is real.** It reliably detects a rule being *dropped*. It detects a rule being *contradicted* only for a named set of inversions (`tests/eval/behavior_gate.py:180-188`, `tests/eval/behavior_gate.py:330-338`). The module docstring states that limit (`tests/eval/behavior_gate.py:1-11`). Do not claim wider coverage.
 - **Per-check rates carry noise.** One known misread is a past-tense statement read as a next action. The test pins it (`tests/eval/test_behavior_gate.py:195-203`). Treat a rate as a signal with a few points of error, not a measurement.
-- **`action_first` is lead-only by design.** A reply whose first line names a real path but is otherwise pure hedging passes (`tests/eval/behavior_gate.py:185-210`). A small control-arm leak is expected and is not noise.
-- **`_is_single_bounded_action` has an escape hatch.** A terse multi-step reply built from verbs outside `_ACTION_VERBS` can pass `numbered_steps` vacuously (`tests/eval/behavior_gate.py:257-272`). A coordinated-list guard mitigates this (`tests/eval/behavior_gate.py:244-254`). The verb list is closed, so a sufficiently plain reply can still slip.
+- **`action_first` is lead-only by design.** A reply whose first line names a real path but is otherwise pure hedging passes (`tests/eval/behavior_gate.py:188-213`). A small control-arm leak is expected and is not noise.
+- **`_is_single_bounded_action` has an escape hatch.** A terse multi-step reply built from verbs outside `_ACTION_VERBS` can pass `numbered_steps` vacuously (`tests/eval/behavior_gate.py:260-275`). A coordinated-list guard mitigates this (`tests/eval/behavior_gate.py:247-257`). The verb list is closed, so a sufficiently plain reply can still slip.
 
 ## Cost and flakiness
 

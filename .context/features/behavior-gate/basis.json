@@ -1,18 +1,18 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "f2145c222ebd9c2398768cee54a6e8958663875f",
-    "plan.md": "1ce53cf1a4420cc9b33f0eded1ffceb68169eff4",
-    "spec.md": "f5dab6c2204a8df2f53bcb092af5b9329f8e2474"
+    "concerns.md": "24ccd17a6e1d1484372deb6d71d96df19879e92b",
+    "plan.md": "a87f8fc6985fa5e9cb32b1382d962a76d6257c97",
+    "spec.md": "414be20955d1ce320c6b3a6bdef8f08089dfb793"
   },
   "feature_id": "behavior-gate",
   "files": {
     "tests/eval/BEHAVIOR_BASELINE.md": "62a706b87a9b8996eb7c320821f5d3d82275054b",
     "tests/eval/behavior_arms.py": "5aa0c38a552c6dbf574330c4b0e27de36c7a0e92",
-    "tests/eval/behavior_gate.py": "fbed149672c6f7030cf831426e4a90de1c909424",
+    "tests/eval/behavior_gate.py": "1402b0157d87168188aec157e8c3d9ae9cc9c46b",
     "tests/eval/behavior_gate_fixtures.json": "3b14771ed3d448358ebc5fcfb92e8ccb8f6122f3",
     "tests/eval/test_behavior_arms.py": "974ad2e0cc9ae8969e5e3a948cf87f4a42e8c16e",
     "tests/eval/test_behavior_gate.py": "fc6039f7115eb4a9a65941c5119bdea3ffb11e65"
   },
-  "verified_commit": "d940216d45e345a040a3321cbcc363ba8d6731f1"
+  "verified_commit": "f312d91c00059a3973c25279696bd81c69cdad0b"
 }
