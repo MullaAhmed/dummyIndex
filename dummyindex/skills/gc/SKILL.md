@@ -38,7 +38,7 @@ Per candidate: `{kind, slug, rel_path, status, signals, tracked, age_days, recom
 
 Walk only `close`, `review`, `delete` candidates. `keep` candidates get no walk. Dispatch **one host-native subagent per candidate (or small cluster), all in one message**, so they run concurrently. Claude: `Task`. Portable host path (for example Codex): `explorer`, with `default` as fallback. Each subagent:
 
-- Grounds in `.context/HOW_TO_USE.md`, then reads the candidate's files (`spec.md`/`plan.md`/`checklist.md` for a proposal, `report.md`/`findings/` for an audit).
+- Grounds in `.context/HOW_TO_USE.md`, then reads the candidate's files (`spec.md`/`plan.md`/`checklist.md` for a proposal, `report.md`/`findings/` for an audit, `council/*.md` for scratch).
 - Walks PageIndex-style to find what supersedes or depends on the candidate:
   ```bash
   dummyindex context query "<the candidate's topic / feature area>" --top-k 8 --json
@@ -85,7 +85,7 @@ Consolidate verdicts into three dispositions. Each takes a different path in ste
 
 > **This step is NOT dispatchable to a subagent.** A subagent never decides, confirms or runs a deletion.
 
-**First, auto-delete dead docs.** Commit closeouts first. Run this for each one. No confirmation is necessary:
+**First, auto-delete dead docs.** Commit closeouts first. Never delete the scratch of a council that still runs. Run this for each one. No confirmation is necessary:
 
 ```bash
 dummyindex context gc delete --kind proposal --slug <slug> --auto
@@ -120,8 +120,6 @@ An `in_progress` / `checklist-partial` proposal is delete-blocked unless the use
   dummyindex context gc delete --kind audit    --slug <slug> --yes
   dummyindex context gc delete --kind council  --slug <feature-id> --yes
   ```
-  Never delete the scratch of a council that still runs.
-
   One failure does not stop the others. A row refused at `--yes` is reported `blocked at delete`, with its reason. Add `--allow-untracked` only when the user explicitly okayed permanent deletion of that workspace. Add `--force-partial` only when the user explicitly okayed deleting that `in_progress` / `checklist-partial` proposal. Never add either speculatively. Re-deleting a gone target is an idempotent no-op (exit 0).
 - **Equipment → CLI delete, one confirmed item at a time.**
   ```bash

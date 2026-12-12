@@ -607,6 +607,7 @@ Run `/dummyindex-gc` on Claude or `$dummyindex-gc` on Codex.
 ## 3. Delete dead docs, then confirm the rest
 - Run `dummyindex context gc delete --kind proposal|audit --slug <slug> --auto` on each dead doc. No confirmation is necessary.
 - It removes only a committed, clean workspace. Report each restore command it prints.
+- Never delete the scratch of a council that still runs.
 - Run `dummyindex context gc delete --kind council --slug <feature-id> --auto` on each dead council folder.
 - Docs that `--auto` refuses: show one batch table. Ask for one explicit confirmation.
 - Equipment: ask about one item at a time. Never delete a group on one "yes".

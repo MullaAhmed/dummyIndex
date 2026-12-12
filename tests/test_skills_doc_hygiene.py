@@ -398,6 +398,11 @@ def test_gc_skill_auto_deletes_only_what_git_restores() -> None:
     )
     assert "A subagent never decides, confirms or runs a deletion." in text
     assert "Requires explicit user confirmation before every deletion" not in text
+    # The CLI has no liveness guard for council scratch: the rule comes first.
+    council = "gc delete --kind council  --slug <feature-id> --auto"
+    assert text.index(
+        "Never delete the scratch of a council that still runs."
+    ) < text.index(council)
     # `--auto` never reaches code or equipment.
     for line in text.splitlines():
         if "gc delete" in line and "--auto" in line:
@@ -563,7 +568,9 @@ def test_gc_skill_keeps_dead_docs_and_equipment_text_separate() -> None:
     """Dead-docs flags and the no-op note stay under the dead-docs row, not equipment."""
     text = (_SKILLS_DIR / "gc" / "SKILL.md").read_text(encoding="utf-8")
     docs_row = text.split("- **Dead docs → CLI delete")[1].split("- **Equipment")[0]
-    equip_row = text.split("- **Equipment → CLI delete")[1].split("- **Trivially-dead")[0]
+    equip_row = text.split("- **Equipment → CLI delete")[1].split("- **Trivially-dead")[
+        0
+    ]
     assert "One failure does not stop the others." in docs_row
     assert "--force-partial" in docs_row
     assert "idempotent no-op" in docs_row

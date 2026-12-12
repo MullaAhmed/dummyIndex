@@ -399,3 +399,7 @@ def test_gc_guidance_states_what_deletes_without_a_confirmation() -> None:
     assert "gc delete --auto" in how_to_use
     assert "gc delete --kind proposal|audit --slug <slug> --auto" in playbook
     assert "Report each restore command" in playbook
+    council = "gc delete --kind council --slug <feature-id> --auto"
+    assert playbook.index(
+        "Never delete the scratch of a council that still runs."
+    ) < playbook.index(council)
