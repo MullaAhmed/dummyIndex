@@ -2,8 +2,8 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "6aa19f5d400afef2f867bd1736fd612ebc319f75",
-    "plan.md": "1897cc2b87f9c9622eda557ff2cd7e43e584c84b",
-    "spec.md": "1f960976c257ce946987496e7bb52b023c05ddd9"
+    "plan.md": "e0f2b3eb8510a11f008850a032686611a800fd8a",
+    "spec.md": "462932c37382285acb8624f8a06296d5e422fca9"
   },
   "feature_id": "gc",
   "files": {
@@ -11,7 +11,7 @@
     "dummyindex/context/domains/gc/__init__.py": "6b2f9031f7d3bcd8495fdb749a4e060912a00b60",
     "dummyindex/context/domains/gc/anchor.py": "8926e00aa513aef00059c4bcba4a510003f5878e",
     "dummyindex/context/domains/gc/constants.py": "2d482581e46e6c539acff55993585dd12f36067c",
-    "dummyindex/context/domains/gc/delete.py": "f571d75d7e35d667d8506b54eeb317f5fd9eb1bd",
+    "dummyindex/context/domains/gc/delete.py": "94d14aa115f3a5d3bcb0b44ea6b367db0c12990f",
     "dummyindex/context/domains/gc/enumerate.py": "fb9435c67490e2d6e67e13d699625d3dfff83452",
     "dummyindex/context/domains/gc/enums.py": "ceed11577d423b0d24fe5b395478a480218a2749",
     "dummyindex/context/domains/gc/equipment.py": "5a544affc093cfcdab5be74cc3a6d01af2dd9732",
@@ -30,10 +30,10 @@
     "tests/context/domains/gc/test_enumerate.py": "ba44eb90d70d698378f2aa9f0f231eea1798408b",
     "tests/context/domains/gc/test_enumerate_families.py": "f9eeddef6d623e513a2aff57f0cb5cfceec04a65",
     "tests/context/domains/gc/test_equipment_candidates.py": "deb0e171238e18a7b0e38a2025f0c3d77410f5da",
-    "tests/context/domains/gc/test_equipment_delete.py": "3177a7079b3fd670e0516eef5bd39faf3aab1eeb",
+    "tests/context/domains/gc/test_equipment_delete.py": "0dde20825eb07db04b3ce11897fa0fc6fac38e40",
     "tests/context/domains/gc/test_recommend.py": "f4b4f22acc56bb36d272153fe952c315d626b63a",
     "tests/context/domains/gc/test_signals.py": "fbbf3a0839ccfe85f6cdcb41cc2b58fcb9342d66",
     "tests/context/domains/test_buildloop_liveness.py": "1286004d6029e00d33ec9a5d330a0472b98efbd5"
   },
-  "verified_commit": "7924f691b369704a9200b585e6221e1e32691bc4"
+  "verified_commit": "9917a758c20d9a5d08bfcc3adc0ced73704bf78f"
 }
