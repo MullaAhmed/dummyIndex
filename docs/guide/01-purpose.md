@@ -21,7 +21,8 @@
 - Self-maintains its own output with a garbage-collection sweep (`context gc`).
   The `/dummyindex-gc` command drives the sweep on Claude, and the
   `$dummyindex-gc` command drives it on Codex. The sweep retires stale,
-  superseded, or dead generated docs under `proposals/` and `audits/`.
+  superseded, or dead generated docs under `proposals/` and `audits/`. It
+  also retires stale council scratch.
   The user confirms each removal, except for a committed, clean doc. The sweep
   deletes the docs and does not archive them.
 - Other AI agents (Cursor, Aider, and similar tools) can read the same folder.

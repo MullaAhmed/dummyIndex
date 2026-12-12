@@ -123,7 +123,7 @@ The committed layout, top-down:
 
 ## Context-hygiene GC (lifecycle of generated docs)
 
-dummyindex generates per-task workspaces: `.context/proposals/<slug>/` (plan artifacts) and `.context/audits/<slug>/` (argue-and-audit panels). Workspaces are **disposable**. Superseded plans, abandoned scaffolds and long-fixed audits mislead the next agent. The **context-hygiene GC** retires them.
+dummyindex generates per-task workspaces: `.context/proposals/<slug>/` (plan artifacts) and `.context/audits/<slug>/` (argue-and-audit panels). Workspaces are **disposable**. Council drafts in `.context/features/<id>/council/` are disposable too. Superseded plans, abandoned scaffolds and long-fixed audits mislead the next agent. The **context-hygiene GC** retires them.
 
 **Generated docs are garbage-collected: deleted, not archived.** There is no `_archive/` tier from now on. The old `proposals/_archive/` convention is itself a delete candidate.
 
@@ -147,6 +147,7 @@ The nudge reads `N commits since last hygiene sweep — run /dummyindex-gc`. Cod
 |---|---|
 | `gc status [--json]` | read-only sweep report — every candidate doc with its signals, plus the throttle state (`commits_since` / `anchor` / `threshold` / `should_signal`). The skill and Claude's SessionStart hook consume this. |
 | `gc delete --kind proposal\\|audit (--slug S \\| --path P)` | delete **one** workspace dir. A dry-run without `--yes` or `--auto` (deletes nothing). `--auto` takes only a committed, clean workspace and prints the restore command. `--yes` is the user-confirmed delete. Refuses a sentinel/escaping target and an untracked workspace (needs `--allow-untracked`). Never touches source code. |
+| `gc delete --kind council --slug <feature-id>` | delete the council drafts and critiques of one feature. `_council-log.json` stays. A dry-run without `--yes` or `--auto`. |
 | `gc stamp [--to SHA]` | advance the committed GC anchor in `gc/state.json` to HEAD (off-git no-op). |
 | `gc signal` | Claude's SessionStart throttle probe. Prints the nudge iff over threshold and not already signalled this session. |
 
@@ -589,7 +590,7 @@ Use this when the user asks for a new capability not present yet (page, endpoint
     "gc-context": """\
 # Playbook — context-hygiene GC
 
-Use this when the user asks to retire stale proposals, audits or equipment.
+Use this when the user asks to retire stale proposals, audits, council scratch or equipment.
 Run `/dummyindex-gc` on Claude or `$dummyindex-gc` on Codex.
 
 ## 1. Read the candidates
@@ -600,17 +601,20 @@ Run `/dummyindex-gc` on Claude or `$dummyindex-gc` on Codex.
 ## 2. Close out and dry-run docs
 - For a finished workspace, run `dummyindex context gc closeout --draft`. Fill the draft.
 - Then run `dummyindex context gc closeout --manifest <file>`.
+- Council scratch takes no closeout. Its slug is the feature id.
 - Run `dummyindex context gc delete --kind proposal|audit --slug <slug>` without `--yes`. It removes nothing.
 
 ## 3. Delete dead docs, then confirm the rest
 - Run `dummyindex context gc delete --kind proposal|audit --slug <slug> --auto` on each dead doc. No confirmation is necessary.
 - It removes only a committed, clean workspace. Report each restore command it prints.
+- Run `dummyindex context gc delete --kind council --slug <feature-id> --auto` on each dead council folder.
 - Docs that `--auto` refuses: show one batch table. Ask for one explicit confirmation.
 - Equipment: ask about one item at a time. Never delete a group on one "yes".
 - Add `--allow-untracked` or `--force-partial` only for a row the user confirmed alone.
 
 ## 4. Delete the confirmed rows
 - Docs: run `dummyindex context gc delete --kind proposal|audit --slug <slug> --yes`. One failure does not stop the others.
+- Council: run `dummyindex context gc delete --kind council --slug <feature-id> --yes`. `_council-log.json` stays.
 - Equipment: run `dummyindex context gc delete --kind equipment --slug <slug> --yes`. Add `--force` only after that item's confirm.
 - Library entries stay. Restore one with `dummyindex context equip reuse <capability_id>`.
 

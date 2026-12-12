@@ -835,7 +835,7 @@ This is deterministic plumbing for the commit-throttled hygiene sweep. The GC de
 
 ### `dummyindex context gc status [--json] [--root DIR]`
 
-- It is a read-only sweep. It lists every candidate generated-doc workspace under `proposals/` and `audits/`. Each one shows its deterministic signals: `status:<v>`, `orphan-empty`, `checklist-complete` or `checklist-partial`, `report-written`, `untracked`, and `age-<n>d`. It also shows the commit-throttle state: `commits_since`, `anchor`, `threshold`, `should_signal`, and `anchor_orphaned`. `--json` emits the same payload.
+- It is a read-only sweep. It lists every candidate under `proposals/`, `audits/` and `features/<id>/council/`. It also lists generated equipment. Each one shows its deterministic signals: `status:<v>`, `orphan-empty`, `checklist-complete` or `checklist-partial`, `report-written`, `files-<n>`, `size-<n>kb`, `untracked`, and `age-<n>d`. It also shows the commit-throttle state: `commits_since`, `anchor`, `threshold`, `should_signal`, and `anchor_orphaned`. `--json` emits the same payload.
 
   It surfaces a re-baseline hint when a history rewrite orphans the recorded anchor.
 

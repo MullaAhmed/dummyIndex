@@ -371,7 +371,7 @@ Deterministic plumbing for the GC council sweep. `/dummyindex-gc` on Claude or `
 
 | Command | What it does |
 |---------|--------------|
-| `dummyindex context gc status [--json] [--root DIR]` | Read-only sweep: every candidate doc under `proposals/` + `audits/` with its signals, plus the commit-throttle state (`commits_since` / anchor / threshold / `should_signal`). Exit 0. |
+| `dummyindex context gc status [--json] [--root DIR]` | Read-only sweep: every candidate under `proposals/`, `audits/` and `features/<id>/council/`, plus generated equipment. It shows their signals and the commit-throttle state (`commits_since` / anchor / threshold / `should_signal`). Exit 0. |
 | `dummyindex context gc delete --kind proposal\|audit (--slug S \| --path P) [--yes \| --auto] [--allow-untracked] [--force-partial]` | Remove ONE doc workspace. Without `--yes` or `--auto` it is a dry run. The dry run lists the files that git cannot restore. `--yes` performs the user-confirmed delete. `--auto` needs no confirmation and removes only a committed, clean workspace. Refuses a sentinel / escaping / untracked target. |
 | `dummyindex context gc delete --kind council --slug FEATURE-ID [--yes \| --auto] [--allow-untracked]` | Remove the drafts and critiques in `features/<id>/council/`. `_council-log.json` stays. Without `--yes` or `--auto` it is a dry run. `--auto` removes only committed, clean files. |
 | `dummyindex context gc delete --kind equipment --slug S [--yes] [--force] [--root DIR]` | Remove ONE equipment item: its body, its native adapter, and its manifest entry. Without `--yes` it is a dry run. A user-modified body needs `--force`. The library entry stays, so `equip reuse` can restore it. |

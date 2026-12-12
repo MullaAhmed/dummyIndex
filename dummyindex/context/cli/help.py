@@ -545,8 +545,10 @@ Subcommands:
                                     `/dummyindex-gc` on Claude or `$dummyindex-gc`
                                     on Codex drives the council + confirmation).
                                     Generated docs are GC'd (DELETED), never archived:
-                                      status  - read-only sweep: every candidate doc
-                                                under proposals/ + audits/ with its
+                                      status  - read-only sweep: every candidate
+                                                (docs under proposals/ and audits/,
+                                                features/<id>/council/ scratch and
+                                                generated equipment) with its
                                                 signals, plus the commit-throttle state
                                                 (commits_since / anchor / threshold /
                                                 should_signal / anchor_orphaned). Each
