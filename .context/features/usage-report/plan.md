@@ -10,7 +10,7 @@ confidence: INFERRED
 
 The usage caller is the CLI boundary `dummyindex/__main__.py:41-87`. `_run_usage` owns env reads, `print` and exit codes. Tests live in `tests/context/usage/`, with a `conftest.py` fixture.
 
-**Inbound surface is two callers.** `_run_usage` invokes `build_report`. The session listing imports the private `_parse_timestamp` and `_subagent_files` and `default_projects_root` (`dummyindex/context/domains/sessions.py:37`, `dummyindex/context/cli/sessions.py:51`).
+**Inbound surface is two callers.** `_run_usage` invokes `build_report`. The session listing imports `parse_timestamp` and `subagent_files` from the package, and `default_projects_root` (`dummyindex/context/domains/sessions.py:37`, `dummyindex/context/cli/sessions.py:51`).
 
 `dummyindex/context/cli/memory.py:39-50` (`resolve_transcript`) does not consume this package. It uses a sibling transcript locator in `dummyindex.context.domains.memory`. They share a concept but no code. Unifying the two locators is a cross-domain change.
 
@@ -23,7 +23,7 @@ A strict one-way pipeline. Each stage has a narrower I/O contract than the last.
 3. `render.py` turns buckets into display strings. It is pure.
 4. `report.build_report` wires the three for one report kind. `_run_usage` is the only place that prints and exits.
 
-The session listing is a second reader. `list_sessions` walks `*/*.jsonl` and builds one item per main session and per subagent (`dummyindex/context/domains/sessions.py:88-111`, `dummyindex/context/domains/sessions.py:117-219`). `_read_transcript` reads at most two windows per file (`dummyindex/context/domains/sessions.py:309-338`). `cli/sessions.py` only parses flags and prints JSON (`dummyindex/context/cli/sessions.py:19-60`). Contract fixtures live in `tests/fixtures/contract/sessions-list.json` and `tests/fixtures/sessions/`.
+The session listing is a second reader. `list_sessions` walks `*/*.jsonl` and builds one item per main session and per subagent (`dummyindex/context/domains/sessions.py:90-114`, `dummyindex/context/domains/sessions.py:127-229`). `_read_transcript` reads at most two windows per file (`dummyindex/context/domains/sessions.py:319-348`). `cli/sessions.py` only parses flags and prints JSON (`dummyindex/context/cli/sessions.py:19-60`). Contract fixtures live in `tests/fixtures/contract/sessions-list.json` and `tests/fixtures/sessions/`.
 
 ## Data model
 
@@ -57,6 +57,6 @@ Seen-set **scope differs by reader**. This is the subtle invariant:
 
 ## Open questions
 
-- `feature.json` lists `transcripts_parse_timestamp` and `transcripts_subagent_files` as `entry_points`. Both are module-private and absent from `__all__` (`dummyindex/context/usage/__init__.py:45-72`). **Code wins**: the public entry points are the re-exports.
+- `feature.json` lists `transcripts_parse_timestamp` and `transcripts_subagent_files` as `entry_points`. Both are now public and listed in `__all__` (`dummyindex/context/usage/__init__.py:47-76`). The session listing imports them (`dummyindex/context/domains/sessions.py:37`).
 - `infer_context_limit` caps at 1M. A session above 1M reports `≈>100%`, and `render.py` has no clamp.
 - `find_main_transcript` without `session_id` picks the newest transcript for the cwd project (`dummyindex/context/usage/transcripts.py:66-70`). The docstring calls this a best guess flagged by the caller. `render_chat` emits no explicit marker.

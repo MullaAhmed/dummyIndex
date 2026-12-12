@@ -4,7 +4,7 @@ confidence: INFERRED
 
 ## Intent
 
-Aggregate Claude Code token usage from JSONL transcripts under `~/.claude/projects/` into plain-text reports. The transcripts are the only source of truth. The package adds three things they lack.
+Aggregate Claude Code token usage from JSONL transcripts under `~/.claude/projects/` into plain-text reports. The transcripts are the only source of truth. The package adds three missing things.
 
 1. It counts each logical assistant turn **once**. Claude Code rewrites the same message across lines and across resumed or forked transcripts.
 2. It folds **subagent** (`Task`) turns into their parent session.
@@ -29,13 +29,13 @@ Usage is `dummyindex usage [chat|daily|session|monthly|blocks]`. The kind defaul
 
 The four non-chat kinds aggregate **every** project's transcripts. They raise `UsageError` when no usage is found (`dummyindex/context/usage/report.py:36-40`).
 
-`dummyindex sessions list --json [--root DIR] [--projects-root DIR]` lists session transcripts, newest first, as `{"sessions": [...]}`. Each item has `session_id`, `agent_id`, `agent_type`, `parent_session_id`, `cwd`, `state`, `started_at`, `last_event_at` and `warnings`. `state` is `active` when the file changed within five minutes, `finished` after an `end_turn` or `turn_duration` record, else `unknown`. Bad data gives `unknown` plus a warning, never an error. A usage error exits 2 (`dummyindex/context/cli/sessions.py:19-60`, `dummyindex/context/domains/sessions.py:40-47`, `dummyindex/context/domains/sessions.py:88-111`).
+`dummyindex sessions list --json [--root DIR] [--projects-root DIR]` lists session transcripts, newest first, as `{"sessions": [...]}`. Each item has `session_id`, `agent_id`, `agent_type`, `parent_session_id`, `cwd`, `state`, `started_at`, `last_event_at` and `warnings`. `state` is `active` when the file changed within five minutes, `finished` after an `end_turn` or `turn_duration` record, else `unknown`. Bad data gives `unknown` plus a warning, never an error. A usage error exits 2 (`dummyindex/context/cli/sessions.py:19-60`, `dummyindex/context/domains/sessions.py:40-47`, `dummyindex/context/domains/sessions.py:90-114`).
 
-Reads are bounded: two 64 KiB windows per file, 16 MiB per session and 100 subagents (`dummyindex/context/domains/sessions.py:52-56`). The file name is the session ID. The record `cwd` is authoritative (`dummyindex/context/domains/sessions.py:138-151`). A subagent `.meta.json` sidecar sets its state (`dummyindex/context/domains/sessions.py:248-291`).
+Reads are bounded: two 64 KiB windows per file, 16 MiB per session, 100 subagents and 500 main sessions (`dummyindex/context/domains/sessions.py:52-58`). The file name is the session ID. The record `cwd` is authoritative (`dummyindex/context/domains/sessions.py:148-161`). A subagent `.meta.json` sidecar sets its state (`dummyindex/context/domains/sessions.py:258-301`).
 
 ## Contracts
 
-Public surface: `dummyindex/context/usage/__init__.py:45-72`. `list_sessions(projects_root, *, now, root=None)` reuses the private `_parse_timestamp` and `_subagent_files` (`dummyindex/context/domains/sessions.py:37`).
+Public surface: `dummyindex/context/usage/__init__.py:47-76`. `list_sessions(projects_root, *, now, root=None)` reuses `parse_timestamp` and `subagent_files` (`dummyindex/context/domains/sessions.py:37`).
 
 Orchestration (CLI entry point):
 - `build_report(kind, *, projects_root, now, session_id, cwd) -> str` (`dummyindex/context/usage/report.py:19-54`). It renders the report. It raises `UsageError` when required data is absent. It has no `print`/`sys.exit`/env reads, so it is testable. The caller resolves `session_id`, `cwd`, and `projects_root` (`dummyindex/__main__.py:76-82`).
