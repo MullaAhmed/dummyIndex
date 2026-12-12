@@ -17,7 +17,6 @@ from dummyindex.context.export.storage import read_graph_payload
 from dummyindex.context.pipeline.io import (
     is_git_repo,
     is_safe_read_target,
-    resolve_git_dir,
     resolve_under_root,
 )
 
@@ -95,6 +94,7 @@ def reality_check_feature(
             continue
         claims.extend(_extract_claims(text, doc_name, kinds=_LINE_ONLY_KINDS))
 
+    repo_root = _trusted_repo_root(context_dir)
     verified_claims: list[Claim] = []
     for c in claims:
         verified_claims.append(
@@ -107,7 +107,7 @@ def reality_check_feature(
                 feature_files=feature_files,
                 repo_modules=repo_modules,
                 feat_dir=feat_dir,
-                repo_root=_trusted_repo_root(context_dir),
+                repo_root=repo_root,
             )
         )
 
@@ -461,10 +461,6 @@ def _git_toplevel(context_dir: Path) -> Path | None:
     here = context_dir.resolve()
     for candidate in (here, *here.parents):
         if is_git_repo(candidate):
-            # resolve_git_dir hands back the .git dir; the working tree is the
-            # candidate we matched (already resolved).
-            if resolve_git_dir(candidate) is not None:
-                return candidate
             return candidate
     return None
 
