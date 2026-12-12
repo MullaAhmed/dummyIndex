@@ -3,7 +3,7 @@
   "docs": {
     "concerns.md": "e79f158d05164d4f3fc860f56ea187caa5bc306f",
     "plan.md": "0a60978cc53484179268f9c769a3dc382f4a6c11",
-    "spec.md": "c39888604709d2def933296e6eb89bfc23f06f24",
+    "spec.md": "bba43b4a00257a1d3c52a04ca668b0e486683ab2",
     "supporting.md": "8cd0c48e56e11fd15754a86ef94ae8f89929c0bd"
   },
   "feature_id": "repo-tooling",
@@ -11,7 +11,9 @@
     ".gitattributes": "dfdb8b771ce07609491fa2e83698969fd917a135",
     "NOTICE": "0089c04ef8d89e455674c388af4e7f538c2e87c7",
     "dummyindex/context/output/__init__.py": "6e44f2e82a7e533e9ab7c730323571188d56a6a3",
-    "dummyindex/context/shared/__init__.py": "34bd5afa13117ca8e108ea357e149db82e28c2dc",
+    "dummyindex/context/shared/__init__.py": "8b34b5c8c092f5b10ab826349bfa2ab0bd8b4d4f",
+    "dummyindex/context/shared/errors.py": "5eb767369e010c77ced547f5a6b616025b648302",
+    "dummyindex/context/shared/guard.py": "2f9f000cac9991a4a10c4910f7f576b39ddff34d",
     "dummyindex/skills/statusline/statusline.ps1": "810bdf39fbb392504a616f41046b0548c0bb0ddb",
     "scripts/release.py": "245f2dce61f9d534c55db3c6f638affe78e7099f",
     "tests/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -30,13 +32,11 @@
     "tests/context/shared/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "tests/context/usage/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "tests/context/usage/conftest.py": "171cd93cfef5ae7a2bd3b2ea08f1f753101133af",
-    "tests/evolve/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-    "tests/evolve/cli/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "tests/fixtures/sample_repo/web/app.ts": "b7a6ab9d706b65f3652994f3c5d13824dd55ee8e",
     "tests/paths.py": "a5c6a9aedd40b975afba958968fd64ea0b240c88",
     "tests/test_home_isolation.py": "34240c432a3d678acae1785d8f6ce34956ad9f8c",
-    "tests/test_import_boundaries.py": "9ed972f6ff43efa71be28ffa3a87d194105180d0",
+    "tests/test_import_boundaries.py": "2c247533d4f0b8bfcf723219f0cb93feb9be75b9",
     "tests/test_release_script.py": "2321b836dea3d684f88b9c8a870726d86b73402f"
   },
-  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
+  "verified_commit": "9b150538f362a82b0717bb39915d8acdcde0d790"
 }
