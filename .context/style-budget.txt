@@ -1,17 +1,6 @@
 # ruleset 1
 .context/PROJECT.md	1
 .context/architecture/overview.md	1
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/description.md	1
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/correctness.md	31
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/correctness.r1.md	32
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/correctness.r2.md	9
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/data-integrity.md	35
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/data-integrity.r1.md	24
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/data-integrity.r2.md	30
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/over-engineering.md	46
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/over-engineering.r1.md	25
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/findings/over-engineering.r2.md	10
-.context/audits/upgrade-path-for-existing-repos-on-older-dummyindex-versions/report.md	40
 .context/conventions/coding-practices.md	0
 .context/conventions/data-access.md	3
 .context/conventions/folder-organization.md	4
