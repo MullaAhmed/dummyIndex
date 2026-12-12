@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from dummyindex.context.shared.atomic_io import context_write_lock, write_text_atomic
+
 from ..log_scan import last_matching
 from .enums import LogStatus
 from .errors import AuditLogError
@@ -56,7 +58,8 @@ def append_log(
 
     ``workspace`` is the ``.context/audits/<slug>/`` directory. Creates the log
     file if missing. Validates ``status`` against the four allowed values and
-    ``round_num`` against ``[0, ...]``.
+    ``round_num`` against ``[0, ...]``. Runs under ``context_write_lock``. An
+    unreadable log raises ``AuditLogError`` and stays on disk untouched.
     """
     workspace = workspace.resolve()
     if not workspace.is_dir():
@@ -71,21 +74,6 @@ def append_log(
         raise AuditLogError(f"invalid persona name: {persona!r}")
 
     log_path = workspace / _DEBATE_LOG
-    if log_path.exists():
-        try:
-            payload = json.loads(log_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            # Corrupt log → start fresh. The atomic tmp+replace write below
-            # makes a torn write on our side impossible, so a corrupt file
-            # means external tampering; we don't try to salvage partial JSON.
-            payload = {}
-    else:
-        payload = {}
-
-    payload.setdefault("schema_version", LOG_SCHEMA_VERSION)
-    payload.setdefault("slug", workspace.name)
-    entries = payload.setdefault("entries", [])
-
     entry = LogEntry(
         timestamp=(now or _dt.datetime.now(_dt.timezone.utc)).isoformat(
             timespec="seconds"
@@ -95,12 +83,28 @@ def append_log(
         status=status,
         note=note,
     )
-    entries.append(entry.to_dict())
-
-    tmp = log_path.with_suffix(log_path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(log_path)
+    try:
+        with context_write_lock(workspace.parent.parent):
+            payload = _load_for_append(log_path)
+            payload.setdefault("schema_version", LOG_SCHEMA_VERSION)
+            payload.setdefault("slug", workspace.name)
+            payload.setdefault("entries", []).append(entry.to_dict())
+            write_text_atomic(log_path, json.dumps(payload, indent=2) + "\n")
+    except TimeoutError as exc:
+        raise AuditLogError(str(exc)) from exc
     return entry
+
+
+def _load_for_append(log_path: Path) -> dict[str, Any]:
+    if not log_path.exists():
+        return {}
+    try:
+        payload = json.loads(log_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise AuditLogError(f"unreadable debate log {log_path}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise AuditLogError(f"debate log {log_path} is not a JSON object")
+    return payload
 
 
 def read_log(workspace: Path) -> tuple[LogEntry, ...]:

@@ -332,6 +332,50 @@ def test_debate_log_append_and_convergence(tmp_path: Path) -> None:
 
 
 @pytest.mark.unit
+def test_debate_log_refuses_a_corrupt_log_and_keeps_it(tmp_path: Path) -> None:
+    ws = tmp_path / "audits" / "x"
+    ws.mkdir(parents=True)
+    log = ws / "_debate-log.json"
+    log.write_text("{torn", encoding="utf-8")
+    with pytest.raises(AuditLogError, match="unreadable"):
+        append_log(ws, round_num=0, persona="security", status="started")
+    assert log.read_text(encoding="utf-8") == "{torn"
+
+
+@pytest.mark.unit
+def test_debate_log_append_is_locked_and_atomic(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from contextlib import contextmanager
+
+    from dummyindex.context.domains.audit import log as log_module
+
+    events: list[str] = []
+
+    @contextmanager
+    def lock(context_dir: Path):
+        events.append(f"lock:{context_dir.name}")
+        yield
+        events.append("unlock")
+
+    real_write = log_module.write_text_atomic
+
+    def write(path: Path, text: str) -> None:
+        events.append(f"write:{path.name}")
+        real_write(path, text)
+
+    monkeypatch.setattr(log_module, "context_write_lock", lock)
+    monkeypatch.setattr(log_module, "write_text_atomic", write)
+    ws = tmp_path / ".context" / "audits" / "x"
+    ws.mkdir(parents=True)
+
+    append_log(ws, round_num=0, persona="security", status="started")
+
+    assert events == ["lock:.context", "write:_debate-log.json", "unlock"]
+    assert not list(ws.glob("*.tmp"))
+
+
+@pytest.mark.unit
 def test_debate_log_validates_inputs(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     ws.mkdir()
