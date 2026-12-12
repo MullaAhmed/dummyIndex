@@ -13,6 +13,8 @@ from .migrate import migrate_legacy_layout
 
 
 def run(args: list[str]) -> int:
+    from dummyindex.context.domains.features.errors import FeatureRenameError
+
     scope, explicit_root, rest = parse_path_and_root(args)
     if rest:
         print(
@@ -35,6 +37,9 @@ def run(args: list[str]) -> int:
     except TimeoutError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    except FeatureRenameError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 

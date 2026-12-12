@@ -155,17 +155,56 @@ def test_rebuild_does_not_treat_basis_json_as_a_feature(ctx: Path) -> None:
 
 
 @pytest.mark.unit
-def test_rebuild_warns_on_corrupt_feature_json(ctx: Path) -> None:
+def test_dry_run_warns_on_corrupt_feature_json(ctx: Path) -> None:
     fdir = ctx / "features"
     _write_feature(fdir, "alpha")
     (fdir / "broken").mkdir()
     (fdir / "broken" / "feature.json").write_text("{not json", encoding="utf-8")
 
-    result = rebuild_index(ctx)
+    result = rebuild_index(ctx, write=False)
 
-    assert [e["feature_id"] for e in _read_index(fdir)["features"]] == ["alpha"]
+    assert [e["feature_id"] for e in result.index["features"]] == ["alpha"]
     assert len(result.warnings) == 1
     assert "broken" in result.warnings[0]
+    assert not (fdir / "INDEX.json").exists()
+
+
+def _index_with_two(fdir: Path) -> bytes:
+    """Index two features, then corrupt ``broken``; returns the index bytes on disk."""
+    _write_feature(fdir, "alpha")
+    _write_feature(fdir, "broken")
+    rebuild_index(fdir.parent)
+    return (fdir / "INDEX.json").read_bytes()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("garbage", ["{not json", "[1, 2]"])
+def test_rebuild_refuses_to_drop_an_unreadable_record(ctx: Path, garbage: str) -> None:
+    """A corrupt sibling must not vanish from INDEX.json as a side effect."""
+    fdir = ctx / "features"
+    before = _index_with_two(fdir)
+    (fdir / "broken" / "feature.json").write_text(garbage, encoding="utf-8")
+    _write_feature(fdir, "alpha", members=["a", "b"])  # the index would change
+
+    with pytest.raises(FeatureRenameError, match="features/broken/feature.json"):
+        rebuild_index(ctx)
+
+    assert (fdir / "INDEX.json").read_bytes() == before
+
+
+@pytest.mark.unit
+def test_refresh_index_md_refuses_over_an_unreadable_record(ctx: Path) -> None:
+    fdir = ctx / "features"
+    _index_with_two(fdir)
+    (fdir / "INDEX.md").write_text("old\n", encoding="utf-8")
+    (fdir / "broken" / "feature.json").write_text("{", encoding="utf-8")
+
+    with pytest.raises(FeatureRenameError, match="broken"):
+        refresh_features_index_md(fdir)
+
+    assert (fdir / "INDEX.md").read_text(encoding="utf-8") == "old\n"
+    ids = [e["feature_id"] for e in _read_index(fdir)["features"]]
+    assert ids == ["alpha", "broken"]
 
 
 @pytest.mark.unit
@@ -426,13 +465,13 @@ def test_placement_op_takes_the_write_lock(
 def test_corrupt_feature_json_warning_reaches_stderr(
     ctx: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Every index rebuild (so every op) says which feature it left out."""
+    """A read-only index check still says which feature it left out."""
     fdir = ctx / "features"
     _write_feature(fdir, "alpha")
     (fdir / "broken").mkdir()
     (fdir / "broken" / "feature.json").write_text("{not json", encoding="utf-8")
 
-    rebuild_index(ctx)
+    rebuild_index(ctx, write=False)
 
     err = capsys.readouterr().err
     assert "warning:" in err
@@ -440,19 +479,23 @@ def test_corrupt_feature_json_warning_reaches_stderr(
 
 
 @pytest.mark.unit
-def test_op_on_other_feature_surfaces_corrupt_sibling(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_op_on_other_feature_refuses_over_corrupt_sibling(tmp_path: Path) -> None:
     repo, fdir = _repo(tmp_path)
     _write_feature(fdir, "auth", files=["app/auth.py"], members=[])
-    (fdir / "broken").mkdir()
+    _write_feature(fdir, "broken")
+    rebuild_index(fdir.parent)
+    before = (fdir / "INDEX.json").read_bytes()
     (fdir / "broken" / "feature.json").write_text("{", encoding="utf-8")
 
-    assign_files(
-        fdir, repo_root=repo, feature_id="auth", files=[repo / "app" / "session.py"]
-    )
+    with pytest.raises(FeatureRenameError, match="features/broken/feature.json"):
+        assign_files(
+            fdir,
+            repo_root=repo,
+            feature_id="auth",
+            files=[repo / "app" / "session.py"],
+        )
 
-    assert "features/broken/feature.json" in capsys.readouterr().err
+    assert (fdir / "INDEX.json").read_bytes() == before
 
 
 # --- lane B's per-feature `basis.json` rides with its folder

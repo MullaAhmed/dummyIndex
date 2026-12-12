@@ -129,3 +129,29 @@ def test_refresh_indexes_waits_for_the_write_lock(
     assert err.startswith("error: ")
     assert "held by another dummyindex writer" in err
     assert not (context_dir / "INDEX.md").exists()
+
+
+@pytest.mark.unit
+def test_refresh_indexes_refuses_over_an_unreadable_feature_record(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A corrupt feature.json stops the rewrite; INDEX.json keeps listing it."""
+    from dummyindex.context.cli import refresh
+    from dummyindex.context.domains.features.indexes import rebuild_index
+
+    features = tmp_path / ".context" / "features"
+    for fid in ("alpha", "broken"):
+        (features / fid).mkdir(parents=True)
+        (features / fid / "feature.json").write_text(
+            json.dumps({"feature_id": fid, "files": []}), encoding="utf-8"
+        )
+    rebuild_index(tmp_path / ".context")
+    before = (features / "INDEX.json").read_bytes()
+    (features / "broken" / "feature.json").write_text("{", encoding="utf-8")
+
+    rc = refresh.run(["--root", str(tmp_path)])
+
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "features/broken/feature.json" in err
+    assert (features / "INDEX.json").read_bytes() == before
