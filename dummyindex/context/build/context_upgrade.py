@@ -11,8 +11,9 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import os
+import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -124,15 +125,16 @@ def upgrade_project(
     if not _acquire_lock(lock):
         return UpgradeReport(warnings=("upgrade in progress",))
     try:
-        return _run(
-            root,
-            context_dir,
-            package_version=package_version,
-            refresh=refresh,
-            runner=runner,
-            stale=stale,
-            stored=stored,
-        )
+        with _lock_heartbeat(lock):
+            return _run(
+                root,
+                context_dir,
+                package_version=package_version,
+                refresh=refresh,
+                runner=runner,
+                stale=stale,
+                stored=stored,
+            )
     finally:
         with contextlib.suppress(OSError):
             lock.unlink()
@@ -303,6 +305,25 @@ def _advance_stamp(context_dir: Path, package_version: str) -> bool:
     from dummyindex.context.build.enriched_refresh import advance_version_stamp
 
     return advance_version_stamp(context_dir, package_version, allow_downgrade=False)
+
+
+@contextlib.contextmanager
+def _lock_heartbeat(path: Path) -> Iterator[None]:
+    """Keep ``path`` fresh while a run is alive, so only a crashed run looks stale."""
+    stop = threading.Event()
+
+    def beat() -> None:
+        while not stop.wait(LOCK_STALE_SECONDS / 4):
+            with contextlib.suppress(OSError):
+                os.utime(path)
+
+    thread = threading.Thread(target=beat, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        thread.join()
 
 
 def _acquire_lock(path: Path) -> bool:

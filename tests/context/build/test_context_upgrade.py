@@ -350,6 +350,34 @@ def test_stale_lock_is_reclaimed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 
 
 @pytest.mark.unit
+def test_running_upgrade_keeps_its_lock_fresh_past_the_stale_window(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    # A slow upgrade must not look crashed: a second run would repeat its writes.
+    context_dir = _project(tmp_path)
+    _pristine_db(tmp_path, context_dir)
+    lock = context_dir / "cache" / "upgrade.lock"
+    monkeypatch.setattr(context_upgrade, "LOCK_STALE_SECONDS", 1)
+    probes: list[bool] = []
+
+    def slow_render(root, ctx):
+        time.sleep(1.5)
+        probes.append(context_upgrade._acquire_lock(lock))
+        return _as_rendered({"db": BODY}, ctx)
+
+    monkeypatch.setattr(equip_fresh, "fresh_rendered", slow_render)
+
+    upgrade_project(
+        tmp_path,
+        package_version=CLI,
+        refresh=_refresh(context_dir),
+        runner=_runner(False),
+    )
+
+    assert probes == [False]
+
+
+@pytest.mark.unit
 def test_malformed_config_json_creates_no_config_toml_and_keeps_its_bytes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
@@ -842,9 +870,7 @@ def test_upgrade_never_adds_a_managed_block(tmp_path: Path, content: bytes | Non
     [f"{BEGIN_MARKER}\nno end\n".encode(), b"\xff\xfe not utf-8\n"],
     ids=["unbalanced", "not-utf8"],
 )
-def test_upgrade_warns_on_a_claude_md_it_cannot_rewrite(
-    tmp_path: Path, content: bytes
-):
+def test_upgrade_warns_on_a_claude_md_it_cannot_rewrite(tmp_path: Path, content: bytes):
     path, run = _upgrade_with_claude_md(tmp_path, content)
 
     report = run()
@@ -863,9 +889,7 @@ def _agents_block(body: str, newline: str = "\n") -> bytes:
     return text.replace("\n", newline).encode()
 
 
-def _upgrade_with_agents_md(
-    root: Path, content: bytes | None, rel: str = "AGENTS.md"
-):
+def _upgrade_with_agents_md(root: Path, content: bytes | None, rel: str = "AGENTS.md"):
     return _upgrade_with_claude_md(root, content, rel)
 
 
