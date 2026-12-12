@@ -11,7 +11,7 @@
 | `classify.py:40-102` | `classify_doc_path`: lexical verdict for one path. |
 | `classify.py:105-151` | `group_strays`: pairs spec and plan, disambiguates slugs. |
 | `constants.py:44-55` | Closed sets: `PLANNING_SEGMENTS`, `EXCLUDED_DOCS_SUBTREES`, `ROOT_DOC_STEMS`. |
-| `citations.py:12-86` | Citation pattern, durable-doc set, `added_citations`, `scan_durable`. |
+| `citations.py:12-81` | Citation pattern, durable-doc set, `added_citations`, `scan_durable`. |
 | `language.py` | `cjk_share`, `needs_warning`: prompt language share. |
 | `models.py`, `enums.py`, `errors.py` | Frozen records, `DocKind`/`DocRole`, `DocGuardError` family. |
 
@@ -26,14 +26,14 @@
 - `cli/guard_doc_write.py:138-219`: `_new_texts`, `_repo_rel`, `_post_edit_text`, `_citation_deny`.
 
 **Consumer C: citation check** (shared predicate):
-- `citations.py:35` `added_citations`, `:65` `scan_durable`, read by `cli/check.py:335-345` (`--refs`).
+- `citations.py:30` `added_citations`, `:60` `scan_durable`, read by `cli/check.py:335-345` (`--refs`).
 - `cites_disposable` is also used by `domains/proposals/closeout.py:343,400`, `retirement.py:193` and `domains/buildloop/checklist_lint.py:64`.
 
 **Shared seam and wiring:**
 - `context/git.py:20-84`: `is_git_repo`, `run_git`, `is_tracked`.
 - `domains/config.py:577`: `read_doc_guard_settings`, the tolerant hot-path reader.
 - `context/hooks.py:246-265`: `_PRE_TOOL_USE_HOOK`, registered at `:273`.
-- Verbs: `context/enums.py:158`, `cli/__init__.py`, `cli/help.py`.
+- Verbs: `dummyindex/context/enums.py:158`, `cli/__init__.py`, `cli/help.py`.
 
 **Tests:**
 - `tests/context/domains/docguard/test_classify.py` (gate table), `test_migrate.py`, `test_citations.py`, `test_language.py` (CJK share).
@@ -66,7 +66,7 @@ No rollback exists. `plan_moves` pass 1 is the prepare step. Moves use `git mv` 
 
 **Decided: unplaceable strays fail open.** A stem with no alphanumerics makes `_derive_slug` return `None` (`classify.py:189-202`), avoiding the `slugify` `"audit"` fallback. `decide` then allows (`decision.py:29-35`).
 
-**Decided: citation check is a set difference.** Only citations absent from the existing file deny (`citations.py:35-37`). The check runs before the stray check and ignores `doc_guard_allow`.
+**Decided: citation check is a set difference.** Only citations absent from the existing file deny (`citations.py:30-32`). The check runs before the stray check and ignores `doc_guard_allow`.
 
 **Decided: `Write` creates, `Edit` and `MultiEdit` maintain.** The stray check is `Write`-only (`guard_doc_write.py:89-92`) because edits target existing files. The citation check covers all three tools.
 

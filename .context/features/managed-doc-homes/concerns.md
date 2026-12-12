@@ -26,7 +26,7 @@
 
 - `citations.py:12`: the pattern has no anchor. Any segment named `proposals` or `audits` followed by a slug, even under `docs/`, denies as a workspace citation. The deny text also prefixes `.context/` to every match (`guard_doc_write.py:208-218`), so the path shown may be wrong.
 
-- `citations.py:40-62`: the durable set is hardcoded. A new authored folder, such as `.context/playbooks/`, is neither guarded nor checked by `check --refs`. Both use one predicate, so they fail together.
+- `citations.py:35-57`: the durable set is hardcoded. A new authored folder, such as `.context/playbooks/`, is neither guarded nor checked by `check --refs`. Both use one predicate, so they fail together.
 
 - `guard_doc_write.py:37,199`: input over 1 MB is allowed unscanned. The limit counts characters.
 

@@ -1,16 +1,16 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "20b9137f21a3a8157fd8597f8f48aa746b6fb637",
-    "plan.md": "55ac9a809e484a59543609c3ab50aa481677dbef",
-    "spec.md": "368fc33b24e3bcf58577c648139b85e9e1d944b2"
+    "concerns.md": "29bea57c245a253c737a3429fd453a4bef08d839",
+    "plan.md": "6596898ed3d6fa8db49b9c85c4ca02840146081d",
+    "spec.md": "2fedd483ab742fd8603eb08a22ec5de9fc8650bd"
   },
   "feature_id": "managed-doc-homes",
   "files": {
     "dummyindex/context/cli/guard_doc_write.py": "05aea5ee96949b8cda70972663fe193a876e15fd",
     "dummyindex/context/cli/migrate_docs.py": "22cf17d9bb4d43254871f93c5831f110c6a0c2f3",
     "dummyindex/context/domains/docguard/__init__.py": "b1baa0f3879b06fac256c248c0511b7ea224ed9b",
-    "dummyindex/context/domains/docguard/citations.py": "a6f123fb6779eafc672070dcd87a71adb3bd6b13",
+    "dummyindex/context/domains/docguard/citations.py": "c9d47ad77e3be10a89b1c632db5a5d5b402f4487",
     "dummyindex/context/domains/docguard/classify.py": "de295b8bead030643f68700fc0a9b51dadb9f643",
     "dummyindex/context/domains/docguard/constants.py": "a4344191ef0ab7626dabe9e86419d964ea85ae29",
     "dummyindex/context/domains/docguard/decision.py": "e6f39758f938a0f81bc0b8be0f71088e02df8fc4",
@@ -31,5 +31,5 @@
     "tests/context/domains/docguard/test_migrate.py": "600600ac9b8c7ded980382195e9adc8329b7955f",
     "tests/context/test_git.py": "55688b809bdd5b317067b22c1f2010ca8f1186e7"
   },
-  "verified_commit": "27a2de2d3f6807e55373036727782f99b0453fac"
+  "verified_commit": "019360885118065f4e0bf78516aa179405a0756d"
 }

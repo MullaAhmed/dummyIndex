@@ -16,8 +16,8 @@ Keeps internal planning docs (plans, specs, design docs, audits) in managed `.co
 
 - Tools: `Write`, `Edit`, `MultiEdit` (`guard_doc_write.py:35`).
 - Pattern: `proposals` or `audits`, separator, slug, separator. Slash or backslash (`citations.py:12`).
-- Durable set: feature `spec.md`, `plan.md`, `concerns.md`, `PROJECT.md`, `architecture/overview.md`, `conventions/*.md` except `naming.md`. Not `council/` (`citations.py:40-62`).
-- Only added citations deny (set difference against disk, `citations.py:35-37`).
+- Durable set: feature `spec.md`, `plan.md`, `concerns.md`, `PROJECT.md`, `architecture/overview.md`, `conventions/*.md` except `naming.md`. Not `council/` (`citations.py:35-57`).
+- Only added citations deny (set difference against disk, `citations.py:30-32`).
 - `Write` scans `content` (`_new_texts`, `guard_doc_write.py:138-151`).
 - `Edit` and `MultiEdit` scan the post-edit text, with each edit applied in order (`_post_edit_text`, `guard_doc_write.py:169-185`, call `:205`).
 - `doc_guard_allow` never exempts citations (`guard_doc_write.py:97`).
@@ -38,7 +38,7 @@ Keeps internal planning docs (plans, specs, design docs, audits) in managed `.co
 - `read_doc_guard_settings` (`domains/config.py:577`) tolerantly reads `doc_guard_enabled`, `doc_guard_allow`. Defaults `(True, ())`.
 - `doc_guard_enabled` gates the citation and stray checks (`guard_doc_write.py:70-74`).
 - `context/hooks.py:246-265`: PreToolUse matcher `Write|Edit|MultiEdit|Agent|Task|SendMessage` (`hooks.py:248`), built from `_SILENT_GATE`.
-- Verbs: `context/enums.py:158` (`GUARD_DOC_WRITE`), `check --refs` (`cli/check.py:62-63,90-91`).
+- Verbs: `dummyindex/context/enums.py:158` (`GUARD_DOC_WRITE`), `check --refs` (`cli/check.py:62-63,90-91`).
 
 ## Language hint
 
