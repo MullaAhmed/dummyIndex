@@ -136,6 +136,25 @@ def test_write_how_to_use_md_atomic(tmp_path: Path) -> None:
     assert not list(out.parent.glob("HOW_TO_USE.md.tmp"))
 
 
+@pytest.mark.unit
+def test_write_how_to_use_md_uses_unique_temp_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A fixed `<file>.tmp` lets two writers (two Claude profiles) clobber each other.
+    sources: list[str] = []
+    real_replace = Path.replace
+
+    def spy(self: Path, target):
+        sources.append(self.name)
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", spy)
+    out = tmp_path / ".context" / "HOW_TO_USE.md"
+    write_how_to_use_md(out)
+    assert sources
+    assert "HOW_TO_USE.md.tmp" not in sources
+
+
 # --- architecture/overview.md
 
 

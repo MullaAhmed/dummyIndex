@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from dummyindex.context.domains.source_docs import DocCatalog, DocEntry
 from dummyindex.context.enums import DOC_CONFIDENCE_ORDER
+from dummyindex.context.shared.atomic_io import write_text_atomic
 
 if TYPE_CHECKING:
     # Runtime import would cycle: build/__init__ imports runner, which imports this module.
@@ -634,7 +635,7 @@ def generate_playbook_md(playbook_id: str) -> str:
 
 
 def write_how_to_use_md(path: Path) -> None:
-    _atomic_write(path, generate_how_to_use_md())
+    write_text_atomic(path, generate_how_to_use_md())
 
 
 def write_architecture_overview_md(
@@ -646,7 +647,7 @@ def write_architecture_overview_md(
     *,
     doc_catalog: DocCatalog | None = None,
 ) -> None:
-    _atomic_write(
+    write_text_atomic(
         path,
         generate_architecture_overview_md(
             repo_root, files_map, symbols_map, meta, doc_catalog=doc_catalog
@@ -655,7 +656,7 @@ def write_architecture_overview_md(
 
 
 def write_playbook_md(path: Path, playbook_id: str) -> None:
-    _atomic_write(path, generate_playbook_md(playbook_id))
+    write_text_atomic(path, generate_playbook_md(playbook_id))
 
 
 PLAYBOOK_OWNERSHIP_REL = "playbooks/ownership.json"
@@ -717,16 +718,15 @@ def write_template_docs(context_dir: Path) -> TemplateDocsResult:
     its own playbook.
     """
     from dummyindex.context.domains.features.render import _how_to_navigate_md
-    from dummyindex.context.shared.atomic_io import write_text_atomic
 
     written: list[str] = []
     needs: list[str] = []
     replaced: list[str] = []
 
-    _atomic_write(context_dir / "HOW_TO_USE.md", generate_how_to_use_md())
+    write_text_atomic(context_dir / "HOW_TO_USE.md", generate_how_to_use_md())
     written.append("HOW_TO_USE.md")
     if (context_dir / "features").is_dir():
-        _atomic_write(
+        write_text_atomic(
             context_dir / "features/HOW_TO_NAVIGATE.md", _how_to_navigate_md()
         )
         written.append("features/HOW_TO_NAVIGATE.md")
@@ -803,7 +803,7 @@ def write_template_docs(context_dir: Path) -> TemplateDocsResult:
                 f"replaced {rel} with the template (no ownership record); "
                 "old text is in git"
             )
-        _atomic_write(path, template)
+        write_text_atomic(path, template)
         written.append(rel)
         entries[playbook_id] = {"file": template_hash, "template": template_hash}
         ledger_dirty = True
@@ -816,10 +816,3 @@ def write_template_docs(context_dir: Path) -> TemplateDocsResult:
     else:
         needs.append(f"{PLAYBOOK_OWNERSHIP_REL}: unreadable; repair or delete it")
     return TemplateDocsResult(tuple(written), tuple(needs), tuple(replaced))
-
-
-def _atomic_write(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(content, encoding="utf-8")
-    tmp.replace(path)
