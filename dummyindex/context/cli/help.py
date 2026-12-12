@@ -575,6 +575,12 @@ Subcommands:
                                                 adapter and manifest entry. A user-modified
                                                 body needs --force. The library entry stays
                                                 for `equip reuse`.
+                                                --kind council --slug FEATURE-ID
+                                                [--yes | --auto] [--allow-untracked]
+                                                — remove the drafts and critiques in
+                                                features/<id>/council/. _council-log.json
+                                                stays. Dry-run, --yes and --auto work
+                                                as for a doc workspace.
                                       closeout --kind proposal|audit --slug S
                                                 (--manifest F | --draft) — --draft writes
                                                 a closeout manifest draft to

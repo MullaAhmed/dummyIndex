@@ -10,12 +10,15 @@ from pathlib import Path
 from ...shared.atomic_io import is_link
 
 
-def restore_command(repo_root: Path, target: Path) -> str | None:
+def restore_command(
+    repo_root: Path, target: Path, *, kept: str | None = None
+) -> str | None:
     """The command that brings ``target`` back, or ``None`` when git cannot.
 
     ``target`` is resolved. It qualifies only when it is inside ``repo_root`` and
     every file under it is committed at HEAD and unchanged. A git failure, or a
     linked ``proposals/``/``audits/`` that leads outside the repo, is ``None``.
+    ``kept`` names a file in ``target`` that the caller does not delete.
     """
     try:
         rel = target.relative_to(repo_root.resolve()).as_posix()
@@ -27,6 +30,7 @@ def restore_command(repo_root: Path, target: Path) -> str | None:
         repo_root,
         "status",
         "--porcelain",
+        "-z",
         "--untracked-files=all",
         "--ignored",
         "--",
@@ -34,7 +38,14 @@ def restore_command(repo_root: Path, target: Path) -> str | None:
     )
     # A tag other than "H" (assume-unchanged, skip-worktree) can hide an edit.
     index = _git(repo_root, "ls-files", "-v", "-z", "--", rel)
-    if sha is None or status != "" or not index:
+    if sha is None or status is None or not index:
+        return None
+    # Only an untracked or ignored ``kept`` file is safe from the restore.
+    spared = (f"{rel}/{kept}",) if kept else ()
+    if any(
+        row and not (row[:2] in ("??", "!!") and row[3:].endswith(spared))
+        for row in status.split("\0")
+    ):
         return None
     if not all(row.startswith("H ") for row in index.split("\0") if row):
         return None

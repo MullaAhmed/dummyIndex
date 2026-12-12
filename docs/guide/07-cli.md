@@ -857,6 +857,13 @@ A delete also removes the workspace rows from `.context/style-budget.txt` and `.
 
 The command never deletes source code.
 
+### `dummyindex context gc delete --kind council --slug FEATURE-ID [--yes | --auto] [--allow-untracked] [--root DIR]`
+
+- It removes the drafts and critiques in `features/<id>/council/`. It takes `--slug` only. Use the feature id that `gc status` prints.
+- `_council-log.json` stays, because `council-batch` reads it. Without it, every council stage opens again.
+- Without `--yes` or `--auto`, the command is a dry run. Untracked files need `--allow-untracked`. `--auto` removes only committed, clean files, and prints the `git restore` command.
+- A link in the path below `.context/` exits 2. Council files need no closeout receipt.
+
 ### `dummyindex context gc delete --kind equipment --slug S [--yes] [--force] [--root DIR]`
 
 - It removes one equipment item. It deletes the body, the native adapter, and the manifest entry. It drops the item from `config.toml`.
