@@ -34,6 +34,7 @@ Upstream inputs are the proposal Markdown, routing metadata and the equip manife
 - The check runs outside the lock. Other ticks wait five seconds at most (`dummyindex/context/domains/buildloop/receipts.py:56`).
 - Windows never uses `cmd.exe`. A Job Object kills orphaned grandchildren (`dummyindex/context/domains/buildloop/check_runner.py:94-127`, `dummyindex/context/domains/buildloop/windows_job.py:57-95`).
 - Evidence cannot live in disposable proposal, audit or cache paths (`dummyindex/context/domains/buildloop/receipts.py:192-197`).
+- `via agent:<name>`, or a known bare agent name, makes a subagent unit (`dummyindex/context/domains/buildloop/models.py:54-75`). `waves` reports a bare-name upgrade as `upgrade_note` (`dummyindex/context/cli/build_loop/waves.py:189,211`). The proposal `routing` block maps three roles (`dummyindex/context/domains/buildloop/routing.py:24`).
 
 ## Verification seam
 
