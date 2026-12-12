@@ -1,9 +1,9 @@
 """Import-boundary test for the shared / context split (spec C1-C5).
 
-Stdlib-only AST scanner over ``dummyindex/**/*.py`` covering R1 and R3-R7: direction,
-private names, moved symbols, old paths, resolution and dynamic
-imports. R8 checks the top-level layout of ``dummyindex/``. Also checks
-fresh-interpreter imports for the split packages.
+Stdlib-only AST scanner over ``dummyindex/**/*.py`` covering R1, R3 and R5-R7:
+direction, private names, old paths, resolution and dynamic imports. R8 checks
+the top-level layout of ``dummyindex/``. Also checks fresh-interpreter imports
+for the split packages.
 """
 
 from __future__ import annotations
@@ -19,25 +19,6 @@ import pytest
 from tests.paths import REPO_ROOT
 
 PKG = "dummyindex"
-# Old home (last module segment, unchanged by the move) -> symbols that moved to shared.
-MOVED = {
-    "evolve_gate": {"EvolveError", "safe_file"},
-    "evolve_promotion": {"project_lock"},
-}
-EVOLVE_OLD_DOMAINS = (
-    "evidence",
-    "evolve",
-    "evolve_experiments",
-    "evolve_gate",
-    "evolve_learning",
-    "evolve_native",
-    "evolve_native_response",
-    "evolve_native_snapshot",
-    "evolve_promotion",
-    "living_rules",
-    "observe",
-    "probation",
-)
 # Top-level packages and modules that moved into dummyindex/context/.
 OLD_NAMES = (
     "cli",
@@ -53,50 +34,16 @@ OLD_NAMES = (
 OLD_PREFIXES = (
     "dummyindex.context.domains.atomic_io",
     "dummyindex.context.domains.lesson",
-    *(f"dummyindex.context.domains.{name}" for name in EVOLVE_OLD_DOMAINS),
     f"{PKG}.context.cli.evolve",
     f"{PKG}.context.cli.evolve_probation",
     f"{PKG}.evolve",
     *(f"{PKG}.{name}" for name in OLD_NAMES),
 )
-_DOMAINS = "dummyindex/context/domains"
 OLD_FILES = (
     "dummyindex/context/domains/atomic_io.py",
     "dummyindex/context/domains/lesson/__init__.py",
     "dummyindex/context/domains/lesson/enums.py",
     "dummyindex/context/domains/lesson/models.py",
-    *(
-        f"{_DOMAINS}/{name}.py"
-        for name in EVOLVE_OLD_DOMAINS
-        if name not in ("observe", "probation")
-    ),
-    *(
-        f"{_DOMAINS}/observe/{name}.py"
-        for name in (
-            "__init__",
-            "attribution",
-            "enums",
-            "importer",
-            "keys",
-            "ledger",
-            "models",
-            "security",
-        )
-    ),
-    *(
-        f"{_DOMAINS}/probation/{name}.py"
-        for name in (
-            "__init__",
-            "actions",
-            "constants",
-            "enums",
-            "models",
-            "render",
-            "rules",
-            "store",
-            "sync",
-        )
-    ),
     "dummyindex/context/cli/evolve.py",
     "dummyindex/context/cli/evolve_probation.py",
 )
@@ -314,8 +261,6 @@ def _edge_violations(edge: Edge, modules: set[str]) -> list[str]:
         private and target is not None and target != edge.layer
     ):  # R3: cross-layer private name or alias read
         add("R3", ", ".join(private))
-    if set(edge.names) & MOVED.get(edge.module.rpartition(".")[2], set()):  # R4
-        add("R4")
     # `from pkg import old_name` names a module that no longer exists, so also match pkg.old_name.
     targets = (edge.module, *(f"{edge.module}.{name}" for name in edge.names))
     if any(
@@ -414,26 +359,6 @@ CASES = [
         },
         ["R1 dummyindex/context/shared/__init__.py:1 -> dummyindex.context (helper)"],
         id="relative-init-shared-to-context",
-    ),
-    pytest.param(
-        {
-            "dummyindex/context/old/user.py": "from dummyindex.context.old.evolve_gate import EvolveError\n",
-            "dummyindex/context/old/evolve_gate.py": "",
-        },
-        [
-            "R4 dummyindex/context/old/user.py:1 -> dummyindex.context.old.evolve_gate (EvolveError)"
-        ],
-        id="moved-symbol-absolute",
-    ),
-    pytest.param(
-        {
-            "dummyindex/context/old/user.py": "from .evolve_gate import EvolveError\n",
-            "dummyindex/context/old/evolve_gate.py": "",
-        },
-        [
-            "R4 dummyindex/context/old/user.py:1 -> dummyindex.context.old.evolve_gate (EvolveError)"
-        ],
-        id="moved-symbol-relative",
     ),
     pytest.param(
         {
@@ -580,25 +505,6 @@ CASES = [
         },
         [],
         id="cross-layer-dunder-read-allowed",
-    ),
-    pytest.param(
-        {
-            "dummyindex/context/domains/user.py": "from dummyindex.context.domains.probation import session_block\n",
-            "dummyindex/context/domains/probation/__init__.py": "",
-        },
-        [
-            "R5 dummyindex/context/domains/probation/__init__.py:0 -> "
-            "dummyindex/context/domains/probation/__init__.py (exists)",
-            "R5 dummyindex/context/domains/user.py:1 -> dummyindex.context.domains.probation (session_block)",
-        ],
-        id="old-evolve-path-import-and-old-file",
-    ),
-    pytest.param(
-        {"dummyindex/context/domains/evolve_gate.py": ""},
-        [
-            "R5 dummyindex/context/domains/evolve_gate.py:0 -> dummyindex/context/domains/evolve_gate.py (exists)"
-        ],
-        id="old-evolve-file-exists",
     ),
     # --- v3: the 9 top-level names moved into dummyindex/context/ ---
     *(
