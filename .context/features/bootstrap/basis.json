@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "26a4caa500e5d9fb3d4a4536f65a0f7f363c49ac",
+    "concerns.md": "7c3f474ea688303df3d12ac515a6cad0fa756577",
     "plan.md": "71cca692319d2d2d8746235ca75085c6f2df90f4",
-    "spec.md": "52c085ae5535b9f8c0dc7e670b6a31f3bdb2c2ae"
+    "spec.md": "f9dd70f0a198ea9a789a8bf1e5c9fbe5b990acfe"
   },
   "feature_id": "bootstrap",
   "files": {
@@ -16,7 +16,7 @@
     "tests/context/output/test_claude_md.py": "1089c56ea39e68590a86a571b475c46fc7295f0d",
     "tests/context/output/test_claude_md_build.py": "2467de83a18ecae0efb58fbae21820a688d5934d",
     "tests/context/output/test_managed_block_line_endings.py": "349796fa6e7fc79f0158179ee222e90c9b89c5fc",
-    "tests/test_skills_doc_hygiene.py": "bf16ca0b59dd0729769e915300876333867911c9"
+    "tests/test_skills_doc_hygiene.py": "ed0ffe707bfd82b53e4c238895a0a69e79f14937"
   },
-  "verified_commit": "4c73afed27b460ce726e3521e5b36d3fa228efc6"
+  "verified_commit": "3fff8f2a3d78864f468aa500275a68407ff2b190"
 }
