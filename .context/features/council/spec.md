@@ -40,9 +40,9 @@ Before dispatching, it warns on stderr when **more than half** the scoped featur
 
 ### `council-log`
 
-`dummyindex context council-log --feature ID --stage N --agent NAME --status STATUS [--note ...]` appends one audit entry. It validates the status, a non-negative stage, and an agent name with no `/`. The entry goes to `features/<id>/council/_council-log.json` via `append_log` (`dummyindex/context/domains/council.py:78-137`).
+`dummyindex context council-log --feature ID --stage N --agent NAME --status STATUS [--note ...]` appends one audit entry. It validates the status, a non-negative stage, and an agent name with no `/`. It holds the write lock and refuses an unreadable log. The entry goes to `features/<id>/council/_council-log.json` via `append_log` (`dummyindex/context/domains/council.py:80-133`).
 
-The `council-log backfill [--feature ID]` subverb synthesises `complete` entries. It targets stages whose council-authored artifacts exist on disk but have no log records. A pre-v0.20 index is then not wrongly rescheduled from stage 1 (`dummyindex/context/domains/council.py:228-264`, `dummyindex/context/cli/council.py:82-147`).
+The `council-log backfill [--feature ID]` subverb synthesises `complete` entries. It targets stages whose council-authored artifacts exist on disk but have no log records. A pre-v0.20 index is then not wrongly rescheduled from stage 1 (`dummyindex/context/domains/council.py:236-272`, `dummyindex/context/cli/council.py:82-147`).
 
 ### `dev-pick`
 
@@ -73,16 +73,16 @@ The dispatch-unit JSON has one entry per `units[]` (`DispatchUnit.to_dict`, `dum
 The frontier advances strictly in this order. A stage is the frontier only if at least one pipeline feature has not completed it (`dummyindex/context/domains/council_batch.py:90-109`). A feature joins a stage only once its prior active stage is complete (`_feature_ready_for`, `dummyindex/context/domains/council_batch.py:147-161`).
 
 Council audit log (`dummyindex/context/domains/council.py`):
-- `append_log(features_dir, *, feature_id, stage, agent, status, note=None, now=None) -> LogEntry` — `dummyindex/context/domains/council.py:78-137`
-- `read_log(features_dir, feature_id) -> list[LogEntry]` — `dummyindex/context/domains/council.py:140-160`
-- `is_stage_complete(features_dir, feature_id, stage) -> bool` — `dummyindex/context/domains/council.py:163-180`
-- `append_reset_marker(features_dir, feature_id, *, now=None) -> LogEntry` — `dummyindex/context/domains/council.py:187-204`
-- `is_standalone_complete(features_dir, feature_id) -> bool` — `dummyindex/context/domains/council.py:207-225`
-- `backfill_log_from_artifacts(features_dir, feature_id, *, now=None) -> tuple[int, ...]` — `dummyindex/context/domains/council.py:228-264`
-- `needs_artifact_backfill(features_dir, feature_id) -> bool` — `dummyindex/context/domains/council.py:267-278`
-- `latest_status(features_dir, feature_id, stage, agent) -> Optional[str]` — `dummyindex/context/domains/council.py:304-314`. It delegates to the shared `last_matching` (`dummyindex/context/domains/log_scan.py:16-31`).
-- `@dataclass(frozen=True) class LogEntry(timestamp, stage, agent, status, note)` + `to_dict()` — `dummyindex/context/domains/council.py:60-75`
-- `class CouncilLogError(ValueError)` — `dummyindex/context/domains/council.py:56-57`
+- `append_log(features_dir, *, feature_id, stage, agent, status, note=None, now=None) -> LogEntry` — `dummyindex/context/domains/council.py:80-133`
+- `read_log(features_dir, feature_id) -> list[LogEntry]` — `dummyindex/context/domains/council.py:148-168`
+- `is_stage_complete(features_dir, feature_id, stage) -> bool` — `dummyindex/context/domains/council.py:171-188`
+- `append_reset_marker(features_dir, feature_id, *, now=None) -> LogEntry` — `dummyindex/context/domains/council.py:195-212`
+- `is_standalone_complete(features_dir, feature_id) -> bool` — `dummyindex/context/domains/council.py:215-233`
+- `backfill_log_from_artifacts(features_dir, feature_id, *, now=None) -> tuple[int, ...]` — `dummyindex/context/domains/council.py:236-272`
+- `needs_artifact_backfill(features_dir, feature_id) -> bool` — `dummyindex/context/domains/council.py:275-286`
+- `latest_status(features_dir, feature_id, stage, agent) -> Optional[str]` — `dummyindex/context/domains/council.py:312-322`. It delegates to the shared `last_matching` (`dummyindex/context/domains/log_scan.py:16-31`).
+- `@dataclass(frozen=True) class LogEntry(timestamp, stage, agent, status, note)` + `to_dict()` — `dummyindex/context/domains/council.py:62-77`
+- `class CouncilLogError(ValueError)` — `dummyindex/context/domains/council.py:58-59`
 
 Dev picker (`dummyindex/context/domains/dev_pick.py`):
 - `pick_dev(*, feature_files, dep_tokens) -> DevPick` — `dummyindex/context/domains/dev_pick.py:253-267`
@@ -113,6 +113,6 @@ Happy-path trace: scoped forced re-council of one already-complete feature, `dum
 
 1. Flags parse: `feature_values=("auth",)`, `force=True`, `--next` present (`dummyindex/context/cli/council_batch.py:61-99`).
 2. `auth` resolves against `INDEX.json`. The depth flag is absent, so `resolve_depth(.., BUILD, None)` runs. It returns `command_depths[build]`, else `config.mode`, else `standard` (`dummyindex/context/cli/council_batch.py:129-137`).
-3. `force_recouncil(features_dir, ("auth",), mode=..., tree_enrich=False)` runs (`dummyindex/context/domains/council_batch.py:112-135`). `auth` has no incomplete active stage. So it gets a stage-0 `recouncil` reset marker, and `forced=("auth",)` (`dummyindex/context/domains/council.py:187-204`).
-4. `next_batch` recomputes the frontier. Entries before the marker no longer count (`dummyindex/context/domains/council.py:163-180`). So `auth` re-surfaces at `SPECIFY` with one dev unit.
+3. `force_recouncil(features_dir, ("auth",), mode=..., tree_enrich=False)` runs (`dummyindex/context/domains/council_batch.py:112-135`). `auth` has no incomplete active stage. So it gets a stage-0 `recouncil` reset marker, and `forced=("auth",)` (`dummyindex/context/domains/council.py:195-212`).
+4. `next_batch` recomputes the frontier. Entries before the marker no longer count (`dummyindex/context/domains/council.py:171-188`). So `auth` re-surfaces at `SPECIFY` with one dev unit.
 5. Output: `council-batch: forced re-council for: auth`, then `council-batch: stage 1 — 1 parallel unit (...)`, then `  auth: dev -> <subagent> [<framework>]` (`dummyindex/context/cli/council_batch.py:208-220`). Re-running mid-run is idempotent. `auth` now has an incomplete stage, so `force_recouncil` leaves it alone (`dummyindex/context/domains/council_batch.py:127-135`).
