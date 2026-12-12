@@ -15,6 +15,7 @@ from dummyindex.context.output.agents_md import (
     PROJECT_OWNER_USER_AUTO_INIT,
     bootstrap_global_agents_md,
     bootstrap_project_agents_md,
+    refresh_project_agents_md,
     remove_global_agents_md,
     remove_project_agents_md,
 )
@@ -745,6 +746,37 @@ def test_project_guidance_refuses_too_small_codex_byte_budget(
         bootstrap_project_agents_md(tmp_path)
 
     assert not (tmp_path / "AGENTS.md").exists()
+
+
+def _move_block_after_user_text(path: Path, user_bytes: int) -> tuple[bytes, int]:
+    """Rewrite ``path`` with its block last; return the file bytes and the block end."""
+    text = path.read_text(encoding="utf-8")
+    managed = text[: text.index(AGENTS_END_MARKER) + len(AGENTS_END_MARKER)] + "\n"
+    late = "# Team rules\n\n" + "x" * user_bytes + "\n\n" + managed
+    path.write_text(late, encoding="utf-8", newline="\n")
+    return late.encode("utf-8"), len(late.encode("utf-8"))
+
+
+@pytest.mark.unit
+def test_refresh_budget_counts_user_bytes_before_a_late_block(
+    tmp_path: Path, codex_home: Path
+) -> None:
+    path = tmp_path / "AGENTS.md"
+    path.write_text("# Team rules\n", encoding="utf-8")
+    bootstrap_project_agents_md(tmp_path)
+    before, block_end = _move_block_after_user_text(path, 5_000)
+    config = tmp_path / ".codex" / "config.toml"
+    config.parent.mkdir()
+    # Fits if the block were first, but the block ends past this window.
+    config.write_text("project_doc_max_bytes = 6000\n", encoding="utf-8")
+    _trust_project(codex_home, tmp_path)
+
+    with pytest.raises(ValueError, match="project_doc_max_bytes"):
+        refresh_project_agents_md(tmp_path)
+
+    assert path.read_bytes() == before
+    config.write_text(f"project_doc_max_bytes = {block_end}\n", encoding="utf-8")
+    refresh_project_agents_md(tmp_path)
 
 
 @pytest.mark.unit
