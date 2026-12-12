@@ -2,7 +2,7 @@
 
 `confidence: EXTRACTED`
 
-GC enumerates `proposals/`, `audits/`, generated equipment and `features/<id>/council/`. It reports signals and a pre-council `Recommendation` (delete, close, review, keep). Host confirms deletion. Source: `dummyindex/context/domains/gc/enumerate.py:27`, `dummyindex/context/domains/gc/recommend.py:18`.
+GC enumerates `proposals/`, `audits/`, generated equipment and `features/<id>/council/`. It reports signals and a pre-council `Recommendation` (delete, close, review, keep). Council candidates get only review or keep (`dummyindex/context/domains/gc/recommend.py:58`). Host confirms deletion. Source: `dummyindex/context/domains/gc/enumerate.py:27`, `dummyindex/context/domains/gc/recommend.py:18`.
 
 Guards block retirement on in-flight work, durable references, changed hashes and missing fixtures. `--auto` deletes only clean committed targets and prints `git restore`. Source: `dummyindex/context/domains/gc/delete.py:150`, `dummyindex/context/domains/gc/recoverable.py:13`.
 
