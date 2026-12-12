@@ -386,6 +386,18 @@
       "path": "features/source-docs/"
     },
     {
+      "feature_id": "toolkit-facade",
+      "kind": "community",
+      "name": "GUI toolkit facade",
+      "summary": "GUI-facing facade that lists, installs and edits MCP servers, skills and plugins per scope, behind the toolkit CLI verbs.",
+      "member_count": 254,
+      "file_count": 25,
+      "entry_point_count": 0,
+      "flow_count": 0,
+      "confidence": "EXTRACTED",
+      "path": "features/toolkit-facade/"
+    },
+    {
       "feature_id": "tree-enrich",
       "kind": "community",
       "name": "Tree abstract enrichment",

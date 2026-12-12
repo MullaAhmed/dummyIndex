@@ -782,9 +782,7 @@
       "path": "dummyindex/context/cli/restyle.py",
       "language": "python",
       "symbols": 10,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -802,9 +800,7 @@
       "path": "dummyindex/context/cli/sessions.py",
       "language": "python",
       "symbols": 2,
-      "owners": [
-        "usage-report"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -833,7 +829,9 @@
       "path": "dummyindex/context/cli/toolkit.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -974,9 +972,7 @@
       "path": "dummyindex/context/domains/buildloop/check_runner.py",
       "language": "python",
       "symbols": 10,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -1065,9 +1061,7 @@
       "path": "dummyindex/context/domains/buildloop/windows_job.py",
       "language": "python",
       "symbols": 9,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -1480,9 +1474,7 @@
       "path": "dummyindex/context/domains/equip/generate/fresh.py",
       "language": "python",
       "symbols": 8,
-      "owners": [
-        "equip"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -1500,9 +1492,7 @@
       "path": "dummyindex/context/domains/equip/generate/grounding.py",
       "language": "python",
       "symbols": 17,
-      "owners": [
-        "equip"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2043,9 +2033,7 @@
       "path": "dummyindex/context/domains/gc/equipment.py",
       "language": "python",
       "symbols": 5,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2063,9 +2051,7 @@
       "path": "dummyindex/context/domains/gc/liveness.py",
       "language": "python",
       "symbols": 6,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2093,9 +2079,7 @@
       "path": "dummyindex/context/domains/gc/recoverable.py",
       "language": "python",
       "symbols": 5,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2768,9 +2752,7 @@
       "path": "dummyindex/context/domains/restyle/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2778,9 +2760,7 @@
       "path": "dummyindex/context/domains/restyle/constants.py",
       "language": "python",
       "symbols": 0,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2788,9 +2768,7 @@
       "path": "dummyindex/context/domains/restyle/errors.py",
       "language": "python",
       "symbols": 6,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2798,9 +2776,7 @@
       "path": "dummyindex/context/domains/restyle/models.py",
       "language": "python",
       "symbols": 1,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2808,9 +2784,7 @@
       "path": "dummyindex/context/domains/restyle/run.py",
       "language": "python",
       "symbols": 23,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2818,9 +2792,7 @@
       "path": "dummyindex/context/domains/restyle/snapshot.py",
       "language": "python",
       "symbols": 4,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2828,9 +2800,7 @@
       "path": "dummyindex/context/domains/sessions.py",
       "language": "python",
       "symbols": 23,
-      "owners": [
-        "usage-report"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -2931,7 +2901,9 @@
       "path": "dummyindex/context/domains/toolkit/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2939,7 +2911,9 @@
       "path": "dummyindex/context/domains/toolkit/bundle.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2947,7 +2921,9 @@
       "path": "dummyindex/context/domains/toolkit/constants.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2955,7 +2931,9 @@
       "path": "dummyindex/context/domains/toolkit/errors.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2963,7 +2941,9 @@
       "path": "dummyindex/context/domains/toolkit/facade.py",
       "language": "python",
       "symbols": 7,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2971,7 +2951,9 @@
       "path": "dummyindex/context/domains/toolkit/host.py",
       "language": "python",
       "symbols": 24,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2979,7 +2961,9 @@
       "path": "dummyindex/context/domains/toolkit/install.py",
       "language": "python",
       "symbols": 15,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2987,7 +2971,9 @@
       "path": "dummyindex/context/domains/toolkit/items.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2995,7 +2981,9 @@
       "path": "dummyindex/context/domains/toolkit/listing.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3003,7 +2991,9 @@
       "path": "dummyindex/context/domains/toolkit/mutate.py",
       "language": "python",
       "symbols": 18,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3011,7 +3001,9 @@
       "path": "dummyindex/context/domains/toolkit/paths.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3019,7 +3011,9 @@
       "path": "dummyindex/context/domains/toolkit/source.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4678,9 +4672,7 @@
       "path": "tests/context/cli/equip/test_equip_install_writeback.py",
       "language": "python",
       "symbols": 5,
-      "owners": [
-        "equip"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -4738,9 +4730,7 @@
       "path": "tests/context/cli/test_build_cli_deferred.py",
       "language": "python",
       "symbols": 17,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -4776,9 +4766,7 @@
       "path": "tests/context/cli/test_check_refused_message.py",
       "language": "python",
       "symbols": 3,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5117,9 +5105,7 @@
       "path": "tests/context/cli/test_restyle.py",
       "language": "python",
       "symbols": 17,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5148,9 +5134,7 @@
       "path": "tests/context/cli/test_sessions_cli.py",
       "language": "python",
       "symbols": 11,
-      "owners": [
-        "usage-report"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5190,7 +5174,9 @@
       "path": "tests/context/cli/test_toolkit_cli.py",
       "language": "python",
       "symbols": 16,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5340,9 +5326,7 @@
       "path": "tests/context/domains/docbudget/test_ratchet_families.py",
       "language": "python",
       "symbols": 10,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5563,9 +5547,7 @@
       "path": "tests/context/domains/equip/test_equip_grounding.py",
       "language": "python",
       "symbols": 13,
-      "owners": [
-        "equip"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5866,9 +5848,7 @@
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "language": "python",
       "symbols": 15,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5876,9 +5856,7 @@
       "path": "tests/context/domains/gc/test_equipment_candidates.py",
       "language": "python",
       "symbols": 19,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -5886,9 +5864,7 @@
       "path": "tests/context/domains/gc/test_equipment_delete.py",
       "language": "python",
       "symbols": 23,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6146,9 +6122,7 @@
       "path": "tests/context/domains/restyle/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -6156,9 +6130,7 @@
       "path": "tests/context/domains/restyle/test_run.py",
       "language": "python",
       "symbols": 30,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6166,9 +6138,7 @@
       "path": "tests/context/domains/restyle/test_snapshot.py",
       "language": "python",
       "symbols": 14,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6206,9 +6176,7 @@
       "path": "tests/context/domains/test_buildloop_check_runner.py",
       "language": "python",
       "symbols": 52,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6216,9 +6184,7 @@
       "path": "tests/context/domains/test_buildloop_deferred.py",
       "language": "python",
       "symbols": 17,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6226,9 +6192,7 @@
       "path": "tests/context/domains/test_buildloop_fix_round.py",
       "language": "python",
       "symbols": 16,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6236,9 +6200,7 @@
       "path": "tests/context/domains/test_buildloop_lint_structural.py",
       "language": "python",
       "symbols": 14,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6246,9 +6208,7 @@
       "path": "tests/context/domains/test_buildloop_liveness.py",
       "language": "python",
       "symbols": 9,
-      "owners": [
-        "gc"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6256,9 +6216,7 @@
       "path": "tests/context/domains/test_buildloop_receipt_check.py",
       "language": "python",
       "symbols": 11,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6517,9 +6475,7 @@
       "path": "tests/context/domains/test_sessions.py",
       "language": "python",
       "symbols": 19,
-      "owners": [
-        "usage-report"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6537,7 +6493,9 @@
       "path": "tests/context/domains/toolkit/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -6545,7 +6503,9 @@
       "path": "tests/context/domains/toolkit/conftest.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6553,7 +6513,9 @@
       "path": "tests/context/domains/toolkit/helpers.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6561,7 +6523,9 @@
       "path": "tests/context/domains/toolkit/schema_check.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6569,7 +6533,9 @@
       "path": "tests/context/domains/toolkit/test_containment.py",
       "language": "python",
       "symbols": 20,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6577,7 +6543,9 @@
       "path": "tests/context/domains/toolkit/test_gitignore_guard.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6585,7 +6553,9 @@
       "path": "tests/context/domains/toolkit/test_install.py",
       "language": "python",
       "symbols": 22,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6593,7 +6563,9 @@
       "path": "tests/context/domains/toolkit/test_mutations.py",
       "language": "python",
       "symbols": 37,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6601,7 +6573,9 @@
       "path": "tests/context/domains/toolkit/test_schemas.py",
       "language": "python",
       "symbols": 12,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6609,7 +6583,9 @@
       "path": "tests/context/domains/toolkit/test_source.py",
       "language": "python",
       "symbols": 4,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6617,7 +6593,9 @@
       "path": "tests/context/domains/toolkit/test_tree_snapshot.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "toolkit-facade"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6725,9 +6703,7 @@
       "path": "tests/context/output/test_equip_template_style.py",
       "language": "python",
       "symbols": 2,
-      "owners": [
-        "equip"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -6775,9 +6751,7 @@
       "path": "tests/context/output/test_template_style.py",
       "language": "python",
       "symbols": 10,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -7491,9 +7465,7 @@
       "path": "tests/test_repo_doc_style.py",
       "language": "python",
       "symbols": 12,
-      "owners": [
-        "doc-budget"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -7511,9 +7483,7 @@
       "path": "tests/test_skills_build_autonomy.py",
       "language": "python",
       "symbols": 9,
-      "owners": [
-        "build-loop"
-      ],
+      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -7542,19 +7512,22 @@
   "source_count": 763,
   "symbol_count": 8574,
   "unassigned": [
-    "dummyindex/context/cli/toolkit.py",
-    "dummyindex/context/domains/toolkit/__init__.py",
-    "dummyindex/context/domains/toolkit/bundle.py",
-    "dummyindex/context/domains/toolkit/constants.py",
-    "dummyindex/context/domains/toolkit/errors.py",
-    "dummyindex/context/domains/toolkit/facade.py",
-    "dummyindex/context/domains/toolkit/host.py",
-    "dummyindex/context/domains/toolkit/install.py",
-    "dummyindex/context/domains/toolkit/items.py",
-    "dummyindex/context/domains/toolkit/listing.py",
-    "dummyindex/context/domains/toolkit/mutate.py",
-    "dummyindex/context/domains/toolkit/paths.py",
-    "dummyindex/context/domains/toolkit/source.py",
+    "dummyindex/context/cli/restyle.py",
+    "dummyindex/context/cli/sessions.py",
+    "dummyindex/context/domains/buildloop/check_runner.py",
+    "dummyindex/context/domains/buildloop/windows_job.py",
+    "dummyindex/context/domains/equip/generate/fresh.py",
+    "dummyindex/context/domains/equip/generate/grounding.py",
+    "dummyindex/context/domains/gc/equipment.py",
+    "dummyindex/context/domains/gc/liveness.py",
+    "dummyindex/context/domains/gc/recoverable.py",
+    "dummyindex/context/domains/restyle/__init__.py",
+    "dummyindex/context/domains/restyle/constants.py",
+    "dummyindex/context/domains/restyle/errors.py",
+    "dummyindex/context/domains/restyle/models.py",
+    "dummyindex/context/domains/restyle/run.py",
+    "dummyindex/context/domains/restyle/snapshot.py",
+    "dummyindex/context/domains/sessions.py",
     "dummyindex/context/shared/lesson/rules.py",
     "dummyindex/evolve/__init__.py",
     "dummyindex/evolve/cli/__init__.py",
@@ -7587,21 +7560,31 @@
     "dummyindex/evolve/probation/rules.py",
     "dummyindex/evolve/probation/store.py",
     "dummyindex/evolve/probation/sync.py",
+    "tests/context/cli/equip/test_equip_install_writeback.py",
+    "tests/context/cli/test_build_cli_deferred.py",
     "tests/context/cli/test_check_index.py",
+    "tests/context/cli/test_check_refused_message.py",
     "tests/context/cli/test_closeout_exit_codes.py",
-    "tests/context/cli/test_toolkit_cli.py",
+    "tests/context/cli/test_restyle.py",
+    "tests/context/cli/test_sessions_cli.py",
+    "tests/context/domains/docbudget/test_ratchet_families.py",
+    "tests/context/domains/equip/test_equip_grounding.py",
+    "tests/context/domains/gc/test_enumerate_families.py",
+    "tests/context/domains/gc/test_equipment_candidates.py",
+    "tests/context/domains/gc/test_equipment_delete.py",
+    "tests/context/domains/restyle/__init__.py",
+    "tests/context/domains/restyle/test_run.py",
+    "tests/context/domains/restyle/test_snapshot.py",
+    "tests/context/domains/test_buildloop_check_runner.py",
+    "tests/context/domains/test_buildloop_deferred.py",
+    "tests/context/domains/test_buildloop_fix_round.py",
+    "tests/context/domains/test_buildloop_lint_structural.py",
+    "tests/context/domains/test_buildloop_liveness.py",
+    "tests/context/domains/test_buildloop_receipt_check.py",
     "tests/context/domains/test_proposals_deferred_closeout.py",
-    "tests/context/domains/toolkit/__init__.py",
-    "tests/context/domains/toolkit/conftest.py",
-    "tests/context/domains/toolkit/helpers.py",
-    "tests/context/domains/toolkit/schema_check.py",
-    "tests/context/domains/toolkit/test_containment.py",
-    "tests/context/domains/toolkit/test_gitignore_guard.py",
-    "tests/context/domains/toolkit/test_install.py",
-    "tests/context/domains/toolkit/test_mutations.py",
-    "tests/context/domains/toolkit/test_schemas.py",
-    "tests/context/domains/toolkit/test_source.py",
-    "tests/context/domains/toolkit/test_tree_snapshot.py",
+    "tests/context/domains/test_sessions.py",
+    "tests/context/output/test_equip_template_style.py",
+    "tests/context/output/test_template_style.py",
     "tests/context/shared/test_atomic_io_lock.py",
     "tests/context/test_drift_basis_v2.py",
     "tests/context/test_reconcile_gate_wording.py",
@@ -7619,7 +7602,9 @@
     "tests/evolve/test_observe_import.py",
     "tests/evolve/test_observe_units.py",
     "tests/evolve/test_probation.py",
-    "tests/evolve/test_probation_actions.py"
+    "tests/evolve/test_probation_actions.py",
+    "tests/test_repo_doc_style.py",
+    "tests/test_skills_build_autonomy.py"
   ],
   "excluded": [
     {

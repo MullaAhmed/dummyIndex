@@ -548,12 +548,17 @@ aside li.member .ref {
         "to": "equip"
       },
       {
+        "from": "audit-panel",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "equip"
       },
       {
-        "from": "audit-panel",
+        "from": "required-setup",
         "kind": "calls",
         "to": "equip"
       },
@@ -561,11 +566,6 @@ aside li.member .ref {
         "from": "gc",
         "kind": "calls",
         "to": "cli-dispatch"
-      },
-      {
-        "from": "required-setup",
-        "kind": "calls",
-        "to": "equip"
       },
       {
         "from": "gc",
@@ -581,16 +581,6 @@ aside li.member .ref {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "cli-dispatch"
-      },
-      {
-        "from": "gc",
-        "kind": "calls",
-        "to": "equip"
-      },
-      {
-        "from": "feature-taxonomy",
-        "kind": "calls",
-        "to": "equip"
       },
       {
         "from": "proposals",
@@ -614,6 +604,11 @@ aside li.member .ref {
       },
       {
         "from": "tree-enrich",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
+        "from": "feature-taxonomy",
         "kind": "calls",
         "to": "equip"
       },
@@ -663,11 +658,6 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "index-lifecycle"
-      },
-      {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "source-docs"
@@ -698,6 +688,11 @@ aside li.member .ref {
         "to": "index-lifecycle"
       },
       {
+        "from": "gc",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "graph-query",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -706,6 +701,11 @@ aside li.member .ref {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "extraction-pipeline"
+      },
+      {
+        "from": "toolkit-facade",
+        "kind": "calls",
+        "to": "equip"
       },
       {
         "from": "tree-enrich",
@@ -733,11 +733,6 @@ aside li.member .ref {
         "to": "feature-taxonomy"
       },
       {
-        "from": "equip",
-        "kind": "calls",
-        "to": "build-loop"
-      },
-      {
         "from": "extraction-pipeline",
         "kind": "calls",
         "to": "index-lifecycle"
@@ -763,11 +758,6 @@ aside li.member .ref {
         "to": "equip"
       },
       {
-        "from": "source-docs",
-        "kind": "calls",
-        "to": "equip"
-      },
-      {
         "from": "cli-dispatch",
         "kind": "calls",
         "to": "install-surface"
@@ -783,14 +773,19 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
-        "from": "equip",
+        "from": "source-docs",
         "kind": "calls",
-        "to": "extraction-pipeline"
+        "to": "equip"
       },
       {
         "from": "tree-enrich",
         "kind": "calls",
         "to": "index-lifecycle"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
+        "to": "extraction-pipeline"
       },
       {
         "from": "doc-reorg",
@@ -800,7 +795,7 @@ aside li.member .ref {
       {
         "from": "equip",
         "kind": "calls",
-        "to": "audit-panel"
+        "to": "toolkit-facade"
       },
       {
         "from": "index-lifecycle",
@@ -850,6 +845,16 @@ aside li.member .ref {
       {
         "from": "equip",
         "kind": "calls",
+        "to": "audit-panel"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
+        "to": "build-loop"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
         "to": "cli-dispatch"
       },
       {
@@ -858,14 +863,14 @@ aside li.member .ref {
         "to": "feature-taxonomy"
       },
       {
+        "from": "install-surface",
+        "kind": "calls",
+        "to": "toolkit-facade"
+      },
+      {
         "from": "managed-doc-homes",
         "kind": "calls",
         "to": "proposals"
-      },
-      {
-        "from": "proposals",
-        "kind": "calls",
-        "to": "build-loop"
       },
       {
         "from": "repo-tooling",
@@ -918,6 +923,11 @@ aside li.member .ref {
         "to": "audit-panel"
       },
       {
+        "from": "proposals",
+        "kind": "calls",
+        "to": "build-loop"
+      },
+      {
         "from": "session-memory",
         "kind": "calls",
         "to": "maintenance"
@@ -938,29 +948,14 @@ aside li.member .ref {
         "to": "doc-budget"
       },
       {
-        "from": "build-loop",
-        "kind": "calls",
-        "to": "proposals"
-      },
-      {
         "from": "cli-dispatch",
         "kind": "calls",
         "to": "council"
       },
       {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "fleet"
-      },
-      {
         "from": "equip",
         "kind": "calls",
         "to": "index-lifecycle"
-      },
-      {
-        "from": "gc",
-        "kind": "calls",
-        "to": "audit-panel"
       },
       {
         "from": "gc",
@@ -983,11 +978,6 @@ aside li.member .ref {
         "to": "audit-panel"
       },
       {
-        "from": "build-loop",
-        "kind": "calls",
-        "to": "gc"
-      },
-      {
         "from": "codex-guidance",
         "kind": "calls",
         "to": "index-lifecycle"
@@ -996,11 +986,6 @@ aside li.member .ref {
         "from": "council",
         "kind": "calls",
         "to": "audit-panel"
-      },
-      {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "cli-dispatch"
       },
       {
         "from": "equip",
@@ -1068,6 +1053,11 @@ aside li.member .ref {
         "to": "index-lifecycle"
       },
       {
+        "from": "session-memory",
+        "kind": "calls",
+        "to": "toolkit-facade"
+      },
+      {
         "from": "source-docs",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -1093,19 +1083,14 @@ aside li.member .ref {
         "to": "install-surface"
       },
       {
+        "from": "build-loop",
+        "kind": "calls",
+        "to": "proposals"
+      },
+      {
         "from": "context-query",
         "kind": "calls",
         "to": "cli-dispatch"
-      },
-      {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "agent-instructions"
-      },
-      {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "equip"
       },
       {
         "from": "extraction-pipeline",
@@ -1115,12 +1100,12 @@ aside li.member .ref {
       {
         "from": "gc",
         "kind": "calls",
-        "to": "build-loop"
+        "to": "audit-panel"
       },
       {
-        "from": "maintenance",
+        "from": "index-lifecycle",
         "kind": "calls",
-        "to": "equip"
+        "to": "toolkit-facade"
       },
       {
         "from": "preflight",
@@ -1158,11 +1143,6 @@ aside li.member .ref {
         "to": "equip"
       },
       {
-        "from": "build-loop",
-        "kind": "calls",
-        "to": "managed-doc-homes"
-      },
-      {
         "from": "cli-dispatch",
         "kind": "calls",
         "to": "build-loop"
@@ -1195,17 +1175,7 @@ aside li.member .ref {
       {
         "from": "equip",
         "kind": "calls",
-        "to": "gc"
-      },
-      {
-        "from": "equip",
-        "kind": "calls",
         "to": "install-surface"
-      },
-      {
-        "from": "equip",
-        "kind": "calls",
-        "to": "preflight"
       },
       {
         "from": "equip",
@@ -1221,6 +1191,11 @@ aside li.member .ref {
         "from": "feature-taxonomy",
         "kind": "calls",
         "to": "extraction-pipeline"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
+        "to": "build-loop"
       },
       {
         "from": "gc",
@@ -1253,9 +1228,19 @@ aside li.member .ref {
         "to": "equip"
       },
       {
+        "from": "repo-tooling",
+        "kind": "calls",
+        "to": "toolkit-facade"
+      },
+      {
         "from": "required-setup",
         "kind": "calls",
         "to": "session-memory"
+      },
+      {
+        "from": "toolkit-facade",
+        "kind": "calls",
+        "to": "index-lifecycle"
       },
       {
         "from": "tree-enrich",
@@ -1305,11 +1290,6 @@ aside li.member .ref {
       {
         "from": "build-loop",
         "kind": "calls",
-        "to": "extraction-pipeline"
-      },
-      {
-        "from": "build-loop",
-        "kind": "calls",
         "to": "index-lifecycle"
       },
       {
@@ -1333,6 +1313,16 @@ aside li.member .ref {
         "to": "managed-doc-homes"
       },
       {
+        "from": "cli-dispatch",
+        "kind": "calls",
+        "to": "toolkit-facade"
+      },
+      {
+        "from": "codex-guidance",
+        "kind": "calls",
+        "to": "toolkit-facade"
+      },
+      {
         "from": "context-query",
         "kind": "calls",
         "to": "index-lifecycle"
@@ -1340,17 +1330,7 @@ aside li.member .ref {
       {
         "from": "doc-budget",
         "kind": "calls",
-        "to": "audit-panel"
-      },
-      {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "proposals"
-      },
-      {
-        "from": "doc-budget",
-        "kind": "calls",
-        "to": "source-docs"
+        "to": "equip"
       },
       {
         "from": "doc-reorg",
@@ -1365,17 +1345,12 @@ aside li.member .ref {
       {
         "from": "equip",
         "kind": "calls",
-        "to": "context-query"
-      },
-      {
-        "from": "equip",
-        "kind": "calls",
         "to": "council"
       },
       {
         "from": "equip",
         "kind": "calls",
-        "to": "doc-budget"
+        "to": "preflight"
       },
       {
         "from": "equip",
@@ -1393,29 +1368,19 @@ aside li.member .ref {
         "to": "lesson"
       },
       {
+        "from": "feature-taxonomy",
+        "kind": "calls",
+        "to": "toolkit-facade"
+      },
+      {
         "from": "fleet",
         "kind": "calls",
-        "to": "build-loop"
-      },
-      {
-        "from": "gc",
-        "kind": "calls",
-        "to": "doc-budget"
-      },
-      {
-        "from": "gc",
-        "kind": "calls",
-        "to": "preflight"
+        "to": "toolkit-facade"
       },
       {
         "from": "graph-query",
         "kind": "calls",
         "to": "feature-taxonomy"
-      },
-      {
-        "from": "index-lifecycle",
-        "kind": "calls",
-        "to": "build-loop"
       },
       {
         "from": "index-lifecycle",
@@ -1456,6 +1421,11 @@ aside li.member .ref {
         "from": "maintenance",
         "kind": "calls",
         "to": "audit-panel"
+      },
+      {
+        "from": "maintenance",
+        "kind": "calls",
+        "to": "equip"
       },
       {
         "from": "preflight",
@@ -1518,14 +1488,24 @@ aside li.member .ref {
         "to": "session-memory"
       },
       {
-        "from": "usage-report",
+        "from": "source-docs",
         "kind": "calls",
-        "to": "build-loop"
+        "to": "toolkit-facade"
+      },
+      {
+        "from": "toolkit-facade",
+        "kind": "calls",
+        "to": "extraction-pipeline"
       },
       {
         "from": "usage-report",
         "kind": "calls",
         "to": "proposals"
+      },
+      {
+        "from": "usage-report",
+        "kind": "calls",
+        "to": "toolkit-facade"
       }
     ],
     "nodes": [
@@ -1536,7 +1516,7 @@ aside li.member .ref {
         "kind": "service",
         "label": "Project equipment toolkit",
         "sourceRef": "dummyindex/__init__.py",
-        "sub": "118 files",
+        "sub": "113 files",
         "symbolRef": "enums_confidencelevel"
       },
       {
@@ -1600,16 +1580,6 @@ aside li.member .ref {
         "symbolRef": "enriched_refresh_refreshresult"
       },
       {
-        "detail": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
-        "evidence": "EXTRACTED",
-        "id": "build-loop",
-        "kind": "service",
-        "label": "Build-loop checklist & waves",
-        "sourceRef": "dummyindex/context/cli/build_loop/waves.py",
-        "sub": "27 files",
-        "symbolRef": "errors_buildlooperror"
-      },
-      {
         "detail": "The `context/domains/source_docs/` catalog (discovery, readers, refs, writers, confidence keys) that grades prose docs and detects broken references, plus the doc-confidence rendering and the shared…",
         "evidence": "EXTRACTED",
         "id": "source-docs",
@@ -1640,14 +1610,14 @@ aside li.member .ref {
         "symbolRef": "council_batch_councilmode"
       },
       {
-        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
+        "detail": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
         "evidence": "EXTRACTED",
-        "id": "doc-budget",
+        "id": "build-loop",
         "kind": "service",
-        "label": "Doc budget ratchet",
-        "sourceRef": "dummyindex/context/cli/restyle.py",
-        "sub": "28 files",
-        "symbolRef": "errors_doctokenlosserror"
+        "label": "Build-loop checklist & waves",
+        "sourceRef": "dummyindex/context/cli/build_loop/waves.py",
+        "sub": "18 files",
+        "symbolRef": "errors_buildlooperror"
       },
       {
         "detail": "The `context/domains/preflight/` domain that inventories repo files and computes ownership ahead of equip/adopt decisions.",
@@ -1670,13 +1640,23 @@ aside li.member .ref {
         "symbolRef": "enums_dockind"
       },
       {
+        "detail": "GUI-facing facade that lists, installs and edits MCP servers, skills and plugins per scope, behind the toolkit CLI verbs.",
+        "evidence": "EXTRACTED",
+        "id": "toolkit-facade",
+        "kind": "service",
+        "label": "GUI toolkit facade",
+        "sourceRef": "dummyindex/context/cli/toolkit.py",
+        "sub": "25 files",
+        "symbolRef": "errors_toolkiterror"
+      },
+      {
         "detail": "The stdlib-only `usage/` package that aggregates Claude transcript token usage (incl. subagents) and renders the per-session report, with `cli/memory.py` as its report entrypoint.",
         "evidence": "EXTRACTED",
         "id": "usage-report",
         "kind": "service",
         "label": "Transcript token usage repo…",
         "sourceRef": "dummyindex/__main__.py",
-        "sub": "26 files",
+        "sub": "15 files",
         "symbolRef": "models_turnusage"
       },
       {
@@ -1706,7 +1686,7 @@ aside li.member .ref {
         "kind": "service",
         "label": "Context-hygiene GC",
         "sourceRef": "dummyindex/context/cli/gc.py",
-        "sub": "27 files",
+        "sub": "20 files",
         "symbolRef": "enums_candidatekind"
       },
       {
@@ -1758,6 +1738,16 @@ aside li.member .ref {
         "sourceRef": "dummyindex/context/cli/__init__.py",
         "sub": "36 files",
         "symbolRef": "init_dispatch"
+      },
+      {
+        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
+        "evidence": "EXTRACTED",
+        "id": "doc-budget",
+        "kind": "service",
+        "label": "Doc budget ratchet",
+        "sourceRef": "dummyindex/context/domains/docbudget/__init__.py",
+        "sub": "12 files",
+        "symbolRef": "models_budgetviolation"
       },
       {
         "detail": "Canonical cue/lesson/evidence/confidence record and its validation, used by the equip lesson library.",
@@ -1868,8 +1858,8 @@ aside li.member .ref {
     ]
   },
   "project": {
-    "name": "wt-b",
-    "slug": "wt-b"
+    "name": "wt-c",
+    "slug": "wt-c"
   },
   "schema_version": 2,
   "stats": {
@@ -8596,64 +8586,6 @@ aside li.member .ref {
         "relation": "calls"
       }
     ],
-    "errors_doctokenlosserror": [
-      {
-        "dir": "out",
-        "id": "errors_restyleerror",
-        "label": "RestyleError",
-        "path": "dummyindex/context/domains/restyle/errors.py:6",
-        "relation": "inherits"
-      },
-      {
-        "dir": "in",
-        "id": "run_done",
-        "label": "done()",
-        "path": "dummyindex/context/domains/restyle/run.py:245",
-        "relation": "calls"
-      },
-      {
-        "dir": "in",
-        "id": "dummyindex_context_domains_restyle_errors_py",
-        "label": "errors.py",
-        "path": "dummyindex/context/domains/restyle/errors.py:1",
-        "relation": "contains"
-      },
-      {
-        "dir": "out",
-        "id": "errors_doctokenlosserror_init",
-        "label": ".__init__()",
-        "path": "dummyindex/context/domains/restyle/errors.py:27",
-        "relation": "method"
-      },
-      {
-        "dir": "in",
-        "id": "run_planunit",
-        "label": "PlanUnit",
-        "path": "dummyindex/context/domains/restyle/run.py:85",
-        "relation": "uses"
-      },
-      {
-        "dir": "in",
-        "id": "run_restylebegin",
-        "label": "RestyleBegin",
-        "path": "dummyindex/context/domains/restyle/run.py:103",
-        "relation": "uses"
-      },
-      {
-        "dir": "in",
-        "id": "run_restyledone",
-        "label": "RestyleDone",
-        "path": "dummyindex/context/domains/restyle/run.py:117",
-        "relation": "uses"
-      },
-      {
-        "dir": "in",
-        "id": "run_restylenext",
-        "label": "RestyleNext",
-        "path": "dummyindex/context/domains/restyle/run.py:110",
-        "relation": "uses"
-      }
-    ],
     "errors_evolveerror": [
       {
         "dir": "in",
@@ -8709,6 +8641,63 @@ aside li.member .ref {
         "label": "errors.py",
         "path": "dummyindex/context/shared/errors.py:1",
         "relation": "contains"
+      }
+    ],
+    "errors_toolkiterror": [
+      {
+        "dir": "in",
+        "id": "host_layout",
+        "label": "Layout",
+        "path": "dummyindex/context/domains/toolkit/host.py:35",
+        "relation": "uses"
+      },
+      {
+        "dir": "out",
+        "id": "exception",
+        "label": "Exception",
+        "relation": "inherits"
+      },
+      {
+        "dir": "in",
+        "id": "mutate_mutate",
+        "label": "mutate()",
+        "path": "dummyindex/context/domains/toolkit/mutate.py:511",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "paths_safe_target",
+        "label": "safe_target()",
+        "path": "dummyindex/context/domains/toolkit/paths.py:98",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "host_writesession",
+        "label": "WriteSession",
+        "path": "dummyindex/context/domains/toolkit/host.py:129",
+        "relation": "uses"
+      },
+      {
+        "dir": "in",
+        "id": "install_build_plan",
+        "label": "build_plan()",
+        "path": "dummyindex/context/domains/toolkit/install.py:217",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "facade_toolkit_mutate",
+        "label": "toolkit_mutate()",
+        "path": "dummyindex/context/domains/toolkit/facade.py:124",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "bundle_load_manifest",
+        "label": "load_manifest()",
+        "path": "dummyindex/context/domains/toolkit/bundle.py:52",
+        "relation": "calls"
       }
     ],
     "fleetrun_fleetstatecorrupterror": [
@@ -8861,6 +8850,36 @@ aside li.member .ref {
         "id": "instructions_generate_playbook_md",
         "label": "generate_playbook_md()",
         "path": "dummyindex/context/output/instructions.py:625",
+        "relation": "calls"
+      }
+    ],
+    "models_budgetviolation": [
+      {
+        "dir": "in",
+        "id": "dummyindex_context_domains_docbudget_models_py",
+        "label": "models.py",
+        "path": "dummyindex/context/domains/docbudget/models.py:1",
+        "relation": "contains"
+      },
+      {
+        "dir": "out",
+        "id": "models_budgetviolation_to_dict",
+        "label": ".to_dict()",
+        "path": "dummyindex/context/domains/docbudget/models.py:19",
+        "relation": "method"
+      },
+      {
+        "dir": "in",
+        "id": "ratchet_check",
+        "label": "check()",
+        "path": "dummyindex/context/domains/docbudget/ratchet.py:179",
+        "relation": "calls"
+      },
+      {
+        "dir": "in",
+        "id": "ratchet_update_ratchet",
+        "label": "update_ratchet()",
+        "path": "dummyindex/context/domains/docbudget/ratchet.py:197",
         "relation": "calls"
       }
     ],
