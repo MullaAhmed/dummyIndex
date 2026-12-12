@@ -36,9 +36,9 @@ Tests: `tests/context/domains/test_source_docs.py`, `tests/context/output/test_d
 | **Confidence grading** | `_classify_confidence` | `catalog.py:65-88` |
 | **Age bucketing** | `_classify_age` | `catalog.py:56-62` |
 | **Orchestrator** | `build_doc_catalog` | `catalog.py:98-196` |
-| **Writer** (md table) | `_render_catalog_md` | `writers.py:34-106` |
-| **Writer** (JSON) | `write_text_unless_stamp_only` over `write_text_atomic` | `writers.py:29`, `shared/atomic_io.py:132-146` |
-| **Writer** (md, local) | `_atomic_write` (fixed tmp + `replace`) | `writers.py:120-124` |
+| **Writer** (md table) | `_render_catalog_md` | `writers.py:36-108` |
+| **Writer** (JSON) | `write_text_unless_stamp_only` over `write_text_atomic` | `writers.py:31`, `shared/atomic_io.py:132-146` |
+| **Writer** (md) | `write_text_atomic` (unique temp + `replace`) | `writers.py:32`, `shared/atomic_io.py:120` |
 
 ## Flow (one orchestrator, three stages)
 
@@ -82,7 +82,7 @@ Entries sort by confidence, then path (`catalog.py:185`). `write_catalog` serial
 - **`unknown` age maps to `high` at low broken-ratio.** A first build with no comparable code mtime must not mass-demote every doc (`catalog.py:86-87,148-150`).
 - **Widened path-set.** `file_paths` is the *full* detected set, not code-only: code, docs, papers, and config. Prose cites READMEs, schema JSON, and generated artifacts. A code-only set drives false `broken_refs` (`build_doc_catalog:110-117`).
 - **`DocConfidence.__str__ = str.__str__`.** Pins the enum to its value across the Python 3.11 `Enum.__format__` change. `INDEX.md` never leaks `DocConfidence.LOW` (`context/enums.py:25-28`). Verified by `test_doc_confidence_str_is_value_not_enum_repr`.
-- **Atomic, byte-faithful writes.** Tmp file plus `replace` per the data-access convention (`writers.py:29-30`). A concurrent reader never sees a half-written `INDEX`. Only `INDEX.json` uses the shared writer.
+- **Atomic, byte-faithful writes.** Both files use the shared helpers: a unique temp file plus `replace`, per the data-access convention (`writers.py:31-32`). A concurrent reader never sees a half-written `INDEX`.
 - **External docs** keep absolute `path`, `is_external=True`, and `abs_path` as an audit trail. In-repo docs stay repo-relative POSIX, per the no-absolute-leakage convention (`catalog.py:91-95`, `158-181`).
 
 ## Open questions

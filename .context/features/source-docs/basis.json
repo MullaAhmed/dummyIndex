@@ -1,15 +1,15 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "1c0e4b3dd1845c27f920aebdf1c1f5abb1e92b24",
-    "plan.md": "0fb2137690252a146bf645c3f6ca9dc045790ab3",
-    "spec.md": "817d3a8837113f58cb2de7bf68dd2005ac9be3ea",
+    "concerns.md": "8a4888a384d7096e458245b8000065e3ea25c024",
+    "plan.md": "974db6fb032477b1a4db062b5ce59ffb10a1988f",
+    "spec.md": "32a8092c4ab8b92b7bf73175531b7bcc2d2e1820",
     "supporting.md": "3cffa5b2de8b5877dec0471b928047c521027beb"
   },
   "feature_id": "source-docs",
   "files": {
     "dummyindex/context/domains/debt/__init__.py": "fb16393ef0bc2824fd3346630759c90166ba46e5",
-    "dummyindex/context/domains/debt/harvest.py": "32894b3caa1179510d4fd2545bf42c4ec3aa31d0",
+    "dummyindex/context/domains/debt/harvest.py": "9db30e51c0b6792fbd9bcbdf42456341012c999d",
     "dummyindex/context/domains/debt/models.py": "0f1749e211ae874a90cd451ef06de15909bdae98",
     "dummyindex/context/domains/source_docs/__init__.py": "d3c3064fc3ea1fcbef396daba04d0080b8fcc0f9",
     "dummyindex/context/domains/source_docs/catalog.py": "7e4291c536fdedb758c1f2aed93b42b9d2c2b2c8",
@@ -19,15 +19,15 @@
     "dummyindex/context/domains/source_docs/models.py": "b5d6b3ab54ad4062df90846115e68641aa1dced3",
     "dummyindex/context/domains/source_docs/readers.py": "af4d3946579e21685cc5a47e64188f302ad03f50",
     "dummyindex/context/domains/source_docs/refs.py": "eea67bb1b752eb924221c1be9c39289a5edcda80",
-    "dummyindex/context/domains/source_docs/writers.py": "0208838f47aafca020e68cf2bd329655455a0d74",
+    "dummyindex/context/domains/source_docs/writers.py": "5604a1b4fb93513b4899910a2da9f0d0b4d74990",
     "dummyindex/context/enums.py": "e3bc5bdae6b2ca3c1248f2b9aa2ebccf89c6d3cd",
-    "dummyindex/context/output/docs.py": "a5b968186125267574a481de61265a79016bf810",
-    "dummyindex/context/pipeline/extract/__init__.py": "ee7a0161f201404a7aa433a067adc8ff9fa56e61",
+    "dummyindex/context/output/docs.py": "282275a1770e8308dcebc3ba731d794b80caf994",
+    "dummyindex/context/pipeline/extract/__init__.py": "ae8d9746bea2813aa6c98745b254898000c24ea6",
     "dummyindex/context/pipeline/io/detect.py": "8c6ea386a9f42cf4206a79f1a2d2a9cf8e949d83",
-    "tests/context/domains/debt/test_harvest.py": "3738f7d249792e75ee56ebcfdde0575f3b463701",
-    "tests/context/domains/test_source_docs.py": "1d63205366406345626d2f2ac9fd851dfeeb86ed",
+    "tests/context/domains/debt/test_harvest.py": "e5bd554d572b624024437d1035776245c6d92398",
+    "tests/context/domains/test_source_docs.py": "d6a1ae5df778bae82902250613b159e94ff23914",
     "tests/context/output/test_docs.py": "517a108dd01bb07c249583112564058da7e11394",
-    "tests/context/output/test_refresh_indexes.py": "b18b774d1ce463fa8c968725fec1c13e51b61a83"
+    "tests/context/output/test_refresh_indexes.py": "8424e0f795f35b667514932b14bbec3ebf6190c8"
   },
-  "verified_commit": "b00905596d290767d50c4d47fe21d1fe59af9f50"
+  "verified_commit": "66b41338499b694487664d7a2d442bfdce20c977"
 }

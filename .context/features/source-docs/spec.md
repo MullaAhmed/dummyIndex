@@ -14,10 +14,10 @@ The grading is **deterministic** (no LLM). A doc's backticked code references ar
 
 ## User-visible behavior
 
-The catalog is two artifacts under `.context/source-docs/`. Both are written atomically (`writers.py:19-31`). A rebuild that changes only `generated_at` skips the `INDEX.json` write. A no-op refresh then leaves tracked files clean (`write_text_unless_stamp_only`, `shared/atomic_io.py:132-146`, `writers.py:16,29`).
+The catalog is two artifacts under `.context/source-docs/`. Both are written atomically (`writers.py:21-33`). A rebuild that changes only `generated_at` skips the `INDEX.json` write. A no-op refresh then leaves tracked files clean (`write_text_unless_stamp_only`, `shared/atomic_io.py:132-146`, `writers.py:18,31`).
 
 - **`INDEX.json`** — `DocCatalog.to_dict()` (`models.py:88-98`): `schema_version`, `generated_at`, `repo_root`, `default_discovery_used`, `extra_doc_roots`, `doc_count`, `by_confidence` (`{high, medium, low}` tally), and `docs[]`, one `DocEntry` each.
-- **`INDEX.md`** — human table from `_render_catalog_md` (`writers.py:34-106`). It has an advisory banner, a `high · medium · low` count line, and a `| Doc | Type | Confidence | Broken refs | Age |` table. A "Low-confidence docs" section lists each low doc's broken refs, capped at 10 (`writers.py:87-98`). It also gives days predating the newest code, for `stale` and `old` docs (`writers.py:100-104`).
+- **`INDEX.md`** — human table from `_render_catalog_md` (`writers.py:36-108`). It has an advisory banner, a `high · medium · low` count line, and a `| Doc | Type | Confidence | Broken refs | Age |` table. A "Low-confidence docs" section lists each low doc's broken refs, capped at 10 (`writers.py:89-100`). It also gives days predating the newest code, for `stale` and `old` docs (`writers.py:102-106`).
 
 Per-doc signals (`DocEntry`, `models.py:15-76`):
 
@@ -46,7 +46,7 @@ Public surface (`__init__.py:11-33`):
 - `find_broken_refs(refs: Sequence[str], *, symbol_names: frozenset[str], file_paths: frozenset[str], extra_names: frozenset[str] = frozenset()) -> tuple[str, ...]` (`refs.py:286-307`).
 - `looks_like_code_ref(token: str) -> bool` (`refs.py:163-196`).
 - `read_catalog(context_dir: Path) -> Optional[DocCatalog]` (`readers.py:11-17`).
-- `write_catalog(context_dir: Path, catalog: DocCatalog) -> tuple[Path, Path]` (`writers.py:19-31`).
+- `write_catalog(context_dir: Path, catalog: DocCatalog) -> tuple[Path, Path]` (`writers.py:21-33`).
 - `DocCatalog` / `DocEntry` frozen dataclasses with `to_dict` / `from_dict` round-trip (`models.py:15-109`).
 - `DocConfidence(str, Enum)` with `__str__ = str.__str__`. Under f-strings on Python 3.11+, the member renders as `"low"`, never `DocConfidence.LOW` (`enums.py:13-28`).
 - `context/enums.py` also carries the codebase-scan alphabets. They share `DocConfidence`'s `__str__ = str.__str__` pin for the same reason.
