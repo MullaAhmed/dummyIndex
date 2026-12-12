@@ -276,8 +276,8 @@ def _render_doc_section(catalog: DocCatalog) -> list[str]:
         ),
         "",
         f"- **High confidence:** {len(high)} — safe to quote, but still cross-check.",
-        f"- **Medium confidence:** {len(medium)} — verify references before trusting.",
-        f"- **Low confidence:** {len(low)} — historical context only; do not quote.",
+        f"- **Medium confidence:** {len(medium)} — check references before use.",
+        f"- **Low confidence:** {len(low)} — history only. Do not quote.",
         "",
     ]
     notable = [d for d in high if d.title and not d.is_external][:5]
