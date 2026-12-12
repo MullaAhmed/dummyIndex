@@ -1,21 +1,21 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "5ba76aef05836264385bcb2841d431fc4ee3493f",
+    "concerns.md": "e5632bd65f6ff784c832c4632c065627fc8fbf57",
     "plan.md": "adaa1ea6887b0ae9e251965882fb4a135d218941",
-    "spec.md": "7280464bab1d2a87367ded336510fa53315cb3e5"
+    "spec.md": "82b010cbc05c30af690fb34785a4c15d770a4910"
   },
   "feature_id": "preflight",
   "files": {
     "dummyindex/context/domains/equip/generate/adopt.py": "b79a052ab95577c4f4ac427f55241da0cc5e23e6",
     "dummyindex/context/domains/preflight/__init__.py": "2bdcce154d725ac9a4a2e94d9d49e3a92bc3c2a3",
-    "dummyindex/context/domains/preflight/inventory.py": "e849cd111dc5ad02efb265257d09102c363423af",
-    "dummyindex/context/domains/preflight/models.py": "d0af0f2e732e20b8c80671f0a5b9e7bdb453af59",
+    "dummyindex/context/domains/preflight/inventory.py": "6eca625fd1bbc9b42683ddb27df94819bbb633b6",
+    "dummyindex/context/domains/preflight/models.py": "688b58ab9564ad3249a10b333c5bf434ca49d38f",
     "dummyindex/context/domains/preflight/ownership.py": "10a6ab082e01b5035889a5079c11216fab83851f",
-    "dummyindex/context/domains/preflight/render.py": "a652d706b76fa7beb661841d433522b2c688d48a",
+    "dummyindex/context/domains/preflight/render.py": "4be23e7373e587cccca40c3902b575b80085ce83",
     "dummyindex/context/usage/models.py": "43ed2f0b9599020afbf1eb7c9b6cb5ec0b86db4d",
     "tests/context/domains/equip/test_equip_adopt.py": "58eabf7fd3610efbf37862d0c4fe7539e4318afd",
     "tests/context/domains/test_preflight.py": "b4886e83f67f7002872dcad35021173819e01b6b"
   },
-  "verified_commit": "a085cf4ffdc98a164f144dc56b281529cda4b73a"
+  "verified_commit": "a70bb378d76b1631a29061bb509ee2a7fdea8243"
 }

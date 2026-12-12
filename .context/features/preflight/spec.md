@@ -16,7 +16,7 @@ The domain answers three questions:
 
 `dummyindex context preflight [path] [--root DIR] [--json]` runs the domain (`cli/preflight.py:18-38`). It prints markdown by default and JSON with `--json`. An unknown flag prints `error: unknown argument(s)` to stderr and exits 2 (`cli/preflight.py:27-29`). The markdown report has four sections (`render.py:28-68`):
 
-- **Will write / manage**: `.context/**`, `.claude/CLAUDE.md` (managed block only), and `.claude/settings.json` (one additive SessionStart hook) (`render.py:12-25,71-76`). A foreign `.context/` swaps the first line for a WITHHELD notice.
+- **Will write / manage**: `.context/**`, `.claude/CLAUDE.md` (managed block only), and `.claude/settings.json` (additive dummyindex hooks on five events) (`render.py:12-25,71-76`). A foreign `.context/` swaps the first line for a WITHHELD notice.
 - **Will leave untouched**: rule files, project agents, user hooks, and every source file and prose doc (`render.py:41-54`). Lists stop after 8 items and add `+N more` (`render.py:116-120`).
 - **Warnings**, only when the list is not empty (`render.py:56-60,79-107`). The cases are a foreign `.context/`, an unparseable `settings.json`, a dirty tree, an unknown git state, and no git repo.
 - **State**: one line each for `.context`, `CLAUDE.md`, `settings.json`, and git (`render.py:62-66,123-157`).
