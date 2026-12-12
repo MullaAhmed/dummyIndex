@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "e09a58e5fa634df41fba805843d08d2ba203c51d",
-    "plan.md": "31c6e59d5745a94d05a37b21b170d9ab123f2ad5",
-    "spec.md": "0caa520542aa0ae53deec2d2bb64c7ca26f86849",
+    "concerns.md": "43cc8bf75decf999d9a92dff697b7d168b6818a4",
+    "plan.md": "75cae9032fff9136e6427fb121c53cb48f61c6c4",
+    "spec.md": "5838b61c7f06aa91fca1709ca9a11a103a76c2da",
     "supporting.md": "7ef695af114760afb93562efba5c58fae01056f1"
   },
   "feature_id": "cli-dispatch",
@@ -15,13 +15,13 @@
     "dummyindex/context/cli/config.py": "f639d778ffcb15e286455f789fc42ae5a5f6ec22",
     "dummyindex/context/cli/conventions.py": "2f871838a46d8e9aa1ed69f03c1521f14a5e052f",
     "dummyindex/context/cli/council.py": "5c08766fa789b945bc5f075033cdb3526d217c80",
-    "dummyindex/context/cli/debt.py": "ac1958da6b9db565943f9d479936480580be00fc",
+    "dummyindex/context/cli/debt.py": "3c71f9fe8c6c4927f623092dfd4c5fe269fe2cc0",
     "dummyindex/context/cli/dev_pick.py": "70b6cc2da88e5664c99a28b0825b36a9e01c8012",
     "dummyindex/context/cli/equip/common.py": "69194481eaa10b7fd1c50bb0c40c9bdccf9974bd",
-    "dummyindex/context/cli/features.py": "ba0457c729db264d915a3b3fdb98a27d43ec5f10",
-    "dummyindex/context/cli/help.py": "ed948182ef40fc5639c1b0bfc94952f513db18ee",
+    "dummyindex/context/cli/features.py": "5d0c584ff4a7defbf71fdb5763f9e4aa6bd3a9b1",
+    "dummyindex/context/cli/help.py": "c4c548f8c8c6cddc6529da93b1ee73d9f1e44b6a",
     "dummyindex/context/cli/hooks.py": "aac719448dc3f8c36c1a36ee40643570b4422fe4",
-    "dummyindex/context/cli/init.py": "63fbc18c4032d6fe38fb63c427b991ef55d97a84",
+    "dummyindex/context/cli/init.py": "1264cc9a292608ba87f9ebafaae3d279883b6d5c",
     "dummyindex/context/cli/memory.py": "628c9808740678c19648d602048632b82b47140d",
     "dummyindex/context/cli/migrate.py": "82adfaefcf1bc638997b87242cb78a836fe91fa0",
     "dummyindex/context/cli/plan_update.py": "1c25608ad5dc61ed1b6e6c7fb5d2abd36c25dec4",
@@ -29,7 +29,7 @@
     "dummyindex/context/cli/rebuild.py": "df907aa43a14bc6c8cd5e36969f8fd0bd02bf68d",
     "dummyindex/context/cli/reconcile.py": "68e0824e44e1d033e27f81c7b60b773cc4e6cbb5",
     "dummyindex/context/cli/reconcile_gate.py": "cec63f9ab6969f3ef5f74f6da852ef9c21e833ce",
-    "dummyindex/context/cli/refresh.py": "f19d8e6422fd7624506f42d8a362a0d70db28ce6",
+    "dummyindex/context/cli/refresh.py": "70864b67a3df21bf3f8433543ba31846f5fcaec3",
     "dummyindex/context/cli/scan.py": "e16a817e17570bbc39b536ce420739c34207478e",
     "dummyindex/context/cli/status.py": "f9397aac2d69a66b78a4ff0711e4ec5ee0988a68",
     "dummyindex/context/cli/statusline.py": "6e03359258e29651c026c84536d7d730d3082067",
@@ -48,5 +48,5 @@
     "tests/context/cli/test_scope_vs_root.py": "7e5e8b743733421cd70d2fe83d91b18573abf159",
     "tests/context/cli/test_wire.py": "f2891bd3d4734978775131fc5f515e853634a597"
   },
-  "verified_commit": "dd8b2c001bc63a43525621184bb429119ea2175b"
+  "verified_commit": "510e46140055d8e9496ae6d3b91dfc8e1130d917"
 }
