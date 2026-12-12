@@ -57,7 +57,7 @@ The seam grew with the maintenance, fleet, restyle, requirements, upgrade, and f
 
 A bare `reconcile-stamp` refuses while any feature is drifted, any file is unassigned, any feature awaits enrichment, or any record is unreadable (`dummyindex/context/cli/reconcile.py:343-405`). A held write lock or a failed write exits 1. An orphaned anchor refuses by default. `--heal-orphaned` re-baselines at HEAD with a loud warning (`dummyindex/context/cli/reconcile.py:87-92`, `dummyindex/context/cli/reconcile.py:123-150`, `dummyindex/context/cli/reconcile.py:172-177`).
 
-`memory session-start` prints only the memory block. A SessionStart hook never fails the session (`dummyindex/context/cli/memory.py:141-146`).
+`memory session-start` prints only the memory block. A SessionStart hook never fails the session (`dummyindex/context/cli/memory.py:145-149`).
 
 Help is a read-only contract. Top-level help lists the canonical flag before the alias and labels it (`dummyindex/__main__.py:90-96`, `dummyindex/__main__.py:136-141`). `usage_for` extracts the exact subcommand block, falling back to full usage only defensively (`dummyindex/context/cli/help.py:819-839`). The `check` usage lists `--budget`, `--style`, `--refs`, and `--update-ratchet` (`dummyindex/context/cli/help.py:56-72`). Tests require `-h` and `--help` to return 0 without mutating the filesystem, for every context subcommand (`tests/context/cli/test_subcommand_help.py:26-49`).
 

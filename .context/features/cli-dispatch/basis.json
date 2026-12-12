@@ -2,8 +2,8 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "e09a58e5fa634df41fba805843d08d2ba203c51d",
-    "plan.md": "28b0656177664908e8c56ed5c743a41cc604c62f",
-    "spec.md": "0fc3496ddf0af36775a33480852d5a54e775e2ac",
+    "plan.md": "31c6e59d5745a94d05a37b21b170d9ab123f2ad5",
+    "spec.md": "0caa520542aa0ae53deec2d2bb64c7ca26f86849",
     "supporting.md": "7ef695af114760afb93562efba5c58fae01056f1"
   },
   "feature_id": "cli-dispatch",
@@ -48,5 +48,5 @@
     "tests/context/cli/test_scope_vs_root.py": "7e5e8b743733421cd70d2fe83d91b18573abf159",
     "tests/context/cli/test_wire.py": "f2891bd3d4734978775131fc5f515e853634a597"
   },
-  "verified_commit": "3fd0f9faf6de332d1e0fa1c0fe98fc80e5665299"
+  "verified_commit": "dd8b2c001bc63a43525621184bb429119ea2175b"
 }

@@ -13,13 +13,13 @@ Default-plugin responsibility is split across two CLI surfaces. `context init` i
 - `dummyindex/__main__.py` owns top-level verbs and aliases. `ingest` rewrites to `context init`. `status` rewrites to `context status`. Neither alias enlarges the context dispatch alphabet (`dummyindex/__main__.py:328-338`).
 - `dummyindex/context/cli/__init__.py` owns context dispatch: help interception, enum validation, and the complete handler table (`dummyindex/context/cli/__init__.py:65-167`).
 - `dummyindex/context/enums.py` owns `ContextSubcommand`, the closed command alphabet (`dummyindex/context/enums.py:101-161`). That includes `MAINTAIN`, `FLEET`, `RESTYLE`, `REQUIREMENTS`, `UPGRADE`, `FEATURES_LIST`, `DRIFT_ACK`, and the `EVOLVE` tombstone. It also holds `RequirementsVerb` and the scan wire-format enums `ScanEvidence` and `ScanViolationSeverity` that `scan-check` consumes (`dummyindex/context/enums.py:71-98`, `dummyindex/context/enums.py:164-170`).
-- `dummyindex/context/cli/common.py` owns cross-handler parsing primitives and the shared value-taking flag set (`dummyindex/context/cli/common.py:55-83`, `dummyindex/context/cli/common.py:112-158`).
+- `dummyindex/context/cli/common.py` owns cross-handler parsing primitives and the shared value-taking flag set (`dummyindex/context/cli/common.py:55-82`, `dummyindex/context/cli/common.py:112-158`).
 - `dummyindex/context/cli/help.py` owns the canonical context usage template and derives exact subcommand slices from it (`dummyindex/context/cli/help.py:797-839`).
 - The maintenance family follows a one-row pattern. `maintain`, `fleet`, `drift_ack`, `restyle`, `requirements`, and `upgrade` register through `_HANDLERS` rows only (`dummyindex/context/cli/__init__.py:135-147`). The `evolve` row points at `_evolve_removed` (`dummyindex/context/cli/__init__.py:87-90`, `dummyindex/context/cli/__init__.py:146`).
 - `dummyindex/context/cli/init.py` owns build and init parsing. It also owns the ordered reviewed-default post-build boundary and the closing upgrade step. `dummyindex/context/cli/wire.py` owns nonblocking interactive resolution of `config.wired` (`dummyindex/context/cli/init.py:17-243`, `dummyindex/context/cli/wire.py:27-206`).
 - `dummyindex/context/cli/check.py` owns `--budget`, `--style`, `--refs`, `--update-ratchet`, and the `features/INDEX.json` consistency check. Budget and style share `_run_ratchet_check` (`dummyindex/context/cli/check.py:77-92`, `dummyindex/context/cli/check.py:170-194`, `dummyindex/context/cli/check.py:236-332`).
 - `dummyindex/context/cli/reconcile.py` owns the read-only report and both stamp modes: per-feature verify and the bare anchor advance (`dummyindex/context/cli/reconcile.py:31-82`, `dummyindex/context/cli/reconcile.py:83-300`).
-- `dummyindex/context/cli/memory.py` prints only the SessionStart memory block (`dummyindex/context/cli/memory.py:141-146`).
+- `dummyindex/context/cli/memory.py` prints only the SessionStart memory block (`dummyindex/context/cli/memory.py:145-149`).
 
 ## Architecture in three sentences
 
@@ -54,12 +54,12 @@ Top-level aliases feed a context dispatcher. It validates one enum-backed comman
 - **Dual-stream result rendering.** Domain functions render `(info, warn)`. The CLI assigns stdout or stderr. Domain code does not print (`dummyindex/context/cli/init.py:79-84`).
 - **Prompt adapter with non-TTY guard.** `_PROMPT` is injectable. `--yes` bypasses it. Non-TTY input reports planned prompts without blocking (`dummyindex/context/cli/wire.py:22-24`, `dummyindex/context/cli/wire.py:90-100`).
 - **Doc-as-data slicing.** One help template serves full and per-command usage. Word-bounded extraction supports verb families without prefix collisions (`dummyindex/context/cli/help.py:797-839`).
-- **Shared parse alphabet.** `_FLAGS_TAKING_VALUE` drives both help scanning and path and root forwarding. The two token walkers cannot disagree about which token is a value (`dummyindex/context/cli/common.py:55-83`, `dummyindex/context/cli/common.py:112-158`).
+- **Shared parse alphabet.** `_FLAGS_TAKING_VALUE` drives both help scanning and path and root forwarding. The two token walkers cannot disagree about which token is a value (`dummyindex/context/cli/common.py:55-82`, `dummyindex/context/cli/common.py:112-158`).
 
 ## Dependencies and ownership
 
 - **Upstream:** `dummyindex.__main__.main` is the process entry and owns aliases. `cli.dispatch` owns only the context namespace (`dummyindex/__main__.py:271-345`).
-- **Command identity:** `ContextSubcommand` is imported by dispatcher and help. Handler registration and help blocks must stay complete for the same enum (`dummyindex/context/cli/__init__.py:13-58`, `dummyindex/context/cli/help.py:14-17`).
+- **Command identity:** `ContextSubcommand` is imported by dispatcher and help. Handler registration and help blocks must stay complete for the same enum (`dummyindex/context/cli/__init__.py:13-58`, `dummyindex/context/cli/help.py:12`).
 - **Init downstream:** the build runner owns deterministic output. Config owns schema, migration, and intent reconciliation. `default_plugins` owns the trust registry, settings declaration, materialization, and pure renderers. Hook and output modules own host integrations. The installer package owns the upgrade step (`dummyindex/context/cli/init.py:38-44`, `dummyindex/context/cli/init.py:186-242`).
 - **Wire downstream:** config owns the persisted ledger. `cli.requirements.classify_wired` wraps the shared plugin classifier and adds an on-disk check for skills. Declaration and materialization operate on the one approved entry (`dummyindex/context/cli/wire.py:60-82`, `dummyindex/context/cli/requirements.py:71-92`, `dummyindex/context/cli/wire.py:186-206`).
 - **Output contract:** handlers return integers and print only boundary text. Target failures and declines are output states, not dispatcher exceptions (`dummyindex/context/cli/init.py:79-84`, `dummyindex/context/cli/wire.py:121-138`).
