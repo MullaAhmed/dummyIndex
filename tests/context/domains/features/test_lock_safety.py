@@ -197,3 +197,43 @@ def test_scaffold_keeps_an_indexable_feature_once_its_record_exists(
         )
 
     assert (fdir / "three" / "feature.json").is_file()
+
+
+@pytest.mark.unit
+def test_write_section_waits_for_the_write_lock(
+    repo: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _root, fdir = repo
+    monkeypatch.setattr(
+        ops, "context_write_lock", functools.partial(context_write_lock, timeout=0.2)
+    )
+    source = tmp_path / "plan-src.md"
+    source.write_text("# plan\n", encoding="utf-8")
+
+    with context_write_lock(fdir.parent):
+        with pytest.raises(TimeoutError):
+            ops.write_section(
+                fdir, feature_id="one", section="plan", source_file=source
+            )
+
+    assert not (fdir / "one" / "plan.md").exists()
+
+
+@pytest.mark.unit
+def test_clear_pending_enrichment_waits_for_the_write_lock(
+    repo: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _root, fdir = repo
+    monkeypatch.setattr(
+        placement,
+        "context_write_lock",
+        functools.partial(context_write_lock, timeout=0.2),
+    )
+    marker = fdir / "one" / placement.PENDING_ENRICHMENT_MARKER
+    marker.write_text("pending\n", encoding="utf-8")
+
+    with context_write_lock(fdir.parent):
+        with pytest.raises(TimeoutError):
+            placement.clear_pending_enrichment(fdir, "one")
+
+    assert marker.is_file()

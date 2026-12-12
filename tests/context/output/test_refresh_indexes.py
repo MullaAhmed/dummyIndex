@@ -99,3 +99,33 @@ def test_refresh_errors_when_no_context_folder(
     rc = dispatch(["refresh-indexes"])
     assert rc == 2
     assert "not found" in capsys.readouterr().err
+
+
+@pytest.mark.unit
+def test_refresh_indexes_waits_for_the_write_lock(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A busy `.context` lock is one line and exit 1, with nothing rewritten."""
+    import functools
+
+    from dummyindex.context.cli import refresh
+    from dummyindex.context.shared.atomic_io import context_write_lock
+
+    context_dir = tmp_path / ".context"
+    (context_dir / "features").mkdir(parents=True)
+    monkeypatch.setattr(
+        refresh,
+        "context_write_lock",
+        functools.partial(context_write_lock, timeout=0.2),
+    )
+
+    with context_write_lock(context_dir):
+        rc = refresh.run(["--root", str(tmp_path)])
+
+    err = capsys.readouterr().err
+    assert rc == 1
+    assert err.startswith("error: ")
+    assert "held by another dummyindex writer" in err
+    assert not (context_dir / "INDEX.md").exists()

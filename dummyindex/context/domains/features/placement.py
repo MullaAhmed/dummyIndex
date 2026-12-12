@@ -319,10 +319,11 @@ def clear_pending_enrichment(features_dir: Path, feature_id: str) -> str | None:
         raise FeatureRenameError(
             f"feature {feature_id!r} not found at {feat_dir}; nothing to mark enriched"
         )
-    marker = feat_dir / PENDING_ENRICHMENT_MARKER
-    if not marker.exists():
-        return None
-    marker.unlink()
+    with context_write_lock(features_dir.parent):
+        marker = feat_dir / PENDING_ENRICHMENT_MARKER
+        if not marker.exists():
+            return None
+        marker.unlink()
     return f"features/{feature_id}/{PENDING_ENRICHMENT_MARKER}"
 
 

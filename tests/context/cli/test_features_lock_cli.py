@@ -45,6 +45,8 @@ def root(tmp_path: Path) -> Path:
 
 def _cases(root: Path) -> dict[str, tuple[Callable[[list[str]], int], list[str]]]:
     r = ["--root", str(root)]
+    src = root / "plan-src.md"
+    src.write_text("# plan\n", encoding="utf-8")
     return {
         "rename": (features.run_rename, [*r, "--from", "one", "--to", "uno"]),
         "merge": (features.run_merge, [*r, "--from", "one", "--into", "two"]),
@@ -65,13 +67,28 @@ def _cases(root: Path) -> dict[str, tuple[Callable[[list[str]], int], list[str]]
             [*r, "--feature", "one", "--file", "app/a.py"],
         ),
         "remove": (features.run_remove, [*r, "--feature", "two", "--force"]),
+        "section-write": (
+            features.run_section_write,
+            [*r, "--feature", "one", "--section", "plan", "--from-file", str(src)],
+        ),
+        "mark-enriched": (features.run_mark_enriched, [*r, "--feature", "one"]),
     }
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "name",
-    ["rename", "merge", "flow-remove", "scaffold", "assign", "unassign", "remove"],
+    [
+        "rename",
+        "merge",
+        "flow-remove",
+        "scaffold",
+        "assign",
+        "unassign",
+        "remove",
+        "section-write",
+        "mark-enriched",
+    ],
 )
 def test_busy_lock_is_one_line_exit_1(
     name: str,

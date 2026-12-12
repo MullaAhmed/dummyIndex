@@ -388,5 +388,6 @@ def write_section(
         raise FeatureRenameError(f"source file not found: {source_file}")
 
     content = source_file.read_text(encoding="utf-8")
-    _write_text(target, content)
+    with context_write_lock(features_dir.parent):
+        _write_text(target, content)
     return target
