@@ -39,7 +39,9 @@ from .transcripts import (
     find_main_transcript,
     iter_all_turns,
     load_session,
+    parse_timestamp,
     resolve_session_id,
+    subagent_files,
 )
 
 __all__ = [
@@ -66,7 +68,9 @@ __all__ = [
     "into_blocks",
     "iter_all_turns",
     "load_session",
+    "parse_timestamp",
     "resolve_session_id",
+    "subagent_files",
     "sum_totals",
     "window_tokens",
 ]
