@@ -59,7 +59,7 @@
         "id": "session-memory",
         "label": "Session memory & drift sign\u2026",
         "kind": "service",
-        "sub": "48 files",
+        "sub": "49 files",
         "detail": "The `context/domains/memory/` handoff store (now/recent/archive roll, breadcrumb, nudge, transcript parsing) together with the drift + reconcile-gate SessionStart signal it feeds.",
         "sourceRef": "dummyindex/context/cli/memory.py",
         "symbolRef": "enums_confidencelevel",

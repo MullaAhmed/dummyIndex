@@ -23,17 +23,19 @@ Transcript directory names encode Windows drive colons as dashes. Captured paths
 Every verb accepts `--path`/`--root` via `parse_path_and_root`. Leftover arguments exit 2 (`dummyindex/context/cli/memory.py:75-78`). An unknown verb exits 2 (`dummyindex/context/cli/memory.py:69-73`).
 ### Tier store
 
+`roll`, `breadcrumb` and `nudge` write under `context_write_lock`. The two hooks wait 5 s, then fail open (`dummyindex/context/domains/memory/roll.py:66-69`, `dummyindex/context/domains/memory/breadcrumb.py:52-59`, `dummyindex/context/domains/memory/nudge.py:64-72`, `tests/context/domains/memory/test_memory_locking.py`).
+
 - **`init`** — creates `.context/session-memory/` with one stub per `MemoryTier`: `now.md`, `recent.md`, `archive.md`, `core-memories.md`. Each stub gets its `TIER_HEADINGS` H1. Re-runs are idempotent: an existing tier file is never rewritten (`dummyindex/context/domains/memory/store.py:17-32`, `dummyindex/context/domains/memory/enums.py:8-14,34-39`).
-- **`roll`** — moves `now.md` sections dated before today into `recent.md`. It moves `recent.md` sections older than `recent_keep_days=7` into `archive.md`. Undated sections stay put. Survivors re-sort newest-date-first, with undated last. A no-move run returns early and leaves all three files byte-identical (`dummyindex/context/domains/memory/roll.py:45-109`, early return at `dummyindex/context/domains/memory/roll.py:82-83`). It prints `memory roll: now→recent N, recent→archive M` (`dummyindex/context/cli/memory.py:163-173`).
+- **`roll`** — moves `now.md` sections dated before today into `recent.md`. It moves `recent.md` sections older than `recent_keep_days=7` into `archive.md`. Undated sections stay put. Survivors re-sort newest-date-first, with undated last. A no-move run returns early and leaves all three files byte-identical (`dummyindex/context/domains/memory/roll.py:45-120`, early return at `dummyindex/context/domains/memory/roll.py:93-94`). It prints `memory roll: now→recent N, recent→archive M` (`dummyindex/context/cli/memory.py:163-173`).
 - **`session-start`** — prints a `=== HANDOFF ===` plus `=== MEMORY ===` block. The block holds the body below the title of `now.md`, the first 1500 chars of `recent.md`, and all of `core-memories.md`. It is capped at 4000 chars total (`dummyindex/context/domains/memory/emit.py:16-17,33-61`). It is silent when `<root>/.remember/` exists (`dummyindex/context/domains/memory/detect.py:8-15`) or all three tiers are empty (`dummyindex/context/domains/memory/emit.py:40-44`). It prints only that block (`dummyindex/context/cli/memory.py:145-149`).
-- **`breadcrumb`** (PreCompact) — prepends a `## <YYYY-MM-DD HH:MM> | <branch> (auto-breadcrumb)` section to `now.md`. It uses `git diff --numstat HEAD` and transcript turn and subagent counts. It lists at most 8 changed files, then `+k more`. If the newest section already carries the `(auto-breadcrumb)` tag, it is replaced in place, not stacked (`dummyindex/context/domains/memory/breadcrumb.py:27-55,98-128`).
+- **`breadcrumb`** (PreCompact) — prepends a `## <YYYY-MM-DD HH:MM> | <branch> (auto-breadcrumb)` section to `now.md`. It uses `git diff --numstat HEAD` and transcript turn and subagent counts. It lists at most 8 changed files, then `+k more`. If the newest section already carries the `(auto-breadcrumb)` tag, it is replaced in place, not stacked (`dummyindex/context/domains/memory/breadcrumb.py:30-59,102-135`).
 - **`nudge`** (Stop) — prints a single-shot `additionalContext` JSON. It asks the agent to *offer* a handoff, never to save one. It prints only when all of these hold:
   - no `.remember/` directory;
   - not already nudged this session;
   - no non-breadcrumb handoff dated today at the top of `now.md`;
   - the transcript exists and the session is significant.
 
-  Significant means any subagent file, or at least 40 000 main-thread output tokens (`dummyindex/context/domains/memory/nudge.py:24-31,71-80,104-132`).
+  Significant means any subagent file, or at least 40 000 main-thread output tokens (`dummyindex/context/domains/memory/nudge.py:24-34,75-84,108-139`).
 
 ### Drift report
 
@@ -66,13 +68,13 @@ Each entry `{feature_id, path?, acked_sha, reason?, ts}` suppresses its drift ro
 
 ### Reconcile gate
 
-The gate emits a Stop `{"decision":"block", …}` at most once per session. It fires only when four things hold. A discovered `.context/` root is stale in a gate-relevant way. The session did real work. It plausibly edited source. The drift is attributable to this session's edits (`dummyindex/context/reconcile_gate.py:313-394`).
+The gate emits a Stop `{"decision":"block", …}` at most once per session. It fires only when four things hold. A discovered `.context/` root is stale in a gate-relevant way. The session did real work. It plausibly edited source. The drift is attributable to this session's edits (`dummyindex/context/reconcile_gate.py:289-370`).
 
-- **Gate-relevant** means any of `unassigned_new_files`, `awaiting_enrichment`, or `drifted_features`. This holds regardless of anchor. Mtime `rows` count only in an anchor-less repo (`_gate_relevant`, `dummyindex/context/reconcile_gate.py:295-310`).
-- **Source-drift** is true when a subagent edited a file (`subagent_edit_count > 0`). It is also true when the main thread edited a path outside the shared non-source footprint (`_session_drifted_source`, `dummyindex/context/reconcile_gate.py:263-281`).
-- **Attribution** — `partition_session_drift` keeps only drift on paths this session edited. A feature counts when one of its files was edited. The rest becomes an advisory `systemMessage`, or is appended to the block reason (`dummyindex/context/reconcile_gate.py:365-394`, `dummyindex/context/reconcile_scope.py:13-78`, `dummyindex/context/reconcile_scope.py:81-98`).
+- **Gate-relevant** means any of `unassigned_new_files`, `awaiting_enrichment`, or `drifted_features`. This holds regardless of anchor. Mtime `rows` count only in an anchor-less repo (`_gate_relevant`, `dummyindex/context/reconcile_gate.py:271-286`).
+- **Source-drift** is true when a subagent edited a file (`subagent_edit_count > 0`). It is also true when the main thread edited a path outside the shared non-source footprint (`_session_drifted_source`, `dummyindex/context/reconcile_gate.py:239-257`).
+- **Attribution** — `partition_session_drift` keeps only drift on paths this session edited. A feature counts when one of its files was edited. The rest becomes an advisory `systemMessage`, or is appended to the block reason (`dummyindex/context/reconcile_gate.py:341-370`, `dummyindex/context/reconcile_scope.py:13-78`, `dummyindex/context/reconcile_scope.py:81-98`).
 
-Block-once uses `stop_hook_active` plus a persisted per-session memo (`dummyindex/context/reconcile_gate.py:226-250`). `.context/config.json` with `"auto_council": false` opts a root out (`dummyindex/context/reconcile_gate.py:32-45`). Submodule indexes are covered (`discover_context_roots`, `dummyindex/context/reconcile_gate.py:48-64`). A missing or unreadable transcript yields an advisory `systemMessage` when a session id exists. It spends the memo and is not a hard allow (`dummyindex/context/reconcile_gate.py:343-356`). A headless run with no session id hard-allows.
+Block-once uses `stop_hook_active` plus a persisted per-session memo (`dummyindex/context/reconcile_gate.py:202-226`). `.context/config.json` with `"auto_council": false` opts a root out (`dummyindex/context/reconcile_gate.py:32-45`). Submodule indexes are covered (`discover_context_roots`, `dummyindex/context/reconcile_gate.py:48-64`). A missing or unreadable transcript yields an advisory `systemMessage` when a session id exists. It spends the memo and is not a hard allow (`dummyindex/context/reconcile_gate.py:319-332`). A headless run with no session id hard-allows.
 
 ### Skill-compliance feedback
 
@@ -113,13 +115,13 @@ Nothing reads `failure-patterns.md`. `render_session_start` surfaces NOW/RECENT/
 
 - `memory_dir(context_dir: Path) -> Path` (`dummyindex/context/domains/memory/store.py:12-14`)
 - `ensure_memory_store(context_dir: Path) -> tuple[str, ...]` (`dummyindex/context/domains/memory/store.py:17-32`)
-- `roll_tiers(context_dir: Path, *, today: date | None = None, recent_keep_days: int = 7) -> RollReport` (`dummyindex/context/domains/memory/roll.py:45-109`)
+- `roll_tiers(context_dir: Path, *, today: date | None = None, recent_keep_days: int = 7) -> RollReport` (`dummyindex/context/domains/memory/roll.py:45-120`)
 - `render_session_start(root: Path, *, max_chars: int = 4000) -> str | None` (`dummyindex/context/domains/memory/emit.py:33-61`)
-- `run_breadcrumb(*, root: Path, main_transcript: Path | None, now: datetime) -> bool` (`dummyindex/context/domains/memory/breadcrumb.py:119-128`)
-- `build_breadcrumb_facts(root: Path, main_transcript: Path | None) -> BreadcrumbFacts` (`dummyindex/context/domains/memory/breadcrumb.py:98-116`)
-- `write_breadcrumb(context_dir: Path, facts: BreadcrumbFacts, now: datetime) -> None` (`dummyindex/context/domains/memory/breadcrumb.py:44-55`)
-- `decide_nudge(*, root: Path, main_transcript: Path | None, session_id: str, now: datetime) -> str | None` (`dummyindex/context/domains/memory/nudge.py:104-132`)
-- `is_significant(output_tokens: int, subagent_file_count: int) -> bool` (`dummyindex/context/domains/memory/nudge.py:27-31`)
+- `run_breadcrumb(*, root: Path, main_transcript: Path | None, now: datetime) -> bool` (`dummyindex/context/domains/memory/breadcrumb.py:123-135`)
+- `build_breadcrumb_facts(root: Path, main_transcript: Path | None) -> BreadcrumbFacts` (`dummyindex/context/domains/memory/breadcrumb.py:102-120`)
+- `write_breadcrumb(context_dir: Path, facts: BreadcrumbFacts, now: datetime) -> None` (`dummyindex/context/domains/memory/breadcrumb.py:47-59`)
+- `decide_nudge(*, root: Path, main_transcript: Path | None, session_id: str, now: datetime) -> str | None` (`dummyindex/context/domains/memory/nudge.py:108-139`)
+- `is_significant(output_tokens: int, subagent_file_count: int) -> bool` (`dummyindex/context/domains/memory/nudge.py:30-34`)
 - `remember_plugin_present(root: Path) -> bool` (`dummyindex/context/domains/memory/detect.py:8-15`)
 - `split_sections(text: str) -> tuple[str, tuple[Section, ...]]` / `section_date(heading: str) -> str | None` / `render(preamble: str, sections: tuple[Section, ...]) -> str` (`dummyindex/context/domains/memory/parse.py:24-70`)
 
@@ -136,8 +138,8 @@ Nothing reads `failure-patterns.md`. `render_session_start` surfaces NOW/RECENT/
 - `compute_badge(report: DriftReport) -> str` — labeled split `[ctx: E edited · A anchored]` (`dummyindex/context/drift.py:82-109`)
 - `read_acks(context_dir) -> list[dict]` / `append_ack(...) -> dict` / `clear_acks(context_dir) -> int` / `drop_feature_acks(context_dir, feature_id) -> int` / `acks_path(context_dir) -> Path` (`dummyindex/context/domains/drift_acks.py:28-110`)
 - `verify_feature(context_dir, root, feature_id) -> VerifyResult` — records one feature's committed `basis.json`. `stamp_reconciled(context_dir, root, *, force=False, to_commit=None)` only advances the anchor. Both hold `context_write_lock` (`dummyindex/context/build/reconcile.py:421-488`, `dummyindex/context/build/reconcile.py:541-595`)
-- `decide_block(*, root, main_transcript, stop_hook_active, session_id="") -> str | None` (`dummyindex/context/reconcile_gate.py:313-394`)
-- `render_block(report: DriftReport) -> str` (`dummyindex/context/reconcile_gate.py:74-120`) / `render_multi_block(stale, *, base) -> str` (`dummyindex/context/reconcile_gate.py:160-183`) / `render_advisory_block` (`dummyindex/context/reconcile_gate.py:186-207`, tests only). All three name `reconcile-stamp --feature` (`tests/context/test_reconcile_gate_wording.py:31-44`)
+- `decide_block(*, root, main_transcript, stop_hook_active, session_id="") -> str | None` (`dummyindex/context/reconcile_gate.py:289-370`)
+- `render_block(report: DriftReport) -> str` (`dummyindex/context/reconcile_gate.py:74-120`) / `render_multi_block(stale, *, base) -> str` (`dummyindex/context/reconcile_gate.py:160-183`). Both name `reconcile-stamp --feature` (`tests/context/test_reconcile_gate_wording.py:29-37`)
 - `discover_context_roots(root: Path) -> tuple[Path, ...]` (`dummyindex/context/reconcile_gate.py:48-64`)
 - `auto_council_enabled(root: Path) -> bool` (`dummyindex/context/reconcile_gate.py:32-45`)
 
@@ -166,7 +168,7 @@ Nothing reads `failure-patterns.md`. `render_session_start` surfaces NOW/RECENT/
 
 - `write_text_atomic(path: Path, text: str) -> None` — byte-faithful by contract (`dummyindex/context/shared/atomic_io.py:120-129`)
 - `normalize_eof_newline(path: Path) -> bool` (`dummyindex/context/shared/atomic_io.py:149-165`)
-- `context_write_lock(context_dir, *, timeout=30.0, stale_after=600.0)` serialises multi-step `.context/` writes across processes with `cache/.write.lock`. It raises `TimeoutError` when busy. No tier-store writer takes it (`dummyindex/context/shared/atomic_io.py:18-63`, `tests/context/shared/test_atomic_io_lock.py:32-66`)
+- `context_write_lock(context_dir, *, timeout=30.0, stale_after=600.0)` serialises multi-step `.context/` writes across processes with `cache/.write.lock`. It raises `TimeoutError` when busy. (`dummyindex/context/shared/atomic_io.py:18-63`, `tests/context/shared/test_atomic_io_lock.py:32-66`)
 - `replace_bytes(path, data)`, `is_link(path)`, `write_text_unless_stamp_only(path, text, stamp)` (`dummyindex/context/shared/atomic_io.py:66-146`)
 
 ### CLI helpers
@@ -186,7 +188,7 @@ Enums: `MemoryTier`, `MemoryVerb`, `AUTO_BREADCRUMB_TAG`, `TIER_HEADINGS` (`dumm
 
 `.context/cache/skill-feedback.json` — `{"schema_version": 1, "skills": [{"skill", "corrections", "sessions"}]}`. Keys are exact. The list is sorted by `(-corrections, skill)`. Any deviation is rejected wholesale (`dummyindex/context/domains/memory/miner/feedback.py:84-99,156-201`).
 
-`.context/cache/nudge-state.json` — `{session_id: {"nudged_at": iso}}`, pruned to 100 (`dummyindex/context/domains/memory/nudge.py:39-68`). `.context/cache/reconcile-gate-state.json` — same shape (`dummyindex/context/reconcile_gate.py:210-250`). `.context/features/<id>/basis.json` — committed v2 basis `{basis_version, feature_id, files, docs, verified_commit}` written only by `reconcile-stamp --feature` (`dummyindex/context/build/doc_basis.py:52-97`). `.context/cache/doc-basis.json` — legacy `{"basis_version": 1, "features": {<fid>: {<rel_path>: <blob_sha>}}}`, now read only. A wrong `basis_version` turns that tier off (`dummyindex/context/build/reconcile.py:702-703`, `dummyindex/context/drift.py:449-479`).
+`.context/cache/nudge-state.json` — `{session_id: {"nudged_at": iso}}`, pruned to 100 (`dummyindex/context/domains/memory/nudge.py:42-72`). `.context/cache/reconcile-gate-state.json` — same shape (`dummyindex/context/reconcile_gate.py:186-226`). `.context/features/<id>/basis.json` — committed v2 basis `{basis_version, feature_id, files, docs, verified_commit}` written only by `reconcile-stamp --feature` (`dummyindex/context/build/doc_basis.py:52-97`). `.context/cache/doc-basis.json` — legacy `{"basis_version": 1, "features": {<fid>: {<rel_path>: <blob_sha>}}}`, now read only. A wrong `basis_version` turns that tier off (`dummyindex/context/build/reconcile.py:702-703`, `dummyindex/context/drift.py:449-479`).
 
 `.context/drift-acks.json` — committed `{"schema_version": 1, "acks": [{feature_id, path?, acked_sha, reason?, ts}]}`. It is append-only. A missing or malformed file reads back as `[]` (`dummyindex/context/domains/drift_acks.py:20-23`, `dummyindex/context/domains/drift_acks.py:33-59`, `dummyindex/context/domains/drift_acks.py:113-117`).
 
