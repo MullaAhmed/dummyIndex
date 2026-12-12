@@ -5,16 +5,16 @@ Auto-derived from the directory layout and AST extraction. Heuristic role hints 
 ## Stack
 
 - **Languages:** powershell, python, typescript
-- **Files:** 763
-- **Symbols:** 8574
+- **Files:** 717
+- **Symbols:** 7928
 
 ## Top-level layout
 
 | Path | Role (heuristic) | Files | Symbols | Languages |
 |---|---|---:|---:|---|
-| `dummyindex/` | _unknown_ | 426 | 2876 | powershell, python |
+| `dummyindex/` | _unknown_ | 394 | 2552 | powershell, python |
 | `scripts/` | operational scripts | 1 | 18 | python |
-| `tests/` | test suite | 336 | 5680 | python, typescript |
+| `tests/` | test suite | 322 | 5358 | python, typescript |
 
 ## Documented architecture
 

@@ -1,6 +1,6 @@
 # Naming conventions (derived)
 
-_Generated 2026-12-11T19:22:21+00:00_
+_Generated 2026-12-12T01:15:53+00:00_
 
 ## powershell
 
@@ -8,8 +8,8 @@ _Generated 2026-12-11T19:22:21+00:00_
 
 ## python
 
-- **class** → `PascalCase` (115/115, 100%)
-- **function** → `snake_case` (7154/8279, 86%) — 779 exceptions. See [naming.json](naming.json)
+- **class** → `PascalCase` (104/104, 100%)
+- **function** → `snake_case` (6725/7668, 88%) — 668 exceptions. See [naming.json](naming.json)
 
 ## typescript
 

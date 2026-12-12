@@ -2,7 +2,7 @@
 
 > **Advisory — verify before quoting.** This catalog is generated from prose checked into the repo. Docs drift faster than code. Every entry carries a `confidence` (high / medium / low) derived from how many of its backticked code references still match the current AST. Treat high-confidence docs as hypotheses worth quoting; cross-check medium-confidence docs against `../map/symbols.json` and `../tree.json`; treat low-confidence docs as historical context only.
 
-_82 doc(s) — 15 high · 29 medium · 38 low._
+_74 doc(s) — 16 high · 22 medium · 36 low._
 
 | Doc | Type | Confidence | Broken refs | Age |
 |---|---|---|---|---|
@@ -17,53 +17,47 @@ _82 doc(s) — 15 high · 29 medium · 38 low._
 | [`dummyindex/skills/audit/agents/over-engineering.md`](../../dummyindex/skills/audit/agents/over-engineering.md) — Over-engineering auditor — dummyindex audit panel | markdown | **high** | — | recent |
 | [`dummyindex/skills/audit/agents/performance.md`](../../dummyindex/skills/audit/agents/performance.md) — Performance auditor — dummyindex audit panel | markdown | **high** | — | recent |
 | [`dummyindex/skills/audit/agents/security.md`](../../dummyindex/skills/audit/agents/security.md) — Security auditor — dummyindex audit panel | markdown | **high** | — | recent |
+| [`dummyindex/skills/audit/closeout.md`](../../dummyindex/skills/audit/closeout.md) — Audit closeout recipe | markdown | **high** | — | recent |
 | [`dummyindex/skills/council/19-resume.md`](../../dummyindex/skills/council/19-resume.md) — Resumption — pick up where we left off | markdown | **high** | 0 / 1 | recent |
 | [`dummyindex/skills/council/22-parallel-dispatch.md`](../../dummyindex/skills/council/22-parallel-dispatch.md) — Parallel dispatch — the council batch loop | markdown | **high** | 0 / 1 | recent |
 | [`tests/data/repo-style-budget.txt`](../../tests/data/repo-style-budget.txt) — ruleset 1 | text | **high** | — | recent |
 | [`tests/data/skill-budget.txt`](../../tests/data/skill-budget.txt) — dummyindex/skills/audit/SKILL.md	1057 | text | **high** | — | recent |
 | [`CONTRIBUTING.md`](../../CONTRIBUTING.md) — Contributing to dummyindex | markdown | **medium** | 2 / 2 | recent |
-| [`docs/EVOLUTION.md`](../../docs/EVOLUTION.md) — Optional runtime replay and learning | markdown | **medium** | — | aging |
 | [`docs/README.md`](../../docs/README.md) — Documentation | markdown | **medium** | 1 / 1 | recent |
 | [`docs/guide/02-mental-model.md`](../../docs/guide/02-mental-model.md) — 02 — Mental model | markdown | **medium** | 1 / 1 | recent |
 | [`docs/guide/03-architecture.md`](../../docs/guide/03-architecture.md) — 03 — Architecture | markdown | **medium** | 10 / 26 | recent |
 | [`docs/guide/04-data-model.md`](../../docs/guide/04-data-model.md) — 04 — `.context/` data model | markdown | **medium** | 9 / 51 | recent |
-| [`docs/reference/01-conventions.md`](../../docs/reference/01-conventions.md) — 01 — Conventions | markdown | **medium** | 41 / 109 | recent |
+| [`docs/reference/01-conventions.md`](../../docs/reference/01-conventions.md) — 01 — Conventions | markdown | **medium** | 37 / 100 | recent |
 | [`dummyindex/skills/agents/architect.md`](../../dummyindex/skills/agents/architect.md) — Software Architect — dummyindex council persona | markdown | **medium** | 2 / 14 | recent |
 | [`dummyindex/skills/agents/critic-database.md`](../../dummyindex/skills/agents/critic-database.md) — Database critic — dummyindex concerns-only persona | markdown | **medium** | 1 / 7 | recent |
 | [`dummyindex/skills/agents/critic-product.md`](../../dummyindex/skills/agents/critic-product.md) — No PM-specific subagent is assumed on either host. The persona instructions | markdown | **medium** | 1 / 6 | recent |
 | [`dummyindex/skills/agents/dev.md`](../../dummyindex/skills/agents/dev.md) — subagent_type resolved per-feature via `dummyindex context dev-pick`; | markdown | **medium** | 1 / 9 | recent |
 | [`dummyindex/skills/audit/agents/tests.md`](../../dummyindex/skills/audit/agents/tests.md) — Test-coverage auditor — dummyindex audit panel | markdown | **medium** | 1 / 1 | recent |
-| [`dummyindex/skills/audit/closeout.md`](../../dummyindex/skills/audit/closeout.md) — Audit closeout recipe | markdown | **medium** | 2 / 2 | recent |
 | [`dummyindex/skills/council/10-structural-review.md`](../../dummyindex/skills/council/10-structural-review.md) — Structural review (pre-stage) | markdown | **medium** | 1 / 9 | recent |
 | [`dummyindex/skills/council/18-filter-trivial.md`](../../dummyindex/skills/council/18-filter-trivial.md) — Trivial-feature filter → consolidation decision | markdown | **medium** | 8 / 28 | recent |
 | [`dummyindex/skills/council/30-plan.md`](../../dummyindex/skills/council/30-plan.md) — Stage 2 — `/plan` (architect reorganises plan.md) | markdown | **medium** | 4 / 12 | recent |
 | [`dummyindex/skills/council/50-flow-narrative.md`](../../dummyindex/skills/council/50-flow-narrative.md) — Flow refinement — keep, discard, narrate | markdown | **medium** | 2 / 9 | recent |
 | [`dummyindex/skills/council/60-doc-reorg.md`](../../dummyindex/skills/council/60-doc-reorg.md) — Doc reorg — reorganise the repo's real docs in place (DESTRUCTIVE) | markdown | **medium** | 1 / 6 | recent |
 | [`dummyindex/skills/equip/sourcing.md`](../../dummyindex/skills/equip/sourcing.md) — Sourcing specialists from catalogs | markdown | **medium** | — | aging |
-| [`dummyindex/skills/evolve/native-protocol.md`](../../dummyindex/skills/evolve/native-protocol.md) — Native adaptive improvement | markdown | **medium** | 2 / 2 | recent |
-| [`dummyindex/skills/evolve/probation-protocol.md`](../../dummyindex/skills/evolve/probation-protocol.md) — Probation protocol | markdown | **medium** | 3 / 4 | recent |
 | [`dummyindex/skills/gc/SKILL.md`](../../dummyindex/skills/gc/SKILL.md) — /dummyindex-gc / $dummyindex-gc — context-hygiene GC council sweep | markdown | **medium** | 5 / 21 | recent |
 | [`dummyindex/skills/retrieval/00-overview.md`](../../dummyindex/skills/retrieval/00-overview.md) — Retrieval — PageIndex-style tree search | markdown | **medium** | 3 / 13 | recent |
 | [`dummyindex/skills/retrieval/10-feature-lookup.md`](../../dummyindex/skills/retrieval/10-feature-lookup.md) — Feature lookup | markdown | **medium** | 3 / 9 | recent |
 | [`dummyindex/skills/retrieval/20-symbol-lookup.md`](../../dummyindex/skills/retrieval/20-symbol-lookup.md) — Symbol lookup | markdown | **medium** | 3 / 7 | recent |
-| [`tests/fixtures/evolve/audit-report.md`](../../tests/fixtures/evolve/audit-report.md) — Audit report — fixture snippet | markdown | **medium** | — | aging |
-| [`tests/fixtures/evolve/session-now.md`](../../tests/fixtures/evolve/session-now.md) — Now | markdown | **medium** | — | aging |
-| [`tests/fixtures/evolve/session-recent.md`](../../tests/fixtures/evolve/session-recent.md) — Recent | markdown | **medium** | — | aging |
 | [`tests/fixtures/legacy_skill_md/SKILL.md`](../../tests/fixtures/legacy_skill_md/SKILL.md) — /dummyindex — index this repo | markdown | **medium** | 0 / 1 | aging |
-| [`CHANGELOG.md`](../../CHANGELOG.md) — Changelog | markdown | **low** | 142 / 303 | recent |
+| [`CHANGELOG.md`](../../CHANGELOG.md) — Changelog | markdown | **low** | 143 / 303 | recent |
 | [`README.md`](../../README.md) — dummyindex | markdown | **low** | 4 / 6 | recent |
 | [`SECURITY.md`](../../SECURITY.md) — Security Policy | markdown | **low** | 5 / 8 | aging |
 | [`docs/COMMANDS.md`](../../docs/COMMANDS.md) — Commands | markdown | **low** | 30 / 47 | recent |
 | [`docs/guide/06-personas.md`](../../docs/guide/06-personas.md) — 06 — Personas | markdown | **low** | 8 / 18 | recent |
-| [`docs/guide/07-cli.md`](../../docs/guide/07-cli.md) — 07 — CLI surface | markdown | **low** | 77 / 126 | recent |
+| [`docs/guide/07-cli.md`](../../docs/guide/07-cli.md) — 07 — CLI surface | markdown | **low** | 78 / 127 | recent |
 | [`docs/guide/08-skill.md`](../../docs/guide/08-skill.md) — 08 — Skill orchestration | markdown | **low** | 6 / 14 | recent |
 | [`docs/guide/09-lifecycle.md`](../../docs/guide/09-lifecycle.md) — 09 — Lifecycle | markdown | **low** | 13 / 29 | recent |
 | [`docs/guide/11-roadmap.md`](../../docs/guide/11-roadmap.md) — 11 — Roadmap | markdown | **low** | 32 / 55 | recent |
 | [`docs/guide/README.md`](../../docs/guide/README.md) — dummyindex — Conceptual Guide | markdown | **low** | 4 / 7 | recent |
-| [`docs/guide/closeout.md`](../../docs/guide/closeout.md) — Close completed work without losing its lessons | markdown | **low** | 13 / 14 | recent |
+| [`docs/guide/closeout.md`](../../docs/guide/closeout.md) — Close completed work without losing its lessons | markdown | **low** | 12 / 13 | recent |
 | [`docs/sources/installable-sources.md`](../../docs/sources/installable-sources.md) — Installable sources catalog | markdown | **low** | 5 / 7 | aging |
 | [`dummyindex/skills/agents/critic-security.md`](../../dummyindex/skills/agents/critic-security.md) — Security critic — dummyindex concerns-only persona | markdown | **low** | 5 / 10 | recent |
-| [`dummyindex/skills/audit/SKILL.md`](../../dummyindex/skills/audit/SKILL.md) — Dummyindex audit | markdown | **low** | 7 / 8 | recent |
+| [`dummyindex/skills/audit/SKILL.md`](../../dummyindex/skills/audit/SKILL.md) — Dummyindex audit | markdown | **low** | 4 / 5 | recent |
 | [`dummyindex/skills/build/SKILL.md`](../../dummyindex/skills/build/SKILL.md) — /dummyindex-build / $dummyindex-build — grounded execution of a proposal | markdown | **low** | 13 / 16 | recent |
 | [`dummyindex/skills/council/00-overview.md`](../../dummyindex/skills/council/00-overview.md) — Council overview | markdown | **low** | 10 / 17 | recent |
 | [`dummyindex/skills/council/05-onboarding.md`](../../dummyindex/skills/council/05-onboarding.md) — Onboarding (first run only) | markdown | **low** | 5 / 6 | recent |
@@ -77,8 +71,6 @@ _82 doc(s) — 15 high · 29 medium · 38 low._
 | [`dummyindex/skills/council/58-codebase-scan.md`](../../dummyindex/skills/council/58-codebase-scan.md) — Codebase scan — author `features/graph.json` | markdown | **low** | 16 / 26 | recent |
 | [`dummyindex/skills/council/65-reconcile.md`](../../dummyindex/skills/council/65-reconcile.md) — Reconcile — fold a commit delta into the curated index | markdown | **low** | 11 / 18 | recent |
 | [`dummyindex/skills/equip/SKILL.md`](../../dummyindex/skills/equip/SKILL.md) — /dummyindex-equip / $dummyindex-equip — equip the project with a tuned, evolving toolkit | markdown | **low** | 13 / 16 | recent |
-| [`dummyindex/skills/evolve/SKILL.md`](../../dummyindex/skills/evolve/SKILL.md) — /dummyindex-evolve / $dummyindex-evolve — evidence → diagnosis → gated edit → decision history | markdown | **low** | 11 / 13 | recent |
-| [`dummyindex/skills/evolve/replay-protocol.md`](../../dummyindex/skills/evolve/replay-protocol.md) — Optional runtime replay and learning | markdown | **low** | 5 / 5 | recent |
 | [`dummyindex/skills/fleet/SKILL.md`](../../dummyindex/skills/fleet/SKILL.md) — /dummyindex-fleet / $dummyindex-fleet — fleet-run babysitter | markdown | **low** | 4 / 4 | recent |
 | [`dummyindex/skills/memory/SKILL.md`](../../dummyindex/skills/memory/SKILL.md) — /dummyindex-remember / $dummyindex-remember — save the session into `.context/session-memory/` | markdown | **low** | 5 / 5 | recent |
 | [`dummyindex/skills/plan/SKILL.md`](../../dummyindex/skills/plan/SKILL.md) — /dummyindex-plan / $dummyindex-plan — Grounded planning | markdown | **low** | 10 / 16 | recent |
@@ -107,7 +99,7 @@ These have broken references or are significantly older than the newest code cha
 - `AGENTS.md`
 - `.context/config.json`
 - `project_doc_max_bytes`
-- _… +132 more_
+- _… +133 more_
 
 ### `README.md`
 
@@ -171,7 +163,7 @@ These have broken references or are significantly older than the newest code cha
 - `AGENTS.md`
 - `README.md`
 - `meta.indexed_commit`
-- _… +67 more_
+- _… +68 more_
 
 ### `docs/guide/08-skill.md`
 
@@ -239,7 +231,7 @@ These have broken references or are significantly older than the newest code cha
 - `timed_out`
 - `item_id`
 - `item_sha256`
-- _… +3 more_
+- _… +2 more_
 
 ### `docs/sources/installable-sources.md`
 
@@ -268,9 +260,6 @@ These have broken references or are significantly older than the newest code cha
 - `.context/config.json`
 - `max_rounds`
 - `../council/00-overview.md`
-- `learning_reflection`
-- `rule_id`
-- `expected_sha256`
 - `closeout.md`
 
 ### `dummyindex/skills/build/SKILL.md`
@@ -454,32 +443,6 @@ These have broken references or are significantly older than the newest code cha
 - `library.json`
 - `equipment.json`
 - _… +3 more_
-
-### `dummyindex/skills/evolve/SKILL.md`
-
-**Broken references** (no longer in the AST):
-
-- `harvest.json`
-- `drifted_features`
-- `unassigned_new_files`
-- `awaiting_enrichment`
-- `target_file`
-- `.context/equipment.json`
-- `SKILL.md`
-- `evolution.jsonl`
-- `candidates.jsonl`
-- `rule_id`
-- _… +1 more_
-
-### `dummyindex/skills/evolve/replay-protocol.md`
-
-**Broken references** (no longer in the AST):
-
-- `learning_reflection`
-- `no_entry`
-- `max_tokens`
-- `max_cost_usd`
-- `cost_usd`
 
 ### `dummyindex/skills/fleet/SKILL.md`
 

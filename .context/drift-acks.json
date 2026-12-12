@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "acks": [
+    {
+      "feature_id": "source-docs",
+      "path": "dummyindex/context/output/docs.py",
+      "acked_sha": "282275a1770e8308dcebc3ba731d794b80caf994",
+      "reason": "Wording-only change to the PROJECT.md advisory lines (medium and low confidence). No behavior change; source-docs docs do not quote these lines.",
+      "ts": "2026-12-12T06:51:54.090130"
+    }
+  ]
+}

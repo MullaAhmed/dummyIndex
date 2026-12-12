@@ -5,9 +5,9 @@ _Pointer list — the canonical entries (with confidence + broken-references) li
 - [`docs/guide/04-data-model.md`](../../../docs/guide/04-data-model.md) (**medium** — 04 — `.context/` data model) _matched on:_ `symbol:TreeNode`
   - ⚠ broken refs: `entry_points`, `graph-communities.json`, `seed-rank.json`, … +6 more
 - [`docs/reference/01-conventions.md`](../../../docs/reference/01-conventions.md) (**medium** — 01 — Conventions) _matched on:_ `symbol:BuildResult`
-  - ⚠ broken refs: `_common.py`, `dummyindex.evolve.cli.evolve`, `dummyindex.evolve.evolve_learning`, … +38 more
+  - ⚠ broken refs: `_common.py`, `security.py`, `sanitize_label`, … +34 more
 - [`CHANGELOG.md`](../../../CHANGELOG.md) (**low** — Changelog) _matched on:_ `symbol:_rel_path`
-  - ⚠ broken refs: `X.Y.ZbN`, `0.38.0b1`, `benchmarks/retrieval/RESULTS.md`, … +139 more
+  - ⚠ broken refs: `X.Y.ZbN`, `0.38.0b1`, `benchmarks/retrieval/RESULTS.md`, … +140 more
 - [`dummyindex/skills/council/65-reconcile.md`](../../../dummyindex/skills/council/65-reconcile.md) (**low** — Reconcile — fold a commit delta into the curated index) _matched on:_ `symbol:_is_context_path`
   - ⚠ broken refs: `meta.indexed_commit`, `indexed_commit`, `awaiting_enrichment`, … +8 more
 - [`tests/eval/BASELINE.md`](../../../tests/eval/BASELINE.md) (**low** — Retrieval eval baseline) _matched on:_ `symbol:build_all`

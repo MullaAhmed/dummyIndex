@@ -88,7 +88,7 @@ The committed layout, top-down:
 | `playbooks/` | generated task recipes; `playbooks/ownership.json` records which copies are unedited |
 | `proposals/<slug>/`, `audits/<slug>/` | **generated per-task workspaces**, swept by the hygiene GC (below) |
 | `gc/state.json` | **committed** GC commit anchor (`{"anchor": sha}`); the per-session nudge memo lives in gitignored `cache/`, never here |
-| `gc/evolution.jsonl`, `gc/evolve/<run>/` | **committed** evolve loop state (append-only decision history + per-run harvest/candidates/staged artifacts) written by `context evolve`; CLI-owned, never hand-edited |
+| `gc/evolution.jsonl`, `gc/evolve/<run>/` | inert history of the removed evolve loop. Nothing reads these files. They are safe to delete |
 | `fleet/run-<id>/` | **committed** fleet-run artifacts (`RUN-MANIFEST.md` first, `state.json` last) written by `context fleet init`; resumed via the CLI verbs, never hand-edited |
 | `cache/`, `_doc_backups/` | per-machine scratch, **gitignored**, never referenced |
 

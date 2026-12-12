@@ -255,7 +255,7 @@
     {
       "path": "dummyindex/context/build/upgrade.py",
       "language": "python",
-      "symbols": 31,
+      "symbols": 32,
       "owners": [
         "index-lifecycle"
       ],
@@ -285,7 +285,7 @@
     {
       "path": "dummyindex/context/cli/__init__.py",
       "language": "python",
-      "symbols": 5,
+      "symbols": 3,
       "owners": [
         "cli-dispatch",
         "tree-enrich"
@@ -638,7 +638,7 @@
     {
       "path": "dummyindex/context/cli/memory.py",
       "language": "python",
-      "symbols": 4,
+      "symbols": 3,
       "owners": [
         "cli-dispatch",
         "session-memory",
@@ -782,7 +782,9 @@
       "path": "dummyindex/context/cli/restyle.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -800,7 +802,9 @@
       "path": "dummyindex/context/cli/sessions.py",
       "language": "python",
       "symbols": 2,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -972,7 +976,9 @@
       "path": "dummyindex/context/domains/buildloop/check_runner.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -1061,7 +1067,9 @@
       "path": "dummyindex/context/domains/buildloop/windows_job.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -1474,7 +1482,9 @@
       "path": "dummyindex/context/domains/equip/generate/fresh.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -1492,7 +1502,9 @@
       "path": "dummyindex/context/domains/equip/generate/grounding.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2033,7 +2045,9 @@
       "path": "dummyindex/context/domains/gc/equipment.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2051,7 +2065,9 @@
       "path": "dummyindex/context/domains/gc/liveness.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2079,7 +2095,9 @@
       "path": "dummyindex/context/domains/gc/recoverable.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2488,7 +2506,7 @@
     {
       "path": "dummyindex/context/domains/proposals/closeout.py",
       "language": "python",
-      "symbols": 15,
+      "symbols": 12,
       "owners": [
         "proposals"
       ],
@@ -2752,7 +2770,9 @@
       "path": "dummyindex/context/domains/restyle/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2760,7 +2780,9 @@
       "path": "dummyindex/context/domains/restyle/constants.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -2768,7 +2790,9 @@
       "path": "dummyindex/context/domains/restyle/errors.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2776,7 +2800,9 @@
       "path": "dummyindex/context/domains/restyle/models.py",
       "language": "python",
       "symbols": 1,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2784,7 +2810,9 @@
       "path": "dummyindex/context/domains/restyle/run.py",
       "language": "python",
       "symbols": 23,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2792,7 +2820,9 @@
       "path": "dummyindex/context/domains/restyle/snapshot.py",
       "language": "python",
       "symbols": 4,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2800,7 +2830,9 @@
       "path": "dummyindex/context/domains/sessions.py",
       "language": "python",
       "symbols": 23,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -3293,7 +3325,7 @@
     {
       "path": "dummyindex/context/installer/uninstall.py",
       "language": "python",
-      "symbols": 4,
+      "symbols": 5,
       "owners": [
         "install-surface"
       ],
@@ -3819,7 +3851,7 @@
     {
       "path": "dummyindex/context/shared/lesson/enums.py",
       "language": "python",
-      "symbols": 4,
+      "symbols": 2,
       "owners": [
         "lesson"
       ],
@@ -3829,18 +3861,10 @@
     {
       "path": "dummyindex/context/shared/lesson/models.py",
       "language": "python",
-      "symbols": 9,
+      "symbols": 7,
       "owners": [
         "lesson"
       ],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/context/shared/lesson/rules.py",
-      "language": "python",
-      "symbols": 1,
-      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -3936,254 +3960,6 @@
       "owners": [
         "install-surface"
       ],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/__init__.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "dummyindex/evolve/cli/__init__.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "dummyindex/evolve/cli/evolve.py",
-      "language": "python",
-      "symbols": 17,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/cli/evolve_probation.py",
-      "language": "python",
-      "symbols": 2,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evidence.py",
-      "language": "python",
-      "symbols": 20,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve.py",
-      "language": "python",
-      "symbols": 40,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_experiments.py",
-      "language": "python",
-      "symbols": 12,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_gate.py",
-      "language": "python",
-      "symbols": 20,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_learning.py",
-      "language": "python",
-      "symbols": 15,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_native.py",
-      "language": "python",
-      "symbols": 12,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_native_response.py",
-      "language": "python",
-      "symbols": 2,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_native_snapshot.py",
-      "language": "python",
-      "symbols": 8,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/evolve_promotion.py",
-      "language": "python",
-      "symbols": 3,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/living_rules.py",
-      "language": "python",
-      "symbols": 4,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/__init__.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "dummyindex/evolve/observe/attribution.py",
-      "language": "python",
-      "symbols": 27,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/enums.py",
-      "language": "python",
-      "symbols": 3,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/importer.py",
-      "language": "python",
-      "symbols": 28,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/keys.py",
-      "language": "python",
-      "symbols": 6,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/ledger.py",
-      "language": "python",
-      "symbols": 17,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/models.py",
-      "language": "python",
-      "symbols": 8,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/observe/security.py",
-      "language": "python",
-      "symbols": 1,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/__init__.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "dummyindex/evolve/probation/actions.py",
-      "language": "python",
-      "symbols": 13,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/constants.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "dummyindex/evolve/probation/enums.py",
-      "language": "python",
-      "symbols": 3,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/models.py",
-      "language": "python",
-      "symbols": 6,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/render.py",
-      "language": "python",
-      "symbols": 11,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/rules.py",
-      "language": "python",
-      "symbols": 9,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/store.py",
-      "language": "python",
-      "symbols": 11,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "dummyindex/evolve/probation/sync.py",
-      "language": "python",
-      "symbols": 17,
-      "owners": [],
       "state": "indexed",
       "reason": ""
     },
@@ -4641,7 +4417,7 @@
     {
       "path": "tests/context/build/test_upgrade.py",
       "language": "python",
-      "symbols": 36,
+      "symbols": 37,
       "owners": [
         "index-lifecycle"
       ],
@@ -4672,7 +4448,9 @@
       "path": "tests/context/cli/equip/test_equip_install_writeback.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4730,7 +4508,9 @@
       "path": "tests/context/cli/test_build_cli_deferred.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4748,7 +4528,9 @@
       "path": "tests/context/cli/test_check_index.py",
       "language": "python",
       "symbols": 16,
-      "owners": [],
+      "owners": [
+        "cli-dispatch"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4766,7 +4548,9 @@
       "path": "tests/context/cli/test_check_refused_message.py",
       "language": "python",
       "symbols": 3,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4821,14 +4605,6 @@
       "reason": ""
     },
     {
-      "path": "tests/context/cli/test_closeout_exit_codes.py",
-      "language": "python",
-      "symbols": 8,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
       "path": "tests/context/cli/test_debt_cli.py",
       "language": "python",
       "symbols": 11,
@@ -4866,6 +4642,16 @@
       "symbols": 6,
       "owners": [
         "tree-enrich"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
+      "path": "tests/context/cli/test_evolve_tombstone.py",
+      "language": "python",
+      "symbols": 3,
+      "owners": [
+        "cli-dispatch"
       ],
       "state": "indexed",
       "reason": ""
@@ -5105,7 +4891,9 @@
       "path": "tests/context/cli/test_restyle.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5134,7 +4922,9 @@
       "path": "tests/context/cli/test_sessions_cli.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5326,7 +5116,9 @@
       "path": "tests/context/domains/docbudget/test_ratchet_families.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5547,7 +5339,9 @@
       "path": "tests/context/domains/equip/test_equip_grounding.py",
       "language": "python",
       "symbols": 13,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5848,7 +5642,9 @@
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "language": "python",
       "symbols": 15,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5856,7 +5652,9 @@
       "path": "tests/context/domains/gc/test_equipment_candidates.py",
       "language": "python",
       "symbols": 19,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5864,7 +5662,9 @@
       "path": "tests/context/domains/gc/test_equipment_delete.py",
       "language": "python",
       "symbols": 23,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6011,7 +5811,7 @@
     {
       "path": "tests/context/domains/memory/test_memory_cli.py",
       "language": "python",
-      "symbols": 18,
+      "symbols": 13,
       "owners": [
         "tree-enrich"
       ],
@@ -6122,7 +5922,9 @@
       "path": "tests/context/domains/restyle/__init__.py",
       "language": "python",
       "symbols": 0,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "file-only",
       "reason": "No AST symbols extracted; file navigation is available."
     },
@@ -6130,7 +5932,9 @@
       "path": "tests/context/domains/restyle/test_run.py",
       "language": "python",
       "symbols": 30,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6138,7 +5942,9 @@
       "path": "tests/context/domains/restyle/test_snapshot.py",
       "language": "python",
       "symbols": 14,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6176,7 +5982,9 @@
       "path": "tests/context/domains/test_buildloop_check_runner.py",
       "language": "python",
       "symbols": 52,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6184,7 +5992,9 @@
       "path": "tests/context/domains/test_buildloop_deferred.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6192,7 +6002,9 @@
       "path": "tests/context/domains/test_buildloop_fix_round.py",
       "language": "python",
       "symbols": 16,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6200,7 +6012,9 @@
       "path": "tests/context/domains/test_buildloop_lint_structural.py",
       "language": "python",
       "symbols": 14,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6208,7 +6022,9 @@
       "path": "tests/context/domains/test_buildloop_liveness.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "gc"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6216,7 +6032,9 @@
       "path": "tests/context/domains/test_buildloop_receipt_check.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6233,7 +6051,7 @@
     {
       "path": "tests/context/domains/test_closeout.py",
       "language": "python",
-      "symbols": 35,
+      "symbols": 27,
       "owners": [
         "proposals"
       ],
@@ -6253,7 +6071,7 @@
     {
       "path": "tests/context/domains/test_config.py",
       "language": "python",
-      "symbols": 116,
+      "symbols": 117,
       "owners": [
         "audit-panel"
       ],
@@ -6435,7 +6253,9 @@
       "path": "tests/context/domains/test_proposals_deferred_closeout.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "proposals"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6475,7 +6295,9 @@
       "path": "tests/context/domains/test_sessions.py",
       "language": "python",
       "symbols": 19,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6703,14 +6525,16 @@
       "path": "tests/context/output/test_equip_template_style.py",
       "language": "python",
       "symbols": 2,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
     {
       "path": "tests/context/output/test_instructions.py",
       "language": "python",
-      "symbols": 26,
+      "symbols": 27,
       "owners": [
         "agent-instructions"
       ],
@@ -6751,7 +6575,9 @@
       "path": "tests/context/output/test_template_style.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6918,7 +6744,7 @@
     {
       "path": "tests/context/pipeline/test_cache_prune.py",
       "language": "python",
-      "symbols": 17,
+      "symbols": 18,
       "owners": [
         "extraction-pipeline"
       ],
@@ -6949,14 +6775,16 @@
       "path": "tests/context/shared/test_atomic_io_lock.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "session-memory"
+      ],
       "state": "indexed",
       "reason": ""
     },
     {
       "path": "tests/context/shared/test_lesson.py",
       "language": "python",
-      "symbols": 13,
+      "symbols": 6,
       "owners": [
         "lesson"
       ],
@@ -7007,7 +6835,9 @@
       "path": "tests/context/test_drift_basis_v2.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "session-memory"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7024,7 +6854,7 @@
     {
       "path": "tests/context/test_hooks.py",
       "language": "python",
-      "symbols": 82,
+      "symbols": 76,
       "owners": [
         "install-surface",
         "tree-enrich"
@@ -7056,7 +6886,9 @@
       "path": "tests/context/test_reconcile_gate_wording.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "session-memory"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7212,126 +7044,6 @@
       "reason": ""
     },
     {
-      "path": "tests/evolve/__init__.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "tests/evolve/cli/__init__.py",
-      "language": "python",
-      "symbols": 0,
-      "owners": [],
-      "state": "file-only",
-      "reason": "No AST symbols extracted; file navigation is available."
-    },
-    {
-      "path": "tests/evolve/cli/test_evolve_cli.py",
-      "language": "python",
-      "symbols": 37,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/cli/test_evolve_probation_cli.py",
-      "language": "python",
-      "symbols": 11,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_evidence.py",
-      "language": "python",
-      "symbols": 17,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_evolve.py",
-      "language": "python",
-      "symbols": 25,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_evolve_experiments.py",
-      "language": "python",
-      "symbols": 16,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_evolve_gate.py",
-      "language": "python",
-      "symbols": 11,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_evolve_learning.py",
-      "language": "python",
-      "symbols": 25,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_evolve_native.py",
-      "language": "python",
-      "symbols": 30,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_observe_attribution.py",
-      "language": "python",
-      "symbols": 22,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_observe_import.py",
-      "language": "python",
-      "symbols": 24,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_observe_units.py",
-      "language": "python",
-      "symbols": 25,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_probation.py",
-      "language": "python",
-      "symbols": 43,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
-      "path": "tests/evolve/test_probation_actions.py",
-      "language": "python",
-      "symbols": 19,
-      "owners": [],
-      "state": "indexed",
-      "reason": ""
-    },
-    {
       "path": "tests/fixtures/sample_repo/app.py",
       "language": "python",
       "symbols": 5,
@@ -7442,6 +7154,16 @@
       "reason": ""
     },
     {
+      "path": "tests/test_install_retired_skills.py",
+      "language": "python",
+      "symbols": 9,
+      "owners": [
+        "install-surface"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
       "path": "tests/test_packaging_hygiene.py",
       "language": "python",
       "symbols": 3,
@@ -7465,7 +7187,9 @@
       "path": "tests/test_repo_doc_style.py",
       "language": "python",
       "symbols": 12,
-      "owners": [],
+      "owners": [
+        "doc-budget"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7483,14 +7207,16 @@
       "path": "tests/test_skills_build_autonomy.py",
       "language": "python",
       "symbols": 9,
-      "owners": [],
+      "owners": [
+        "build-loop"
+      ],
       "state": "indexed",
       "reason": ""
     },
     {
       "path": "tests/test_skills_doc_hygiene.py",
       "language": "python",
-      "symbols": 62,
+      "symbols": 63,
       "owners": [
         "agent-instructions",
         "bootstrap"
@@ -7509,103 +7235,9 @@
       "reason": ""
     }
   ],
-  "source_count": 763,
-  "symbol_count": 8574,
-  "unassigned": [
-    "dummyindex/context/cli/restyle.py",
-    "dummyindex/context/cli/sessions.py",
-    "dummyindex/context/domains/buildloop/check_runner.py",
-    "dummyindex/context/domains/buildloop/windows_job.py",
-    "dummyindex/context/domains/equip/generate/fresh.py",
-    "dummyindex/context/domains/equip/generate/grounding.py",
-    "dummyindex/context/domains/gc/equipment.py",
-    "dummyindex/context/domains/gc/liveness.py",
-    "dummyindex/context/domains/gc/recoverable.py",
-    "dummyindex/context/domains/restyle/__init__.py",
-    "dummyindex/context/domains/restyle/constants.py",
-    "dummyindex/context/domains/restyle/errors.py",
-    "dummyindex/context/domains/restyle/models.py",
-    "dummyindex/context/domains/restyle/run.py",
-    "dummyindex/context/domains/restyle/snapshot.py",
-    "dummyindex/context/domains/sessions.py",
-    "dummyindex/context/shared/lesson/rules.py",
-    "dummyindex/evolve/__init__.py",
-    "dummyindex/evolve/cli/__init__.py",
-    "dummyindex/evolve/cli/evolve.py",
-    "dummyindex/evolve/cli/evolve_probation.py",
-    "dummyindex/evolve/evidence.py",
-    "dummyindex/evolve/evolve.py",
-    "dummyindex/evolve/evolve_experiments.py",
-    "dummyindex/evolve/evolve_gate.py",
-    "dummyindex/evolve/evolve_learning.py",
-    "dummyindex/evolve/evolve_native.py",
-    "dummyindex/evolve/evolve_native_response.py",
-    "dummyindex/evolve/evolve_native_snapshot.py",
-    "dummyindex/evolve/evolve_promotion.py",
-    "dummyindex/evolve/living_rules.py",
-    "dummyindex/evolve/observe/__init__.py",
-    "dummyindex/evolve/observe/attribution.py",
-    "dummyindex/evolve/observe/enums.py",
-    "dummyindex/evolve/observe/importer.py",
-    "dummyindex/evolve/observe/keys.py",
-    "dummyindex/evolve/observe/ledger.py",
-    "dummyindex/evolve/observe/models.py",
-    "dummyindex/evolve/observe/security.py",
-    "dummyindex/evolve/probation/__init__.py",
-    "dummyindex/evolve/probation/actions.py",
-    "dummyindex/evolve/probation/constants.py",
-    "dummyindex/evolve/probation/enums.py",
-    "dummyindex/evolve/probation/models.py",
-    "dummyindex/evolve/probation/render.py",
-    "dummyindex/evolve/probation/rules.py",
-    "dummyindex/evolve/probation/store.py",
-    "dummyindex/evolve/probation/sync.py",
-    "tests/context/cli/equip/test_equip_install_writeback.py",
-    "tests/context/cli/test_build_cli_deferred.py",
-    "tests/context/cli/test_check_index.py",
-    "tests/context/cli/test_check_refused_message.py",
-    "tests/context/cli/test_closeout_exit_codes.py",
-    "tests/context/cli/test_restyle.py",
-    "tests/context/cli/test_sessions_cli.py",
-    "tests/context/domains/docbudget/test_ratchet_families.py",
-    "tests/context/domains/equip/test_equip_grounding.py",
-    "tests/context/domains/gc/test_enumerate_families.py",
-    "tests/context/domains/gc/test_equipment_candidates.py",
-    "tests/context/domains/gc/test_equipment_delete.py",
-    "tests/context/domains/restyle/__init__.py",
-    "tests/context/domains/restyle/test_run.py",
-    "tests/context/domains/restyle/test_snapshot.py",
-    "tests/context/domains/test_buildloop_check_runner.py",
-    "tests/context/domains/test_buildloop_deferred.py",
-    "tests/context/domains/test_buildloop_fix_round.py",
-    "tests/context/domains/test_buildloop_lint_structural.py",
-    "tests/context/domains/test_buildloop_liveness.py",
-    "tests/context/domains/test_buildloop_receipt_check.py",
-    "tests/context/domains/test_proposals_deferred_closeout.py",
-    "tests/context/domains/test_sessions.py",
-    "tests/context/output/test_equip_template_style.py",
-    "tests/context/output/test_template_style.py",
-    "tests/context/shared/test_atomic_io_lock.py",
-    "tests/context/test_drift_basis_v2.py",
-    "tests/context/test_reconcile_gate_wording.py",
-    "tests/evolve/__init__.py",
-    "tests/evolve/cli/__init__.py",
-    "tests/evolve/cli/test_evolve_cli.py",
-    "tests/evolve/cli/test_evolve_probation_cli.py",
-    "tests/evolve/test_evidence.py",
-    "tests/evolve/test_evolve.py",
-    "tests/evolve/test_evolve_experiments.py",
-    "tests/evolve/test_evolve_gate.py",
-    "tests/evolve/test_evolve_learning.py",
-    "tests/evolve/test_evolve_native.py",
-    "tests/evolve/test_observe_attribution.py",
-    "tests/evolve/test_observe_import.py",
-    "tests/evolve/test_observe_units.py",
-    "tests/evolve/test_probation.py",
-    "tests/evolve/test_probation_actions.py",
-    "tests/test_repo_doc_style.py",
-    "tests/test_skills_build_autonomy.py"
-  ],
+  "source_count": 717,
+  "symbol_count": 7928,
+  "unassigned": [],
   "excluded": [
     {
       "path": ".caveman.json",
@@ -8292,11 +7924,6 @@
           "source_location": "L1"
         },
         {
-          "id": "constants_rationale_1__213d67cf64a98a05",
-          "path": "dummyindex/evolve/probation/constants.py",
-          "source_location": "L1"
-        },
-        {
           "id": "constants_rationale_1__4facb056af1af25d",
           "path": "dummyindex/context/domains/gc/constants.py",
           "source_location": "L1"
@@ -8478,7 +8105,7 @@
         {
           "id": "dispatch_run__30327857c2a26e25",
           "path": "dummyindex/context/cli/build_loop/dispatch.py",
-          "source_location": "L81"
+          "source_location": "L80"
         },
         {
           "id": "dispatch_run__a8d5897e8f419f98",
@@ -8590,11 +8217,6 @@
           "source_location": "L1"
         },
         {
-          "id": "enums_rationale_1__81c1fd77111689a8",
-          "path": "dummyindex/evolve/probation/enums.py",
-          "source_location": "L1"
-        },
-        {
           "id": "enums_rationale_1__87992d54f990fd27",
           "path": "dummyindex/context/domains/memory/enums.py",
           "source_location": "L1"
@@ -8612,11 +8234,6 @@
         {
           "id": "enums_rationale_1__ddaf5eaebf71b4e7",
           "path": "dummyindex/context/domains/docguard/enums.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "enums_rationale_1__e654a7c87b3b2bc1",
-          "path": "dummyindex/evolve/observe/enums.py",
           "source_location": "L1"
         },
         {
@@ -8649,22 +8266,6 @@
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
     },
     {
-      "original_id": "enums_rationale_17",
-      "candidates": [
-        {
-          "id": "enums_rationale_17__726780bf7ee0c25d",
-          "path": "dummyindex/context/shared/lesson/enums.py",
-          "source_location": "L17"
-        },
-        {
-          "id": "enums_rationale_17__e654a7c87b3b2bc1",
-          "path": "dummyindex/evolve/observe/enums.py",
-          "source_location": "L17"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
       "original_id": "enums_rationale_21",
       "candidates": [
         {
@@ -8681,22 +8282,6 @@
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
     },
     {
-      "original_id": "enums_rationale_25",
-      "candidates": [
-        {
-          "id": "enums_rationale_25__06c885b930f68c2e",
-          "path": "dummyindex/context/domains/equip/enums.py",
-          "source_location": "L25"
-        },
-        {
-          "id": "enums_rationale_25__e654a7c87b3b2bc1",
-          "path": "dummyindex/evolve/observe/enums.py",
-          "source_location": "L25"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
       "original_id": "enums_rationale_34",
       "candidates": [
         {
@@ -8707,11 +8292,6 @@
         {
           "id": "enums_rationale_34__4e93a2df9a21ddb5",
           "path": "dummyindex/context/domains/graph_query/enums.py",
-          "source_location": "L34"
-        },
-        {
-          "id": "enums_rationale_34__726780bf7ee0c25d",
-          "path": "dummyindex/context/shared/lesson/enums.py",
           "source_location": "L34"
         }
       ],
@@ -8751,11 +8331,6 @@
           "source_location": "L9"
         },
         {
-          "id": "enums_rationale_9__81c1fd77111689a8",
-          "path": "dummyindex/evolve/probation/enums.py",
-          "source_location": "L9"
-        },
-        {
           "id": "enums_rationale_9__87992d54f990fd27",
           "path": "dummyindex/context/domains/memory/enums.py",
           "source_location": "L9"
@@ -8769,27 +8344,6 @@
           "id": "enums_rationale_9__ddaf5eaebf71b4e7",
           "path": "dummyindex/context/domains/docguard/enums.py",
           "source_location": "L9"
-        },
-        {
-          "id": "enums_rationale_9__e654a7c87b3b2bc1",
-          "path": "dummyindex/evolve/observe/enums.py",
-          "source_location": "L9"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
-      "original_id": "enums_verdict",
-      "candidates": [
-        {
-          "id": "enums_verdict__726780bf7ee0c25d",
-          "path": "dummyindex/context/shared/lesson/enums.py",
-          "source_location": "L16"
-        },
-        {
-          "id": "enums_verdict__e654a7c87b3b2bc1",
-          "path": "dummyindex/evolve/observe/enums.py",
-          "source_location": "L16"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
@@ -9042,27 +8596,6 @@
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
     },
     {
-      "original_id": "evolve_rationale_1",
-      "candidates": [
-        {
-          "id": "evolve_rationale_1__051063722bacb724",
-          "path": "dummyindex/evolve/cli/evolve.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "evolve_rationale_1__41cbc71bf9b6b3ea",
-          "path": "dummyindex/evolve/evolve.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "evolve_rationale_1__c4d422dc96dd6c25",
-          "path": "dummyindex/context/domains/equip/lifecycle/evolve.py",
-          "source_location": "L1"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
       "original_id": "fleet_rationale_1",
       "candidates": [
         {
@@ -9217,18 +8750,8 @@
           "source_location": "L1"
         },
         {
-          "id": "init_rationale_1__2a2492719da8d4bd",
-          "path": "dummyindex/evolve/probation/__init__.py",
-          "source_location": "L1"
-        },
-        {
           "id": "init_rationale_1__3c4344159d189264",
           "path": "dummyindex/context/domains/memory/miner/__init__.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "init_rationale_1__455a1d1e8a98d7bc",
-          "path": "dummyindex/evolve/__init__.py",
           "source_location": "L1"
         },
         {
@@ -9269,11 +8792,6 @@
         {
           "id": "init_rationale_1__641bbaa0661a8a6c",
           "path": "dummyindex/context/pipeline/extract/languages/__init__.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "init_rationale_1__64f0d2576d535878",
-          "path": "dummyindex/evolve/cli/__init__.py",
           "source_location": "L1"
         },
         {
@@ -9402,11 +8920,6 @@
           "source_location": "L1"
         },
         {
-          "id": "init_rationale_1__dab8a491c0f801ac",
-          "path": "dummyindex/evolve/observe/__init__.py",
-          "source_location": "L1"
-        },
-        {
           "id": "init_rationale_1__dee32fdcdb078a3d",
           "path": "dummyindex/context/shared/lesson/__init__.py",
           "source_location": "L1"
@@ -9451,22 +8964,6 @@
           "id": "install_rationale_1__ab59d57e84a7b198",
           "path": "dummyindex/context/cli/equip/install.py",
           "source_location": "L1"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
-      "original_id": "keys_rationale_18",
-      "candidates": [
-        {
-          "id": "keys_rationale_18__34bb71f6c84438ec",
-          "path": "dummyindex/evolve/observe/keys.py",
-          "source_location": "L18"
-        },
-        {
-          "id": "keys_rationale_18__5683f4be94896410",
-          "path": "dummyindex/context/domains/source_docs/keys.py",
-          "source_location": "L18"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
@@ -9554,19 +9051,9 @@
           "source_location": "L42"
         },
         {
-          "id": "models_from_dict__acaae18b17e515ff",
-          "path": "dummyindex/evolve/probation/models.py",
-          "source_location": "L72"
-        },
-        {
           "id": "models_from_dict__b20875d736a04353",
           "path": "dummyindex/context/domains/audit/models.py",
           "source_location": "L47"
-        },
-        {
-          "id": "models_from_dict__bf2f9d799533df38",
-          "path": "dummyindex/evolve/observe/models.py",
-          "source_location": "L40"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
@@ -9656,18 +9143,8 @@
           "source_location": "L1"
         },
         {
-          "id": "models_rationale_1__acaae18b17e515ff",
-          "path": "dummyindex/evolve/probation/models.py",
-          "source_location": "L1"
-        },
-        {
           "id": "models_rationale_1__b20875d736a04353",
           "path": "dummyindex/context/domains/audit/models.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "models_rationale_1__bf2f9d799533df38",
-          "path": "dummyindex/evolve/observe/models.py",
           "source_location": "L1"
         },
         {
@@ -9831,33 +9308,17 @@
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
     },
     {
-      "original_id": "models_rationale_22",
+      "original_id": "models_rationale_21",
       "candidates": [
         {
-          "id": "models_rationale_22__b20875d736a04353",
-          "path": "dummyindex/context/domains/audit/models.py",
-          "source_location": "L22"
+          "id": "models_rationale_21__0576ad0ef5113d2f",
+          "path": "dummyindex/context/domains/features/scan/models.py",
+          "source_location": "L21"
         },
         {
-          "id": "models_rationale_22__bf2f9d799533df38",
-          "path": "dummyindex/evolve/observe/models.py",
-          "source_location": "L22"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
-      "original_id": "models_rationale_24",
-      "candidates": [
-        {
-          "id": "models_rationale_24__a4cfee1f9be29d77",
+          "id": "models_rationale_21__a4cfee1f9be29d77",
           "path": "dummyindex/context/shared/lesson/models.py",
-          "source_location": "L24"
-        },
-        {
-          "id": "models_rationale_24__f6a24b0f393bf9c2",
-          "path": "dummyindex/context/domains/buildloop/models.py",
-          "source_location": "L24"
+          "source_location": "L21"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
@@ -9943,17 +9404,17 @@
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
     },
     {
-      "original_id": "models_rationale_58",
+      "original_id": "models_rationale_57",
       "candidates": [
         {
-          "id": "models_rationale_58__4882d159d8af7f01",
-          "path": "dummyindex/context/installer/link/models.py",
-          "source_location": "L58"
+          "id": "models_rationale_57__9b37460c748d2af6",
+          "path": "dummyindex/context/domains/proposals/models.py",
+          "source_location": "L57"
         },
         {
-          "id": "models_rationale_58__bf2f9d799533df38",
-          "path": "dummyindex/evolve/observe/models.py",
-          "source_location": "L58"
+          "id": "models_rationale_57__a4cfee1f9be29d77",
+          "path": "dummyindex/context/shared/lesson/models.py",
+          "source_location": "L57"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
@@ -10171,27 +9632,6 @@
           "id": "render_rationale_1__ef79fc9ba52b03f8",
           "path": "dummyindex/context/domains/preflight/render.py",
           "source_location": "L1"
-        },
-        {
-          "id": "render_rationale_1__f53fb3b86d6f6d3f",
-          "path": "dummyindex/evolve/probation/render.py",
-          "source_location": "L1"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
-      "original_id": "render_rationale_134",
-      "candidates": [
-        {
-          "id": "render_rationale_134__8cf6aa723045258f",
-          "path": "dummyindex/context/usage/render.py",
-          "source_location": "L134"
-        },
-        {
-          "id": "render_rationale_134__f53fb3b86d6f6d3f",
-          "path": "dummyindex/evolve/probation/render.py",
-          "source_location": "L134"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
@@ -10228,22 +9668,6 @@
         {
           "id": "resolve_rationale_1__9c76622ced87641b",
           "path": "dummyindex/context/domains/memory/miner/resolve.py",
-          "source_location": "L1"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
-      "original_id": "rules_rationale_1",
-      "candidates": [
-        {
-          "id": "rules_rationale_1__8877fbead06acd4f",
-          "path": "dummyindex/evolve/probation/rules.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "rules_rationale_1__8f3bf77c7a119134",
-          "path": "dummyindex/context/shared/lesson/rules.py",
           "source_location": "L1"
         }
       ],
@@ -10380,29 +9804,8 @@
           "source_location": "L1"
         },
         {
-          "id": "store_rationale_1__dd89ac45d8b69b71",
-          "path": "dummyindex/evolve/probation/store.py",
-          "source_location": "L1"
-        },
-        {
           "id": "store_rationale_1__f402543d1f26eb9b",
           "path": "dummyindex/context/domains/proposals/store.py",
-          "source_location": "L1"
-        }
-      ],
-      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
-    },
-    {
-      "original_id": "sync_rationale_1",
-      "candidates": [
-        {
-          "id": "sync_rationale_1__3aa54084420939bc",
-          "path": "dummyindex/context/domains/requirements/sync.py",
-          "source_location": "L1"
-        },
-        {
-          "id": "sync_rationale_1__a96346e0fbcd270d",
-          "path": "dummyindex/evolve/probation/sync.py",
           "source_location": "L1"
         }
       ],

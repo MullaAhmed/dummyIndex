@@ -4,17 +4,17 @@ _Pointer list — the canonical entries (with confidence + broken-references) li
 
 - [`tests/data/repo-style-budget.txt`](../../../tests/data/repo-style-budget.txt) (**high** — ruleset 1) _matched on:_ `path:dummyindex/skills/equip/sourcing.md`
 - [`docs/reference/01-conventions.md`](../../../docs/reference/01-conventions.md) (**medium** — 01 — Conventions) _matched on:_ `path:dummyindex/__init__.py, symbol:DocReorgAction`
-  - ⚠ broken refs: `_common.py`, `dummyindex.evolve.cli.evolve`, `dummyindex.evolve.evolve_learning`, … +38 more
+  - ⚠ broken refs: `_common.py`, `security.py`, `sanitize_label`, … +34 more
 - [`docs/guide/04-data-model.md`](../../../docs/guide/04-data-model.md) (**medium** — 04 — `.context/` data model) _matched on:_ `symbol:store`
   - ⚠ broken refs: `entry_points`, `graph-communities.json`, `seed-rank.json`, … +6 more
 - [`CHANGELOG.md`](../../../CHANGELOG.md) (**low** — Changelog) _matched on:_ `path:dummyindex/__init__.py, symbol:EquipmentItem`
-  - ⚠ broken refs: `X.Y.ZbN`, `0.38.0b1`, `benchmarks/retrieval/RESULTS.md`, … +139 more
+  - ⚠ broken refs: `X.Y.ZbN`, `0.38.0b1`, `benchmarks/retrieval/RESULTS.md`, … +140 more
 - [`docs/sources/installable-sources.md`](../../../docs/sources/installable-sources.md) (**low** — Installable sources catalog) _matched on:_ `path:dummyindex/context/domains/equip/plugins/marketplace.py, symbol:SeedMarketplace`
   - ⚠ broken refs: `.claude-plugin/marketplace.json`, `.claude/settings.json`, `skills.sh`, … +2 more
 - [`SECURITY.md`](../../../SECURITY.md) (**low** — Security Policy) _matched on:_ `symbol:equip`
   - ⚠ broken refs: `context/output/viewer.py`, `escapeHtml()`, `sanitize_label`, … +2 more
 - [`docs/guide/07-cli.md`](../../../docs/guide/07-cli.md) (**low** — 07 — CLI surface) _matched on:_ `symbol:equip`
-  - ⚠ broken refs: `.claude/settings.json`, `.caveman.json`, `.caveman/config.json`, … +74 more
+  - ⚠ broken refs: `.claude/settings.json`, `.caveman.json`, `.caveman/config.json`, … +75 more
 - [`docs/guide/09-lifecycle.md`](../../../docs/guide/09-lifecycle.md) (**low** — 09 — Lifecycle) _matched on:_ `symbol:equip`
   - ⚠ broken refs: `AGENTS.override.md`, `AGENTS.md`, `meta.indexed_commit`, … +10 more
 - [`docs/guide/11-roadmap.md`](../../../docs/guide/11-roadmap.md) (**low** — 11 — Roadmap) _matched on:_ `symbol:equip`
