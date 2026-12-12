@@ -9,4 +9,6 @@
 - `stamp` writes both ratchets before `meta.json`. A failed meta write leaves re-seeded ratchets without a ruleset (`dummyindex/context/domains/restyle/run.py:317-322`).
 - `done` restores the snapshot mtime. Mtime drift then hides the rewrite (`dummyindex/context/domains/restyle/run.py:265-267`).
 - Two glob lists define curated scope. They can diverge (`dummyindex/context/domains/restyle/run.py:61-70`, `dummyindex/context/domains/docbudget/ratchet.py:50-61`).
+- A malformed ratchet line is fatal. Stale well-formed entries stay silent until `--update-ratchet` (`dummyindex/context/domains/docbudget/ratchet.py:128-145`).
+- Non-UTF-8 files score zero style violations (`dummyindex/context/domains/docbudget/style.py:234-240`).
 - Style splits sentences only before uppercase letters (`dummyindex/context/domains/docbudget/style.py:39`).
