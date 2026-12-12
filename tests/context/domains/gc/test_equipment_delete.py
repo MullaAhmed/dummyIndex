@@ -336,6 +336,60 @@ def test_failed_remove_restores_config_bytes_and_keeps_files(
     assert not (tmp_path / ".context" / "config.toml.gc-restore").exists()
 
 
+# --- the config.toml read and write share one context write lock
+
+
+def test_config_read_and_write_run_under_the_context_write_lock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from dummyindex.context.domains.gc import delete as delete_mod
+
+    _seed(tmp_path)
+    _seed_library_and_config(tmp_path)
+    lock = tmp_path / ".context" / "cache" / ".write.lock"
+    held: list[bool] = []
+    real_read = delete_mod.read_requirements
+    real_write = delete_mod.write_requirements
+
+    def read(path: Path):
+        held.append(lock.exists())
+        return real_read(path)
+
+    def write(path: Path, req):
+        held.append(lock.exists())
+        return real_write(path, req)
+
+    monkeypatch.setattr(delete_mod, "read_requirements", read)
+    monkeypatch.setattr(delete_mod, "write_requirements", write)
+
+    assert _delete(tmp_path).deleted is True
+
+    assert held == [True, True]
+    assert not lock.exists()
+
+
+def test_busy_write_lock_refuses_with_a_guard_error_and_changes_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from dummyindex.context.domains.gc import delete as delete_mod
+
+    _seed(tmp_path)
+    _seed_library_and_config(tmp_path)
+    _write(tmp_path / ".context" / "cache" / ".write.lock", "4242")
+    before = _snapshot(tmp_path)
+    real_lock = delete_mod.context_write_lock
+    monkeypatch.setattr(
+        delete_mod,
+        "context_write_lock",
+        lambda context_dir: real_lock(context_dir, timeout=0.2),
+    )
+
+    with pytest.raises(GcTargetError, match="another dummyindex writer"):
+        _delete(tmp_path)
+
+    assert _snapshot(tmp_path) == before
+
+
 # --- an unreadable config.toml never blocks deleting an agent
 
 

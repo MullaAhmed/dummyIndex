@@ -57,7 +57,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from ...shared.atomic_io import is_link
+from ...shared.atomic_io import context_write_lock, is_link
 from ..audit.workspace import audits_root
 from ..audit.workspace import validate_slug as validate_audit_slug
 from ..docbudget import drop_entries
@@ -386,14 +386,15 @@ def delete_equipment_item(
             )
         return DeleteResult(would_delete=True, reason=_describe(plan))
     try:
-        with project_lock(root):
+        # The write lock spans the config.toml read in the plan and the write in apply.
+        with project_lock(root), context_write_lock(root / ".context"):
             plan = _equipment_plan(root, name, force=force)
             if plan is None:
                 return DeleteResult(
                     deleted=False, refused=False, reason="nothing to delete"
                 )
             apply_warning = _equipment_apply(root, plan)
-    except EvolveError as exc:
+    except (EvolveError, TimeoutError) as exc:
         raise GcTargetError(name, str(exc)) from exc
     notes = [w for w in (plan.warning, apply_warning) if w]
     return DeleteResult(deleted=True, refused=False, reason="; ".join(notes) or None)
