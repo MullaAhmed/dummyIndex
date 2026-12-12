@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "ef3f557dbbff75b3ee502458372716d442fbdeaa",
-    "plan.md": "f8c903f57d8f997b558189bb3dfb1f41eac53705",
-    "spec.md": "a7cd94fd8078719eb579c5b51a4d10cc252b4b8d"
+    "concerns.md": "b707deb94b3bc34cc62cd46f9f08f7a2ff345aa6",
+    "plan.md": "dc0d8c7192499e157d41bb5bd6bc30a082d43ad9",
+    "spec.md": "a9eb3d51e632636217511015d59603a96657284c"
   },
   "feature_id": "doc-budget",
   "files": {
@@ -12,13 +12,13 @@
     "dummyindex/context/domains/docbudget/constants.py": "f981380a6c82efb750038f1819636673cb7f61fc",
     "dummyindex/context/domains/docbudget/enums.py": "321b6f72dfc59305358372aac817635428e41e61",
     "dummyindex/context/domains/docbudget/models.py": "55dd8138c49f7dd567d2c96d0b39fb3d3f9d989f",
-    "dummyindex/context/domains/docbudget/ratchet.py": "54fb350d0e36faeec0e540c987d9fae4ca8338e7",
+    "dummyindex/context/domains/docbudget/ratchet.py": "42e996e5766deafeb3b308373917ced5ccd7a4e6",
     "dummyindex/context/domains/docbudget/style.py": "a2d6123a8ce594accdb885006b0a8a389a104df0",
     "dummyindex/context/domains/restyle/__init__.py": "148d261a1dd6efb65f5ac8dba5f56e898ce8cc45",
     "dummyindex/context/domains/restyle/constants.py": "52ab136d4fbad04bed5b1fa79cd4b906c4ee6d7b",
     "dummyindex/context/domains/restyle/errors.py": "4f5d998a7e0bd03d0cf5b6bc09a554ecbcf6950b",
     "dummyindex/context/domains/restyle/models.py": "a487f1ed979504b3894ec13fa17bacf8b1d97291",
-    "dummyindex/context/domains/restyle/run.py": "9ee70aa2abf46ce1355d17df61554e9c1723cb0a",
+    "dummyindex/context/domains/restyle/run.py": "3e5849685319be343a67bf353547990d722797bc",
     "dummyindex/context/domains/restyle/snapshot.py": "2fc7d561094036b85ba985d867c2dfed3c6301f9",
     "tests/context/cli/test_check_budget.py": "f7f8090b8609c0ca94e7634cf0d99cc2f9cbd634",
     "tests/context/cli/test_check_refused_message.py": "c9c186b71eb4d6ca9468966eb05242cfd303ae8d",
@@ -29,12 +29,12 @@
     "tests/context/domains/docbudget/test_style.py": "e5b4bff07a5da283be05638a5049038192ae6853",
     "tests/context/domains/docbudget/test_style_ratchet.py": "a3af2836ec1d9f4616f08665a79d4bac699778f7",
     "tests/context/domains/restyle/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-    "tests/context/domains/restyle/test_run.py": "979bd00d5ad7cb05fe0ba024f9242dc45ae800b0",
-    "tests/context/domains/restyle/test_snapshot.py": "7bc84e2192b8b6eb95344f0c585c01eab679cfa0",
+    "tests/context/domains/restyle/test_run.py": "314d7a0c8b9d580ecd6353f894cd985573292d71",
+    "tests/context/domains/restyle/test_snapshot.py": "854b5b7fcfe2a26c0a9957974198fde43804d638",
     "tests/context/output/test_template_style.py": "761953039e694f91595e4ba18d6f06e35c729683",
     "tests/data/repo-style-budget.txt": "1062dda39d24b7d21e37f5f296fd6a8d1b8d863c",
     "tests/data/skill-budget.txt": "e247e75860552f57fd0bd40121f058e6015e1f23",
     "tests/test_repo_doc_style.py": "7e78efb5204effda796c3d7411de48f4005d4177"
   },
-  "verified_commit": "20b64c1f15badc8b171458c82a202cd9b9760d97"
+  "verified_commit": "ec6897eaa963a6d1619fcd4629afa789494ca513"
 }
