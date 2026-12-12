@@ -85,7 +85,7 @@
     {
       "path": "dummyindex/context/build/context_upgrade.py",
       "language": "python",
-      "symbols": 24,
+      "symbols": 25,
       "owners": [
         "index-lifecycle"
       ],
@@ -761,7 +761,7 @@
     {
       "path": "dummyindex/context/cli/refresh.py",
       "language": "python",
-      "symbols": 2,
+      "symbols": 3,
       "owners": [
         "cli-dispatch"
       ],
@@ -935,7 +935,7 @@
     {
       "path": "dummyindex/context/domains/audit/log.py",
       "language": "python",
-      "symbols": 7,
+      "symbols": 8,
       "owners": [
         "council"
       ],
@@ -985,7 +985,7 @@
     {
       "path": "dummyindex/context/domains/buildloop/checklist.py",
       "language": "python",
-      "symbols": 14,
+      "symbols": 15,
       "owners": [
         "build-loop"
       ],
@@ -1046,7 +1046,7 @@
     {
       "path": "dummyindex/context/domains/buildloop/receipts.py",
       "language": "python",
-      "symbols": 8,
+      "symbols": 9,
       "owners": [
         "build-loop"
       ],
@@ -1086,7 +1086,7 @@
     {
       "path": "dummyindex/context/domains/council.py",
       "language": "python",
-      "symbols": 14,
+      "symbols": 15,
       "owners": [
         "council"
       ],
@@ -1159,7 +1159,7 @@
     {
       "path": "dummyindex/context/domains/doc_reorg/discovery.py",
       "language": "python",
-      "symbols": 2,
+      "symbols": 3,
       "owners": [
         "doc-reorg"
       ],
@@ -1833,7 +1833,7 @@
     {
       "path": "dummyindex/context/domains/features/indexes.py",
       "language": "python",
-      "symbols": 16,
+      "symbols": 18,
       "owners": [
         "feature-taxonomy"
       ],
@@ -1853,7 +1853,7 @@
     {
       "path": "dummyindex/context/domains/features/ops.py",
       "language": "python",
-      "symbols": 8,
+      "symbols": 10,
       "owners": [
         "council",
         "feature-taxonomy"
@@ -2415,7 +2415,7 @@
     {
       "path": "dummyindex/context/domains/memory/roll.py",
       "language": "python",
-      "symbols": 4,
+      "symbols": 5,
       "owners": [
         "session-memory"
       ],
@@ -2829,7 +2829,7 @@
     {
       "path": "dummyindex/context/domains/sessions.py",
       "language": "python",
-      "symbols": 23,
+      "symbols": 24,
       "owners": [
         "usage-report"
       ],
@@ -2922,7 +2922,7 @@
     {
       "path": "dummyindex/context/domains/source_docs/writers.py",
       "language": "python",
-      "symbols": 4,
+      "symbols": 3,
       "owners": [
         "source-docs"
       ],
@@ -3215,7 +3215,7 @@
     {
       "path": "dummyindex/context/installer/install/project_init.py",
       "language": "python",
-      "symbols": 9,
+      "symbols": 10,
       "owners": [
         "install-surface"
       ],
@@ -3385,7 +3385,7 @@
     {
       "path": "dummyindex/context/output/instructions.py",
       "language": "python",
-      "symbols": 17,
+      "symbols": 16,
       "owners": [
         "agent-instructions"
       ],
@@ -3780,7 +3780,7 @@
     {
       "path": "dummyindex/context/reconcile_gate.py",
       "language": "python",
-      "symbols": 17,
+      "symbols": 16,
       "owners": [
         "session-memory"
       ],
@@ -4067,7 +4067,7 @@
     {
       "path": "tests/context/build/test_context_upgrade.py",
       "language": "python",
-      "symbols": 49,
+      "symbols": 50,
       "owners": [
         "index-lifecycle"
       ],
@@ -4607,7 +4607,7 @@
     {
       "path": "tests/context/cli/test_debt_cli.py",
       "language": "python",
-      "symbols": 11,
+      "symbols": 12,
       "owners": [
         "debt-ledger",
         "tree-enrich"
@@ -4952,7 +4952,7 @@
     {
       "path": "tests/context/cli/test_subcommand_help.py",
       "language": "python",
-      "symbols": 12,
+      "symbols": 13,
       "owners": [
         "repo-tooling",
         "tree-enrich"
@@ -5063,10 +5063,20 @@
     {
       "path": "tests/context/domains/audit/test_audit_domain.py",
       "language": "python",
-      "symbols": 45,
+      "symbols": 47,
       "owners": [
         "audit-panel",
         "council"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
+      "path": "tests/context/domains/audit/test_resolve_model_config.py",
+      "language": "python",
+      "symbols": 1,
+      "owners": [
+        "audit-panel"
       ],
       "state": "indexed",
       "reason": ""
@@ -5084,7 +5094,7 @@
     {
       "path": "tests/context/domains/debt/test_harvest.py",
       "language": "python",
-      "symbols": 17,
+      "symbols": 20,
       "owners": [
         "debt-ledger",
         "source-docs"
@@ -5376,6 +5386,16 @@
       "reason": ""
     },
     {
+      "path": "tests/context/domains/equip/test_equip_lifecycle_containment.py",
+      "language": "python",
+      "symbols": 4,
+      "owners": [
+        "equip"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
       "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py",
       "language": "python",
       "symbols": 10,
@@ -5460,7 +5480,7 @@
     {
       "path": "tests/context/domains/equip/test_equip_specialists.py",
       "language": "python",
-      "symbols": 47,
+      "symbols": 48,
       "owners": [
         "equip"
       ],
@@ -5528,9 +5548,19 @@
       "reason": ""
     },
     {
+      "path": "tests/context/domains/features/test_id_guards.py",
+      "language": "python",
+      "symbols": 8,
+      "owners": [
+        "feature-taxonomy"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
       "path": "tests/context/domains/features/test_index_rebuild.py",
       "language": "python",
-      "symbols": 42,
+      "symbols": 48,
       "owners": [
         "feature-taxonomy"
       ],
@@ -5540,7 +5570,7 @@
     {
       "path": "tests/context/domains/features/test_lock_safety.py",
       "language": "python",
-      "symbols": 7,
+      "symbols": 10,
       "owners": [
         "feature-taxonomy"
       ],
@@ -5661,7 +5691,7 @@
     {
       "path": "tests/context/domains/gc/test_equipment_delete.py",
       "language": "python",
-      "symbols": 23,
+      "symbols": 25,
       "owners": [
         "gc"
       ],
@@ -5819,6 +5849,16 @@
       "reason": ""
     },
     {
+      "path": "tests/context/domains/memory/test_memory_locking.py",
+      "language": "python",
+      "symbols": 5,
+      "owners": [
+        "session-memory"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
       "path": "tests/context/domains/memory/test_nudge.py",
       "language": "python",
       "symbols": 22,
@@ -5871,7 +5911,7 @@
     {
       "path": "tests/context/domains/requirements/test_check.py",
       "language": "python",
-      "symbols": 37,
+      "symbols": 38,
       "owners": [
         "required-setup"
       ],
@@ -5881,7 +5921,7 @@
     {
       "path": "tests/context/domains/requirements/test_gate.py",
       "language": "python",
-      "symbols": 30,
+      "symbols": 32,
       "owners": [
         "required-setup"
       ],
@@ -5891,7 +5931,7 @@
     {
       "path": "tests/context/domains/requirements/test_seed.py",
       "language": "python",
-      "symbols": 7,
+      "symbols": 8,
       "owners": [
         "required-setup"
       ],
@@ -5931,7 +5971,7 @@
     {
       "path": "tests/context/domains/restyle/test_run.py",
       "language": "python",
-      "symbols": 30,
+      "symbols": 31,
       "owners": [
         "doc-budget"
       ],
@@ -5941,7 +5981,7 @@
     {
       "path": "tests/context/domains/restyle/test_snapshot.py",
       "language": "python",
-      "symbols": 14,
+      "symbols": 13,
       "owners": [
         "doc-budget"
       ],
@@ -5971,7 +6011,7 @@
     {
       "path": "tests/context/domains/test_build_stable_ids.py",
       "language": "python",
-      "symbols": 8,
+      "symbols": 9,
       "owners": [
         "build-loop"
       ],
@@ -5982,6 +6022,16 @@
       "path": "tests/context/domains/test_buildloop_check_runner.py",
       "language": "python",
       "symbols": 52,
+      "owners": [
+        "build-loop"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
+      "path": "tests/context/domains/test_buildloop_checklist_root.py",
+      "language": "python",
+      "symbols": 6,
       "owners": [
         "build-loop"
       ],
@@ -6039,6 +6089,16 @@
       "reason": ""
     },
     {
+      "path": "tests/context/domains/test_buildloop_ruling.py",
+      "language": "python",
+      "symbols": 3,
+      "owners": [
+        "build-loop"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
       "path": "tests/context/domains/test_checklist_lint.py",
       "language": "python",
       "symbols": 5,
@@ -6071,7 +6131,7 @@
     {
       "path": "tests/context/domains/test_config.py",
       "language": "python",
-      "symbols": 117,
+      "symbols": 119,
       "owners": [
         "audit-panel"
       ],
@@ -6110,6 +6170,16 @@
       "reason": ""
     },
     {
+      "path": "tests/context/domains/test_council_log_integrity.py",
+      "language": "python",
+      "symbols": 4,
+      "owners": [
+        "council"
+      ],
+      "state": "indexed",
+      "reason": ""
+    },
+    {
       "path": "tests/context/domains/test_dev_pick.py",
       "language": "python",
       "symbols": 35,
@@ -6122,7 +6192,7 @@
     {
       "path": "tests/context/domains/test_doc_reorg.py",
       "language": "python",
-      "symbols": 17,
+      "symbols": 20,
       "owners": [
         "doc-reorg"
       ],
@@ -6152,7 +6222,7 @@
     {
       "path": "tests/context/domains/test_enrich.py",
       "language": "python",
-      "symbols": 18,
+      "symbols": 19,
       "owners": [
         "tree-enrich"
       ],
@@ -6283,7 +6353,7 @@
     {
       "path": "tests/context/domains/test_reality_check.py",
       "language": "python",
-      "symbols": 58,
+      "symbols": 59,
       "owners": [
         "reality-check",
         "tree-enrich"
@@ -6294,7 +6364,7 @@
     {
       "path": "tests/context/domains/test_sessions.py",
       "language": "python",
-      "symbols": 19,
+      "symbols": 20,
       "owners": [
         "usage-report"
       ],
@@ -6304,7 +6374,7 @@
     {
       "path": "tests/context/domains/test_source_docs.py",
       "language": "python",
-      "symbols": 36,
+      "symbols": 37,
       "owners": [
         "source-docs"
       ],
@@ -6474,7 +6544,7 @@
     {
       "path": "tests/context/output/test_agents_md.py",
       "language": "python",
-      "symbols": 48,
+      "symbols": 50,
       "owners": [
         "codex-guidance"
       ],
@@ -6534,7 +6604,7 @@
     {
       "path": "tests/context/output/test_instructions.py",
       "language": "python",
-      "symbols": 27,
+      "symbols": 28,
       "owners": [
         "agent-instructions"
       ],
@@ -6564,7 +6634,7 @@
     {
       "path": "tests/context/output/test_refresh_indexes.py",
       "language": "python",
-      "symbols": 5,
+      "symbols": 7,
       "owners": [
         "source-docs"
       ],
@@ -6604,7 +6674,7 @@
     {
       "path": "tests/context/output/test_update_path_templates.py",
       "language": "python",
-      "symbols": 10,
+      "symbols": 11,
       "owners": [
         "agent-instructions"
       ],
@@ -6674,7 +6744,7 @@
     {
       "path": "tests/context/pipeline/extract/test_extract_hardening.py",
       "language": "python",
-      "symbols": 6,
+      "symbols": 7,
       "owners": [
         "extraction-pipeline"
       ],
@@ -6865,7 +6935,7 @@
     {
       "path": "tests/context/test_hooks_requirements.py",
       "language": "python",
-      "symbols": 26,
+      "symbols": 28,
       "owners": [
         "required-setup"
       ],
@@ -6885,7 +6955,7 @@
     {
       "path": "tests/context/test_reconcile_gate_wording.py",
       "language": "python",
-      "symbols": 5,
+      "symbols": 4,
       "owners": [
         "session-memory"
       ],
@@ -7106,7 +7176,7 @@
     {
       "path": "tests/test_install.py",
       "language": "python",
-      "symbols": 142,
+      "symbols": 143,
       "owners": [
         "install-surface"
       ],
@@ -7235,8 +7305,8 @@
       "reason": ""
     }
   ],
-  "source_count": 717,
-  "symbol_count": 7928,
+  "source_count": 724,
+  "symbol_count": 8013,
   "unassigned": [],
   "excluded": [
     {
@@ -7488,22 +7558,6 @@
       "reason": "hidden or generated directory; subtree excluded"
     },
     {
-      "path": "dummyindex/evolve/__pycache__",
-      "reason": "hidden or generated directory; subtree excluded"
-    },
-    {
-      "path": "dummyindex/evolve/cli/__pycache__",
-      "reason": "hidden or generated directory; subtree excluded"
-    },
-    {
-      "path": "dummyindex/evolve/observe/__pycache__",
-      "reason": "hidden or generated directory; subtree excluded"
-    },
-    {
-      "path": "dummyindex/evolve/probation/__pycache__",
-      "reason": "hidden or generated directory; subtree excluded"
-    },
-    {
       "path": "dummyindex/skills/__pycache__",
       "reason": "hidden or generated directory; subtree excluded"
     },
@@ -7645,14 +7699,6 @@
     },
     {
       "path": "tests/eval/__pycache__",
-      "reason": "hidden or generated directory; subtree excluded"
-    },
-    {
-      "path": "tests/evolve/__pycache__",
-      "reason": "hidden or generated directory; subtree excluded"
-    },
-    {
-      "path": "tests/evolve/cli/__pycache__",
       "reason": "hidden or generated directory; subtree excluded"
     },
     {
@@ -9791,6 +9837,22 @@
           "id": "status_rationale_1__fa93c7780e5c1bcd",
           "path": "dummyindex/context/cli/status.py",
           "source_location": "L1"
+        }
+      ],
+      "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."
+    },
+    {
+      "original_id": "status_rationale_125",
+      "candidates": [
+        {
+          "id": "status_rationale_125__a358a58a07c2fb4e",
+          "path": "dummyindex/context/domains/equip/lifecycle/status.py",
+          "source_location": "L125"
+        },
+        {
+          "id": "status_rationale_125__fa93c7780e5c1bcd",
+          "path": "dummyindex/context/cli/status.py",
+          "source_location": "L125"
         }
       ],
       "reason": "Multiple distinct source definitions share a legacy identifier; uncertain references stay ambiguous."

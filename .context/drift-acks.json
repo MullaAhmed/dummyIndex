@@ -1,4 +1,12 @@
 {
   "schema_version": 1,
-  "acks": []
+  "acks": [
+    {
+      "feature_id": "build-loop",
+      "path": "tests/context/domains/test_build_stable_ids.py",
+      "acked_sha": "16f89e3e82399d64fd454bfcd97a034a8ac9aedf",
+      "reason": "Test-only change: the checklists move under .context/ to match the checklist_root contract (7e6e3707). No behavior change; build-loop docs already state the contract.",
+      "ts": "2026-12-12T07:58:53.069903"
+    }
+  ]
 }

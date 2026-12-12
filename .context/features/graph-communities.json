@@ -10,286 +10,218 @@
         {
           "id": "tests_context_output_test_instructions_import_py",
           "label": "test_instructions_import.py",
-          "score": 1.632e-05,
+          "score": 1.624e-05,
           "path": "tests/context/output/test_instructions_import.py:1"
         },
         {
           "id": "test_instructions_import_test_instructions_imports_in_fresh_process",
           "label": "test_instructions_imports_in_fresh_process()",
-          "score": 9.17e-06,
+          "score": 9.13e-06,
           "path": "tests/context/output/test_instructions_import.py:16"
         }
       ]
     },
     {
       "slug": "agent-instructions-test-skills-doc-hygiene-py",
-      "size": 60,
+      "size": 56,
       "feature": "agent-instructions",
       "summary": "Anti-regression guard for shipped skill + generated-doc prose.  Deliberately s",
       "members": [
         {
           "id": "tests_test_skills_doc_hygiene_py",
           "label": "test_skills_doc_hygiene.py",
-          "score": 0.00027213,
+          "score": 0.00027001,
           "path": "tests/test_skills_doc_hygiene.py:1"
         },
         {
           "id": "test_skills_doc_hygiene_all_skill_markdown",
           "label": "_all_skill_markdown()",
-          "score": 3.252e-05,
+          "score": 3.232e-05,
           "path": "tests/test_skills_doc_hygiene.py:30"
         },
         {
           "id": "test_skills_doc_hygiene_plan_skill",
           "label": "_plan_skill()",
-          "score": 3.102e-05,
+          "score": 3.081e-05,
           "path": "tests/test_skills_doc_hygiene.py:261"
         },
         {
           "id": "test_skills_doc_hygiene_gc_skill",
           "label": "_gc_skill()",
-          "score": 2.788e-05,
+          "score": 2.77e-05,
           "path": "tests/test_skills_doc_hygiene.py:304"
         },
         {
           "id": "test_skills_doc_hygiene_build_skill",
           "label": "_build_skill()",
-          "score": 2.748e-05,
+          "score": 2.73e-05,
           "path": "tests/test_skills_doc_hygiene.py:223"
         },
         {
           "id": "test_skills_doc_hygiene_installed_skill_sources",
           "label": "_installed_skill_sources()",
-          "score": 2.13e-05,
+          "score": 2.117e-05,
           "path": "tests/test_skills_doc_hygiene.py:38"
         },
         {
           "id": "test_skills_doc_hygiene_scan_council_doc",
           "label": "_scan_council_doc()",
-          "score": 2.081e-05,
+          "score": 2.068e-05,
           "path": "tests/test_skills_doc_hygiene.py:690"
         },
         {
           "id": "test_skills_doc_hygiene_test_codebase_scan_doc_requires_symbol_ref_and_evidence",
           "label": "test_codebase_scan_doc_requires_symbol_ref_and_evidence()",
-          "score": 1.894e-05,
+          "score": 1.883e-05,
           "path": "tests/test_skills_doc_hygiene.py:705"
-        },
-        {
-          "id": "test_skills_doc_hygiene_test_playbooks_pair_rebuild_with_reconcile_for_new_files",
-          "label": "test_playbooks_pair_rebuild_with_reconcile_for_new_files()",
-          "score": 1.737e-05,
-          "path": "tests/test_skills_doc_hygiene.py:750"
         },
         {
           "id": "test_skills_doc_hygiene_test_installed_skill_frontmatter_is_agent_skills_portable",
           "label": "test_installed_skill_frontmatter_is_agent_skills_portable()",
-          "score": 1.49e-05,
+          "score": 1.481e-05,
           "path": "tests/test_skills_doc_hygiene.py:48"
+        },
+        {
+          "id": "test_skills_doc_hygiene_test_no_install_scope_user_skew_remedy",
+          "label": "test_no_install_scope_user_skew_remedy()",
+          "score": 1.407e-05,
+          "path": "tests/test_skills_doc_hygiene.py:123"
         }
       ]
     },
     {
       "slug": "audit-panel-auditslugerror",
-      "size": 131,
+      "size": 119,
       "feature": "audit-panel",
       "summary": "Raised when a slug is empty or unsafe as a folder name.",
       "members": [
         {
           "id": "errors_auditslugerror",
           "label": "AuditSlugError",
-          "score": 0.00060547,
+          "score": 0.00060094,
           "path": "dummyindex/context/domains/audit/errors.py:10"
-        },
-        {
-          "id": "errors_auditerror",
-          "label": "AuditError",
-          "score": 0.00054535,
-          "path": "dummyindex/context/domains/audit/errors.py:6"
         },
         {
           "id": "models_personacard",
           "label": "PersonaCard",
-          "score": 0.0005448,
+          "score": 0.00054118,
           "path": "dummyindex/context/domains/audit/models.py:68"
+        },
+        {
+          "id": "errors_auditerror",
+          "label": "AuditError",
+          "score": 0.00053646,
+          "path": "dummyindex/context/domains/audit/errors.py:6"
         },
         {
           "id": "tests_context_domains_audit_test_audit_domain_py",
           "label": "test_audit_domain.py",
-          "score": 0.00045772,
+          "score": 0.00046562,
           "path": "tests/context/domains/audit/test_audit_domain.py:1"
         },
         {
           "id": "dummyindex_context_domains_audit_workspace_py",
           "label": "workspace.py",
-          "score": 0.00040074,
+          "score": 0.00039522,
           "path": "dummyindex/context/domains/audit/workspace.py:1"
         },
         {
           "id": "errors_auditlogerror",
           "label": "AuditLogError",
-          "score": 0.00038753,
+          "score": 0.00037718,
           "path": "dummyindex/context/domains/audit/errors.py:55"
-        },
-        {
-          "id": "enums_logstatus",
-          "label": "LogStatus",
-          "score": 0.00035734,
-          "path": "dummyindex/context/domains/audit/enums.py:18"
         },
         {
           "id": "catalog_rosteragent",
           "label": "RosterAgent",
-          "score": 0.00034229,
+          "score": 0.0003393,
           "path": "dummyindex/context/domains/audit/catalog.py:35"
+        },
+        {
+          "id": "enums_logstatus",
+          "label": "LogStatus",
+          "score": 0.00033626,
+          "path": "dummyindex/context/domains/audit/enums.py:18"
         },
         {
           "id": "workspace_ensure_audit",
           "label": "ensure_audit()",
-          "score": 0.00033271,
-          "path": "dummyindex/context/domains/audit/workspace.py:134"
+          "score": 0.00032912,
+          "path": "dummyindex/context/domains/audit/workspace.py:135"
         },
         {
           "id": "dummyindex_context_domains_audit_log_py",
           "label": "log.py",
-          "score": 0.0003061,
+          "score": 0.00030364,
           "path": "dummyindex/context/domains/audit/log.py:1"
         }
       ]
     },
     {
       "slug": "audit-panel-test-config-py",
-      "size": 263,
+      "size": 189,
       "feature": "audit-panel",
       "summary": "Tests for the onboarding config (`.context/config.json`): domain round-trip (re",
       "members": [
         {
           "id": "tests_context_domains_test_config_py",
           "label": "test_config.py",
-          "score": 0.00060108,
+          "score": 0.00060746,
           "path": "tests/context/domains/test_config.py:1"
+        },
+        {
+          "id": "dummyindex_context_domains_config_py",
+          "label": "config.py",
+          "score": 0.00059292,
+          "path": "dummyindex/context/domains/config.py:1"
         },
         {
           "id": "config_read_config",
           "label": "read_config()",
-          "score": 0.00049863,
-          "path": "dummyindex/context/domains/config.py:501"
+          "score": 0.00049471,
+          "path": "dummyindex/context/domains/config.py:502"
         },
         {
           "id": "config_default_config",
           "label": "default_config()",
-          "score": 0.00047612,
-          "path": "dummyindex/context/domains/config.py:431"
-        },
-        {
-          "id": "test_config_context_dir",
-          "label": "_context_dir()",
-          "score": 0.00036958,
-          "path": "tests/context/domains/test_config.py:45"
+          "score": 0.00047772,
+          "path": "dummyindex/context/domains/config.py:432"
         },
         {
           "id": "config_write_config",
           "label": "write_config()",
-          "score": 0.0003648,
-          "path": "dummyindex/context/domains/config.py:745"
+          "score": 0.00037894,
+          "path": "dummyindex/context/domains/config.py:748"
         },
         {
-          "id": "default_plugins_wire_default_plugins",
-          "label": "wire_default_plugins()",
-          "score": 0.00035912,
-          "path": "dummyindex/context/default_plugins.py:441"
+          "id": "test_config_context_dir",
+          "label": "_context_dir()",
+          "score": 0.00037735,
+          "path": "tests/context/domains/test_config.py:45"
         },
         {
-          "id": "tests_context_test_default_plugins_py",
-          "label": "test_default_plugins.py",
-          "score": 0.00033216,
-          "path": "tests/context/test_default_plugins.py:1"
+          "id": "config_reconcile_default_plugins",
+          "label": "reconcile_default_plugins()",
+          "score": 0.00017112,
+          "path": "dummyindex/context/domains/config.py:700"
         },
         {
-          "id": "dummyindex_context_cli_status_py",
-          "label": "status.py",
-          "score": 0.00030997,
-          "path": "dummyindex/context/cli/status.py:1"
+          "id": "config_from_dict",
+          "label": "from_dict()",
+          "score": 0.0001703,
+          "path": "dummyindex/context/domains/config.py:197"
         },
         {
-          "id": "default_plugins_default_wired",
-          "label": "default_wired()",
-          "score": 0.00029082,
-          "path": "dummyindex/context/default_plugins.py:216"
+          "id": "config_resolve_depth",
+          "label": "resolve_depth()",
+          "score": 0.00016152,
+          "path": "dummyindex/context/domains/config.py:461"
         },
         {
-          "id": "status_collect",
-          "label": "_collect()",
-          "score": 0.00027846,
-          "path": "dummyindex/context/cli/status.py:36"
-        }
-      ]
-    },
-    {
-      "slug": "audit-panel-test-equip-py",
-      "size": 94,
-      "feature": "audit-panel",
-      "summary": "Tests for `dummyindex context equip` \u2014 templates-first toolkit rendering.",
-      "members": [
-        {
-          "id": "tests_context_domains_equip_test_equip_py",
-          "label": "test_equip.py",
-          "score": 0.0004717,
-          "path": "tests/context/domains/equip/test_equip.py:1"
-        },
-        {
-          "id": "detect_detect_stack",
-          "label": "detect_stack()",
-          "score": 0.00036702,
-          "path": "dummyindex/context/domains/equip/generate/detect.py:145"
-        },
-        {
-          "id": "dummyindex_context_domains_equip_generate_detect_py",
-          "label": "detect.py",
-          "score": 0.00031295,
-          "path": "dummyindex/context/domains/equip/generate/detect.py:1"
-        },
-        {
-          "id": "render_render_template",
-          "label": "render_template()",
-          "score": 0.0002526,
-          "path": "dummyindex/context/domains/equip/generate/render.py:57"
-        },
-        {
-          "id": "detect_detect_toolchain",
-          "label": "_detect_toolchain()",
-          "score": 0.00016432,
-          "path": "dummyindex/context/domains/equip/generate/detect.py:186"
-        },
-        {
-          "id": "detect_manifest_blob",
-          "label": "_manifest_blob()",
-          "score": 0.00013988,
-          "path": "dummyindex/context/domains/equip/generate/detect.py:296"
-        },
-        {
-          "id": "detect_detect_evidence",
-          "label": "_detect_evidence()",
-          "score": 0.00013263,
-          "path": "dummyindex/context/domains/equip/generate/detect.py:261"
-        },
-        {
-          "id": "safety_is_safe_to_write",
-          "label": "is_safe_to_write()",
-          "score": 0.00011107,
-          "path": "dummyindex/context/domains/equip/wiring/safety.py:17"
-        },
-        {
-          "id": "test_equip_project",
-          "label": "_project()",
-          "score": 0.000108,
-          "path": "tests/context/domains/equip/test_equip.py:658"
-        },
-        {
-          "id": "detect_first_token",
-          "label": "_first_token()",
-          "score": 9.919e-05,
-          "path": "dummyindex/context/domains/equip/generate/detect.py:217"
+          "id": "config_reconcile_wired_with_equipment",
+          "label": "reconcile_wired_with_equipment()",
+          "score": 0.00015294,
+          "path": "dummyindex/context/domains/config.py:648"
         }
       ]
     },
@@ -302,13 +234,13 @@
         {
           "id": "tests_test_skills_audit_model_py",
           "label": "test_skills_audit_model.py",
-          "score": 1.632e-05,
+          "score": 1.624e-05,
           "path": "tests/test_skills_audit_model.py:1"
         },
         {
           "id": "test_skills_audit_model_test_audit_skill_asks_for_a_model_only_when_the_cli_needs_one",
           "label": "test_audit_skill_asks_for_a_model_only_when_the_cli_needs_one()",
-          "score": 9.17e-06,
+          "score": 9.13e-06,
           "path": "tests/test_skills_audit_model.py:15"
         }
       ]
@@ -317,67 +249,67 @@
       "slug": "behavior-gate-behaviorcheck",
       "size": 69,
       "feature": "behavior-gate",
-      "summary": "The four observable-shape rules probed from ``ALWAYS_ON_OUTPUT_POLICY``.",
+      "summary": "The four observable-shape rules probed from ``ALWAYS_ON_OUTPUT_POLICY``.      Th",
       "members": [
         {
           "id": "behavior_gate_behaviorcheck",
           "label": "BehaviorCheck",
-          "score": 0.00013771,
-          "path": "tests/eval/behavior_gate.py:30"
+          "score": 0.00013695,
+          "path": "tests/eval/behavior_gate.py:33"
         },
         {
           "id": "behavior_gate_behaviorverdict",
           "label": "BehaviorVerdict",
-          "score": 0.00012709,
-          "path": "tests/eval/behavior_gate.py:60"
+          "score": 0.00012641,
+          "path": "tests/eval/behavior_gate.py:63"
         },
         {
           "id": "tests_eval_behavior_gate_py",
           "label": "behavior_gate.py",
-          "score": 9.992e-05,
+          "score": 9.936e-05,
           "path": "tests/eval/behavior_gate.py:1"
         },
         {
           "id": "tests_eval_behavior_arms_py",
           "label": "behavior_arms.py",
-          "score": 7.369e-05,
+          "score": 7.326e-05,
           "path": "tests/eval/behavior_arms.py:1"
         },
         {
           "id": "behavior_gate_unknownbehaviorcheckerror",
           "label": "UnknownBehaviorCheckError",
-          "score": 5.831e-05,
-          "path": "tests/eval/behavior_gate.py:23"
+          "score": 5.8e-05,
+          "path": "tests/eval/behavior_gate.py:26"
         },
         {
           "id": "tests_eval_test_behavior_gate_py",
           "label": "test_behavior_gate.py",
-          "score": 5.019e-05,
+          "score": 4.994e-05,
           "path": "tests/eval/test_behavior_gate.py:1"
         },
         {
           "id": "behavior_gate_grade_response",
           "label": "grade_response()",
-          "score": 4.707e-05,
-          "path": "tests/eval/behavior_gate.py:413"
+          "score": 4.683e-05,
+          "path": "tests/eval/behavior_gate.py:416"
         },
         {
           "id": "behavior_arms_behaviorarmerror",
           "label": "BehaviorArmError",
-          "score": 3.469e-05,
+          "score": 3.448e-05,
           "path": "tests/eval/behavior_arms.py:26"
         },
         {
           "id": "behavior_arms_arm",
           "label": "Arm",
-          "score": 3.402e-05,
+          "score": 3.38e-05,
           "path": "tests/eval/behavior_arms.py:33"
         },
         {
           "id": "behavior_gate_behaviorgateerror",
           "label": "BehaviorGateError",
-          "score": 3.265e-05,
-          "path": "tests/eval/behavior_gate.py:19"
+          "score": 3.244e-05,
+          "path": "tests/eval/behavior_gate.py:22"
         }
       ]
     },
@@ -390,129 +322,129 @@
         {
           "id": "test_waves_upgrade_build",
           "label": "_build()",
-          "score": 3.699e-05,
+          "score": 3.681e-05,
           "path": "tests/context/cli/test_waves_upgrade.py:60"
         },
         {
           "id": "tests_context_cli_test_waves_upgrade_py",
           "label": "test_waves_upgrade.py",
-          "score": 3.29e-05,
+          "score": 3.274e-05,
           "path": "tests/context/cli/test_waves_upgrade.py:1"
         },
         {
           "id": "test_waves_upgrade_make_proposal",
           "label": "_make_proposal()",
-          "score": 2.686e-05,
+          "score": 2.673e-05,
           "path": "tests/context/cli/test_waves_upgrade.py:36"
         },
         {
           "id": "test_waves_upgrade_test_bare_generated_agent_name_upgrades_and_pins",
           "label": "test_bare_generated_agent_name_upgrades_and_pins()",
-          "score": 1.283e-05,
+          "score": 1.277e-05,
           "path": "tests/context/cli/test_waves_upgrade.py:86"
         },
         {
           "id": "test_waves_upgrade_test_agent_prefixed_tag_pins_to_pool_entry",
           "label": "test_agent_prefixed_tag_pins_to_pool_entry()",
-          "score": 9.05e-06,
+          "score": 9e-06,
           "path": "tests/context/cli/test_waves_upgrade.py:105"
         },
         {
           "id": "test_waves_upgrade_test_invalid_proposal_routing_fails_the_wave_loudly",
           "label": "test_invalid_proposal_routing_fails_the_wave_loudly()",
-          "score": 9.05e-06,
+          "score": 9e-06,
           "path": "tests/context/cli/test_waves_upgrade.py:207"
         },
         {
           "id": "test_waves_upgrade_test_pin_bypasses_capability_scoring",
           "label": "test_pin_bypasses_capability_scoring()",
-          "score": 9.05e-06,
+          "score": 9e-06,
           "path": "tests/context/cli/test_waves_upgrade.py:162"
         },
         {
           "id": "test_waves_upgrade_test_skill_kind_via_tag_stays_main_session_without_note",
           "label": "test_skill_kind_via_tag_stays_main_session_without_note()",
-          "score": 9.05e-06,
+          "score": 9e-06,
           "path": "tests/context/cli/test_waves_upgrade.py:131"
         },
         {
           "id": "test_waves_upgrade_test_text_mode_prints_upgrade_notes",
           "label": "test_text_mode_prints_upgrade_notes()",
-          "score": 9.05e-06,
+          "score": 9e-06,
           "path": "tests/context/cli/test_waves_upgrade.py:219"
         },
         {
           "id": "test_waves_upgrade_test_unknown_agent_tag_fails_safe",
           "label": "test_unknown_agent_tag_fails_safe()",
-          "score": 9.05e-06,
+          "score": 9e-06,
           "path": "tests/context/cli/test_waves_upgrade.py:118"
         }
       ]
     },
     {
       "slug": "build-loop-buildlooperror",
-      "size": 369,
+      "size": 379,
       "feature": "build-loop",
       "summary": "Raised when checklist parsing / flipping or task\u2192equipment mapping     can't sa",
       "members": [
         {
           "id": "errors_buildlooperror",
           "label": "BuildLoopError",
-          "score": 0.00132259,
+          "score": 0.00138599,
           "path": "dummyindex/context/domains/buildloop/errors.py:6"
-        },
-        {
-          "id": "enums_dimension",
-          "label": "Dimension",
-          "score": 0.000681,
-          "path": "dummyindex/context/domains/equip/enums.py:55"
         },
         {
           "id": "models_itemkind",
           "label": "ItemKind",
-          "score": 0.00065522,
+          "score": 0.00069702,
           "path": "dummyindex/context/domains/buildloop/models.py:23"
         },
         {
-          "id": "checklist_parse_checklist",
-          "label": "parse_checklist()",
-          "score": 0.00061008,
-          "path": "dummyindex/context/domains/buildloop/checklist.py:65"
+          "id": "enums_dimension",
+          "label": "Dimension",
+          "score": 0.00067766,
+          "path": "dummyindex/context/domains/equip/enums.py:55"
         },
         {
           "id": "models_checklistitem",
           "label": "ChecklistItem",
-          "score": 0.00059244,
+          "score": 0.00063455,
           "path": "dummyindex/context/domains/buildloop/models.py:31"
+        },
+        {
+          "id": "checklist_parse_checklist",
+          "label": "parse_checklist()",
+          "score": 0.00059706,
+          "path": "dummyindex/context/domains/buildloop/checklist.py:65"
         },
         {
           "id": "errors_checkfailederror",
           "label": "CheckFailedError",
-          "score": 0.0005638,
+          "score": 0.00058243,
           "path": "dummyindex/context/domains/buildloop/errors.py:11"
         },
         {
           "id": "models_choice",
           "label": "Choice",
-          "score": 0.00048278,
+          "score": 0.00048019,
           "path": "dummyindex/context/domains/buildloop/models.py:45"
         },
         {
           "id": "dummyindex_context_cli_build_loop_waves_py",
           "label": "waves.py",
-          "score": 0.00042615,
+          "score": 0.00042398,
           "path": "dummyindex/context/cli/build_loop/waves.py:1"
         },
         {
           "id": "mapping_map_task_to_equipment",
           "label": "map_task_to_equipment()",
-          "score": 0.00037212,
+          "score": 0.00036995,
           "path": "dummyindex/context/domains/buildloop/mapping.py:327"
         },
         {
           "id": "dummyindex_context_domains_buildloop_checklist_py",
           "label": "checklist.py",
-          "score": 0.00034683,
+          "score": 0.00035622,
           "path": "dummyindex/context/domains/buildloop/checklist.py:1"
         }
       ]
@@ -526,61 +458,61 @@
         {
           "id": "tests_context_cli_test_build_cli_deferred_py",
           "label": "test_build_cli_deferred.py",
-          "score": 4.092e-05,
+          "score": 4.072e-05,
           "path": "tests/context/cli/test_build_cli_deferred.py:1"
         },
         {
           "id": "test_build_cli_deferred_build",
           "label": "_build()",
-          "score": 4.002e-05,
+          "score": 3.982e-05,
           "path": "tests/context/cli/test_build_cli_deferred.py:25"
         },
         {
           "id": "test_build_cli_deferred_make",
           "label": "_make()",
-          "score": 3.356e-05,
+          "score": 3.339e-05,
           "path": "tests/context/cli/test_build_cli_deferred.py:13"
         },
         {
           "id": "test_build_cli_deferred_test_bare_check_on_item_with_declared_check_runs_it",
           "label": "test_bare_check_on_item_with_declared_check_runs_it()",
-          "score": 9.93e-06,
+          "score": 9.88e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:142"
         },
         {
           "id": "test_build_cli_deferred_test_first_tick_moves_planned_to_in_progress_and_done_is_kept",
           "label": "test_first_tick_moves_planned_to_in_progress_and_done_is_kept()",
-          "score": 9.93e-06,
+          "score": 9.88e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:149"
         },
         {
           "id": "test_build_cli_deferred_test_skip_and_defer_also_move_to_in_progress",
           "label": "test_skip_and_defer_also_move_to_in_progress()",
-          "score": 9.93e-06,
+          "score": 9.88e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:159"
         },
         {
           "id": "test_build_cli_deferred_status",
           "label": "_status()",
-          "score": 9.87e-06,
+          "score": 9.82e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:29"
         },
         {
           "id": "test_build_cli_deferred_test_defer_keeps_task_id_and_a_later_check_with_receipt_path_succeeds",
           "label": "test_defer_keeps_task_id_and_a_later_check_with_receipt_path_succeeds()",
-          "score": 7.81e-06,
+          "score": 7.78e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:69"
         },
         {
           "id": "test_build_cli_deferred_test_defer_without_reason_is_a_usage_error",
           "label": "test_defer_without_reason_is_a_usage_error()",
-          "score": 7.81e-06,
+          "score": 7.78e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:105"
         },
         {
           "id": "test_build_cli_deferred_test_gate_instruction_defers_or_decides_never_asks_user",
           "label": "test_gate_instruction_defers_or_decides_never_asks_user()",
-          "score": 7.81e-06,
+          "score": 7.78e-06,
           "path": "tests/context/cli/test_build_cli_deferred.py:176"
         }
       ]
@@ -594,62 +526,130 @@
         {
           "id": "tests_test_skills_build_autonomy_py",
           "label": "test_skills_build_autonomy.py",
-          "score": 3.313e-05,
+          "score": 3.297e-05,
           "path": "tests/test_skills_build_autonomy.py:1"
         },
         {
           "id": "test_skills_build_autonomy_build_skill",
           "label": "_build_skill()",
-          "score": 2.933e-05,
+          "score": 2.919e-05,
           "path": "tests/test_skills_build_autonomy.py:12"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_applies_a_learning_patch_without_waiting",
           "label": "test_build_skill_applies_a_learning_patch_without_waiting()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:69"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_closeout_carries_deferred_items",
           "label": "test_build_skill_closeout_carries_deferred_items()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:48"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_drops_stop_and_ask_wording",
           "label": "test_build_skill_drops_stop_and_ask_wording()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:54"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_gate_goes_to_decisions_model",
           "label": "test_build_skill_gate_goes_to_decisions_model()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:40"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_keeps_no_substitution_rule",
           "label": "test_build_skill_keeps_no_substitution_rule()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:24"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_says_the_cli_runs_the_declared_check",
           "label": "test_build_skill_says_the_cli_runs_the_declared_check()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:31"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_takes_the_only_open_proposal_without_asking",
           "label": "test_build_skill_takes_the_only_open_proposal_without_asking()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:61"
         },
         {
           "id": "test_skills_build_autonomy_test_build_skill_teaches_defer_for_blocked_items",
           "label": "test_build_skill_teaches_defer_for_blocked_items()",
-          "score": 7.5e-06,
+          "score": 7.46e-06,
           "path": "tests/test_skills_build_autonomy.py:17"
+        }
+      ]
+    },
+    {
+      "slug": "cli-dispatch-councilmode",
+      "size": 279,
+      "feature": "cli-dispatch",
+      "summary": "Council depth modes (passed via `/dummyindex --mode`).",
+      "members": [
+        {
+          "id": "council_batch_councilmode",
+          "label": "CouncilMode",
+          "score": 0.00123569,
+          "path": "dummyindex/context/domains/council_batch.py:40"
+        },
+        {
+          "id": "dummyindex_context_cli_common_py",
+          "label": "common.py",
+          "score": 0.00101976,
+          "path": "dummyindex/context/cli/common.py:1"
+        },
+        {
+          "id": "dummyindex_context_cli_init_py__981a4bef7253793b",
+          "label": "__init__.py",
+          "score": 0.00100712,
+          "path": "dummyindex/context/cli/__init__.py:1"
+        },
+        {
+          "id": "common_resolve_context_root",
+          "label": "resolve_context_root()",
+          "score": 0.00095905,
+          "path": "dummyindex/context/cli/common.py:13"
+        },
+        {
+          "id": "common_usage_error",
+          "label": "usage_error()",
+          "score": 0.00080932,
+          "path": "dummyindex/context/cli/common.py:41"
+        },
+        {
+          "id": "common_parse_path_and_root",
+          "label": "parse_path_and_root()",
+          "score": 0.000791,
+          "path": "dummyindex/context/cli/common.py:112"
+        },
+        {
+          "id": "dummyindex_context_domains_fleet_py",
+          "label": "fleet.py",
+          "score": 0.00076173,
+          "path": "dummyindex/context/domains/fleet.py:1"
+        },
+        {
+          "id": "fleet_fleetrunerror",
+          "label": "FleetRunError",
+          "score": 0.00067361,
+          "path": "dummyindex/context/domains/fleet.py:45"
+        },
+        {
+          "id": "fleet_unitstatus",
+          "label": "UnitStatus",
+          "score": 0.00055495,
+          "path": "dummyindex/context/domains/fleet.py:49"
+        },
+        {
+          "id": "fleet_create_run",
+          "label": "create_run()",
+          "score": 0.00045055,
+          "path": "dummyindex/context/domains/fleet.py:181"
         }
       ]
     },
@@ -662,402 +662,334 @@
         {
           "id": "dummyindex_context_build_manifest_py",
           "label": "manifest.py",
-          "score": 0.00028047,
+          "score": 0.00027895,
           "path": "dummyindex/context/build/manifest.py:1"
         },
         {
           "id": "manifest_write_manifest__02a5fae4907a0050",
           "label": "write_manifest()",
-          "score": 0.00021615,
+          "score": 0.0002147,
           "path": "dummyindex/context/build/manifest.py:76"
         },
         {
           "id": "manifest_read_manifest__02a5fae4907a0050",
           "label": "read_manifest()",
-          "score": 0.00019157,
+          "score": 0.00019059,
           "path": "dummyindex/context/build/manifest.py:114"
         },
         {
           "id": "manifest_manifest",
           "label": "Manifest",
-          "score": 0.00013958,
+          "score": 0.0001388,
           "path": "dummyindex/context/build/manifest.py:44"
         },
         {
           "id": "manifest_fileentry",
           "label": "FileEntry",
-          "score": 0.00012769,
+          "score": 0.00012704,
           "path": "dummyindex/context/build/manifest.py:27"
         },
         {
           "id": "manifest_driftreport",
           "label": "DriftReport",
-          "score": 0.00011435,
+          "score": 0.00011374,
           "path": "dummyindex/context/build/manifest.py:60"
         },
         {
           "id": "manifest_from_path",
           "label": "from_path()",
-          "score": 8.245e-05,
+          "score": 8.197e-05,
           "path": "dummyindex/context/build/manifest.py:36"
-        },
-        {
-          "id": "tests_context_cli_test_check_index_py",
-          "label": "test_check_index.py",
-          "score": 7.345e-05,
-          "path": "tests/context/cli/test_check_index.py:1"
         },
         {
           "id": "manifest_manifest_to_dict",
           "label": ".to_dict()",
-          "score": 7.341e-05,
+          "score": 7.298e-05,
           "path": "dummyindex/context/build/manifest.py:50"
+        },
+        {
+          "id": "tests_context_cli_test_check_index_py",
+          "label": "test_check_index.py",
+          "score": 7.29e-05,
+          "path": "tests/context/cli/test_check_index.py:1"
         },
         {
           "id": "manifest_fileentry_to_dict",
           "label": ".to_dict()",
-          "score": 5.367e-05,
+          "score": 5.341e-05,
           "path": "dummyindex/context/build/manifest.py:32"
         }
       ]
     },
     {
       "slug": "context-query-contextsubcommand",
-      "size": 126,
+      "size": 119,
       "feature": "context-query",
       "summary": "`dummyindex context <subcommand>` \u2014 the closed dispatch alphabet.      `ingest",
       "members": [
         {
           "id": "enums_contextsubcommand",
           "label": "ContextSubcommand",
-          "score": 0.00077905,
+          "score": 0.00077913,
           "path": "dummyindex/context/enums.py:101"
         },
         {
           "id": "dummyindex_context_domains_query_py",
           "label": "query.py",
-          "score": 0.00052822,
+          "score": 0.00052487,
           "path": "dummyindex/context/domains/query.py:1"
         },
         {
           "id": "query_query",
           "label": "query()",
-          "score": 0.00044569,
+          "score": 0.00044241,
           "path": "dummyindex/context/domains/query.py:271"
         },
         {
           "id": "enums_requirementsverb",
           "label": "RequirementsVerb",
-          "score": 0.00034583,
+          "score": 0.00034296,
           "path": "dummyindex/context/enums.py:164"
         },
         {
           "id": "enums_memoryverb",
           "label": "MemoryVerb",
-          "score": 0.00027016,
+          "score": 0.00026643,
           "path": "dummyindex/context/domains/memory/enums.py:17"
         },
         {
           "id": "tests_context_domains_test_query_py",
           "label": "test_query.py",
-          "score": 0.00023854,
+          "score": 0.00023608,
           "path": "tests/context/domains/test_query.py:1"
         },
         {
           "id": "query_build_match",
           "label": "_build_match()",
-          "score": 0.00023358,
+          "score": 0.00023228,
           "path": "dummyindex/context/domains/query.py:608"
         },
         {
           "id": "enums_equipverb",
           "label": "EquipVerb",
-          "score": 0.00023336,
+          "score": 0.00023114,
           "path": "dummyindex/context/domains/equip/enums.py:33"
         },
         {
           "id": "main_run_usage",
           "label": "_run_usage()",
-          "score": 0.00020539,
+          "score": 0.00020417,
           "path": "dummyindex/__main__.py:41"
         },
         {
           "id": "help_usage_for",
           "label": "usage_for()",
-          "score": 0.00015579,
-          "path": "dummyindex/context/cli/help.py:819"
+          "score": 0.00015979,
+          "path": "dummyindex/context/cli/help.py:820"
         }
       ]
     },
     {
-      "slug": "council-dev-pick-py",
-      "size": 62,
+      "slug": "council-subagenttype",
+      "size": 146,
       "feature": "council",
-      "summary": "Stack-aware author picker for the council.  Given a feature's file list and th",
+      "summary": "Exact global Claude agent identifiers a persona dispatches to.      Wire-compa",
       "members": [
+        {
+          "id": "dev_pick_subagenttype",
+          "label": "SubagentType",
+          "score": 0.00114423,
+          "path": "dummyindex/context/domains/dev_pick.py:21"
+        },
         {
           "id": "dummyindex_context_domains_dev_pick_py",
           "label": "dev_pick.py",
-          "score": 0.00099976,
+          "score": 0.00099469,
           "path": "dummyindex/context/domains/dev_pick.py:1"
+        },
+        {
+          "id": "council_councillogerror",
+          "label": "CouncilLogError",
+          "score": 0.00037746,
+          "path": "dummyindex/context/domains/council.py:58"
+        },
+        {
+          "id": "tests_context_domains_test_council_batch_py",
+          "label": "test_council_batch.py",
+          "score": 0.0003714,
+          "path": "tests/context/domains/test_council_batch.py:1"
+        },
+        {
+          "id": "council_batch_next_batch",
+          "label": "next_batch()",
+          "score": 0.0003616,
+          "path": "dummyindex/context/domains/council_batch.py:247"
+        },
+        {
+          "id": "dummyindex_context_domains_council_py",
+          "label": "council.py",
+          "score": 0.00035949,
+          "path": "dummyindex/context/domains/council.py:1"
         },
         {
           "id": "dev_pick_pick_dev",
           "label": "pick_dev()",
-          "score": 0.00033758,
+          "score": 0.00033571,
           "path": "dummyindex/context/domains/dev_pick.py:253"
+        },
+        {
+          "id": "dummyindex_context_domains_council_batch_py",
+          "label": "council_batch.py",
+          "score": 0.00033185,
+          "path": "dummyindex/context/domains/council_batch.py:1"
         },
         {
           "id": "dev_pick_any_path_endswith",
           "label": "_any_path_endswith()",
-          "score": 0.00030803,
+          "score": 0.00030652,
           "path": "dummyindex/context/domains/dev_pick.py:127"
         },
         {
-          "id": "dev_pick_is_data",
-          "label": "_is_data()",
-          "score": 0.00020454,
-          "path": "dummyindex/context/domains/dev_pick.py:198"
-        },
-        {
-          "id": "tests_context_domains_test_dev_pick_py",
-          "label": "test_dev_pick.py",
-          "score": 0.00020349,
-          "path": "tests/context/domains/test_dev_pick.py:1"
-        },
-        {
-          "id": "dev_pick_frontend_framework",
-          "label": "_frontend_framework()",
-          "score": 0.00018807,
-          "path": "dummyindex/context/domains/dev_pick.py:172"
-        },
-        {
-          "id": "dev_pick_any_segment_in",
-          "label": "_any_segment_in()",
-          "score": 0.00017575,
-          "path": "dummyindex/context/domains/dev_pick.py:136"
-        },
-        {
-          "id": "dev_pick_is_ai",
-          "label": "_is_ai()",
-          "score": 0.00016056,
-          "path": "dummyindex/context/domains/dev_pick.py:206"
-        },
-        {
-          "id": "test_dev_pick_fs",
-          "label": "_fs()",
-          "score": 0.00015894,
-          "path": "tests/context/domains/test_dev_pick.py:14"
-        },
-        {
-          "id": "dev_pick_harvest_dep_tokens",
-          "label": "harvest_dep_tokens()",
-          "score": 0.00015077,
-          "path": "dummyindex/context/domains/dev_pick.py:300"
+          "id": "council_batch_councilstage",
+          "label": "CouncilStage",
+          "score": 0.00024083,
+          "path": "dummyindex/context/domains/council_batch.py:30"
         }
       ]
     },
     {
       "slug": "debt-ledger-debtrow",
-      "size": 38,
+      "size": 35,
       "feature": "debt-ledger",
       "summary": "One debt marker found on a true comment line of a Python source file.      ``m",
       "members": [
         {
           "id": "models_debtrow",
           "label": "DebtRow",
-          "score": 0.00046259,
+          "score": 0.00045739,
           "path": "dummyindex/context/domains/debt/models.py:15"
         },
         {
           "id": "models_debtledger",
           "label": "DebtLedger",
-          "score": 0.00040175,
+          "score": 0.00039627,
           "path": "dummyindex/context/domains/debt/models.py:43"
         },
         {
           "id": "harvest_harvest_debt",
           "label": "harvest_debt()",
-          "score": 0.00030691,
-          "path": "dummyindex/context/domains/debt/harvest.py:24"
+          "score": 0.00032396,
+          "path": "dummyindex/context/domains/debt/harvest.py:26"
         },
         {
           "id": "dummyindex_context_domains_debt_models_py",
           "label": "models.py",
-          "score": 0.00026951,
+          "score": 0.0002669,
           "path": "dummyindex/context/domains/debt/models.py:1"
         },
         {
           "id": "dummyindex_context_domains_debt_harvest_py",
           "label": "harvest.py",
-          "score": 0.00025545,
+          "score": 0.00025159,
           "path": "dummyindex/context/domains/debt/harvest.py:1"
-        },
-        {
-          "id": "debt_run",
-          "label": "run()",
-          "score": 0.00021011,
-          "path": "dummyindex/context/cli/debt.py:21"
-        },
-        {
-          "id": "dummyindex_context_cli_debt_py",
-          "label": "debt.py",
-          "score": 0.00020172,
-          "path": "dummyindex/context/cli/debt.py:1"
         },
         {
           "id": "tests_context_domains_debt_test_harvest_py",
           "label": "test_harvest.py",
-          "score": 0.00019873,
+          "score": 0.00021587,
           "path": "tests/context/domains/debt/test_harvest.py:1"
         },
         {
           "id": "harvest_parse_marker",
           "label": "_parse_marker()",
-          "score": 0.00017249,
-          "path": "dummyindex/context/domains/debt/harvest.py:75"
+          "score": 0.00017045,
+          "path": "dummyindex/context/domains/debt/harvest.py:99"
         },
         {
           "id": "harvest_rows_for_file",
           "label": "_rows_for_file()",
-          "score": 0.0001598,
-          "path": "dummyindex/context/domains/debt/harvest.py:50"
+          "score": 0.00015697,
+          "path": "dummyindex/context/domains/debt/harvest.py:59"
+        },
+        {
+          "id": "dummyindex_context_domains_debt_init_py",
+          "label": "__init__.py",
+          "score": 0.00011717,
+          "path": "dummyindex/context/domains/debt/__init__.py:1"
+        },
+        {
+          "id": "harvest_matching_prefix",
+          "label": "_matching_prefix()",
+          "score": 0.00011156,
+          "path": "dummyindex/context/domains/debt/harvest.py:86"
         }
       ]
     },
     {
-      "slug": "doc-budget-budgetviolation",
-      "size": 146,
+      "slug": "doc-budget-doctokenlosserror",
+      "size": 228,
       "feature": "doc-budget",
-      "summary": "One doc over budget. ``recorded`` is ``None`` for an unrecorded doc.",
+      "summary": "A rewrite drops or changes protected tokens; names each doc and token.",
       "members": [
+        {
+          "id": "errors_doctokenlosserror",
+          "label": "DocTokenLossError",
+          "score": 0.00104099,
+          "path": "dummyindex/context/domains/restyle/errors.py:24"
+        },
+        {
+          "id": "errors_restylerunerror",
+          "label": "RestyleRunError",
+          "score": 0.00076462,
+          "path": "dummyindex/context/domains/restyle/errors.py:20"
+        },
+        {
+          "id": "errors_restyleerror",
+          "label": "RestyleError",
+          "score": 0.00057235,
+          "path": "dummyindex/context/domains/restyle/errors.py:6"
+        },
         {
           "id": "models_budgetviolation",
           "label": "BudgetViolation",
-          "score": 0.00056329,
+          "score": 0.0005602,
           "path": "dummyindex/context/domains/docbudget/models.py:11"
         },
         {
           "id": "enums_budgetgroup",
           "label": "BudgetGroup",
-          "score": 0.00052143,
+          "score": 0.00051853,
           "path": "dummyindex/context/domains/docbudget/enums.py:10"
         },
         {
           "id": "models_updateresult",
           "label": "UpdateResult",
-          "score": 0.00051744,
+          "score": 0.0005146,
           "path": "dummyindex/context/domains/docbudget/models.py:29"
+        },
+        {
+          "id": "dummyindex_context_domains_restyle_run_py",
+          "label": "run.py",
+          "score": 0.00050883,
+          "path": "dummyindex/context/domains/restyle/run.py:1"
+        },
+        {
+          "id": "run_begin",
+          "label": "begin()",
+          "score": 0.0004192,
+          "path": "dummyindex/context/domains/restyle/run.py:150"
         },
         {
           "id": "dummyindex_context_domains_docbudget_ratchet_py",
           "label": "ratchet.py",
-          "score": 0.00040754,
+          "score": 0.00040471,
           "path": "dummyindex/context/domains/docbudget/ratchet.py:1"
         },
         {
-          "id": "dummyindex_context_cli_check_py",
-          "label": "check.py",
-          "score": 0.00039951,
-          "path": "dummyindex/context/cli/check.py:1"
-        },
-        {
-          "id": "style_lint_text",
-          "label": "lint_text()",
-          "score": 0.00039213,
-          "path": "dummyindex/context/domains/docbudget/style.py:179"
-        },
-        {
-          "id": "dummyindex_context_domains_docbudget_style_py",
-          "label": "style.py",
-          "score": 0.00029715,
-          "path": "dummyindex/context/domains/docbudget/style.py:1"
-        },
-        {
-          "id": "check_run",
-          "label": "run()",
-          "score": 0.00028878,
-          "path": "dummyindex/context/cli/check.py:34"
-        },
-        {
-          "id": "tests_context_domains_docbudget_test_style_py",
-          "label": "test_style.py",
-          "score": 0.00025007,
-          "path": "tests/context/domains/docbudget/test_style.py:1"
-        },
-        {
-          "id": "check_run_version_check",
-          "label": "_run_version_check()",
-          "score": 0.00022926,
-          "path": "dummyindex/context/cli/check.py:496"
-        }
-      ]
-    },
-    {
-      "slug": "doc-budget-councilmode",
-      "size": 251,
-      "feature": "doc-budget",
-      "summary": "Council depth modes (passed via `/dummyindex --mode`).",
-      "members": [
-        {
-          "id": "council_batch_councilmode",
-          "label": "CouncilMode",
-          "score": 0.00124218,
-          "path": "dummyindex/context/domains/council_batch.py:40"
-        },
-        {
-          "id": "dev_pick_subagenttype",
-          "label": "SubagentType",
-          "score": 0.00115063,
-          "path": "dummyindex/context/domains/dev_pick.py:21"
-        },
-        {
-          "id": "errors_doctokenlosserror",
-          "label": "DocTokenLossError",
-          "score": 0.00104753,
-          "path": "dummyindex/context/domains/restyle/errors.py:24"
-        },
-        {
-          "id": "dummyindex_context_cli_common_py",
-          "label": "common.py",
-          "score": 0.0010329,
-          "path": "dummyindex/context/cli/common.py:1"
-        },
-        {
-          "id": "common_usage_error",
-          "label": "usage_error()",
-          "score": 0.0008183,
-          "path": "dummyindex/context/cli/common.py:41"
-        },
-        {
-          "id": "errors_restylerunerror",
-          "label": "RestyleRunError",
-          "score": 0.00077035,
-          "path": "dummyindex/context/domains/restyle/errors.py:20"
-        },
-        {
-          "id": "dummyindex_context_domains_fleet_py",
-          "label": "fleet.py",
-          "score": 0.00076585,
-          "path": "dummyindex/context/domains/fleet.py:1"
-        },
-        {
-          "id": "fleet_fleetrunerror",
-          "label": "FleetRunError",
-          "score": 0.00067736,
-          "path": "dummyindex/context/domains/fleet.py:45"
-        },
-        {
-          "id": "errors_restyleerror",
-          "label": "RestyleError",
-          "score": 0.00057552,
-          "path": "dummyindex/context/domains/restyle/errors.py:6"
-        },
-        {
-          "id": "fleet_unitstatus",
-          "label": "UnitStatus",
-          "score": 0.00055793,
-          "path": "dummyindex/context/domains/fleet.py:49"
+          "id": "errors_tokenlosserror",
+          "label": "TokenLossError",
+          "score": 0.00039187,
+          "path": "dummyindex/context/domains/restyle/errors.py:10"
         }
       ]
     },
@@ -1070,402 +1002,266 @@
         {
           "id": "tests_context_cli_test_check_budget_py",
           "label": "test_check_budget.py",
-          "score": 4.97e-05,
+          "score": 4.946e-05,
           "path": "tests/context/cli/test_check_budget.py:1"
         },
         {
           "id": "test_check_budget_style",
           "label": "_style()",
-          "score": 2.719e-05,
+          "score": 2.705e-05,
           "path": "tests/context/cli/test_check_budget.py:32"
         },
         {
           "id": "test_check_budget_ratchet",
           "label": "_ratchet()",
-          "score": 2.679e-05,
+          "score": 2.666e-05,
           "path": "tests/context/cli/test_check_budget.py:22"
         },
         {
           "id": "test_check_budget_run",
           "label": "_run()",
-          "score": 2.305e-05,
+          "score": 2.293e-05,
           "path": "tests/context/cli/test_check_budget.py:28"
         },
         {
           "id": "test_check_budget_write",
           "label": "_write()",
-          "score": 1.867e-05,
+          "score": 1.858e-05,
           "path": "tests/context/cli/test_check_budget.py:16"
         },
         {
           "id": "test_check_budget_doc",
           "label": "_doc()",
-          "score": 1.865e-05,
+          "score": 1.856e-05,
           "path": "tests/context/cli/test_check_budget.py:36"
         },
         {
           "id": "test_check_budget_test_update_ratchet_requires_budget_or_style",
           "label": "test_update_ratchet_requires_budget_or_style()",
-          "score": 1.021e-05,
+          "score": 1.015e-05,
           "path": "tests/context/cli/test_check_budget.py:89"
         },
         {
           "id": "test_check_budget_test_budget_update_leaves_style_ratchet_untouched",
           "label": "test_budget_update_leaves_style_ratchet_untouched()",
-          "score": 1.009e-05,
+          "score": 1.004e-05,
           "path": "tests/context/cli/test_check_budget.py:95"
         },
         {
           "id": "test_check_budget_test_grown_doc_fails_with_path",
           "label": "test_grown_doc_fails_with_path()",
-          "score": 1.009e-05,
+          "score": 1.004e-05,
           "path": "tests/context/cli/test_check_budget.py:42"
         },
         {
           "id": "test_check_budget_test_skills_group_grown_fails",
           "label": "test_skills_group_grown_fails()",
-          "score": 1.009e-05,
+          "score": 1.004e-05,
           "path": "tests/context/cli/test_check_budget.py:57"
         }
       ]
     },
     {
-      "slug": "doc-reorg-docbackup",
-      "size": 41,
+      "slug": "doc-reorg-restoreresult",
+      "size": 44,
       "feature": "doc-reorg",
-      "summary": "A snapshot of the repo's prose docs taken before an in-place reorg.",
+      "summary": "Outcome of restoring a backup.      ``restored``: docs the restore overwrites",
       "members": [
-        {
-          "id": "models_docbackup",
-          "label": "DocBackup",
-          "score": 0.00032129,
-          "path": "dummyindex/context/domains/doc_reorg/models.py:10"
-        },
         {
           "id": "models_restoreresult",
           "label": "RestoreResult",
-          "score": 0.00032116,
+          "score": 0.0003164,
           "path": "dummyindex/context/domains/doc_reorg/models.py:26"
+        },
+        {
+          "id": "models_docbackup",
+          "label": "DocBackup",
+          "score": 0.00031586,
+          "path": "dummyindex/context/domains/doc_reorg/models.py:10"
         },
         {
           "id": "errors_backuperror",
           "label": "BackupError",
-          "score": 0.00032028,
+          "score": 0.00031454,
           "path": "dummyindex/context/domains/doc_reorg/errors.py:16"
         },
         {
           "id": "errors_dirtytreeerror",
           "label": "DirtyTreeError",
-          "score": 0.0003085,
+          "score": 0.00030267,
           "path": "dummyindex/context/domains/doc_reorg/errors.py:10"
+        },
+        {
+          "id": "discovery_discover_doc_files",
+          "label": "discover_doc_files()",
+          "score": 0.00021354,
+          "path": "dummyindex/context/domains/doc_reorg/discovery.py:26"
         },
         {
           "id": "dummyindex_context_domains_doc_reorg_safety_py",
           "label": "safety.py",
-          "score": 0.00021965,
+          "score": 0.00021243,
           "path": "dummyindex/context/domains/doc_reorg/safety.py:1"
         },
         {
           "id": "safety_backup_docs",
           "label": "backup_docs()",
-          "score": 0.00020333,
+          "score": 0.00020422,
           "path": "dummyindex/context/domains/doc_reorg/safety.py:70"
-        },
-        {
-          "id": "discovery_discover_doc_files",
-          "label": "discover_doc_files()",
-          "score": 0.00018767,
-          "path": "dummyindex/context/domains/doc_reorg/discovery.py:26"
         },
         {
           "id": "safety_restore_backup",
           "label": "restore_backup()",
-          "score": 0.00018479,
-          "path": "dummyindex/context/domains/doc_reorg/safety.py:116"
+          "score": 0.00017874,
+          "path": "dummyindex/context/domains/doc_reorg/safety.py:117"
         },
         {
           "id": "doc_reorg_run",
           "label": "run()",
-          "score": 0.00017445,
+          "score": 0.00016868,
           "path": "dummyindex/context/cli/doc_reorg.py:18"
         },
         {
           "id": "errors_docreorgerror",
           "label": "DocReorgError",
-          "score": 0.00016601,
+          "score": 0.00016389,
           "path": "dummyindex/context/domains/doc_reorg/errors.py:6"
         }
       ]
     },
     {
-      "slug": "equip-build-catalog",
-      "size": 117,
+      "slug": "equip-build-preflight-report",
+      "size": 200,
       "feature": "equip",
-      "summary": "Decide the full equip toolkit for this repo. Pure; no I/O.      Baseline speci",
+      "summary": "Inventory the existing Claude Code setup at ``project_root``.      Never writes.",
       "members": [
+        {
+          "id": "inventory_build_preflight_report",
+          "label": "build_preflight_report()",
+          "score": 0.0004554,
+          "path": "dummyindex/context/domains/preflight/inventory.py:29"
+        },
+        {
+          "id": "models_settingsstate",
+          "label": "SettingsState",
+          "score": 0.00042576,
+          "path": "dummyindex/context/domains/preflight/models.py:16"
+        },
         {
           "id": "catalog_build_catalog",
           "label": "build_catalog()",
-          "score": 0.0003418,
+          "score": 0.0003397,
           "path": "dummyindex/context/domains/equip/generate/catalog.py:162"
+        },
+        {
+          "id": "render_render_preflight_md",
+          "label": "render_preflight_md()",
+          "score": 0.00032434,
+          "path": "dummyindex/context/domains/preflight/render.py:28"
         },
         {
           "id": "tests_context_domains_equip_test_equip_specialists_py",
           "label": "test_equip_specialists.py",
-          "score": 0.00031689,
+          "score": 0.0003189,
           "path": "tests/context/domains/equip/test_equip_specialists.py:1"
         },
         {
-          "id": "specialists_templated_capabilities",
-          "label": "templated_capabilities()",
-          "score": 0.0001971,
-          "path": "dummyindex/context/domains/equip/generate/specialists.py:271"
+          "id": "dummyindex_context_domains_preflight_render_py",
+          "label": "render.py",
+          "score": 0.00030608,
+          "path": "dummyindex/context/domains/preflight/render.py:1"
         },
         {
-          "id": "adopt_resolve_coverage",
-          "label": "resolve_coverage()",
-          "score": 0.00017704,
-          "path": "dummyindex/context/domains/equip/generate/adopt.py:62"
+          "id": "ownership_contextownership",
+          "label": "ContextOwnership",
+          "score": 0.00030205,
+          "path": "dummyindex/context/domains/preflight/ownership.py:20"
         },
         {
-          "id": "dummyindex_context_domains_equip_generate_proposal_py",
-          "label": "proposal.py",
-          "score": 0.00016965,
-          "path": "dummyindex/context/domains/equip/generate/proposal.py:1"
+          "id": "dummyindex_context_domains_preflight_inventory_py",
+          "label": "inventory.py",
+          "score": 0.00023038,
+          "path": "dummyindex/context/domains/preflight/inventory.py:1"
         },
         {
-          "id": "tests_context_domains_equip_test_equip_catalog_py",
-          "label": "test_equip_catalog.py",
-          "score": 0.0001687,
-          "path": "tests/context/domains/equip/test_equip_catalog.py:1"
+          "id": "tests_context_domains_test_preflight_py",
+          "label": "test_preflight.py",
+          "score": 0.0002258,
+          "path": "tests/context/domains/test_preflight.py:1"
         },
         {
-          "id": "fresh_specialist_caps_from_manifest",
-          "label": "specialist_caps_from_manifest()",
-          "score": 0.00016748,
-          "path": "dummyindex/context/domains/equip/generate/fresh.py:33"
-        },
-        {
-          "id": "proposal_capabilities_from_text",
-          "label": "capabilities_from_text()",
-          "score": 0.000166,
-          "path": "dummyindex/context/domains/equip/generate/proposal.py:32"
-        },
-        {
-          "id": "fresh_project_slug",
-          "label": "project_slug()",
-          "score": 0.00016528,
-          "path": "dummyindex/context/domains/equip/generate/fresh.py:182"
-        },
-        {
-          "id": "test_equip_catalog_report",
-          "label": "_report()",
-          "score": 0.00014291,
-          "path": "tests/context/domains/equip/test_equip_catalog.py:36"
-        }
-      ]
-    },
-    {
-      "slug": "equip-capability-gaps",
-      "size": 17,
-      "feature": "equip",
-      "summary": "``required - covered``, ordered by :class:`Capability` declaration order.",
-      "members": [
-        {
-          "id": "gaps_capability_gaps",
-          "label": "capability_gaps()",
-          "score": 0.00012479,
-          "path": "dummyindex/context/domains/equip/generate/gaps.py:50"
-        },
-        {
-          "id": "tests_context_domains_equip_test_equip_gaps_py",
-          "label": "test_equip_gaps.py",
-          "score": 0.0001037,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:1"
-        },
-        {
-          "id": "gaps_required_capabilities",
-          "label": "required_capabilities()",
-          "score": 9.748e-05,
-          "path": "dummyindex/context/domains/equip/generate/gaps.py:21"
-        },
-        {
-          "id": "gaps_covered_capabilities",
-          "label": "covered_capabilities()",
-          "score": 7.931e-05,
-          "path": "dummyindex/context/domains/equip/generate/gaps.py:16"
-        },
-        {
-          "id": "test_equip_gaps_manifest",
-          "label": "_manifest()",
-          "score": 6.619e-05,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:42"
-        },
-        {
-          "id": "test_equip_gaps_item",
-          "label": "_item()",
-          "score": 4.539e-05,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:32"
-        },
-        {
-          "id": "test_equip_gaps_test_covered_capabilities_unions_every_item",
-          "label": "test_covered_capabilities_unions_every_item()",
-          "score": 3.408e-05,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:49"
-        },
-        {
-          "id": "test_equip_gaps_test_gaps_are_pure_and_repeatable",
-          "label": "test_gaps_are_pure_and_repeatable()",
-          "score": 3.115e-05,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:122"
-        },
-        {
-          "id": "test_equip_gaps_test_gaps_empty_when_fully_covered",
-          "label": "test_gaps_empty_when_fully_covered()",
-          "score": 3.115e-05,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:99"
-        },
-        {
-          "id": "test_equip_gaps_test_gaps_subtract_what_the_manifest_already_covers",
-          "label": "test_gaps_subtract_what_the_manifest_already_covers()",
-          "score": 3.115e-05,
-          "path": "tests/context/domains/equip/test_equip_gaps.py:90"
+          "id": "fresh_fresh_rendered",
+          "label": "fresh_rendered()",
+          "score": 0.00021568,
+          "path": "dummyindex/context/domains/equip/generate/fresh.py:136"
         }
       ]
     },
     {
       "slug": "equip-equipmentkind",
-      "size": 414,
+      "size": 376,
       "feature": "equip",
       "summary": "The kind of tool an :class:`EquipmentItem` represents.      ``PLUGIN`` is a na",
       "members": [
         {
           "id": "enums_equipmentkind",
           "label": "EquipmentKind",
-          "score": 0.00377961,
+          "score": 0.00379432,
           "path": "dummyindex/context/domains/equip/enums.py:8"
         },
         {
           "id": "models_equipmentitem",
           "label": "EquipmentItem",
-          "score": 0.00367261,
+          "score": 0.0036565,
           "path": "dummyindex/context/domains/equip/models.py:77"
         },
         {
           "id": "claude_settings_malformedsettingserror",
           "label": "MalformedSettingsError",
-          "score": 0.00365223,
+          "score": 0.00363169,
           "path": "dummyindex/context/claude_settings.py:18"
         },
         {
           "id": "config_configerror",
           "label": "ConfigError",
-          "score": 0.0033613,
-          "path": "dummyindex/context/domains/config.py:105"
+          "score": 0.00338616,
+          "path": "dummyindex/context/domains/config.py:106"
         },
         {
           "id": "enums_equipmentsource",
           "label": "EquipmentSource",
-          "score": 0.00252977,
+          "score": 0.00254912,
           "path": "dummyindex/context/domains/equip/enums.py:24"
         },
         {
           "id": "models_equipmentmanifest",
           "label": "EquipmentManifest",
-          "score": 0.00251858,
+          "score": 0.00250974,
           "path": "dummyindex/context/domains/equip/models.py:282"
         },
         {
           "id": "default_plugins_wiredentry",
           "label": "WiredEntry",
-          "score": 0.00227384,
+          "score": 0.00226813,
           "path": "dummyindex/context/default_plugins.py:46"
         },
         {
           "id": "default_plugins_wiredkind",
           "label": "WiredKind",
-          "score": 0.00211407,
+          "score": 0.00210381,
           "path": "dummyindex/context/default_plugins.py:26"
         },
         {
           "id": "config_councilmode",
           "label": "CouncilMode",
-          "score": 0.00201065,
-          "path": "dummyindex/context/domains/config.py:53"
+          "score": 0.00199766,
+          "path": "dummyindex/context/domains/config.py:54"
         },
         {
           "id": "enums_candidatekind",
           "label": "CandidateKind",
-          "score": 0.00171328,
+          "score": 0.00170406,
           "path": "dummyindex/context/domains/gc/enums.py:23"
-        }
-      ]
-    },
-    {
-      "slug": "equip-grounding-py",
-      "size": 32,
-      "feature": "equip",
-      "summary": "CLI-owned grounding sidecar: a bounded digest of the project's ``.context/``.",
-      "members": [
-        {
-          "id": "dummyindex_context_domains_equip_generate_grounding_py",
-          "label": "grounding.py",
-          "score": 0.00039805,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:1"
-        },
-        {
-          "id": "grounding_render_grounding",
-          "label": "render_grounding()",
-          "score": 0.00021462,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:111"
-        },
-        {
-          "id": "grounding_write_grounding_sidecars",
-          "label": "write_grounding_sidecars()",
-          "score": 0.00015895,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:74"
-        },
-        {
-          "id": "grounding_focus_features",
-          "label": "_focus_features()",
-          "score": 0.00013798,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:205"
-        },
-        {
-          "id": "grounding_read_text",
-          "label": "_read_text()",
-          "score": 0.00011304,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:146"
-        },
-        {
-          "id": "tests_context_domains_equip_test_equip_grounding_py",
-          "label": "test_equip_grounding.py",
-          "score": 0.00010728,
-          "path": "tests/context/domains/equip/test_equip_grounding.py:1"
-        },
-        {
-          "id": "grounding_contained_path",
-          "label": "contained_path()",
-          "score": 8.848e-05,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:58"
-        },
-        {
-          "id": "grounding_grounding_path",
-          "label": "grounding_path()",
-          "score": 8.219e-05,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:46"
-        },
-        {
-          "id": "grounding_project_summary",
-          "label": "_project_summary()",
-          "score": 7.822e-05,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:158"
-        },
-        {
-          "id": "grounding_risks",
-          "label": "_risks()",
-          "score": 7.679e-05,
-          "path": "dummyindex/context/domains/equip/generate/grounding.py:270"
         }
       ]
     },
@@ -1478,19 +1274,19 @@
         {
           "id": "dummyindex_context_init_py",
           "label": "__init__.py",
-          "score": 0.00021082,
+          "score": 0.00020981,
           "path": "dummyindex/context/__init__.py:1"
         },
         {
           "id": "init_dir",
           "label": "__dir__()",
-          "score": 8.379e-05,
+          "score": 8.339e-05,
           "path": "dummyindex/context/__init__.py:96"
         },
         {
           "id": "init_getattr__80fd3475ac45c7aa",
           "label": "__getattr__()",
-          "score": 8.379e-05,
+          "score": 8.339e-05,
           "path": "dummyindex/context/__init__.py:85"
         }
       ]
@@ -1504,285 +1300,482 @@
         {
           "id": "dummyindex_init_py",
           "label": "__init__.py",
-          "score": 0.00016318,
+          "score": 0.0001624,
           "path": "dummyindex/__init__.py:1"
         },
         {
           "id": "init_getattr__e870c93716832ba2",
           "label": "__getattr__()",
-          "score": 9.173e-05,
+          "score": 9.129e-05,
           "path": "dummyindex/__init__.py:12"
         }
       ]
     },
     {
-      "slug": "equip-pluginentry",
-      "size": 121,
+      "slug": "equip-library-py",
+      "size": 57,
       "feature": "equip",
-      "summary": "One plugin row from a marketplace catalog.      ``declared_surfaces`` holds th",
+      "summary": "Specialist library: store, reuse and re-verify proven specialists.  A speciali",
       "members": [
         {
-          "id": "marketplace_pluginentry",
-          "label": "PluginEntry",
-          "score": 0.00102559,
-          "path": "dummyindex/context/domains/equip/plugins/marketplace.py:84"
+          "id": "dummyindex_context_domains_equip_lifecycle_library_py",
+          "label": "library.py",
+          "score": 0.0003595,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:1"
         },
         {
-          "id": "enums_pluginsurface",
-          "label": "PluginSurface",
-          "score": 0.00046802,
-          "path": "dummyindex/context/domains/equip/enums.py:136"
+          "id": "library_store",
+          "label": "store()",
+          "score": 0.00021971,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:111"
         },
         {
-          "id": "marketplace_marketplacecatalog",
-          "label": "MarketplaceCatalog",
-          "score": 0.00042644,
-          "path": "dummyindex/context/domains/equip/plugins/marketplace.py:100"
+          "id": "library_reuse",
+          "label": "reuse()",
+          "score": 0.00020403,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:137"
         },
         {
-          "id": "errors_catalogerror",
-          "label": "CatalogError",
-          "score": 0.00035387,
-          "path": "dummyindex/context/domains/equip/errors.py:30"
+          "id": "library_reuse_capability",
+          "label": "reuse_capability()",
+          "score": 0.00016605,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:191"
         },
         {
-          "id": "tests_context_domains_equip_test_equip_sourcing_py",
-          "label": "test_equip_sourcing.py",
-          "score": 0.00028296,
-          "path": "tests/context/domains/equip/test_equip_sourcing.py:1"
+          "id": "library_reverify",
+          "label": "reverify()",
+          "score": 0.00015967,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:219"
         },
         {
-          "id": "dummyindex_context_domains_equip_plugins_marketplace_py",
-          "label": "marketplace.py",
-          "score": 0.00027451,
-          "path": "dummyindex/context/domains/equip/plugins/marketplace.py:1"
+          "id": "tests_context_domains_equip_test_equip_library_py",
+          "label": "test_equip_library.py",
+          "score": 0.00015261,
+          "path": "tests/context/domains/equip/test_equip_library.py:1"
         },
         {
-          "id": "discover_candidate",
-          "label": "Candidate",
-          "score": 0.00026774,
-          "path": "dummyindex/context/domains/equip/plugins/discover.py:33"
+          "id": "library_entry_dir",
+          "label": "_entry_dir()",
+          "score": 0.0001367,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:88"
         },
         {
-          "id": "dummyindex_context_domains_equip_plugins_sourcing_py",
-          "label": "sourcing.py",
-          "score": 0.00026496,
-          "path": "dummyindex/context/domains/equip/plugins/sourcing.py:1"
+          "id": "tests_context_cli_equip_test_equip_reuse_py",
+          "label": "test_equip_reuse.py",
+          "score": 0.00011065,
+          "path": "tests/context/cli/equip/test_equip_reuse.py:1"
         },
         {
-          "id": "dummyindex_context_domains_equip_plugins_discover_py",
-          "label": "discover.py",
-          "score": 0.00026464,
-          "path": "dummyindex/context/domains/equip/plugins/discover.py:1"
+          "id": "library_read_index",
+          "label": "_read_index()",
+          "score": 0.00010227,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:57"
         },
         {
-          "id": "discover_match_candidates",
-          "label": "match_candidates()",
-          "score": 0.00025051,
-          "path": "dummyindex/context/domains/equip/plugins/discover.py:94"
+          "id": "library_file_hash",
+          "label": "_file_hash()",
+          "score": 8.586e-05,
+          "path": "dummyindex/context/domains/equip/lifecycle/library.py:98"
+        }
+      ]
+    },
+    {
+      "slug": "equip-test-equip-lifecycle-plugins-py",
+      "size": 9,
+      "feature": "equip",
+      "summary": "Lifecycle (status/uninstall) coverage for MARKETPLACE + VENDORED items.",
+      "members": [
+        {
+          "id": "tests_context_domains_equip_test_equip_lifecycle_plugins_py",
+          "label": "test_equip_lifecycle_plugins.py",
+          "score": 5.585e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:1"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_vendored_item",
+          "label": "_vendored_item()",
+          "score": 4.128e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:34"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_manifest",
+          "label": "_manifest()",
+          "score": 3.766e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:18"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_marketplace_item",
+          "label": "_marketplace_item()",
+          "score": 2.948e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:22"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_test_status_reports_marketplace_and_vendored",
+          "label": "test_status_reports_marketplace_and_vendored()",
+          "score": 2.101e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:91"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_test_uninstall_keeps_user_modified_vendored_file",
+          "label": "test_uninstall_keeps_user_modified_vendored_file()",
+          "score": 1.616e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:83"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_test_uninstall_removes_pristine_vendored_file",
+          "label": "test_uninstall_removes_pristine_vendored_file()",
+          "score": 1.616e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:76"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_test_status_marketplace_missing_when_not_enabled",
+          "label": "test_status_marketplace_missing_when_not_enabled()",
+          "score": 1.531e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:104"
+        },
+        {
+          "id": "test_equip_lifecycle_plugins_test_uninstall_removes_marketplace_settings_keys",
+          "label": "test_uninstall_removes_marketplace_settings_keys()",
+          "score": 1.531e-05,
+          "path": "tests/context/domains/equip/test_equip_lifecycle_plugins.py:52"
         }
       ]
     },
     {
       "slug": "equip-write-text-atomic",
-      "size": 340,
+      "size": 602,
       "feature": "equip",
       "summary": "Write ``text`` to ``path`` via a tmp file + ``replace`` (atomic on POSIX).",
       "members": [
         {
           "id": "atomic_io_write_text_atomic",
           "label": "write_text_atomic()",
-          "score": 0.00113802,
+          "score": 0.00120499,
           "path": "dummyindex/context/shared/atomic_io.py:120"
+        },
+        {
+          "id": "marketplace_pluginentry",
+          "label": "PluginEntry",
+          "score": 0.00102043,
+          "path": "dummyindex/context/domains/equip/plugins/marketplace.py:84"
+        },
+        {
+          "id": "dummyindex_context_domains_equip_models_py",
+          "label": "models.py",
+          "score": 0.00052673,
+          "path": "dummyindex/context/domains/equip/models.py:1"
+        },
+        {
+          "id": "dummyindex_context_domains_equip_enums_py",
+          "label": "enums.py",
+          "score": 0.00052057,
+          "path": "dummyindex/context/domains/equip/enums.py:1"
+        },
+        {
+          "id": "tests_context_domains_equip_test_equip_py",
+          "label": "test_equip.py",
+          "score": 0.00046896,
+          "path": "tests/context/domains/equip/test_equip.py:1"
+        },
+        {
+          "id": "enums_pluginsurface",
+          "label": "PluginSurface",
+          "score": 0.00046558,
+          "path": "dummyindex/context/domains/equip/enums.py:136"
+        },
+        {
+          "id": "dummyindex_context_domains_equip_plugins_sources_py",
+          "label": "sources.py",
+          "score": 0.0004578,
+          "path": "dummyindex/context/domains/equip/plugins/sources.py:1"
         },
         {
           "id": "dummyindex_context_cli_equip_dispatch_py",
           "label": "dispatch.py",
-          "score": 0.00045594,
+          "score": 0.00045318,
           "path": "dummyindex/context/cli/equip/dispatch.py:1"
-        },
-        {
-          "id": "claude_settings_load_settings",
-          "label": "load_settings()",
-          "score": 0.00045386,
-          "path": "dummyindex/context/claude_settings.py:26"
         },
         {
           "id": "dummyindex_context_domains_equip_lifecycle_status_py",
           "label": "status.py",
-          "score": 0.0004314,
+          "score": 0.00044076,
           "path": "dummyindex/context/domains/equip/lifecycle/status.py:1"
         },
         {
-          "id": "dispatch_run_apply",
-          "label": "run_apply()",
-          "score": 0.00040506,
-          "path": "dummyindex/context/cli/equip/dispatch.py:179"
-        },
-        {
-          "id": "dummyindex_context_domains_equip_lifecycle_library_py",
-          "label": "library.py",
-          "score": 0.00036162,
-          "path": "dummyindex/context/domains/equip/lifecycle/library.py:1"
-        },
-        {
-          "id": "manifest_write_manifest",
-          "label": "Ambiguous manifest_write_manifest: 2 definitions",
-          "score": 0.00033282
-        },
-        {
-          "id": "dispatch_apply_write",
-          "label": "_apply_write()",
-          "score": 0.00032774,
-          "path": "dummyindex/context/cli/equip/dispatch.py:508"
-        },
-        {
-          "id": "claude_plugins_declaredmarketplace",
-          "label": "DeclaredMarketplace",
-          "score": 0.00031765,
-          "path": "dummyindex/context/claude_plugins.py:24"
-        },
-        {
-          "id": "dummyindex_context_cli_equip_common_py",
-          "label": "common.py",
-          "score": 0.00030635,
-          "path": "dummyindex/context/cli/equip/common.py:1"
+          "id": "marketplace_marketplacecatalog",
+          "label": "MarketplaceCatalog",
+          "score": 0.00042428,
+          "path": "dummyindex/context/domains/equip/plugins/marketplace.py:100"
         }
       ]
     },
     {
       "slug": "extraction-pipeline-make-id",
-      "size": 305,
+      "size": 249,
       "feature": "extraction-pipeline",
       "summary": "Build a stable node ID from one or more name parts.",
       "members": [
         {
           "id": "common_make_id",
           "label": "_make_id()",
-          "score": 0.00124438,
+          "score": 0.00123717,
           "path": "dummyindex/context/pipeline/extract/common.py:15"
         },
         {
           "id": "dummyindex_context_pipeline_extract_languages_wrappers_py",
           "label": "wrappers.py",
-          "score": 0.00083029,
+          "score": 0.00082603,
           "path": "dummyindex/context/pipeline/extract/languages/wrappers.py:1"
-        },
-        {
-          "id": "rank_seedrank",
-          "label": "SeedRank",
-          "score": 0.00079511,
-          "path": "dummyindex/context/domains/features/scan/rank.py:36"
         },
         {
           "id": "generic_extract_generic",
           "label": "_extract_generic()",
-          "score": 0.00077683,
+          "score": 0.00077279,
           "path": "dummyindex/context/pipeline/extract/generic.py:22"
         },
         {
           "id": "dummyindex_context_pipeline_extract_common_py",
           "label": "common.py",
-          "score": 0.0007464,
+          "score": 0.00074177,
           "path": "dummyindex/context/pipeline/extract/common.py:1"
         },
         {
           "id": "dummyindex_context_pipeline_extract_imports_py",
           "label": "imports.py",
-          "score": 0.00061279,
+          "score": 0.0006093,
           "path": "dummyindex/context/pipeline/extract/imports.py:1"
         },
         {
-          "id": "rank_rankentry",
-          "label": "RankEntry",
-          "score": 0.00056788,
-          "path": "dummyindex/context/domains/features/scan/rank.py:25"
+          "id": "dummyindex_context_pipeline_extract_python_dispatch_py",
+          "label": "python_dispatch.py",
+          "score": 0.00053122,
+          "path": "dummyindex/context/pipeline/extract/python_dispatch.py:1"
         },
         {
           "id": "init_extract",
           "label": "extract()",
-          "score": 0.00042595,
+          "score": 0.00042225,
           "path": "dummyindex/context/pipeline/extract/__init__.py:111"
         },
         {
           "id": "storage_decode",
           "label": "decode()",
-          "score": 0.0004252,
+          "score": 0.00042224,
           "path": "dummyindex/context/export/storage.py:134"
         },
         {
           "id": "dummyindex_context_pipeline_extract_languages_init_py",
           "label": "__init__.py",
-          "score": 0.00041635,
+          "score": 0.00041374,
           "path": "dummyindex/context/pipeline/extract/languages/__init__.py:1"
+        },
+        {
+          "id": "structure_build_structure",
+          "label": "build_structure()",
+          "score": 0.00040833,
+          "path": "dummyindex/context/pipeline/build/structure.py:31"
+        }
+      ]
+    },
+    {
+      "slug": "extraction-pipeline-rankentry",
+      "size": 83,
+      "feature": "extraction-pipeline",
+      "summary": "One ranked symbol: a `symbol-graph.json` node id and its PageRank.",
+      "members": [
+        {
+          "id": "rank_rankentry",
+          "label": "RankEntry",
+          "score": 0.00056454,
+          "path": "dummyindex/context/domains/features/scan/rank.py:25"
+        },
+        {
+          "id": "communities_rollup_communities",
+          "label": "rollup_communities()",
+          "score": 0.00036169,
+          "path": "dummyindex/context/domains/features/communities.py:88"
+        },
+        {
+          "id": "dummyindex_context_build_communities_py",
+          "label": "communities.py",
+          "score": 0.00032723,
+          "path": "dummyindex/context/build/communities.py:1"
+        },
+        {
+          "id": "dummyindex_context_domains_features_communities_py",
+          "label": "communities.py",
+          "score": 0.00028154,
+          "path": "dummyindex/context/domains/features/communities.py:1"
+        },
+        {
+          "id": "dummyindex_context_analysis_cluster_py",
+          "label": "cluster.py",
+          "score": 0.0002649,
+          "path": "dummyindex/context/analysis/cluster.py:1"
+        },
+        {
+          "id": "graph_build_graph",
+          "label": "build_graph()",
+          "score": 0.00024508,
+          "path": "dummyindex/context/build/graph.py:34"
+        },
+        {
+          "id": "communities_write_graph_artifacts",
+          "label": "write_graph_artifacts()",
+          "score": 0.00023324,
+          "path": "dummyindex/context/build/communities.py:135"
+        },
+        {
+          "id": "dummyindex_context_pipeline_build_init_py",
+          "label": "__init__.py",
+          "score": 0.00021106,
+          "path": "dummyindex/context/pipeline/build/__init__.py:1"
+        },
+        {
+          "id": "init_build_from_json",
+          "label": "build_from_json()",
+          "score": 0.00021011,
+          "path": "dummyindex/context/pipeline/build/__init__.py:38"
+        },
+        {
+          "id": "communities_graphcommunity",
+          "label": "GraphCommunity",
+          "score": 0.00019228,
+          "path": "dummyindex/context/domains/features/communities.py:56"
+        }
+      ]
+    },
+    {
+      "slug": "extraction-pipeline-resolve-git-dir",
+      "size": 53,
+      "feature": "extraction-pipeline",
+      "summary": "Return the actual git dir for ``root``, or ``None`` if there isn't one.      A",
+      "members": [
+        {
+          "id": "git_resolve_git_dir",
+          "label": "resolve_git_dir()",
+          "score": 0.00024698,
+          "path": "dummyindex/context/pipeline/io/git.py:33"
+        },
+        {
+          "id": "dummyindex_context_pipeline_io_git_py",
+          "label": "git.py",
+          "score": 0.00021739,
+          "path": "dummyindex/context/pipeline/io/git.py:1"
+        },
+        {
+          "id": "git_is_git_repo",
+          "label": "Ambiguous git_is_git_repo: 2 definitions",
+          "score": 0.00018826
+        },
+        {
+          "id": "tests_context_pipeline_io_test_git_py",
+          "label": "test_git.py",
+          "score": 0.00018412,
+          "path": "tests/context/pipeline/io/test_git.py:1"
+        },
+        {
+          "id": "git_is_git_repo__542fe011358cbbe7",
+          "label": "is_git_repo()",
+          "score": 0.00016204,
+          "path": "dummyindex/context/pipeline/io/git.py:19"
+        },
+        {
+          "id": "git_is_tracked",
+          "label": "is_tracked()",
+          "score": 0.00015786,
+          "path": "dummyindex/context/git.py:49"
+        },
+        {
+          "id": "test_git_write",
+          "label": "Ambiguous test_git_write: 2 definitions",
+          "score": 0.0001576
+        },
+        {
+          "id": "git_first_line",
+          "label": "_first_line()",
+          "score": 0.00015563,
+          "path": "dummyindex/context/pipeline/io/git.py:77"
+        },
+        {
+          "id": "dummyindex_context_git_py",
+          "label": "git.py",
+          "score": 0.00014784,
+          "path": "dummyindex/context/git.py:1"
+        },
+        {
+          "id": "git_read_gitdir_payload",
+          "label": "_read_gitdir_payload()",
+          "score": 0.00012399,
+          "path": "dummyindex/context/pipeline/io/git.py:92"
         }
       ]
     },
     {
       "slug": "feature-taxonomy-confidencelevel",
-      "size": 541,
+      "size": 596,
       "feature": "feature-taxonomy",
       "summary": "A graph node's confidence in its name / summary / structure.      Persisted as",
       "members": [
         {
           "id": "enums_confidencelevel",
           "label": "ConfidenceLevel",
-          "score": 0.00741471,
+          "score": 0.00735973,
           "path": "dummyindex/context/pipeline/enums.py:13"
-        },
-        {
-          "id": "models_feature",
-          "label": "Feature",
-          "score": 0.00198789,
-          "path": "dummyindex/context/domains/features/models.py:62"
         },
         {
           "id": "errors_featurerenameerror",
           "label": "FeatureRenameError",
-          "score": 0.00153869,
+          "score": 0.00203978,
           "path": "dummyindex/context/domains/features/errors.py:6"
+        },
+        {
+          "id": "models_feature",
+          "label": "Feature",
+          "score": 0.00196206,
+          "path": "dummyindex/context/domains/features/models.py:62"
+        },
+        {
+          "id": "models_realityreport",
+          "label": "RealityReport",
+          "score": 0.00111818,
+          "path": "dummyindex/context/domains/reality_check/models.py:34"
         },
         {
           "id": "models_flow",
           "label": "Flow",
-          "score": 0.00108663,
+          "score": 0.00107627,
           "path": "dummyindex/context/domains/features/models.py:37"
         },
         {
-          "id": "dummyindex_context_cli_init_py__981a4bef7253793b",
-          "label": "__init__.py",
-          "score": 0.00102178,
-          "path": "dummyindex/context/cli/__init__.py:1"
-        },
-        {
-          "id": "common_resolve_context_root",
-          "label": "resolve_context_root()",
-          "score": 0.00097344,
-          "path": "dummyindex/context/cli/common.py:13"
+          "id": "models_claim",
+          "label": "Claim",
+          "score": 0.000904,
+          "path": "dummyindex/context/domains/reality_check/models.py:12"
         },
         {
           "id": "enums_scannodekind",
           "label": "ScanNodeKind",
-          "score": 0.00081845,
+          "score": 0.00081052,
           "path": "dummyindex/context/enums.py:38"
         },
         {
           "id": "models_flowstep",
           "label": "FlowStep",
-          "score": 0.00080803,
+          "score": 0.00080084,
           "path": "dummyindex/context/domains/features/models.py:19"
         },
         {
-          "id": "common_parse_path_and_root",
-          "label": "parse_path_and_root()",
-          "score": 0.00080398,
-          "path": "dummyindex/context/cli/common.py:112"
+          "id": "rank_seedrank",
+          "label": "SeedRank",
+          "score": 0.00078923,
+          "path": "dummyindex/context/domains/features/scan/rank.py:36"
         },
         {
           "id": "features_list_featureslisterror",
           "label": "FeaturesListError",
-          "score": 0.00072805,
-          "path": "dummyindex/context/domains/features_list.py:24"
+          "score": 0.00071797,
+          "path": "dummyindex/context/domains/features_list.py:23"
         }
       ]
     },
@@ -1795,61 +1788,61 @@
         {
           "id": "dummyindex_context_output_viewer_extras_py",
           "label": "extras.py",
-          "score": 0.00075291,
+          "score": 0.00074926,
           "path": "dummyindex/context/output/viewer/extras.py:1"
         },
         {
           "id": "extras_build_viewer_extras",
           "label": "build_viewer_extras()",
-          "score": 0.00029431,
+          "score": 0.00029287,
           "path": "dummyindex/context/output/viewer/extras.py:139"
         },
         {
           "id": "dummyindex_context_output_viewer_init_py",
           "label": "__init__.py",
-          "score": 0.0002477,
+          "score": 0.00024646,
           "path": "dummyindex/context/output/viewer/__init__.py:1"
         },
         {
           "id": "init_render_viewer_html",
           "label": "render_viewer_html()",
-          "score": 0.00024704,
+          "score": 0.00024538,
           "path": "dummyindex/context/output/viewer/__init__.py:79"
         },
         {
           "id": "extras_load_viewer_extras",
           "label": "load_viewer_extras()",
-          "score": 0.00019054,
+          "score": 0.00018955,
           "path": "dummyindex/context/output/viewer/extras.py:173"
         },
         {
           "id": "extras_neighbors_for",
           "label": "_neighbors_for()",
-          "score": 0.00017506,
+          "score": 0.00017421,
           "path": "dummyindex/context/output/viewer/extras.py:384"
         },
         {
           "id": "extras_expansion",
           "label": "_expansion()",
-          "score": 0.00017284,
+          "score": 0.00017201,
           "path": "dummyindex/context/output/viewer/extras.py:297"
         },
         {
           "id": "extras_communitycardview",
           "label": "CommunityCardView",
-          "score": 0.00016072,
+          "score": 0.00015995,
           "path": "dummyindex/context/output/viewer/extras.py:86"
         },
         {
           "id": "extras_viewerextras",
           "label": "ViewerExtras",
-          "score": 0.00015475,
+          "score": 0.00015399,
           "path": "dummyindex/context/output/viewer/extras.py:118"
         },
         {
           "id": "extras_communitylink",
           "label": "CommunityLink",
-          "score": 0.00015315,
+          "score": 0.00015241,
           "path": "dummyindex/context/output/viewer/extras.py:106"
         }
       ]
@@ -1863,88 +1856,20 @@
         {
           "id": "tests_fixtures_sample_repo_helpers_py",
           "label": "helpers.py",
-          "score": 2.108e-05,
+          "score": 2.098e-05,
           "path": "tests/fixtures/sample_repo/helpers.py:1"
         },
         {
           "id": "helpers_format_currency",
           "label": "format_currency()",
-          "score": 8.38e-06,
+          "score": 8.34e-06,
           "path": "tests/fixtures/sample_repo/helpers.py:6"
         },
         {
           "id": "helpers_parse_amount",
           "label": "parse_amount()",
-          "score": 8.38e-06,
+          "score": 8.34e-06,
           "path": "tests/fixtures/sample_repo/helpers.py:10"
-        }
-      ]
-    },
-    {
-      "slug": "feature-taxonomy-rollup-communities",
-      "size": 24,
-      "feature": "feature-taxonomy",
-      "summary": "Roll the raw partition up into stable, feature-owned cards.      ``communities",
-      "members": [
-        {
-          "id": "communities_rollup_communities",
-          "label": "rollup_communities()",
-          "score": 0.00036377,
-          "path": "dummyindex/context/domains/features/communities.py:88"
-        },
-        {
-          "id": "dummyindex_context_domains_features_communities_py",
-          "label": "communities.py",
-          "score": 0.00028349,
-          "path": "dummyindex/context/domains/features/communities.py:1"
-        },
-        {
-          "id": "communities_graphcommunity",
-          "label": "GraphCommunity",
-          "score": 0.00019332,
-          "path": "dummyindex/context/domains/features/communities.py:56"
-        },
-        {
-          "id": "communities_communitymember",
-          "label": "CommunityMember",
-          "score": 0.0001386,
-          "path": "dummyindex/context/domains/features/communities.py:40"
-        },
-        {
-          "id": "tests_context_domains_features_test_communities_py",
-          "label": "test_communities.py",
-          "score": 0.00013566,
-          "path": "tests/context/domains/features/test_communities.py:1"
-        },
-        {
-          "id": "communities_graphcommunities",
-          "label": "GraphCommunities",
-          "score": 0.00013474,
-          "path": "dummyindex/context/domains/features/communities.py:76"
-        },
-        {
-          "id": "communities_graphcommunity_to_dict",
-          "label": ".to_dict()",
-          "score": 0.00011628,
-          "path": "dummyindex/context/domains/features/communities.py:65"
-        },
-        {
-          "id": "communities_member",
-          "label": "_member()",
-          "score": 0.0001162,
-          "path": "dummyindex/context/domains/features/communities.py:178"
-        },
-        {
-          "id": "communities_dedupe_slugs",
-          "label": "_dedupe_slugs()",
-          "score": 0.00011385,
-          "path": "dummyindex/context/domains/features/communities.py:196"
-        },
-        {
-          "id": "communities_graphcommunities_to_dict",
-          "label": ".to_dict()",
-          "score": 9.519e-05,
-          "path": "dummyindex/context/domains/features/communities.py:81"
         }
       ]
     },
@@ -1957,606 +1882,742 @@
         {
           "id": "dummyindex_context_domains_fleetrun_py",
           "label": "fleetrun.py",
-          "score": 0.00094156,
+          "score": 0.00093672,
           "path": "dummyindex/context/domains/fleetrun.py:1"
         },
         {
           "id": "fleetrun_fleetstatecorrupterror",
           "label": "FleetStateCorruptError",
-          "score": 0.00075815,
+          "score": 0.00075432,
           "path": "dummyindex/context/domains/fleetrun.py:76"
         },
         {
           "id": "fleetrun_fleeterror",
           "label": "FleetError",
-          "score": 0.00073757,
+          "score": 0.0007338,
           "path": "dummyindex/context/domains/fleetrun.py:64"
         },
         {
           "id": "dummyindex_context_cli_fleet_py",
           "label": "fleet.py",
-          "score": 0.00037188,
+          "score": 0.00036965,
           "path": "dummyindex/context/cli/fleet.py:1"
         },
         {
           "id": "fleetrun_init_run",
           "label": "init_run()",
-          "score": 0.00034037,
+          "score": 0.00033827,
           "path": "dummyindex/context/domains/fleetrun.py:698"
         },
         {
           "id": "tests_context_domains_test_fleetrun_py",
           "label": "test_fleetrun.py",
-          "score": 0.00030825,
+          "score": 0.00030663,
           "path": "tests/context/domains/test_fleetrun.py:1"
         },
         {
           "id": "fleet_fleet_init",
           "label": "_fleet_init()",
-          "score": 0.00029286,
+          "score": 0.00029117,
           "path": "dummyindex/context/cli/fleet.py:54"
         },
         {
           "id": "fleetrun_next_units",
           "label": "next_units()",
-          "score": 0.00022669,
+          "score": 0.00022552,
           "path": "dummyindex/context/domains/fleetrun.py:814"
         },
         {
           "id": "fleet_resolve_run",
           "label": "_resolve_run()",
-          "score": 0.00021935,
+          "score": 0.0002181,
           "path": "dummyindex/context/cli/fleet.py:154"
         },
         {
           "id": "fleetrun_resolve_run_dir",
           "label": "resolve_run_dir()",
-          "score": 0.00020967,
+          "score": 0.00020863,
           "path": "dummyindex/context/domains/fleetrun.py:219"
         }
       ]
     },
     {
       "slug": "gc-candidate",
-      "size": 121,
+      "size": 100,
       "feature": "gc",
       "summary": "One generated-doc workspace surfaced by the sweep, with its signals.      ``si",
       "members": [
         {
           "id": "models_candidate",
           "label": "Candidate",
-          "score": 0.001062,
+          "score": 0.00105623,
           "path": "dummyindex/context/domains/gc/models.py:11"
         },
         {
           "id": "dummyindex_context_domains_gc_enumerate_py",
           "label": "enumerate.py",
-          "score": 0.00042522,
+          "score": 0.00042275,
           "path": "dummyindex/context/domains/gc/enumerate.py:1"
         },
         {
           "id": "enumerate_enumerate_candidates",
           "label": "enumerate_candidates()",
-          "score": 0.00027158,
+          "score": 0.0002701,
           "path": "dummyindex/context/domains/gc/enumerate.py:27"
         },
         {
           "id": "signals_classify",
           "label": "classify()",
-          "score": 0.0002463,
+          "score": 0.00024475,
           "path": "dummyindex/context/domains/gc/signals.py:28"
         },
         {
           "id": "dummyindex_context_domains_gc_scan_py",
           "label": "scan.py",
-          "score": 0.00024394,
+          "score": 0.00024256,
           "path": "dummyindex/context/domains/gc/scan.py:1"
         },
         {
           "id": "dummyindex_context_domains_gc_enums_py",
           "label": "enums.py",
-          "score": 0.00024268,
+          "score": 0.00024119,
           "path": "dummyindex/context/domains/gc/enums.py:1"
         },
         {
           "id": "models_sweepreport",
           "label": "SweepReport",
-          "score": 0.0002353,
+          "score": 0.00023409,
           "path": "dummyindex/context/domains/gc/models.py:37"
         },
         {
           "id": "dummyindex_context_domains_gc_signals_py",
           "label": "signals.py",
-          "score": 0.00023436,
+          "score": 0.00023256,
           "path": "dummyindex/context/domains/gc/signals.py:1"
+        },
+        {
+          "id": "enums_recommendation",
+          "label": "Recommendation",
+          "score": 0.00022607,
+          "path": "dummyindex/context/domains/gc/enums.py:34"
         },
         {
           "id": "dummyindex_context_domains_gc_models_py",
           "label": "models.py",
-          "score": 0.00022458,
+          "score": 0.00022324,
           "path": "dummyindex/context/domains/gc/models.py:1"
-        },
-        {
-          "id": "scan_scan",
-          "label": "scan()",
-          "score": 0.00022047,
-          "path": "dummyindex/context/domains/gc/scan.py:72"
         }
       ]
     },
     {
       "slug": "gc-closeouterror",
-      "size": 163,
+      "size": 167,
       "feature": "gc",
       "summary": "A workspace cannot close or retire without losing accepted knowledge.",
       "members": [
         {
           "id": "errors_closeouterror",
           "label": "CloseoutError",
-          "score": 0.00087107,
+          "score": 0.00086569,
           "path": "dummyindex/context/domains/proposals/errors.py:10"
         },
         {
           "id": "dummyindex_context_domains_proposals_retirement_py",
           "label": "retirement.py",
-          "score": 0.00030771,
+          "score": 0.00030525,
           "path": "dummyindex/context/domains/proposals/retirement.py:1"
         },
         {
           "id": "dummyindex_context_domains_proposals_closeout_py",
           "label": "closeout.py",
-          "score": 0.00029174,
+          "score": 0.00028919,
           "path": "dummyindex/context/domains/proposals/closeout.py:1"
         },
         {
           "id": "tests_context_domains_gc_test_delete_py",
           "label": "test_delete.py",
-          "score": 0.00026254,
+          "score": 0.0002609,
           "path": "tests/context/domains/gc/test_delete.py:1"
         },
         {
           "id": "delete_delete_workspace",
           "label": "delete_workspace()",
-          "score": 0.00025274,
+          "score": 0.00025054,
           "path": "dummyindex/context/domains/gc/delete.py:90"
         },
         {
           "id": "closeout_close",
           "label": "_close()",
-          "score": 0.0002433,
-          "path": "dummyindex/context/domains/proposals/closeout.py:71"
+          "score": 0.00024147,
+          "path": "dummyindex/context/domains/proposals/closeout.py:88"
         },
         {
           "id": "closeout_closeout_workspace",
           "label": "closeout_workspace()",
-          "score": 0.00022244,
-          "path": "dummyindex/context/domains/proposals/closeout.py:32"
+          "score": 0.00022087,
+          "path": "dummyindex/context/domains/proposals/closeout.py:48"
         },
         {
           "id": "dummyindex_context_domains_docguard_citations_py",
           "label": "citations.py",
-          "score": 0.00020699,
+          "score": 0.00020081,
           "path": "dummyindex/context/domains/docguard/citations.py:1"
+        },
+        {
+          "id": "dummyindex_context_domains_proposals_draft_py",
+          "label": "draft.py",
+          "score": 0.00019864,
+          "path": "dummyindex/context/domains/proposals/draft.py:1"
         },
         {
           "id": "retirement_digest",
           "label": "digest()",
-          "score": 0.00018743,
+          "score": 0.00018602,
           "path": "dummyindex/context/domains/proposals/retirement.py:50"
-        },
-        {
-          "id": "draft_draft_manifest",
-          "label": "draft_manifest()",
-          "score": 0.00018361,
-          "path": "dummyindex/context/domains/proposals/draft.py:20"
         }
       ]
     },
     {
       "slug": "gc-gc-py",
-      "size": 60,
+      "size": 101,
       "feature": "gc",
       "summary": "`dummyindex context gc <verb>`: the context-hygiene GC CLI (wire-only).  Sub-d",
       "members": [
         {
           "id": "dummyindex_context_cli_gc_py",
           "label": "gc.py",
-          "score": 0.00033752,
+          "score": 0.00033541,
           "path": "dummyindex/context/cli/gc.py:1"
         },
         {
           "id": "dummyindex_context_domains_gc_anchor_py",
           "label": "anchor.py",
-          "score": 0.00025631,
+          "score": 0.0002548,
           "path": "dummyindex/context/domains/gc/anchor.py:1"
+        },
+        {
+          "id": "git_delta_head_commit",
+          "label": "head_commit()",
+          "score": 0.00024653,
+          "path": "dummyindex/context/build/git_delta.py:32"
+        },
+        {
+          "id": "dummyindex_context_build_git_delta_py",
+          "label": "git_delta.py",
+          "score": 0.00024276,
+          "path": "dummyindex/context/build/git_delta.py:1"
         },
         {
           "id": "gc_gc_status",
           "label": "_gc_status()",
-          "score": 0.00019845,
+          "score": 0.00019721,
           "path": "dummyindex/context/cli/gc.py:124"
+        },
+        {
+          "id": "git_delta_commit_exists",
+          "label": "commit_exists()",
+          "score": 0.00018577,
+          "path": "dummyindex/context/build/git_delta.py:66"
+        },
+        {
+          "id": "git_delta_changed_paths",
+          "label": "changed_paths()",
+          "score": 0.00018239,
+          "path": "dummyindex/context/build/git_delta.py:157"
         },
         {
           "id": "gc_gc_delete",
           "label": "_gc_delete()",
-          "score": 0.00018333,
+          "score": 0.00018216,
           "path": "dummyindex/context/cli/gc.py:146"
         },
         {
           "id": "anchor_should_signal",
           "label": "should_signal()",
-          "score": 0.00018154,
+          "score": 0.00018048,
           "path": "dummyindex/context/domains/gc/anchor.py:98"
         },
         {
           "id": "gc_gc_signal",
           "label": "_gc_signal()",
-          "score": 0.00018123,
+          "score": 0.00018009,
           "path": "dummyindex/context/cli/gc.py:265"
-        },
-        {
-          "id": "gc_gc_closeout",
-          "label": "_gc_closeout()",
-          "score": 0.00017797,
-          "path": "dummyindex/context/cli/gc.py:72"
-        },
-        {
-          "id": "tests_context_domains_gc_test_anchor_py",
-          "label": "test_anchor.py",
-          "score": 0.00017175,
-          "path": "tests/context/domains/gc/test_anchor.py:1"
-        },
-        {
-          "id": "anchor_anchor_orphaned",
-          "label": "anchor_orphaned()",
-          "score": 0.000171,
-          "path": "dummyindex/context/domains/gc/anchor.py:79"
-        },
-        {
-          "id": "gc_run",
-          "label": "run()",
-          "score": 0.00016605,
-          "path": "dummyindex/context/cli/gc.py:45"
         }
       ]
     },
     {
       "slug": "gc-seed",
-      "size": 24,
+      "size": 26,
       "feature": "gc",
       "summary": "One generated specialist on disk, pristine unless ``body`` differs from its hash",
       "members": [
         {
           "id": "test_equipment_delete_seed",
           "label": "_seed()",
-          "score": 9.559e-05,
+          "score": 9.732e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:55"
         },
         {
           "id": "tests_context_domains_gc_test_equipment_delete_py",
           "label": "test_equipment_delete.py",
-          "score": 7.099e-05,
+          "score": 7.252e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:1"
         },
         {
           "id": "test_equipment_delete_delete",
           "label": "_delete()",
-          "score": 5.227e-05,
+          "score": 5.458e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:120"
         },
         {
           "id": "test_equipment_delete_seed_library_and_config",
           "label": "_seed_library_and_config()",
-          "score": 4.968e-05,
+          "score": 5.186e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:102"
         },
         {
           "id": "test_equipment_delete_snapshot",
           "label": "_snapshot()",
-          "score": 2.822e-05,
+          "score": 2.947e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:107"
         },
         {
           "id": "test_equipment_delete_test_equipment_kind_rejects_a_path_target",
           "label": "test_equipment_kind_rejects_a_path_target()",
-          "score": 1.898e-05,
+          "score": 1.857e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:298"
         },
         {
           "id": "test_equipment_delete_test_sidecar_unlink_permission_error_is_a_warning_not_a_rollback",
           "label": "test_sidecar_unlink_permission_error_is_a_warning_not_a_rollback()",
-          "score": 1.852e-05,
-          "path": "tests/context/domains/gc/test_equipment_delete.py:395"
+          "score": 1.791e-05,
+          "path": "tests/context/domains/gc/test_equipment_delete.py:449"
+        },
+        {
+          "id": "test_equipment_delete_test_busy_write_lock_refuses_with_a_guard_error_and_changes_nothing",
+          "label": "test_busy_write_lock_refuses_with_a_guard_error_and_changes_nothing()",
+          "score": 1.658e-05,
+          "path": "tests/context/domains/gc/test_equipment_delete.py:371"
         },
         {
           "id": "test_equipment_delete_test_live_task_ref_refused_even_with_force",
           "label": "test_live_task_ref_refused_even_with_force()",
-          "score": 1.756e-05,
+          "score": 1.658e-05,
           "path": "tests/context/domains/gc/test_equipment_delete.py:220"
         },
         {
-          "id": "test_equipment_delete_test_dry_run_deletes_nothing_and_describes_the_plan",
-          "label": "test_dry_run_deletes_nothing_and_describes_the_plan()",
-          "score": 1.511e-05,
-          "path": "tests/context/domains/gc/test_equipment_delete.py:249"
+          "id": "test_equipment_delete_write",
+          "label": "_write()",
+          "score": 1.613e-05,
+          "path": "tests/context/domains/gc/test_equipment_delete.py:97"
+        }
+      ]
+    },
+    {
+      "slug": "gc-test-equipment-candidates-py",
+      "size": 20,
+      "feature": "gc",
+      "summary": "Equipment GC candidates (contract 18) and their orphan listing (contract 20).",
+      "members": [
+        {
+          "id": "tests_context_domains_gc_test_equipment_candidates_py",
+          "label": "test_equipment_candidates.py",
+          "score": 6.674e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:1"
         },
         {
-          "id": "test_equipment_delete_test_path_outside_allowed_roots_refused_changes_nothing",
-          "label": "test_path_outside_allowed_roots_refused_changes_nothing()",
-          "score": 1.511e-05,
-          "path": "tests/context/domains/gc/test_equipment_delete.py:209"
+          "id": "test_equipment_candidates_write",
+          "label": "_write()",
+          "score": 5.275e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:81"
+        },
+        {
+          "id": "test_equipment_candidates_item",
+          "label": "_item()",
+          "score": 5.073e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:56"
+        },
+        {
+          "id": "test_equipment_candidates_context",
+          "label": "_context()",
+          "score": 4.277e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:30"
+        },
+        {
+          "id": "test_equipment_candidates_candidates",
+          "label": "_candidates()",
+          "score": 3.786e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:88"
+        },
+        {
+          "id": "test_equipment_candidates_test_unresolvable_task_ref_is_a_review_candidate_never_carried_silently",
+          "label": "test_unresolvable_task_ref_is_a_review_candidate_never_carried_silently()",
+          "score": 2.732e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:253"
+        },
+        {
+          "id": "test_equipment_candidates_proposal",
+          "label": "_proposal()",
+          "score": 2.605e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:36"
+        },
+        {
+          "id": "test_equipment_candidates_test_legacy_pristine_db_specialist_without_evidence_is_review",
+          "label": "test_legacy_pristine_db_specialist_without_evidence_is_review()",
+          "score": 1.948e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:161"
+        },
+        {
+          "id": "test_equipment_candidates_test_corrupt_manifest_yields_no_equipment_candidates",
+          "label": "test_corrupt_manifest_yields_no_equipment_candidates()",
+          "score": 1.865e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:231"
+        },
+        {
+          "id": "test_equipment_candidates_test_add_specialist_item_is_never_candidate",
+          "label": "test_add_specialist_item_is_never_candidate()",
+          "score": 1.843e-05,
+          "path": "tests/context/domains/gc/test_equipment_candidates.py:198"
         }
       ]
     },
     {
       "slug": "graph-query-symbolgraph",
-      "size": 172,
+      "size": 178,
       "feature": "graph-query",
       "summary": "Loaded artifact (internal carrier, not a wire model).      ``digraph`` edges r",
       "members": [
         {
           "id": "models_symbolgraph",
           "label": "SymbolGraph",
-          "score": 0.00059278,
+          "score": 0.00058986,
           "path": "dummyindex/context/domains/graph_query/models.py:82"
         },
         {
           "id": "errors_unknownsymbolerror",
           "label": "UnknownSymbolError",
-          "score": 0.00057255,
+          "score": 0.00056973,
           "path": "dummyindex/context/domains/graph_query/errors.py:29"
         },
         {
           "id": "models_graphqueryresult",
           "label": "GraphQueryResult",
-          "score": 0.00049317,
+          "score": 0.00049071,
           "path": "dummyindex/context/domains/graph_query/models.py:55"
         },
         {
           "id": "dummyindex_context_domains_graph_query_verbs_py",
           "label": "verbs.py",
-          "score": 0.00045573,
+          "score": 0.00045342,
           "path": "dummyindex/context/domains/graph_query/verbs.py:1"
         },
         {
           "id": "enums_graphrelation",
           "label": "GraphRelation",
-          "score": 0.00045338,
+          "score": 0.0004511,
           "path": "dummyindex/context/domains/graph_query/enums.py:8"
         },
         {
           "id": "enums_edgedirection",
           "label": "EdgeDirection",
-          "score": 0.00042072,
+          "score": 0.00041859,
           "path": "dummyindex/context/domains/graph_query/enums.py:47"
         },
         {
           "id": "models_graphrow",
           "label": "GraphRow",
-          "score": 0.00041879,
+          "score": 0.0004167,
           "path": "dummyindex/context/domains/graph_query/models.py:19"
         },
         {
           "id": "storage_write_graph_payload",
           "label": "write_graph_payload()",
-          "score": 0.00037613,
+          "score": 0.0003739,
           "path": "dummyindex/context/export/storage.py:347"
         },
         {
           "id": "enums_graphverb",
           "label": "GraphVerb",
-          "score": 0.00036011,
+          "score": 0.00035825,
           "path": "dummyindex/context/domains/graph_query/enums.py:33"
         },
         {
           "id": "tests_context_domains_test_graph_query_py",
           "label": "test_graph_query.py",
-          "score": 0.00035265,
+          "score": 0.00035078,
           "path": "tests/context/domains/test_graph_query.py:1"
         }
       ]
     },
     {
       "slug": "index-lifecycle-build-all",
-      "size": 567,
+      "size": 524,
       "feature": "index-lifecycle",
       "summary": "Run the full .context/ build and write every artifact atomically.      ``scope``",
       "members": [
         {
           "id": "runner_build_all",
           "label": "build_all()",
-          "score": 0.00102678,
+          "score": 0.00101612,
           "path": "dummyindex/context/build/runner.py:94"
         },
         {
           "id": "maps_filesmap",
           "label": "FilesMap",
-          "score": 0.0008814,
+          "score": 0.00087674,
           "path": "dummyindex/context/build/maps.py:83"
         },
         {
           "id": "maps_symbolsmap",
           "label": "SymbolsMap",
-          "score": 0.00088023,
+          "score": 0.00087558,
           "path": "dummyindex/context/build/maps.py:89"
         },
         {
           "id": "enums_docconfidence",
           "label": "DocConfidence",
-          "score": 0.00075057,
+          "score": 0.00074464,
           "path": "dummyindex/context/enums.py:13"
         },
         {
           "id": "meta_meta",
           "label": "Meta",
-          "score": 0.00068193,
+          "score": 0.00067806,
           "path": "dummyindex/context/build/meta.py:36"
         },
         {
           "id": "enriched_refresh_refresh_deterministic_artifacts",
           "label": "refresh_deterministic_artifacts()",
-          "score": 0.00062695,
+          "score": 0.00061982,
           "path": "dummyindex/context/build/enriched_refresh.py:82"
         },
         {
           "id": "models_doccatalog",
           "label": "DocCatalog",
-          "score": 0.00060917,
+          "score": 0.00060321,
           "path": "dummyindex/context/domains/source_docs/models.py:80"
         },
         {
           "id": "models_docentry",
           "label": "DocEntry",
-          "score": 0.00055589,
+          "score": 0.00055038,
           "path": "dummyindex/context/domains/source_docs/models.py:15"
         },
         {
           "id": "runner_buildresult",
           "label": "BuildResult",
-          "score": 0.00043821,
+          "score": 0.00043642,
           "path": "dummyindex/context/build/runner.py:79"
         },
         {
           "id": "dummyindex_context_build_tree_py",
           "label": "tree.py",
-          "score": 0.00040029,
+          "score": 0.00039754,
           "path": "dummyindex/context/build/tree.py:1"
         }
       ]
     },
     {
+      "slug": "index-lifecycle-featurebasis",
+      "size": 370,
+      "feature": "index-lifecycle",
+      "summary": "Verified content of one feature: owned files and docs at a commit.",
+      "members": [
+        {
+          "id": "doc_basis_featurebasis",
+          "label": "FeatureBasis",
+          "score": 0.00113341,
+          "path": "dummyindex/context/build/doc_basis.py:52"
+        },
+        {
+          "id": "drift_driftreport",
+          "label": "DriftReport",
+          "score": 0.0010591,
+          "path": "dummyindex/context/drift.py:47"
+        },
+        {
+          "id": "reconcile_verifystatus",
+          "label": "VerifyStatus",
+          "score": 0.00074256,
+          "path": "dummyindex/context/build/reconcile.py:514"
+        },
+        {
+          "id": "drift_driftrow",
+          "label": "DriftRow",
+          "score": 0.00067435,
+          "path": "dummyindex/context/drift.py:39"
+        },
+        {
+          "id": "reconcile_reconcilereport",
+          "label": "ReconcileReport",
+          "score": 0.00063443,
+          "path": "dummyindex/context/build/reconcile.py:78"
+        },
+        {
+          "id": "dummyindex_context_build_reconcile_py",
+          "label": "reconcile.py",
+          "score": 0.00057154,
+          "path": "dummyindex/context/build/reconcile.py:1"
+        },
+        {
+          "id": "reconcile_compute_reconcile_report",
+          "label": "compute_reconcile_report()",
+          "score": 0.00054136,
+          "path": "dummyindex/context/build/reconcile.py:115"
+        },
+        {
+          "id": "drift_compute_drift",
+          "label": "compute_drift()",
+          "score": 0.00049368,
+          "path": "dummyindex/context/drift.py:112"
+        },
+        {
+          "id": "dummyindex_context_drift_py",
+          "label": "drift.py",
+          "score": 0.00042164,
+          "path": "dummyindex/context/drift.py:1"
+        },
+        {
+          "id": "reconcile_anchorstatus",
+          "label": "AnchorStatus",
+          "score": 0.00041928,
+          "path": "dummyindex/context/build/reconcile.py:60"
+        }
+      ]
+    },
+    {
       "slug": "index-lifecycle-read-meta",
-      "size": 162,
+      "size": 160,
       "feature": "index-lifecycle",
       "summary": "Bring an existing ``.context/`` forward to the installed CLI, once and safely.",
       "members": [
         {
           "id": "meta_read_meta",
           "label": "read_meta()",
-          "score": 0.00046171,
+          "score": 0.00045796,
           "path": "dummyindex/context/build/meta.py:72"
         },
         {
           "id": "dummyindex_context_build_context_upgrade_py",
           "label": "context_upgrade.py",
-          "score": 0.00035028,
+          "score": 0.00036254,
           "path": "dummyindex/context/build/context_upgrade.py:1"
         },
         {
           "id": "context_upgrade_run",
           "label": "_run()",
-          "score": 0.00024984,
-          "path": "dummyindex/context/build/context_upgrade.py:141"
+          "score": 0.000248,
+          "path": "dummyindex/context/build/context_upgrade.py:143"
         },
         {
           "id": "tests_context_build_test_context_upgrade_py",
           "label": "test_context_upgrade.py",
-          "score": 0.00023988,
+          "score": 0.00024006,
           "path": "tests/context/build/test_context_upgrade.py:1"
         },
         {
           "id": "versioning_compare_versions",
           "label": "compare_versions()",
-          "score": 0.00023981,
+          "score": 0.00023877,
           "path": "dummyindex/context/versioning.py:64"
         },
         {
           "id": "meta_write_meta",
           "label": "write_meta()",
-          "score": 0.00022772,
+          "score": 0.00022545,
           "path": "dummyindex/context/build/meta.py:117"
         },
         {
           "id": "context_upgrade_upgrade_project",
           "label": "upgrade_project()",
-          "score": 0.0001953,
-          "path": "dummyindex/context/build/context_upgrade.py:105"
+          "score": 0.00021378,
+          "path": "dummyindex/context/build/context_upgrade.py:106"
         },
         {
           "id": "dummyindex_context_build_meta_py",
           "label": "meta.py",
-          "score": 0.00017993,
+          "score": 0.0001789,
           "path": "dummyindex/context/build/meta.py:1"
         },
         {
           "id": "versioning_parse_version",
           "label": "parse_version()",
-          "score": 0.00017872,
+          "score": 0.00017765,
           "path": "dummyindex/context/versioning.py:52"
         },
         {
           "id": "meta_new_meta",
           "label": "new_meta()",
-          "score": 0.00017785,
+          "score": 0.00017651,
           "path": "dummyindex/context/build/meta.py:61"
         }
       ]
     },
     {
       "slug": "index-lifecycle-upgrade-py",
-      "size": 100,
+      "size": 90,
       "feature": "index-lifecycle",
       "summary": "Context-layout migration: managed scratch rules and retired-path cleanup.  :fu",
       "members": [
         {
           "id": "dummyindex_context_build_upgrade_py",
           "label": "upgrade.py",
-          "score": 0.00048158,
+          "score": 0.00047904,
           "path": "dummyindex/context/build/upgrade.py:1"
         },
         {
           "id": "upgrade_layoutmigration",
           "label": "LayoutMigration",
-          "score": 0.00046226,
+          "score": 0.00046016,
           "path": "dummyindex/context/build/upgrade.py:504"
         },
         {
           "id": "upgrade_retirer",
           "label": "_Retirer",
-          "score": 0.00036467,
+          "score": 0.00036216,
           "path": "dummyindex/context/build/upgrade.py:333"
         },
         {
           "id": "tests_context_build_test_upgrade_py",
           "label": "test_upgrade.py",
-          "score": 0.00027374,
+          "score": 0.00027237,
           "path": "tests/context/build/test_upgrade.py:1"
-        },
-        {
-          "id": "rebuild_run",
-          "label": "run()",
-          "score": 0.00023356,
-          "path": "dummyindex/context/cli/rebuild.py:39"
         },
         {
           "id": "upgrade_migrate_context_layout",
           "label": "migrate_context_layout()",
-          "score": 0.0002222,
+          "score": 0.00022087,
           "path": "dummyindex/context/build/upgrade.py:521"
-        },
-        {
-          "id": "dummyindex_context_cli_rebuild_py",
-          "label": "rebuild.py",
-          "score": 0.00021035,
-          "path": "dummyindex/context/cli/rebuild.py:1"
         },
         {
           "id": "upgrade_retirer_retire_entry",
           "label": "._retire_entry()",
-          "score": 0.00020965,
+          "score": 0.00020833,
           "path": "dummyindex/context/build/upgrade.py:370"
-        },
-        {
-          "id": "incremental_incrementalresult",
-          "label": "IncrementalResult",
-          "score": 0.0001908,
-          "path": "dummyindex/context/build/incremental.py:45"
         },
         {
           "id": "upgrade_retire_paths",
           "label": "retire_paths()",
-          "score": 0.00018457,
+          "score": 0.00018357,
           "path": "dummyindex/context/build/upgrade.py:482"
+        },
+        {
+          "id": "upgrade_format_migration_report",
+          "label": "format_migration_report()",
+          "score": 0.00018308,
+          "path": "dummyindex/context/build/upgrade.py:597"
+        },
+        {
+          "id": "upgrade_retirer_back_up",
+          "label": "._back_up()",
+          "score": 0.00018008,
+          "path": "dummyindex/context/build/upgrade.py:433"
+        },
+        {
+          "id": "upgrade_is_starter_suite",
+          "label": "_is_starter_suite()",
+          "score": 0.00017764,
+          "path": "dummyindex/context/build/upgrade.py:261"
         }
       ]
     },
@@ -2568,7 +2629,7 @@
         {
           "id": "dummyindex_context_analysis_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/analysis/__init__.py:1"
         }
       ]
@@ -2581,7 +2642,7 @@
         {
           "id": "dummyindex_context_domains_equip_generate_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/domains/equip/generate/__init__.py:1"
         }
       ]
@@ -2594,7 +2655,7 @@
         {
           "id": "dummyindex_context_domains_equip_lifecycle_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/domains/equip/lifecycle/__init__.py:1"
         }
       ]
@@ -2607,7 +2668,7 @@
         {
           "id": "dummyindex_context_domains_equip_plugins_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/domains/equip/plugins/__init__.py:1"
         }
       ]
@@ -2620,7 +2681,7 @@
         {
           "id": "dummyindex_context_domains_equip_wiring_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/domains/equip/wiring/__init__.py:1"
         }
       ]
@@ -2633,7 +2694,7 @@
         {
           "id": "dummyindex_context_domains_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/domains/__init__.py:1"
         }
       ]
@@ -2646,7 +2707,7 @@
         {
           "id": "dummyindex_context_pipeline_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/pipeline/__init__.py:1"
         }
       ]
@@ -2659,7 +2720,7 @@
         {
           "id": "dummyindex_context_shared_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/context/shared/__init__.py:1"
         }
       ]
@@ -2672,7 +2733,7 @@
         {
           "id": "dummyindex_skills_init_py",
           "label": "__init__.py",
-          "score": 0.00011555,
+          "score": 0.00011499,
           "path": "dummyindex/skills/__init__.py:1"
         }
       ]
@@ -2684,211 +2745,211 @@
         {
           "id": "tests_init_py",
           "label": "__init__.py",
-          "score": 1.73e-06,
+          "score": 1.72e-06,
           "path": "tests/__init__.py:1"
         }
       ]
     },
     {
-      "slug": "install-surface-hooks-py",
-      "size": 133,
-      "feature": "install-surface",
-      "summary": "Managed Claude Code hooks for `.context/` repos. Invariant: never rebuild the ba",
-      "members": [
-        {
-          "id": "dummyindex_context_hooks_py",
-          "label": "hooks.py",
-          "score": 0.00045028,
-          "path": "dummyindex/context/hooks.py:1"
-        },
-        {
-          "id": "hooks_hookstatus",
-          "label": "HookStatus",
-          "score": 0.00030413,
-          "path": "dummyindex/context/hooks.py:396"
-        },
-        {
-          "id": "tests_context_test_hooks_py",
-          "label": "test_hooks.py",
-          "score": 0.00028666,
-          "path": "tests/context/test_hooks.py:1"
-        },
-        {
-          "id": "hooks_install",
-          "label": "install()",
-          "score": 0.00027595,
-          "path": "dummyindex/context/hooks.py:448"
-        },
-        {
-          "id": "hooks_uninstall",
-          "label": "uninstall()",
-          "score": 0.00023351,
-          "path": "dummyindex/context/hooks.py:576"
-        },
-        {
-          "id": "hooks_requirements_install_requirements_hooks",
-          "label": "install_requirements_hooks()",
-          "score": 0.00022559,
-          "path": "dummyindex/context/hooks_requirements.py:132"
-        },
-        {
-          "id": "hooks_install_statusline",
-          "label": "install_statusline()",
-          "score": 0.0002073,
-          "path": "dummyindex/context/hooks.py:322"
-        },
-        {
-          "id": "test_hooks_init_git_repo",
-          "label": "_init_git_repo()",
-          "score": 0.00018446,
-          "path": "tests/context/test_hooks.py:69"
-        },
-        {
-          "id": "hooks_settings_path_for",
-          "label": "_settings_path_for()",
-          "score": 0.0001706,
-          "path": "dummyindex/context/hooks.py:282"
-        },
-        {
-          "id": "dummyindex_context_hooks_requirements_py",
-          "label": "hooks_requirements.py",
-          "score": 0.00016694,
-          "path": "dummyindex/context/hooks_requirements.py:1"
-        }
-      ]
-    },
-    {
       "slug": "install-surface-linkmode",
-      "size": 401,
+      "size": 409,
       "feature": "install-surface",
       "summary": "Tri-state control for whether `install()` links or copies the Claude side.",
       "members": [
         {
           "id": "common_linkmode",
           "label": "LinkMode",
-          "score": 0.00170115,
+          "score": 0.00169267,
           "path": "dummyindex/context/installer/common.py:42"
         },
         {
           "id": "models_familylinkstate",
           "label": "FamilyLinkState",
-          "score": 0.00088153,
+          "score": 0.00087722,
           "path": "dummyindex/context/installer/link/models.py:17"
-        },
-        {
-          "id": "valueerror",
-          "label": "ValueError",
-          "score": 0.00070361
         },
         {
           "id": "bootstrap_unbalancedmarkerserror",
           "label": "UnbalancedMarkersError",
-          "score": 0.00059199,
+          "score": 0.00058817,
           "path": "dummyindex/context/output/bootstrap.py:22"
         },
         {
           "id": "dummyindex_context_installer_common_py",
           "label": "common.py",
-          "score": 0.00053058,
+          "score": 0.00052787,
           "path": "dummyindex/context/installer/common.py:1"
         },
         {
           "id": "models_linkresult",
           "label": "LinkResult",
-          "score": 0.00051442,
+          "score": 0.00051192,
           "path": "dummyindex/context/installer/link/models.py:57"
         },
         {
           "id": "models_familylinkclassification",
           "label": "FamilyLinkClassification",
-          "score": 0.00047723,
+          "score": 0.00047491,
           "path": "dummyindex/context/installer/link/models.py:47"
         },
         {
           "id": "dummyindex_context_installer_repair_py",
           "label": "repair.py",
-          "score": 0.00046697,
+          "score": 0.00046463,
           "path": "dummyindex/context/installer/repair.py:1"
         },
         {
           "id": "tests_test_install_link_primitives_py",
           "label": "test_install_link_primitives.py",
-          "score": 0.00043912,
+          "score": 0.00043696,
           "path": "tests/test_install_link_primitives.py:1"
         },
         {
           "id": "orchestrate_install",
           "label": "install()",
-          "score": 0.00043284,
+          "score": 0.00043079,
           "path": "dummyindex/context/installer/install/orchestrate.py:49"
+        },
+        {
+          "id": "conftest_home",
+          "label": "home()",
+          "score": 0.00040435,
+          "path": "tests/context/domains/toolkit/conftest.py:23"
+        }
+      ]
+    },
+    {
+      "slug": "install-surface-load-settings",
+      "size": 194,
+      "feature": "install-surface",
+      "summary": "Parse ``settings.json`` into a dict, or ``{}`` when the file is absent.      R",
+      "members": [
+        {
+          "id": "claude_settings_load_settings",
+          "label": "load_settings()",
+          "score": 0.00045085,
+          "path": "dummyindex/context/claude_settings.py:26"
+        },
+        {
+          "id": "dummyindex_context_hooks_py",
+          "label": "hooks.py",
+          "score": 0.00044735,
+          "path": "dummyindex/context/hooks.py:1"
+        },
+        {
+          "id": "claude_plugins_declaredmarketplace",
+          "label": "DeclaredMarketplace",
+          "score": 0.00031605,
+          "path": "dummyindex/context/claude_plugins.py:24"
+        },
+        {
+          "id": "hooks_hookstatus",
+          "label": "HookStatus",
+          "score": 0.00030252,
+          "path": "dummyindex/context/hooks.py:396"
+        },
+        {
+          "id": "dummyindex_context_claude_plugins_py",
+          "label": "claude_plugins.py",
+          "score": 0.00029017,
+          "path": "dummyindex/context/claude_plugins.py:1"
+        },
+        {
+          "id": "tests_context_test_hooks_py",
+          "label": "test_hooks.py",
+          "score": 0.00028511,
+          "path": "tests/context/test_hooks.py:1"
+        },
+        {
+          "id": "hooks_install",
+          "label": "install()",
+          "score": 0.00027376,
+          "path": "dummyindex/context/hooks.py:448"
+        },
+        {
+          "id": "hooks_uninstall",
+          "label": "uninstall()",
+          "score": 0.00023199,
+          "path": "dummyindex/context/hooks.py:576"
+        },
+        {
+          "id": "claude_settings_install_hook_entry",
+          "label": "install_hook_entry()",
+          "score": 0.0002307,
+          "path": "dummyindex/context/claude_settings.py:49"
+        },
+        {
+          "id": "tests_context_test_claude_plugins_py",
+          "label": "test_claude_plugins.py",
+          "score": 0.00023015,
+          "path": "tests/context/test_claude_plugins.py:1"
         }
       ]
     },
     {
       "slug": "install-surface-test-install-py",
-      "size": 310,
+      "size": 317,
       "feature": "install-surface",
       "summary": "Tests for the Claude Code + Codex installer surfaces.",
       "members": [
         {
           "id": "tests_test_install_py",
           "label": "test_install.py",
-          "score": 0.00083461,
+          "score": 0.00084247,
           "path": "tests/test_install.py:1"
+        },
+        {
+          "id": "valueerror",
+          "label": "ValueError",
+          "score": 0.00069329
         },
         {
           "id": "dummyindex_context_output_bootstrap_py",
           "label": "bootstrap.py",
-          "score": 0.00053043,
+          "score": 0.0005247,
           "path": "dummyindex/context/output/bootstrap.py:1"
         },
         {
           "id": "dummyindex_context_output_agents_md_py",
           "label": "agents_md.py",
-          "score": 0.0004279,
+          "score": 0.00041899,
           "path": "dummyindex/context/output/agents_md.py:1"
         },
         {
           "id": "manifest_count",
           "label": "count()",
-          "score": 0.00041044,
+          "score": 0.00041446,
           "path": "dummyindex/context/build/manifest.py:72"
         },
         {
           "id": "bootstrap_bootstrap_claude_md",
           "label": "bootstrap_claude_md()",
-          "score": 0.00040987,
+          "score": 0.00040522,
           "path": "dummyindex/context/output/bootstrap.py:157"
         },
         {
           "id": "agents_md_bootstrap_project_agents_md",
           "label": "bootstrap_project_agents_md()",
-          "score": 0.00034295,
-          "path": "dummyindex/context/output/agents_md.py:116"
+          "score": 0.00034644,
+          "path": "dummyindex/context/output/agents_md.py:117"
         },
         {
           "id": "claude_md_reconcile_claude_md",
           "label": "reconcile_claude_md()",
-          "score": 0.00029416,
+          "score": 0.00029183,
           "path": "dummyindex/context/output/claude_md.py:83"
-        },
-        {
-          "id": "project_init_auto_init_project",
-          "label": "_auto_init_project()",
-          "score": 0.00027063,
-          "path": "dummyindex/context/installer/install/project_init.py:24"
         },
         {
           "id": "tests_context_output_test_agents_md_py",
           "label": "test_agents_md.py",
-          "score": 0.00026765,
+          "score": 0.00027743,
           "path": "tests/context/output/test_agents_md.py:1"
         },
         {
-          "id": "args_parse_install_args",
-          "label": "parse_install_args()",
-          "score": 0.00022986,
-          "path": "dummyindex/context/installer/args.py:85"
+          "id": "project_init_auto_init_project",
+          "label": "_auto_init_project()",
+          "score": 0.00027041,
+          "path": "dummyindex/context/installer/install/project_init.py:24"
         }
       ]
     },
@@ -2901,61 +2962,61 @@
         {
           "id": "enums_confidence",
           "label": "Confidence",
-          "score": 0.00035498,
+          "score": 0.0003534,
           "path": "dummyindex/context/shared/lesson/enums.py:8"
         },
         {
           "id": "enums_verdict",
           "label": "Verdict",
-          "score": 0.00032946,
+          "score": 0.00032799,
           "path": "dummyindex/context/shared/lesson/enums.py:16"
         },
         {
           "id": "models_edit",
           "label": "Edit",
-          "score": 0.00022578,
+          "score": 0.00022512,
           "path": "dummyindex/context/shared/lesson/models.py:20"
         },
         {
           "id": "models_lesson",
           "label": "Lesson",
-          "score": 0.00021577,
+          "score": 0.00021485,
           "path": "dummyindex/context/shared/lesson/models.py:36"
         },
         {
           "id": "models_validate_lesson",
           "label": "validate_lesson()",
-          "score": 0.00020975,
+          "score": 0.00020886,
           "path": "dummyindex/context/shared/lesson/models.py:81"
         },
         {
           "id": "dummyindex_context_shared_lesson_models_py",
           "label": "models.py",
-          "score": 0.00020664,
+          "score": 0.00020576,
           "path": "dummyindex/context/shared/lesson/models.py:1"
         },
         {
           "id": "models_lessoncheck",
           "label": "LessonCheck",
-          "score": 0.00018121,
+          "score": 0.00018044,
           "path": "dummyindex/context/shared/lesson/models.py:56"
         },
         {
           "id": "dummyindex_context_shared_lesson_enums_py",
           "label": "enums.py",
-          "score": 0.00015558,
+          "score": 0.00015484,
           "path": "dummyindex/context/shared/lesson/enums.py:1"
         },
         {
           "id": "models_text",
           "label": "_text()",
-          "score": 0.00010392,
+          "score": 0.00010351,
           "path": "dummyindex/context/shared/lesson/models.py:63"
         },
         {
           "id": "dummyindex_context_shared_lesson_init_py",
           "label": "__init__.py",
-          "score": 8.8e-05,
+          "score": 8.76e-05,
           "path": "dummyindex/context/shared/lesson/__init__.py:1"
         }
       ]
@@ -2968,43 +3029,43 @@
         {
           "id": "tests_context_shared_test_lesson_py",
           "label": "test_lesson.py",
-          "score": 2.334e-05,
+          "score": 2.323e-05,
           "path": "tests/context/shared/test_lesson.py:1"
         },
         {
           "id": "test_lesson_raw",
           "label": "_raw()",
-          "score": 1.913e-05,
+          "score": 1.903e-05,
           "path": "tests/context/shared/test_lesson.py:15"
         },
         {
           "id": "test_lesson_test_bad_confidence_and_verdict_rejected",
           "label": "test_bad_confidence_and_verdict_rejected()",
-          "score": 8.34e-06,
+          "score": 8.3e-06,
           "path": "tests/context/shared/test_lesson.py:51"
         },
         {
           "id": "test_lesson_test_list_of_lessons_rejected",
           "label": "test_list_of_lessons_rejected()",
-          "score": 8.34e-06,
+          "score": 8.3e-06,
           "path": "tests/context/shared/test_lesson.py:46"
         },
         {
           "id": "test_lesson_test_missing_or_empty_field_rejected",
           "label": "test_missing_or_empty_field_rejected()",
-          "score": 8.34e-06,
+          "score": 8.3e-06,
           "path": "tests/context/shared/test_lesson.py:36"
         },
         {
           "id": "test_lesson_test_valid_lesson_round_trips",
           "label": "test_valid_lesson_round_trips()",
-          "score": 8.34e-06,
+          "score": 8.3e-06,
           "path": "tests/context/shared/test_lesson.py:25"
         },
         {
           "id": "test_lesson_test_legacy_reflection_flagged_not_rejected",
           "label": "test_legacy_reflection_flagged_not_rejected()",
-          "score": 5.06e-06,
+          "score": 5.04e-06,
           "path": "tests/context/shared/test_lesson.py:61"
         }
       ]
@@ -3018,129 +3079,129 @@
         {
           "id": "tests_context_cli_test_maintain_py",
           "label": "test_maintain.py",
-          "score": 7.053e-05,
+          "score": 7.014e-05,
           "path": "tests/context/cli/test_maintain.py:1"
         },
         {
           "id": "test_maintain_run",
           "label": "_run()",
-          "score": 6.717e-05,
+          "score": 6.678e-05,
           "path": "tests/context/cli/test_maintain.py:68"
         },
         {
           "id": "test_maintain_test_restyle_run_rejected_by_maintain",
           "label": "test_restyle_run_rejected_by_maintain()",
-          "score": 2.647e-05,
+          "score": 2.63e-05,
           "path": "tests/context/cli/test_maintain.py:208"
         },
         {
           "id": "test_maintain_drifted_repo",
           "label": "drifted_repo()",
-          "score": 2.17e-05,
+          "score": 2.159e-05,
           "path": "tests/context/cli/test_maintain.py:31"
         },
         {
           "id": "test_maintain_git",
           "label": "_git()",
-          "score": 1.633e-05,
+          "score": 1.625e-05,
           "path": "tests/context/cli/test_maintain.py:20"
         },
         {
           "id": "test_maintain_test_begin_json_reports_created_run",
           "label": "test_begin_json_reports_created_run()",
-          "score": 8.9e-06,
+          "score": 8.86e-06,
           "path": "tests/context/cli/test_maintain.py:119"
         },
         {
           "id": "test_maintain_test_begin_refuses_without_scope_or_all",
           "label": "test_begin_refuses_without_scope_or_all()",
-          "score": 8.9e-06,
+          "score": 8.86e-06,
           "path": "tests/context/cli/test_maintain.py:99"
         },
         {
           "id": "test_maintain_test_begin_writes_run_state_and_manifest",
           "label": "test_begin_writes_run_state_and_manifest()",
-          "score": 8.9e-06,
+          "score": 8.86e-06,
           "path": "tests/context/cli/test_maintain.py:107"
         },
         {
           "id": "test_maintain_test_done_then_status_advance_counts",
           "label": "test_done_then_status_advance_counts()",
-          "score": 8.9e-06,
+          "score": 8.86e-06,
           "path": "tests/context/cli/test_maintain.py:139"
         },
         {
           "id": "test_maintain_test_done_without_stage_takes_earliest_pending",
           "label": "test_done_without_stage_takes_earliest_pending()",
-          "score": 8.9e-06,
+          "score": 8.86e-06,
           "path": "tests/context/cli/test_maintain.py:151"
         }
       ]
     },
     {
       "slug": "managed-doc-homes-dockind",
-      "size": 147,
+      "size": 192,
       "feature": "managed-doc-homes",
       "summary": "Which managed home a planning doc belongs to (``NONE``: not a planning doc).",
       "members": [
         {
           "id": "enums_dockind",
           "label": "DocKind",
-          "score": 0.00096926,
+          "score": 0.00096437,
           "path": "dummyindex/context/domains/docguard/enums.py:8"
         },
         {
           "id": "errors_proposalslugerror",
           "label": "ProposalSlugError",
-          "score": 0.00094004,
+          "score": 0.00093498,
           "path": "dummyindex/context/domains/proposals/errors.py:25"
         },
         {
           "id": "enums_docrole",
           "label": "DocRole",
-          "score": 0.00078758,
+          "score": 0.00078363,
           "path": "dummyindex/context/domains/docguard/enums.py:20"
         },
         {
           "id": "enums_proposalstatus",
           "label": "ProposalStatus",
-          "score": 0.00077602,
+          "score": 0.000772,
           "path": "dummyindex/context/domains/proposals/enums.py:8"
         },
         {
           "id": "models_straygroup",
           "label": "StrayGroup",
-          "score": 0.00055169,
+          "score": 0.00054891,
           "path": "dummyindex/context/domains/docguard/models.py:40"
         },
         {
           "id": "models_moveplan",
           "label": "MovePlan",
-          "score": 0.0005458,
+          "score": 0.00054302,
           "path": "dummyindex/context/domains/docguard/models.py:100"
         },
         {
           "id": "models_moveresult",
           "label": "MoveResult",
-          "score": 0.00054574,
+          "score": 0.00054298,
           "path": "dummyindex/context/domains/docguard/models.py:114"
         },
         {
           "id": "models_proposal",
           "label": "Proposal",
-          "score": 0.00046024,
+          "score": 0.0004578,
           "path": "dummyindex/context/domains/proposals/models.py:19"
         },
         {
           "id": "models_consistencyhits",
           "label": "ConsistencyHits",
-          "score": 0.00045871,
+          "score": 0.00045633,
           "path": "dummyindex/context/domains/proposals/models.py:56"
         },
         {
           "id": "models_docclassification",
           "label": "DocClassification",
-          "score": 0.00045096,
+          "score": 0.00044871,
           "path": "dummyindex/context/domains/docguard/models.py:19"
         }
       ]
@@ -3153,144 +3214,8 @@
         {
           "id": "tests_paths_py",
           "label": "paths.py",
-          "score": 1.155e-05,
+          "score": 1.15e-05,
           "path": "tests/paths.py:1"
-        }
-      ]
-    },
-    {
-      "slug": "preflight-build-preflight-report",
-      "size": 70,
-      "feature": "preflight",
-      "summary": "Inventory the existing Claude Code setup at ``project_root``.      Never write",
-      "members": [
-        {
-          "id": "inventory_build_preflight_report",
-          "label": "build_preflight_report()",
-          "score": 0.00045809,
-          "path": "dummyindex/context/domains/preflight/inventory.py:29"
-        },
-        {
-          "id": "models_settingsstate",
-          "label": "SettingsState",
-          "score": 0.00042794,
-          "path": "dummyindex/context/domains/preflight/models.py:16"
-        },
-        {
-          "id": "render_render_preflight_md",
-          "label": "render_preflight_md()",
-          "score": 0.00032606,
-          "path": "dummyindex/context/domains/preflight/render.py:28"
-        },
-        {
-          "id": "dummyindex_context_domains_preflight_render_py",
-          "label": "render.py",
-          "score": 0.00030761,
-          "path": "dummyindex/context/domains/preflight/render.py:1"
-        },
-        {
-          "id": "ownership_contextownership",
-          "label": "ContextOwnership",
-          "score": 0.00030359,
-          "path": "dummyindex/context/domains/preflight/ownership.py:20"
-        },
-        {
-          "id": "dummyindex_context_domains_preflight_inventory_py",
-          "label": "inventory.py",
-          "score": 0.00023155,
-          "path": "dummyindex/context/domains/preflight/inventory.py:1"
-        },
-        {
-          "id": "tests_context_domains_test_preflight_py",
-          "label": "test_preflight.py",
-          "score": 0.00022728,
-          "path": "tests/context/domains/test_preflight.py:1"
-        },
-        {
-          "id": "dummyindex_context_domains_preflight_ownership_py",
-          "label": "ownership.py",
-          "score": 0.00020184,
-          "path": "dummyindex/context/domains/preflight/ownership.py:1"
-        },
-        {
-          "id": "dummyindex_context_domains_preflight_models_py",
-          "label": "models.py",
-          "score": 0.00014472,
-          "path": "dummyindex/context/domains/preflight/models.py:1"
-        },
-        {
-          "id": "ownership_context_ownership",
-          "label": "context_ownership()",
-          "score": 0.00014423,
-          "path": "dummyindex/context/domains/preflight/ownership.py:28"
-        }
-      ]
-    },
-    {
-      "slug": "reality-check-realityreport",
-      "size": 158,
-      "feature": "reality-check",
-      "summary": "Read a feature's canonical docs, extract claims, verify against AST.      Rais",
-      "members": [
-        {
-          "id": "models_realityreport",
-          "label": "RealityReport",
-          "score": 0.00112235,
-          "path": "dummyindex/context/domains/reality_check/models.py:34"
-        },
-        {
-          "id": "models_claim",
-          "label": "Claim",
-          "score": 0.0009065,
-          "path": "dummyindex/context/domains/reality_check/models.py:12"
-        },
-        {
-          "id": "verify_reality_check_feature",
-          "label": "reality_check_feature()",
-          "score": 0.00066123,
-          "path": "dummyindex/context/domains/reality_check/verify.py:57"
-        },
-        {
-          "id": "tests_context_domains_test_reality_check_py",
-          "label": "test_reality_check.py",
-          "score": 0.0005847,
-          "path": "tests/context/domains/test_reality_check.py:1"
-        },
-        {
-          "id": "dummyindex_context_domains_reality_check_verify_py",
-          "label": "verify.py",
-          "score": 0.00056753,
-          "path": "dummyindex/context/domains/reality_check/verify.py:1"
-        },
-        {
-          "id": "dummyindex_context_domains_reality_check_models_py",
-          "label": "models.py",
-          "score": 0.00030026,
-          "path": "dummyindex/context/domains/reality_check/models.py:1"
-        },
-        {
-          "id": "git_resolve_git_dir",
-          "label": "resolve_git_dir()",
-          "score": 0.00027313,
-          "path": "dummyindex/context/pipeline/io/git.py:33"
-        },
-        {
-          "id": "confidence_demote_feature_on_contradiction",
-          "label": "demote_feature_on_contradiction()",
-          "score": 0.0002298,
-          "path": "dummyindex/context/domains/reality_check/confidence.py:47"
-        },
-        {
-          "id": "verify_verify_claim",
-          "label": "_verify_claim()",
-          "score": 0.00022394,
-          "path": "dummyindex/context/domains/reality_check/verify.py:117"
-        },
-        {
-          "id": "dummyindex_context_pipeline_io_git_py",
-          "label": "git.py",
-          "score": 0.00021977,
-          "path": "dummyindex/context/pipeline/io/git.py:1"
         }
       ]
     },
@@ -3303,37 +3228,37 @@
         {
           "id": "tests_conftest_py",
           "label": "conftest.py",
-          "score": 3.444e-05,
+          "score": 3.427e-05,
           "path": "tests/conftest.py:1"
         },
         {
           "id": "conftest_isolate_user_config",
           "label": "_isolate_user_config()",
-          "score": 1.934e-05,
+          "score": 1.924e-05,
           "path": "tests/conftest.py:11"
         },
         {
           "id": "conftest_no_real_plugin_install",
           "label": "_no_real_plugin_install()",
-          "score": 1.291e-05,
+          "score": 1.285e-05,
           "path": "tests/conftest.py:29"
         },
         {
           "id": "conftest_real_symlinks",
           "label": "real_symlinks()",
-          "score": 1.291e-05,
+          "score": 1.285e-05,
           "path": "tests/conftest.py:39"
         },
         {
           "id": "conftest_posix_file_modes",
           "label": "posix_file_modes()",
-          "score": 6.76e-06,
+          "score": 6.73e-06,
           "path": "tests/conftest.py:52"
         },
         {
           "id": "conftest_tmp_repo",
           "label": "tmp_repo()",
-          "score": 6.76e-06,
+          "score": 6.73e-06,
           "path": "tests/conftest.py:24"
         }
       ]
@@ -3347,61 +3272,61 @@
         {
           "id": "tests_test_import_boundaries_py",
           "label": "test_import_boundaries.py",
-          "score": 8.162e-05,
+          "score": 8.122e-05,
           "path": "tests/test_import_boundaries.py:1"
         },
         {
           "id": "test_import_boundaries_file_edges",
           "label": "_file_edges()",
-          "score": 2.544e-05,
+          "score": 2.531e-05,
           "path": "tests/test_import_boundaries.py:206"
         },
         {
           "id": "test_import_boundaries_violations",
           "label": "violations()",
-          "score": 1.739e-05,
+          "score": 1.73e-05,
           "path": "tests/test_import_boundaries.py:332"
         },
         {
           "id": "test_import_boundaries_scan",
           "label": "Scan",
-          "score": 1.706e-05,
+          "score": 1.698e-05,
           "path": "tests/test_import_boundaries.py:134"
         },
         {
           "id": "test_import_boundaries_layout_violations",
           "label": "layout_violations()",
-          "score": 1.295e-05,
+          "score": 1.289e-05,
           "path": "tests/test_import_boundaries.py:351"
         },
         {
           "id": "test_import_boundaries_module_layer",
           "label": "_module_layer()",
-          "score": 1.202e-05,
+          "score": 1.197e-05,
           "path": "tests/test_import_boundaries.py:148"
         },
         {
           "id": "test_import_boundaries_test_layout_reports_exact_message",
           "label": "test_layout_reports_exact_message()",
-          "score": 9.96e-06,
+          "score": 9.91e-06,
           "path": "tests/test_import_boundaries.py:718"
         },
         {
           "id": "test_import_boundaries_tree",
           "label": "_tree()",
-          "score": 9.52e-06,
+          "score": 9.48e-06,
           "path": "tests/test_import_boundaries.py:367"
         },
         {
           "id": "test_import_boundaries_test_allowed_tree_reports_nothing",
           "label": "test_allowed_tree_reports_nothing()",
-          "score": 9.38e-06,
+          "score": 9.34e-06,
           "path": "tests/test_import_boundaries.py:646"
         },
         {
           "id": "test_import_boundaries_test_forbidden_form_reports_exact_message",
           "label": "test_forbidden_form_reports_exact_message()",
-          "score": 9.38e-06,
+          "score": 9.34e-06,
           "path": "tests/test_import_boundaries.py:639"
         }
       ]
@@ -3415,61 +3340,61 @@
         {
           "id": "tests_test_release_script_py",
           "label": "test_release_script.py",
-          "score": 0.00035761,
+          "score": 0.00035582,
           "path": "tests/test_release_script.py:1"
         },
         {
           "id": "scripts_release_py",
           "label": "release.py",
-          "score": 0.00035003,
+          "score": 0.00034829,
           "path": "scripts/release.py:1"
         },
         {
           "id": "release_main",
           "label": "main()",
-          "score": 0.00031635,
+          "score": 0.00031478,
           "path": "scripts/release.py:292"
         },
         {
           "id": "release_decide_bump",
           "label": "decide_bump()",
-          "score": 0.00021717,
+          "score": 0.0002161,
           "path": "scripts/release.py:125"
         },
         {
           "id": "release_effective_subjects",
           "label": "effective_subjects()",
-          "score": 0.00016355,
+          "score": 0.00016275,
           "path": "scripts/release.py:107"
         },
         {
           "id": "release_render_notes",
           "label": "render_notes()",
-          "score": 0.00014299,
+          "score": 0.00014229,
           "path": "scripts/release.py:195"
         },
         {
           "id": "release_next_version",
           "label": "next_version()",
-          "score": 0.00012766,
+          "score": 0.00012684,
           "path": "scripts/release.py:152"
         },
         {
           "id": "release_squashed_subjects",
           "label": "squashed_subjects()",
-          "score": 0.00012742,
+          "score": 0.0001268,
           "path": "scripts/release.py:93"
         },
         {
           "id": "release_commit_type",
           "label": "commit_type()",
-          "score": 0.0001234,
+          "score": 0.0001228,
           "path": "scripts/release.py:84"
         },
         {
           "id": "release_next_beta_version",
           "label": "next_beta_version()",
-          "score": 0.00012214,
+          "score": 0.00012154,
           "path": "scripts/release.py:162"
         }
       ]
@@ -3483,31 +3408,31 @@
         {
           "id": "tests_context_cli_test_update_skill_doc_py",
           "label": "test_update_skill_doc.py",
-          "score": 2.947e-05,
+          "score": 2.933e-05,
           "path": "tests/context/cli/test_update_skill_doc.py:1"
         },
         {
           "id": "test_update_skill_doc_test_update_skill_does_not_reference_nonexistent_meta_path",
           "label": "test_update_skill_does_not_reference_nonexistent_meta_path()",
-          "score": 1.309e-05,
+          "score": 1.303e-05,
           "path": "tests/context/cli/test_update_skill_doc.py:19"
         },
         {
           "id": "test_update_skill_doc_test_update_skill_drops_false_non_destructive_build_all_claim",
           "label": "test_update_skill_drops_false_non_destructive_build_all_claim()",
-          "score": 1.309e-05,
+          "score": 1.303e-05,
           "path": "tests/context/cli/test_update_skill_doc.py:45"
         },
         {
           "id": "test_update_skill_doc_test_update_skill_preserves_codex_host_and_scope",
           "label": "test_update_skill_preserves_codex_host_and_scope()",
-          "score": 1.309e-05,
+          "score": 1.303e-05,
           "path": "tests/context/cli/test_update_skill_doc.py:34"
         },
         {
           "id": "test_update_skill_doc_test_update_skill_references_real_meta_path",
           "label": "test_update_skill_references_real_meta_path()",
-          "score": 6.87e-06,
+          "score": 6.84e-06,
           "path": "tests/context/cli/test_update_skill_doc.py:28"
         }
       ]
@@ -3521,25 +3446,25 @@
         {
           "id": "conftest_usage_corpus",
           "label": "usage_corpus()",
-          "score": 1.904e-05,
+          "score": 1.895e-05,
           "path": "tests/context/usage/conftest.py:51"
         },
         {
           "id": "tests_context_usage_conftest_py",
           "label": "conftest.py",
-          "score": 1.904e-05,
+          "score": 1.895e-05,
           "path": "tests/context/usage/conftest.py:1"
         },
         {
           "id": "conftest_line",
           "label": "_line()",
-          "score": 9.84e-06,
+          "score": 9.79e-06,
           "path": "tests/context/usage/conftest.py:18"
         },
         {
           "id": "conftest_usage",
           "label": "_usage()",
-          "score": 9.84e-06,
+          "score": 9.79e-06,
           "path": "tests/context/usage/conftest.py:38"
         }
       ]
@@ -3552,31 +3477,31 @@
         {
           "id": "app_webapp",
           "label": "WebApp",
-          "score": 1.666e-05,
+          "score": 1.658e-05,
           "path": "tests/fixtures/sample_repo/web/app.ts:3"
         },
         {
           "id": "app_webapp_mount",
           "label": ".mount()",
-          "score": 1.162e-05,
+          "score": 1.157e-05,
           "path": "tests/fixtures/sample_repo/web/app.ts:6"
         },
         {
           "id": "tests_fixtures_sample_repo_web_app_ts",
           "label": "app.ts",
-          "score": 1.162e-05,
+          "score": 1.157e-05,
           "path": "tests/fixtures/sample_repo/web/app.ts:1"
         },
         {
           "id": "app_startwebapp",
           "label": "startWebApp()",
-          "score": 1.121e-05,
+          "score": 1.115e-05,
           "path": "tests/fixtures/sample_repo/web/app.ts:11"
         },
         {
           "id": "app_webapp_constructor",
           "label": ".constructor()",
-          "score": 6.66e-06,
+          "score": 6.62e-06,
           "path": "tests/fixtures/sample_repo/web/app.ts:4"
         }
       ]
@@ -3590,333 +3515,333 @@
         {
           "id": "test_sync_fakerunner",
           "label": "FakeRunner",
-          "score": 0.00017028,
+          "score": 0.00016935,
           "path": "tests/context/domains/requirements/test_sync.py:42"
         },
         {
           "id": "tests_context_domains_requirements_test_sync_py",
           "label": "test_sync.py",
-          "score": 0.00012856,
+          "score": 0.00012787,
           "path": "tests/context/domains/requirements/test_sync.py:1"
         },
         {
           "id": "test_sync_sync",
           "label": "_sync()",
-          "score": 0.00010849,
+          "score": 0.00010793,
           "path": "tests/context/domains/requirements/test_sync.py:108"
         },
         {
           "id": "test_sync_requirements",
           "label": "_requirements()",
-          "score": 8.903e-05,
+          "score": 8.857e-05,
           "path": "tests/context/domains/requirements/test_sync.py:89"
         },
         {
           "id": "test_sync_agent_fixture",
           "label": "_agent_fixture()",
-          "score": 5.201e-05,
+          "score": 5.162e-05,
           "path": "tests/context/domains/requirements/test_sync.py:65"
         },
         {
           "id": "test_sync_fakerunner_plugin_calls",
           "label": ".plugin_calls()",
-          "score": 4.072e-05,
+          "score": 4.051e-05,
           "path": "tests/context/domains/requirements/test_sync.py:51"
         },
         {
           "id": "test_sync_caveman",
           "label": "_caveman()",
-          "score": 3.966e-05,
+          "score": 3.946e-05,
           "path": "tests/context/domains/requirements/test_sync.py:104"
         },
         {
           "id": "test_sync_test_installed_plugin_meeting_version_constraint_is_skipped",
           "label": "test_installed_plugin_meeting_version_constraint_is_skipped()",
-          "score": 3.431e-05,
+          "score": 3.413e-05,
           "path": "tests/context/domains/requirements/test_sync.py:232"
         },
         {
           "id": "test_sync_test_local_only_makes_no_plugin_runner_calls",
           "label": "test_local_only_makes_no_plugin_runner_calls()",
-          "score": 3.28e-05,
+          "score": 3.264e-05,
           "path": "tests/context/domains/requirements/test_sync.py:366"
         },
         {
           "id": "test_sync_test_installed_plugin_below_version_constraint_is_reinstalled",
           "label": "test_installed_plugin_below_version_constraint_is_reinstalled()",
-          "score": 3.115e-05,
+          "score": 3.099e-05,
           "path": "tests/context/domains/requirements/test_sync.py:213"
         }
       ]
     },
     {
+      "slug": "required-setup-test-gate-py",
+      "size": 37,
+      "feature": "required-setup",
+      "summary": "Warn-only gate: the prompt always passes; unmet rows warn, bypass mutes.",
+      "members": [
+        {
+          "id": "tests_context_domains_requirements_test_gate_py",
+          "label": "test_gate.py",
+          "score": 0.00017169,
+          "path": "tests/context/domains/requirements/test_gate.py:1"
+        },
+        {
+          "id": "gate_read_bypass",
+          "label": "read_bypass()",
+          "score": 0.0001144,
+          "path": "dummyindex/context/domains/requirements/gate.py:50"
+        },
+        {
+          "id": "gate_gate_decision",
+          "label": "gate_decision()",
+          "score": 0.0001008,
+          "path": "dummyindex/context/domains/requirements/gate.py:41"
+        },
+        {
+          "id": "gate_write_bypass",
+          "label": "write_bypass()",
+          "score": 9.508e-05,
+          "path": "dummyindex/context/domains/requirements/gate.py:64"
+        },
+        {
+          "id": "test_gate_run",
+          "label": "_run()",
+          "score": 7.818e-05,
+          "path": "tests/context/domains/requirements/test_gate.py:62"
+        },
+        {
+          "id": "test_gate_prompt",
+          "label": "_prompt()",
+          "score": 6.164e-05,
+          "path": "tests/context/domains/requirements/test_gate.py:74"
+        },
+        {
+          "id": "test_gate_unmet_project",
+          "label": "_unmet_project()",
+          "score": 5.203e-05,
+          "path": "tests/context/domains/requirements/test_gate.py:78"
+        },
+        {
+          "id": "test_gate_row",
+          "label": "_row()",
+          "score": 5.088e-05,
+          "path": "tests/context/domains/requirements/test_gate.py:38"
+        },
+        {
+          "id": "test_gate_config",
+          "label": "_config()",
+          "score": 4.828e-05,
+          "path": "tests/context/domains/requirements/test_gate.py:58"
+        },
+        {
+          "id": "gate_parse_utc",
+          "label": "_parse_utc()",
+          "score": 4.251e-05,
+          "path": "dummyindex/context/domains/requirements/gate.py:140"
+        }
+      ]
+    },
+    {
       "slug": "required-setup-toml-io-py",
-      "size": 91,
+      "size": 48,
       "feature": "required-setup",
       "summary": "Read, render and line-edit ``.context/config.toml``.  Writes edit only the lin",
       "members": [
         {
           "id": "dummyindex_context_domains_requirements_toml_io_py",
           "label": "toml_io.py",
-          "score": 0.00060583,
+          "score": 0.00060305,
           "path": "dummyindex/context/domains/requirements/toml_io.py:1"
         },
         {
           "id": "toml_io_write_requirements",
           "label": "write_requirements()",
-          "score": 0.0002414,
+          "score": 0.0002387,
           "path": "dummyindex/context/domains/requirements/toml_io.py:430"
         },
         {
           "id": "toml_io_read_requirements",
           "label": "read_requirements()",
-          "score": 0.00022898,
+          "score": 0.00022736,
           "path": "dummyindex/context/domains/requirements/toml_io.py:161"
-        },
-        {
-          "id": "toml_io_parse_requirements_text",
-          "label": "parse_requirements_text()",
-          "score": 0.00020829,
-          "path": "dummyindex/context/domains/requirements/toml_io.py:86"
-        },
-        {
-          "id": "tests_context_domains_requirements_test_gate_py",
-          "label": "test_gate.py",
-          "score": 0.000165,
-          "path": "tests/context/domains/requirements/test_gate.py:1"
-        },
-        {
-          "id": "gate_run_gate",
-          "label": "run_gate()",
-          "score": 0.00016349,
-          "path": "dummyindex/context/domains/requirements/gate.py:81"
         },
         {
           "id": "toml_io_apply_changes",
           "label": "_apply_changes()",
-          "score": 0.00015882,
+          "score": 0.00015816,
           "path": "dummyindex/context/domains/requirements/toml_io.py:381"
         },
         {
           "id": "toml_io_edit_block_version",
           "label": "_edit_block_version()",
-          "score": 0.00015558,
+          "score": 0.000155,
           "path": "dummyindex/context/domains/requirements/toml_io.py:340"
         },
         {
           "id": "toml_io_render_requirements",
           "label": "render_requirements()",
-          "score": 0.00014721,
+          "score": 0.00014645,
           "path": "dummyindex/context/domains/requirements/toml_io.py:214"
+        },
+        {
+          "id": "toml_io_set_table_key",
+          "label": "_set_table_key()",
+          "score": 0.00012846,
+          "path": "dummyindex/context/domains/requirements/toml_io.py:290"
         },
         {
           "id": "tests_context_domains_requirements_test_toml_io_py",
           "label": "test_toml_io.py",
-          "score": 0.00012916,
+          "score": 0.0001283,
           "path": "tests/context/domains/requirements/test_toml_io.py:1"
-        }
-      ]
-    },
-    {
-      "slug": "session-memory-featurebasis",
-      "size": 398,
-      "feature": "session-memory",
-      "summary": "Verified content of one feature: owned files and docs at a commit.",
-      "members": [
-        {
-          "id": "doc_basis_featurebasis",
-          "label": "FeatureBasis",
-          "score": 0.00113908,
-          "path": "dummyindex/context/build/doc_basis.py:52"
         },
         {
-          "id": "drift_driftreport",
-          "label": "DriftReport",
-          "score": 0.00111029,
-          "path": "dummyindex/context/drift.py:47"
+          "id": "toml_io_str",
+          "label": "_str()",
+          "score": 0.00011964,
+          "path": "dummyindex/context/domains/requirements/toml_io.py:171"
         },
         {
-          "id": "reconcile_verifystatus",
-          "label": "VerifyStatus",
-          "score": 0.00075117,
-          "path": "dummyindex/context/build/reconcile.py:514"
-        },
-        {
-          "id": "drift_driftrow",
-          "label": "DriftRow",
-          "score": 0.00068564,
-          "path": "dummyindex/context/drift.py:39"
-        },
-        {
-          "id": "reconcile_reconcilereport",
-          "label": "ReconcileReport",
-          "score": 0.00063744,
-          "path": "dummyindex/context/build/reconcile.py:78"
-        },
-        {
-          "id": "dummyindex_context_build_reconcile_py",
-          "label": "reconcile.py",
-          "score": 0.00057465,
-          "path": "dummyindex/context/build/reconcile.py:1"
-        },
-        {
-          "id": "reconcile_compute_reconcile_report",
-          "label": "compute_reconcile_report()",
-          "score": 0.00054464,
-          "path": "dummyindex/context/build/reconcile.py:115"
-        },
-        {
-          "id": "drift_compute_drift",
-          "label": "compute_drift()",
-          "score": 0.00049854,
-          "path": "dummyindex/context/drift.py:112"
-        },
-        {
-          "id": "dummyindex_context_drift_py",
-          "label": "drift.py",
-          "score": 0.0004252,
-          "path": "dummyindex/context/drift.py:1"
-        },
-        {
-          "id": "reconcile_anchorstatus",
-          "label": "AnchorStatus",
-          "score": 0.00042175,
-          "path": "dummyindex/context/build/reconcile.py:60"
+          "id": "toml_io_delete_blocks",
+          "label": "_delete_blocks()",
+          "score": 0.00011825,
+          "path": "dummyindex/context/domains/requirements/toml_io.py:322"
         }
       ]
     },
     {
       "slug": "session-memory-memorytier",
-      "size": 149,
+      "size": 129,
       "feature": "session-memory",
       "summary": "The on-disk tier files under `.context/session-memory/`.",
       "members": [
         {
           "id": "enums_memorytier",
           "label": "MemoryTier",
-          "score": 0.00101207,
+          "score": 0.00099386,
           "path": "dummyindex/context/domains/memory/enums.py:8"
         },
         {
           "id": "models_section",
           "label": "Section",
-          "score": 0.00069038,
+          "score": 0.00067773,
           "path": "dummyindex/context/domains/memory/models.py:9"
         },
         {
           "id": "models_breadcrumbfacts",
           "label": "BreadcrumbFacts",
-          "score": 0.00033637,
+          "score": 0.00035217,
           "path": "dummyindex/context/domains/memory/models.py:26"
-        },
-        {
-          "id": "store_memory_dir",
-          "label": "memory_dir()",
-          "score": 0.0003329,
-          "path": "dummyindex/context/domains/memory/store.py:12"
         },
         {
           "id": "dummyindex_context_domains_memory_transcript_py",
           "label": "transcript.py",
-          "score": 0.00033043,
+          "score": 0.00032694,
           "path": "dummyindex/context/domains/memory/transcript.py:1"
+        },
+        {
+          "id": "store_memory_dir",
+          "label": "memory_dir()",
+          "score": 0.00032181,
+          "path": "dummyindex/context/domains/memory/store.py:12"
         },
         {
           "id": "dummyindex_context_domains_memory_nudge_py",
           "label": "nudge.py",
-          "score": 0.00032891,
+          "score": 0.00032137,
           "path": "dummyindex/context/domains/memory/nudge.py:1"
         },
         {
           "id": "dummyindex_context_domains_memory_breadcrumb_py",
           "label": "breadcrumb.py",
-          "score": 0.00032099,
+          "score": 0.00031143,
           "path": "dummyindex/context/domains/memory/breadcrumb.py:1"
         },
         {
-          "id": "roll_roll_tiers",
-          "label": "roll_tiers()",
-          "score": 0.00031722,
-          "path": "dummyindex/context/domains/memory/roll.py:45"
-        },
-        {
-          "id": "dummyindex_context_cli_guard_doc_write_py",
-          "label": "guard_doc_write.py",
-          "score": 0.00027559,
-          "path": "dummyindex/context/cli/guard_doc_write.py:1"
+          "id": "dummyindex_context_domains_memory_roll_py",
+          "label": "roll.py",
+          "score": 0.00025734,
+          "path": "dummyindex/context/domains/memory/roll.py:1"
         },
         {
           "id": "memory_run",
           "label": "run()",
-          "score": 0.00026603,
+          "score": 0.00025698,
           "path": "dummyindex/context/cli/memory.py:53"
+        },
+        {
+          "id": "nudge_decide_nudge",
+          "label": "decide_nudge()",
+          "score": 0.00024819,
+          "path": "dummyindex/context/domains/memory/nudge.py:108"
         }
       ]
     },
     {
       "slug": "session-memory-skilldirectivekind",
-      "size": 165,
+      "size": 155,
       "feature": "session-memory",
       "summary": "The two state transitions recognized from an external human prompt.",
       "members": [
         {
           "id": "enums_skilldirectivekind",
           "label": "SkillDirectiveKind",
-          "score": 0.00076264,
+          "score": 0.00075863,
           "path": "dummyindex/context/domains/memory/miner/enums.py:20"
         },
         {
           "id": "models_toolcallrecord",
           "label": "ToolCallRecord",
-          "score": 0.00073523,
+          "score": 0.00073133,
           "path": "dummyindex/context/domains/memory/miner/models.py:12"
         },
         {
           "id": "models_skilldirectiveevent",
           "label": "SkillDirectiveEvent",
-          "score": 0.00070671,
+          "score": 0.00070305,
           "path": "dummyindex/context/domains/memory/miner/models.py:61"
         },
         {
           "id": "models_recurringskillcorrection",
           "label": "RecurringSkillCorrection",
-          "score": 0.00065467,
+          "score": 0.00065104,
           "path": "dummyindex/context/domains/memory/miner/models.py:77"
         },
         {
           "id": "enums_loopkind",
           "label": "LoopKind",
-          "score": 0.0005537,
+          "score": 0.00055083,
           "path": "dummyindex/context/domains/memory/miner/enums.py:8"
         },
         {
           "id": "models_skilldirective",
           "label": "SkillDirective",
-          "score": 0.00050497,
+          "score": 0.00050221,
           "path": "dummyindex/context/domains/memory/miner/models.py:53"
         },
         {
           "id": "models_minerreport",
           "label": "MinerReport",
-          "score": 0.00040783,
+          "score": 0.00040554,
           "path": "dummyindex/context/domains/memory/miner/models.py:40"
         },
         {
           "id": "dummyindex_context_domains_memory_miner_scan_py",
           "label": "scan.py",
-          "score": 0.00033952,
+          "score": 0.00033774,
           "path": "dummyindex/context/domains/memory/miner/scan.py:1"
         },
         {
           "id": "dummyindex_context_domains_memory_miner_models_py",
           "label": "models.py",
-          "score": 0.00031217,
+          "score": 0.0003104,
           "path": "dummyindex/context/domains/memory/miner/models.py:1"
         },
         {
           "id": "dummyindex_context_domains_memory_miner_corrections_py",
           "label": "corrections.py",
-          "score": 0.00026672,
+          "score": 0.0002652,
           "path": "dummyindex/context/domains/memory/miner/corrections.py:1"
         }
       ]
@@ -3928,75 +3853,75 @@
         {
           "id": "dummyindex_skills_statusline_statusline_ps1",
           "label": "statusline.ps1",
-          "score": 1.733e-05,
+          "score": 1.725e-05,
           "path": "dummyindex/skills/statusline/statusline.ps1:1"
         }
       ]
     },
     {
       "slug": "toolkit-facade-toolkiterror",
-      "size": 255,
+      "size": 259,
       "feature": "toolkit-facade",
       "summary": "A toolkit operation that the caller must see as an error envelope.",
       "members": [
         {
           "id": "errors_toolkiterror",
           "label": "ToolkitError",
-          "score": 0.0022897,
+          "score": 0.00227824,
           "path": "dummyindex/context/domains/toolkit/errors.py:10"
         },
         {
           "id": "host_layout",
           "label": "Layout",
-          "score": 0.00065961,
+          "score": 0.00065631,
           "path": "dummyindex/context/domains/toolkit/host.py:35"
         },
         {
           "id": "items_toolkititem",
           "label": "ToolkitItem",
-          "score": 0.00055637,
+          "score": 0.00055362,
           "path": "dummyindex/context/domains/toolkit/items.py:28"
         },
         {
           "id": "dummyindex_context_domains_toolkit_install_py",
           "label": "install.py",
-          "score": 0.00054765,
+          "score": 0.00054481,
           "path": "dummyindex/context/domains/toolkit/install.py:1"
         },
         {
           "id": "dummyindex_context_domains_toolkit_mutate_py",
           "label": "mutate.py",
-          "score": 0.00053679,
+          "score": 0.00053402,
           "path": "dummyindex/context/domains/toolkit/mutate.py:1"
         },
         {
           "id": "mutate_mutate",
           "label": "mutate()",
-          "score": 0.00044977,
+          "score": 0.00044746,
           "path": "dummyindex/context/domains/toolkit/mutate.py:511"
         },
         {
           "id": "dummyindex_context_domains_toolkit_host_py",
           "label": "host.py",
-          "score": 0.00043824,
+          "score": 0.00043591,
           "path": "dummyindex/context/domains/toolkit/host.py:1"
         },
         {
           "id": "dummyindex_context_domains_toolkit_paths_py",
           "label": "paths.py",
-          "score": 0.00042408,
+          "score": 0.00042195,
           "path": "dummyindex/context/domains/toolkit/paths.py:1"
         },
         {
           "id": "paths_safe_target",
           "label": "safe_target()",
-          "score": 0.00039434,
+          "score": 0.00039227,
           "path": "dummyindex/context/domains/toolkit/paths.py:98"
         },
         {
           "id": "dummyindex_context_domains_toolkit_bundle_py",
           "label": "bundle.py",
-          "score": 0.00035523,
+          "score": 0.0003533,
           "path": "dummyindex/context/domains/toolkit/bundle.py:1"
         }
       ]
@@ -4010,105 +3935,105 @@
         {
           "id": "app_app",
           "label": "App",
-          "score": 2.203e-05,
+          "score": 2.193e-05,
           "path": "tests/fixtures/sample_repo/app.py:6"
         },
         {
           "id": "tests_fixtures_sample_repo_app_py",
           "label": "app.py",
-          "score": 2.203e-05,
+          "score": 2.193e-05,
           "path": "tests/fixtures/sample_repo/app.py:1"
         },
         {
           "id": "app_make_app",
           "label": "make_app()",
-          "score": 1.112e-05,
+          "score": 1.106e-05,
           "path": "tests/fixtures/sample_repo/app.py:14"
         },
         {
           "id": "app_app_init",
           "label": ".__init__()",
-          "score": 6.43e-06,
+          "score": 6.39e-06,
           "path": "tests/fixtures/sample_repo/app.py:7"
         },
         {
           "id": "app_app_run",
           "label": ".run()",
-          "score": 6.43e-06,
+          "score": 6.39e-06,
           "path": "tests/fixtures/sample_repo/app.py:10"
         },
         {
           "id": "app_private_helper",
           "label": "_private_helper()",
-          "score": 6.43e-06,
+          "score": 6.39e-06,
           "path": "tests/fixtures/sample_repo/app.py:18"
         }
       ]
     },
     {
       "slug": "tree-enrich-str",
-      "size": 818,
+      "size": 751,
       "feature": "tree-enrich",
       "summary": "CLI: equip discover + install (fake runner \u2014 no live network).  The fake runne",
       "members": [
         {
           "id": "str",
           "label": "str",
-          "score": 0.00922438
+          "score": 0.00924752
         },
         {
           "id": "init_dispatch",
           "label": "dispatch()",
-          "score": 0.00170726,
+          "score": 0.00169876,
           "path": "dummyindex/context/cli/__init__.py:151"
         },
         {
           "id": "tests_context_domains_equip_test_equip_discover_cli_py",
           "label": "test_equip_discover_cli.py",
-          "score": 0.00035689,
+          "score": 0.00035497,
           "path": "tests/context/domains/equip/test_equip_discover_cli.py:1"
         },
         {
           "id": "test_equip_discover_cli_install_fake_runner",
           "label": "_install_fake_runner()",
-          "score": 0.0002566,
+          "score": 0.00025522,
           "path": "tests/context/domains/equip/test_equip_discover_cli.py:59"
         },
         {
           "id": "tests_context_cli_test_gc_cli_py",
           "label": "test_gc_cli.py",
-          "score": 0.00022119,
+          "score": 0.00021966,
           "path": "tests/context/cli/test_gc_cli.py:1"
         },
         {
           "id": "tests_context_cli_test_requirements_cli_py",
           "label": "test_requirements_cli.py",
-          "score": 0.00020948,
+          "score": 0.00020823,
           "path": "tests/context/cli/test_requirements_cli.py:1"
         },
         {
-          "id": "manifest_compare",
-          "label": "compare()",
-          "score": 0.00019207,
-          "path": "dummyindex/context/build/manifest.py:132"
+          "id": "ops_write_section",
+          "label": "write_section()",
+          "score": 0.00017774,
+          "path": "dummyindex/context/domains/features/ops.py:379"
         },
         {
           "id": "tests_context_domains_test_council_cli_py",
           "label": "test_council_cli.py",
-          "score": 0.00016316,
+          "score": 0.00015269,
           "path": "tests/context/domains/test_council_cli.py:1"
         },
         {
-          "id": "dummyindex_context_export_graph_py",
-          "label": "graph.py",
-          "score": 0.00015816,
-          "path": "dummyindex/context/export/graph.py:1"
+          "id": "test_gc_cli_init_repo",
+          "label": "_init_repo()",
+          "score": 0.00013597,
+          "path": "tests/context/cli/test_gc_cli.py:45"
         },
         {
-          "id": "tests_context_cli_test_guard_doc_write_e2e_py",
-          "label": "test_guard_doc_write_e2e.py",
-          "score": 0.0001552,
-          "path": "tests/context/cli/test_guard_doc_write_e2e.py:1"
+          "id": "tests_context_domains_test_enrich_py",
+          "label": "test_enrich.py",
+          "score": 0.00012973,
+          "path": "tests/context/domains/test_enrich.py:1"
         }
       ]
     },
@@ -4121,94 +4046,94 @@
         {
           "id": "tests_test_packaging_hygiene_py",
           "label": "test_packaging_hygiene.py",
-          "score": 2.21e-05,
+          "score": 2.199e-05,
           "path": "tests/test_packaging_hygiene.py:1"
         },
         {
           "id": "test_packaging_hygiene_git_tracks_anything_under",
           "label": "_git_tracks_anything_under()",
-          "score": 1.669e-05,
+          "score": 1.661e-05,
           "path": "tests/test_packaging_hygiene.py:33"
         },
         {
           "id": "test_packaging_hygiene_test_no_stale_local_packaging_dirs",
           "label": "test_no_stale_local_packaging_dirs()",
-          "score": 1.117e-05,
+          "score": 1.112e-05,
           "path": "tests/test_packaging_hygiene.py:47"
         },
         {
           "id": "test_packaging_hygiene_test_shipped_skill_markdown_has_no_realistic_secret_shapes",
           "label": "test_shipped_skill_markdown_has_no_realistic_secret_shapes()",
-          "score": 6.46e-06,
+          "score": 6.42e-06,
           "path": "tests/test_packaging_hygiene.py:63"
         }
       ]
     },
     {
       "slug": "usage-report-sessions-py",
-      "size": 47,
+      "size": 49,
       "feature": "usage-report",
       "summary": "Read-only, bounded, tolerant listing of Claude Code session transcripts.  Back",
       "members": [
         {
           "id": "dummyindex_context_domains_sessions_py",
           "label": "sessions.py",
-          "score": 0.00047751,
+          "score": 0.00051074,
           "path": "dummyindex/context/domains/sessions.py:1"
         },
         {
           "id": "sessions_child_item",
           "label": "_child_item()",
-          "score": 0.00027613,
-          "path": "dummyindex/context/domains/sessions.py:222"
+          "score": 0.00027819,
+          "path": "dummyindex/context/domains/sessions.py:232"
         },
         {
           "id": "sessions_session_items",
           "label": "_session_items()",
-          "score": 0.00026436,
-          "path": "dummyindex/context/domains/sessions.py:117"
+          "score": 0.0002659,
+          "path": "dummyindex/context/domains/sessions.py:127"
         },
         {
           "id": "sessions_list_sessions",
           "label": "list_sessions()",
-          "score": 0.00024725,
-          "path": "dummyindex/context/domains/sessions.py:88"
+          "score": 0.00025104,
+          "path": "dummyindex/context/domains/sessions.py:90"
         },
         {
           "id": "sessions_budget",
           "label": "_Budget",
-          "score": 0.0001808,
-          "path": "dummyindex/context/domains/sessions.py:71"
-        },
-        {
-          "id": "sessions_run",
-          "label": "run()",
-          "score": 0.00016464,
-          "path": "dummyindex/context/cli/sessions.py:19"
+          "score": 0.00018141,
+          "path": "dummyindex/context/domains/sessions.py:73"
         },
         {
           "id": "sessions_read_transcript",
           "label": "_read_transcript()",
-          "score": 0.00016391,
-          "path": "dummyindex/context/domains/sessions.py:309"
+          "score": 0.00016483,
+          "path": "dummyindex/context/domains/sessions.py:319"
+        },
+        {
+          "id": "sessions_run",
+          "label": "run()",
+          "score": 0.00016342,
+          "path": "dummyindex/context/cli/sessions.py:19"
         },
         {
           "id": "dummyindex_context_cli_sessions_py",
           "label": "sessions.py",
-          "score": 0.00014033,
+          "score": 0.00013945,
           "path": "dummyindex/context/cli/sessions.py:1"
         },
         {
           "id": "sessions_budget_charge",
           "label": ".charge()",
-          "score": 0.00012409,
-          "path": "dummyindex/context/domains/sessions.py:83"
+          "score": 0.00012429,
+          "path": "dummyindex/context/domains/sessions.py:85"
         },
         {
-          "id": "sessions_read_meta",
-          "label": "_read_meta()",
-          "score": 0.00011802,
-          "path": "dummyindex/context/domains/sessions.py:355"
+          "id": "tests_context_domains_test_sessions_py",
+          "label": "test_sessions.py",
+          "score": 0.00012074,
+          "path": "tests/context/domains/test_sessions.py:1"
         }
       ]
     },
@@ -4221,61 +4146,61 @@
         {
           "id": "tests_context_usage_test_report_py",
           "label": "test_report.py",
-          "score": 3.803e-05,
+          "score": 3.785e-05,
           "path": "tests/context/usage/test_report.py:1"
         },
         {
           "id": "test_report_report",
           "label": "_report()",
-          "score": 3.434e-05,
+          "score": 3.418e-05,
           "path": "tests/context/usage/test_report.py:15"
         },
         {
           "id": "test_report_test_blocks_report_three_windows",
           "label": "test_blocks_report_three_windows()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:77"
         },
         {
           "id": "test_report_test_chat_raises_only_when_no_session_id_and_no_transcript",
           "label": "test_chat_raises_only_when_no_session_id_and_no_transcript()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:48"
         },
         {
           "id": "test_report_test_chat_report_no_subagents_note",
           "label": "test_chat_report_no_subagents_note()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:31"
         },
         {
           "id": "test_report_test_chat_report_renders_window_and_totals",
           "label": "test_chat_report_renders_window_and_totals()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:22"
         },
         {
           "id": "test_report_test_chat_unknown_session_renders_empty_never_a_sibling",
           "label": "test_chat_unknown_session_renders_empty_never_a_sibling()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:37"
         },
         {
           "id": "test_report_test_daily_report_lists_both_days",
           "label": "test_daily_report_lists_both_days()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:56"
         },
         {
           "id": "test_report_test_history_raises_on_empty_projects_dir",
           "label": "test_history_raises_on_empty_projects_dir()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:83"
         },
         {
           "id": "test_report_test_history_raises_when_projects_dir_absent",
           "label": "test_history_raises_when_projects_dir_absent()",
-          "score": 7.33e-06,
+          "score": 7.29e-06,
           "path": "tests/context/usage/test_report.py:91"
         }
       ]
@@ -4289,61 +4214,61 @@
         {
           "id": "models_turnusage",
           "label": "TurnUsage",
-          "score": 0.00081695,
+          "score": 0.0008099,
           "path": "dummyindex/context/usage/models.py:14"
         },
         {
           "id": "errors_usageerror",
           "label": "UsageError",
-          "score": 0.00070843,
+          "score": 0.00070245,
           "path": "dummyindex/context/usage/errors.py:10"
         },
         {
           "id": "models_totals",
           "label": "Totals",
-          "score": 0.00062408,
+          "score": 0.00062058,
           "path": "dummyindex/context/usage/models.py:33"
         },
         {
           "id": "models_chatreport",
           "label": "ChatReport",
-          "score": 0.00059714,
+          "score": 0.00059379,
           "path": "dummyindex/context/usage/models.py:87"
         },
         {
           "id": "models_sessionbucket",
           "label": "SessionBucket",
-          "score": 0.00057007,
+          "score": 0.00056688,
           "path": "dummyindex/context/usage/models.py:53"
         },
         {
           "id": "models_periodbucket",
           "label": "PeriodBucket",
-          "score": 0.00055628,
+          "score": 0.00055317,
           "path": "dummyindex/context/usage/models.py:43"
         },
         {
           "id": "models_block",
           "label": "Block",
-          "score": 0.00053884,
+          "score": 0.00053582,
           "path": "dummyindex/context/usage/models.py:66"
         },
         {
           "id": "dummyindex_context_usage_transcripts_py",
           "label": "transcripts.py",
-          "score": 0.00039876,
+          "score": 0.00039187,
           "path": "dummyindex/context/usage/transcripts.py:1"
         },
         {
           "id": "models_modelusage",
           "label": "ModelUsage",
-          "score": 0.00037315,
+          "score": 0.00037099,
           "path": "dummyindex/context/usage/models.py:78"
         },
         {
           "id": "dummyindex_context_usage_render_py",
           "label": "render.py",
-          "score": 0.00032561,
+          "score": 0.00032388,
           "path": "dummyindex/context/usage/render.py:1"
         }
       ]
