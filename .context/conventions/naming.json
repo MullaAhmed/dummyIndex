@@ -23,9 +23,9 @@
       "language": "python",
       "kind": "function",
       "casing": "snake_case",
-      "evidence_count": 6796,
-      "total_observed": 7753,
-      "confidence": 0.8766,
+      "evidence_count": 6809,
+      "total_observed": 7766,
+      "confidence": 0.8768,
       "exceptions": [
         "AdoptSpec",
         "AgentsMdCleanupIssue",

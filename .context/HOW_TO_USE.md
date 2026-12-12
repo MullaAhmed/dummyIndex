@@ -94,7 +94,7 @@ The committed layout, top-down:
 
 ## Context-hygiene GC (lifecycle of generated docs)
 
-dummyindex generates per-task workspaces: `.context/proposals/<slug>/` (plan artifacts) and `.context/audits/<slug>/` (argue-and-audit panels). Workspaces are **disposable**. Superseded plans, abandoned scaffolds and long-fixed audits mislead the next agent. The **context-hygiene GC** retires them.
+dummyindex generates per-task workspaces: `.context/proposals/<slug>/` (plan artifacts) and `.context/audits/<slug>/` (argue-and-audit panels). Workspaces are **disposable**. Council drafts in `.context/features/<id>/council/` are disposable too. Superseded plans, abandoned scaffolds and long-fixed audits mislead the next agent. The **context-hygiene GC** retires them.
 
 **Generated docs are garbage-collected: deleted, not archived.** There is no `_archive/` tier from now on. The old `proposals/_archive/` convention is itself a delete candidate.
 
@@ -118,6 +118,7 @@ The nudge reads `N commits since last hygiene sweep — run /dummyindex-gc`. Cod
 |---|---|
 | `gc status [--json]` | read-only sweep report — every candidate doc with its signals, plus the throttle state (`commits_since` / `anchor` / `threshold` / `should_signal`). The skill and Claude's SessionStart hook consume this. |
 | `gc delete --kind proposal\|audit (--slug S \| --path P)` | delete **one** workspace dir. A dry-run without `--yes` or `--auto` (deletes nothing). `--auto` takes only a committed, clean workspace and prints the restore command. `--yes` is the user-confirmed delete. Refuses a sentinel/escaping target and an untracked workspace (needs `--allow-untracked`). Never touches source code. |
+| `gc delete --kind council --slug <feature-id>` | delete the council drafts and critiques of one feature. `_council-log.json` stays. A dry-run without `--yes` or `--auto`. |
 | `gc stamp [--to SHA]` | advance the committed GC anchor in `gc/state.json` to HEAD (off-git no-op). |
 | `gc signal` | Claude's SessionStart throttle probe. Prints the nudge iff over threshold and not already signalled this session. |
 

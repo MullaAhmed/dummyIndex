@@ -5844,8 +5844,8 @@
       "name": "run",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        45,
-        45
+        47,
+        47
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5857,8 +5857,8 @@
       "name": "_gc_closeout",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        72,
-        72
+        74,
+        74
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5870,8 +5870,8 @@
       "name": "_gc_status",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        124,
-        124
+        126,
+        126
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5883,8 +5883,8 @@
       "name": "_gc_delete",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        146,
-        146
+        148,
+        148
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5896,8 +5896,8 @@
       "name": "_gc_stamp",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        245,
-        245
+        248,
+        248
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5909,8 +5909,8 @@
       "name": "_gc_signal",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        265,
-        265
+        268,
+        268
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5922,8 +5922,8 @@
       "name": "_equipment_count",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        312,
-        312
+        315,
+        315
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5935,8 +5935,8 @@
       "name": "_status_payload",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        328,
-        328
+        331,
+        331
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5948,8 +5948,8 @@
       "name": "_print_status",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        354,
-        354
+        357,
+        357
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5961,8 +5961,8 @@
       "name": "_recommendation_counts",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        388,
-        388
+        391,
+        391
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5974,8 +5974,8 @@
       "name": "_resolve_kind",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        398,
-        398
+        401,
+        401
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -5987,8 +5987,8 @@
       "name": "_context_dir",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        417,
-        417
+        421,
+        421
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -6000,8 +6000,8 @@
       "name": "_missing_context",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        431,
-        431
+        435,
+        435
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -6013,8 +6013,8 @@
       "name": "_parse_flags",
       "path": "dummyindex/context/cli/gc.py",
       "range": [
-        440,
-        440
+        444,
+        444
       ],
       "parent": "dummyindex_context_cli_gc_py",
       "docstring": null,
@@ -6143,8 +6143,8 @@
       "name": "_is_subcommand_line",
       "path": "dummyindex/context/cli/help.py",
       "range": [
-        798,
-        798
+        806,
+        806
       ],
       "parent": "dummyindex_context_cli_help_py",
       "docstring": null,
@@ -6156,8 +6156,8 @@
       "name": "_line_starts_subcommand",
       "path": "dummyindex/context/cli/help.py",
       "range": [
-        807,
-        807
+        815,
+        815
       ],
       "parent": "dummyindex_context_cli_help_py",
       "docstring": null,
@@ -6169,8 +6169,8 @@
       "name": "usage_for",
       "path": "dummyindex/context/cli/help.py",
       "range": [
-        820,
-        820
+        828,
+        828
       ],
       "parent": "dummyindex_context_cli_help_py",
       "docstring": null,
@@ -18714,8 +18714,8 @@
       "name": "delete_workspace",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        90,
-        90
+        92,
+        92
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18727,8 +18727,21 @@
       "name": "_delete_workspace_locked",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        151,
-        151
+        150,
+        150
+      ],
+      "parent": "dummyindex_context_domains_gc_delete_py",
+      "docstring": null,
+      "exported": false
+    },
+    {
+      "symbol_id": "delete_delete_council_locked",
+      "kind": "function",
+      "name": "_delete_council_locked",
+      "path": "dummyindex/context/domains/gc/delete.py",
+      "range": [
+        280,
+        280
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18740,8 +18753,8 @@
       "name": "_knowledge_block",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        268,
-        268
+        369,
+        369
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18753,8 +18766,8 @@
       "name": "_confirm_hint",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        282,
-        282
+        383,
+        383
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18766,8 +18779,8 @@
       "name": "_require_one_workspace",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        297,
-        297
+        398,
+        398
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18779,8 +18792,8 @@
       "name": "_drop_ledger_rows",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        314,
-        314
+        415,
+        415
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18792,8 +18805,8 @@
       "name": "_kind_root",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        328,
-        328
+        429,
+        429
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18805,8 +18818,8 @@
       "name": "_validate",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        338,
-        338
+        439,
+        439
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18818,8 +18831,8 @@
       "name": "_EquipmentPlan",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        354,
-        354
+        455,
+        455
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18831,8 +18844,8 @@
       "name": "delete_equipment_item",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        369,
-        369
+        470,
+        470
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18844,8 +18857,8 @@
       "name": "_equipment_plan",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        403,
-        403
+        504,
+        504
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18857,8 +18870,8 @@
       "name": "_without_project_skill",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        460,
-        460
+        561,
+        561
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18870,8 +18883,8 @@
       "name": "_is_project_row",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        473,
-        473
+        574,
+        574
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18883,8 +18896,8 @@
       "name": "_equipment_apply",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        477,
-        477
+        578,
+        578
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18896,8 +18909,8 @@
       "name": "_restore_bytes",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        513,
-        513
+        614,
+        614
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18909,8 +18922,8 @@
       "name": "_describe",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        520,
-        520
+        621,
+        621
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18922,8 +18935,8 @@
       "name": "_reject_sentinel",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        537,
-        537
+        638,
+        638
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18935,8 +18948,8 @@
       "name": "_is_tracked",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        554,
-        554
+        655,
+        655
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18948,8 +18961,8 @@
       "name": "_is_git_repo",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        586,
-        586
+        687,
+        687
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -18961,8 +18974,8 @@
       "name": "_is_relative_to",
       "path": "dummyindex/context/domains/gc/delete.py",
       "range": [
-        601,
-        601
+        702,
+        702
       ],
       "parent": "dummyindex_context_domains_gc_delete_py",
       "docstring": null,
@@ -19481,8 +19494,8 @@
       "name": "unrecoverable_files",
       "path": "dummyindex/context/domains/gc/recoverable.py",
       "range": [
-        44,
-        44
+        55,
+        55
       ],
       "parent": "dummyindex_context_domains_gc_recoverable_py",
       "docstring": null,
@@ -19494,8 +19507,8 @@
       "name": "holds_git",
       "path": "dummyindex/context/domains/gc/recoverable.py",
       "range": [
-        81,
-        81
+        92,
+        92
       ],
       "parent": "dummyindex_context_domains_gc_recoverable_py",
       "docstring": null,
@@ -19507,8 +19520,8 @@
       "name": "_walk",
       "path": "dummyindex/context/domains/gc/recoverable.py",
       "range": [
-        86,
-        86
+        97,
+        97
       ],
       "parent": "dummyindex_context_domains_gc_recoverable_py",
       "docstring": null,
@@ -19520,8 +19533,8 @@
       "name": "_git",
       "path": "dummyindex/context/domains/gc/recoverable.py",
       "range": [
-        94,
-        94
+        105,
+        105
       ],
       "parent": "dummyindex_context_domains_gc_recoverable_py",
       "docstring": null,
@@ -29894,8 +29907,8 @@
       "name": "generate_how_to_use_md",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        186,
-        186
+        187,
+        187
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29907,8 +29920,8 @@
       "name": "_DirSummary",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        250,
-        250
+        251,
+        251
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29920,8 +29933,8 @@
       "name": "generate_architecture_overview_md",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        258,
-        258
+        259,
+        259
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29933,8 +29946,8 @@
       "name": "_group_files_by_top_level_dir",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        355,
-        355
+        356,
+        356
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29946,8 +29959,8 @@
       "name": "_group_symbols_by_top_level_dir",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        365,
-        365
+        366,
+        366
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29959,8 +29972,8 @@
       "name": "_role_hint_for",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        375,
-        375
+        376,
+        376
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29972,8 +29985,8 @@
       "name": "_select_architecture_docs",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        391,
-        391
+        392,
+        392
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29985,8 +29998,8 @@
       "name": "generate_playbook_md",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        626,
-        626
+        631,
+        631
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -29998,8 +30011,8 @@
       "name": "write_how_to_use_md",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        637,
-        637
+        642,
+        642
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30011,8 +30024,8 @@
       "name": "write_architecture_overview_md",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        641,
-        641
+        646,
+        646
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30024,8 +30037,8 @@
       "name": "write_playbook_md",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        658,
-        658
+        663,
+        663
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30037,8 +30050,8 @@
       "name": "TemplateDocsResult",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        668,
-        668
+        673,
+        673
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30050,8 +30063,8 @@
       "name": "_doc_hash",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        680,
-        680
+        685,
+        685
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30063,8 +30076,8 @@
       "name": "_disk_hash",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        687,
-        687
+        692,
+        692
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30076,8 +30089,8 @@
       "name": "_read_ownership",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        694,
-        694
+        699,
+        699
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -30089,8 +30102,8 @@
       "name": "write_template_docs",
       "path": "dummyindex/context/output/instructions.py",
       "range": [
-        711,
-        711
+        716,
+        716
       ],
       "parent": "dummyindex_context_output_instructions_py",
       "docstring": null,
@@ -43141,8 +43154,8 @@
       "name": "test_upgrade_and_equipment_delete_documented_in_help_and_docs",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        113,
-        113
+        114,
+        114
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43154,8 +43167,8 @@
       "name": "test_top_level_help_lists_every_subcommand",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        127,
-        127
+        128,
+        128
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43167,8 +43180,8 @@
       "name": "test_top_level_help_labels_default_plugin_opt_out_alias",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        140,
-        140
+        141,
+        141
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43180,8 +43193,8 @@
       "name": "test_default_plugin_docs_pin_targets_and_reviewed_trust",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        162,
-        162
+        163,
+        163
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43193,8 +43206,8 @@
       "name": "test_default_plugin_docs_pin_host_scope_and_opt_out_layers",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        200,
-        200
+        201,
+        201
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43206,8 +43219,8 @@
       "name": "_context_usage",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        248,
-        248
+        249,
+        249
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43219,8 +43232,8 @@
       "name": "test_usage_documents_every_equip_verb",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        262,
-        262
+        263,
+        263
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43232,8 +43245,8 @@
       "name": "test_usage_documents_build_verbs",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        275,
-        275
+        276,
+        276
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43245,8 +43258,8 @@
       "name": "test_usage_documents_council_batch_scoping_flags",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        285,
-        285
+        286,
+        286
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43258,8 +43271,8 @@
       "name": "test_usage_equipment_schema_version_current",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        294,
-        294
+        295,
+        295
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43271,8 +43284,8 @@
       "name": "test_usage_build_status_names_the_real_loop_closer",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        307,
-        307
+        308,
+        308
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43284,8 +43297,8 @@
       "name": "test_command_reference_documents_platform_agents_and_dedupe",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        323,
-        323
+        324,
+        324
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -43297,8 +43310,8 @@
       "name": "test_skill_routing_names_every_top_level_command",
       "path": "tests/context/cli/test_cli_doc_sync.py",
       "range": [
-        338,
-        338
+        339,
+        339
       ],
       "parent": "tests_context_cli_test_cli_doc_sync_py",
       "docstring": null,
@@ -44324,8 +44337,8 @@
       "name": "_git",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        36,
-        36
+        38,
+        38
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44337,8 +44350,8 @@
       "name": "_init_repo",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        45,
-        45
+        47,
+        47
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44350,8 +44363,8 @@
       "name": "_write_proposal",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        56,
-        56
+        58,
+        58
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44363,8 +44376,8 @@
       "name": "_write_audit",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        73,
-        73
+        75,
+        75
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44376,8 +44389,8 @@
       "name": "_commit_all",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        84,
-        84
+        86,
+        86
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44389,8 +44402,8 @@
       "name": "_fill_draft",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        90,
-        90
+        92,
+        92
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44402,8 +44415,8 @@
       "name": "_closed_out",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        98,
-        98
+        100,
+        100
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44415,8 +44428,8 @@
       "name": "_orphan_anchor",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        148,
-        148
+        150,
+        150
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44428,8 +44441,8 @@
       "name": "test_status_human_lists_candidates_with_signals",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        166,
-        166
+        168,
+        168
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44441,8 +44454,8 @@
       "name": "test_status_json_emits_expected_shape",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        190,
-        190
+        192,
+        192
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44454,8 +44467,8 @@
       "name": "test_status_surfaces_anchor_orphaned_hint",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        232,
-        232
+        234,
+        234
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44467,8 +44480,8 @@
       "name": "test_status_recommends_an_action_per_candidate",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        255,
-        255
+        257,
+        257
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44480,8 +44493,8 @@
       "name": "test_status_empty_reports_nothing_to_retire",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        287,
-        287
+        289,
+        289
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44493,8 +44506,8 @@
       "name": "test_status_all_keep_reports_nothing_to_retire",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        299,
-        299
+        301,
+        301
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44506,8 +44519,8 @@
       "name": "test_delete_dry_run_without_receipt_is_guard_error",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        318,
-        318
+        320,
+        320
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44519,8 +44532,8 @@
       "name": "test_delete_dry_run_closed_out_reports_would_delete",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        346,
-        346
+        348,
+        348
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44532,8 +44545,8 @@
       "name": "test_delete_dry_run_untracked_refused",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        374,
-        374
+        376,
+        376
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44545,8 +44558,8 @@
       "name": "test_delete_dry_run_marks_files_git_cannot_restore",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        400,
-        400
+        402,
+        402
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44558,8 +44571,8 @@
       "name": "test_delete_with_yes_removes_the_workspace",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        419,
-        419
+        421,
+        421
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44571,8 +44584,8 @@
       "name": "test_delete_traversal_slug_exits_2",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        447,
-        447
+        449,
+        449
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44584,8 +44597,8 @@
       "name": "test_delete_archive_sentinel_slug_exits_2",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        470,
-        470
+        472,
+        472
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44597,8 +44610,8 @@
       "name": "test_delete_partial_proposal_refused_without_force_partial",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        499,
-        499
+        501,
+        501
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44610,8 +44623,8 @@
       "name": "test_delete_missing_target_exits_0_nothing_to_delete",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        526,
-        526
+        528,
+        528
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44623,8 +44636,8 @@
       "name": "test_delete_untracked_refused_without_allow_untracked",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        549,
-        549
+        551,
+        551
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44636,8 +44649,8 @@
       "name": "test_delete_untracked_removed_with_allow_untracked",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        577,
-        577
+        579,
+        579
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44649,8 +44662,8 @@
       "name": "test_delete_requires_kind",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        604,
-        604
+        606,
+        606
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44662,8 +44675,8 @@
       "name": "test_delete_requires_slug_or_path",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        615,
-        615
+        617,
+        617
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44675,8 +44688,8 @@
       "name": "test_closeout_draft_never_overwrites_and_rejects_bad_input",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        629,
-        629
+        631,
+        631
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44688,8 +44701,8 @@
       "name": "test_closeout_flow_status_to_gc_delete",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        664,
-        664
+        666,
+        666
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44701,8 +44714,8 @@
       "name": "test_stamp_writes_anchor_and_zeroes_commits_since",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        758,
-        758
+        760,
+        760
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44714,8 +44727,8 @@
       "name": "test_signal_emits_over_threshold_then_silent_same_session",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        784,
-        784
+        786,
+        786
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44727,8 +44740,8 @@
       "name": "test_signal_silent_under_threshold",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        816,
-        816
+        818,
+        818
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44740,8 +44753,8 @@
       "name": "test_signal_nudges_on_orphaned_anchor",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        841,
-        841
+        843,
+        843
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44753,8 +44766,8 @@
       "name": "test_status_json_orphaned_anchor_should_signal",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        859,
-        859
+        861,
+        861
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44766,8 +44779,8 @@
       "name": "_write_equipment_task_item",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        870,
-        870
+        872,
+        872
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44779,8 +44792,8 @@
       "name": "test_signal_nudge_counts_equipment_candidates",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        909,
-        909
+        911,
+        911
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44792,8 +44805,8 @@
       "name": "test_signal_json_reports_equipment_count_when_firing",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        927,
-        927
+        929,
+        929
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44805,8 +44818,8 @@
       "name": "test_signal_json_equipment_count_is_null_when_silent",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        945,
-        945
+        947,
+        947
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44818,8 +44831,8 @@
       "name": "test_unknown_verb_exits_2",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        963,
-        963
+        965,
+        965
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44831,8 +44844,8 @@
       "name": "test_no_verb_exits_2",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        973,
-        973
+        975,
+        975
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44844,8 +44857,8 @@
       "name": "test_status_missing_context_exits_2",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        981,
-        981
+        983,
+        983
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44857,8 +44870,8 @@
       "name": "_seed_equipment",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        994,
-        994
+        996,
+        996
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44870,8 +44883,8 @@
       "name": "test_equipment_delete_yes_removes_body_and_adapter",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1038,
-        1038
+        1040,
+        1040
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44883,8 +44896,8 @@
       "name": "test_equipment_delete_without_yes_is_a_dry_run",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1065,
-        1065
+        1067,
+        1067
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44896,8 +44909,8 @@
       "name": "test_equipment_user_modified_body_exits_2_and_changes_nothing",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1092,
-        1092
+        1094,
+        1094
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44909,8 +44922,8 @@
       "name": "test_equipment_user_modified_body_removed_with_force",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1119,
-        1119
+        1121,
+        1121
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44922,8 +44935,8 @@
       "name": "test_equipment_slug_leaves_same_named_audit_alone",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1144,
-        1144
+        1146,
+        1146
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44935,8 +44948,8 @@
       "name": "test_force_rejected_for_workspace_kinds",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1171,
-        1171
+        1173,
+        1173
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44948,8 +44961,8 @@
       "name": "test_signal_nudge_survives_equipment_count_failure",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1196,
-        1196
+        1198,
+        1198
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44961,8 +44974,8 @@
       "name": "test_equipment_delete_prints_config_warning_on_success",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1220,
-        1220
+        1222,
+        1222
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44974,8 +44987,8 @@
       "name": "_auto_args",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1254,
-        1254
+        1256,
+        1256
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -44987,8 +45000,8 @@
       "name": "test_delete_auto_removes_committed_clean_and_prints_restore",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1269,
-        1269
+        1271,
+        1271
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -45000,8 +45013,8 @@
       "name": "test_delete_auto_refusal_exits_nonzero_and_asks_for_confirmation",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1283,
-        1283
+        1285,
+        1285
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -45013,8 +45026,8 @@
       "name": "test_delete_auto_after_closeout_needs_the_commit_the_skill_names",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1297,
-        1297
+        1299,
+        1299
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -45026,8 +45039,8 @@
       "name": "test_delete_auto_rejects_confirm_flags",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1314,
-        1314
+        1316,
+        1316
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -45039,8 +45052,8 @@
       "name": "test_delete_auto_never_applies_to_equipment",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1323,
-        1323
+        1325,
+        1325
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -45052,8 +45065,164 @@
       "name": "test_delete_kind_root_by_path_exits_nonzero",
       "path": "tests/context/cli/test_gc_cli.py",
       "range": [
-        1334,
-        1334
+        1336,
+        1336
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_write_council",
+      "kind": "function",
+      "name": "_write_council",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1357,
+        1357
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": false
+    },
+    {
+      "symbol_id": "test_gc_cli_council_args",
+      "kind": "function",
+      "name": "_council_args",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1373,
+        1373
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": false
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_takes_every_slug_status_prints",
+      "kind": "function",
+      "name": "test_delete_council_takes_every_slug_status_prints",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1388,
+        1388
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_keeps_the_stage_log",
+      "kind": "function",
+      "name": "test_delete_council_keeps_the_stage_log",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1410,
+        1410
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_auto_restores_from_git",
+      "kind": "function",
+      "name": "test_delete_council_auto_restores_from_git",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1432,
+        1432
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_auto_refuses_what_git_cannot_restore",
+      "kind": "function",
+      "name": "test_delete_council_auto_refuses_what_git_cannot_restore",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1449,
+        1449
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_untracked_needs_allow_untracked",
+      "kind": "function",
+      "name": "test_delete_council_untracked_needs_allow_untracked",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1466,
+        1466
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_rejects_a_bad_slug",
+      "kind": "function",
+      "name": "test_delete_council_rejects_a_bad_slug",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1481,
+        1481
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_rejects_path",
+      "kind": "function",
+      "name": "test_delete_council_rejects_path",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1491,
+        1491
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_rejects_a_linked_dir",
+      "kind": "function",
+      "name": "test_delete_council_rejects_a_linked_dir",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1501,
+        1501
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": true
+    },
+    {
+      "symbol_id": "test_gc_cli_link_dir",
+      "kind": "function",
+      "name": "_link_dir",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1516,
+        1516
+      ],
+      "parent": "tests_context_cli_test_gc_cli_py",
+      "docstring": null,
+      "exported": false
+    },
+    {
+      "symbol_id": "test_gc_cli_test_delete_council_auto_refuses_a_changed_tracked_log",
+      "kind": "function",
+      "name": "test_delete_council_auto_refuses_a_changed_tracked_log",
+      "path": "tests/context/cli/test_gc_cli.py",
+      "range": [
+        1527,
+        1527
       ],
       "parent": "tests_context_cli_test_gc_cli_py",
       "docstring": null,
@@ -65943,8 +66112,8 @@
       "name": "_council",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        28,
-        28
+        27,
+        27
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -65956,8 +66125,8 @@
       "name": "context_dir",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        37,
-        37
+        36,
+        36
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -65969,8 +66138,8 @@
       "name": "_council_candidates",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        43,
-        43
+        42,
+        42
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -65982,8 +66151,8 @@
       "name": "test_council_dir_is_a_candidate",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        47,
-        47
+        46,
+        46
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -65995,8 +66164,8 @@
       "name": "test_one_candidate_per_feature_sorted",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        53,
-        53
+        52,
+        52
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66008,8 +66177,8 @@
       "name": "test_feature_named_council_is_not_itself_a_candidate",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        59,
-        59
+        58,
+        58
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66021,8 +66190,8 @@
       "name": "test_log_only_dir_is_not_a_candidate",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        69,
-        69
+        68,
+        68
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66034,8 +66203,8 @@
       "name": "test_sentinel_feature_dirs_and_missing_features_root",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        75,
-        75
+        74,
+        74
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66047,8 +66216,8 @@
       "name": "test_council_file_instead_of_dir_is_ignored",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        82,
-        82
+        81,
+        81
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66060,8 +66229,8 @@
       "name": "test_signals_count_files_and_size",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        89,
-        89
+        88,
+        88
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66073,8 +66242,8 @@
       "name": "_candidate",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        101,
-        101
+        100,
+        100
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66086,8 +66255,8 @@
       "name": "test_recent_council_is_kept_old_one_reviewed",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        107,
-        107
+        106,
+        106
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66099,21 +66268,21 @@
       "name": "test_recommend_never_deletes_council_even_with_audit_receipt",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        117,
-        117
+        116,
+        116
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
       "exported": true
     },
     {
-      "symbol_id": "test_enumerate_families_test_delete_workspace_refuses_council_and_removes_nothing",
+      "symbol_id": "test_enumerate_families_test_delete_workspace_council_never_reaches_a_same_slug_audit",
       "kind": "function",
-      "name": "test_delete_workspace_refuses_council_and_removes_nothing",
+      "name": "test_delete_workspace_council_never_reaches_a_same_slug_audit",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        128,
-        128
+        127,
+        127
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -66125,8 +66294,8 @@
       "name": "test_scan_reports_council_with_recommendation",
       "path": "tests/context/domains/gc/test_enumerate_families.py",
       "range": [
-        143,
-        143
+        144,
+        144
       ],
       "parent": "tests_context_domains_gc_test_enumerate_families_py",
       "docstring": null,
@@ -96935,8 +97104,8 @@
       "name": "Edge",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        116,
-        116
+        63,
+        63
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -96948,8 +97117,8 @@
       "name": "Dynamic",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        127,
-        127
+        74,
+        74
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -96961,8 +97130,8 @@
       "name": "Scan",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        134,
-        134
+        81,
+        81
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -96974,8 +97143,8 @@
       "name": "_layer",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        142,
-        142
+        89,
+        89
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -96987,8 +97156,8 @@
       "name": "_module_layer",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        148,
-        148
+        95,
+        95
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97000,8 +97169,8 @@
       "name": "_module_name",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        155,
-        155
+        102,
+        102
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97013,8 +97182,8 @@
       "name": "_relative_base",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        162,
-        162
+        109,
+        109
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97026,8 +97195,8 @@
       "name": "_lazy_nodes",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        174,
-        174
+        121,
+        121
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97039,8 +97208,8 @@
       "name": "_from_edges",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        182,
-        182
+        129,
+        129
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97052,8 +97221,8 @@
       "name": "_file_edges",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        206,
-        206
+        153,
+        153
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97065,8 +97234,8 @@
       "name": "_edge_violations",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        297,
-        297
+        244,
+        244
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97078,8 +97247,8 @@
       "name": "violations",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        332,
-        332
+        277,
+        277
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97091,8 +97260,8 @@
       "name": "_only_pycache",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        346,
-        346
+        291,
+        291
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97104,8 +97273,8 @@
       "name": "layout_violations",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        351,
-        351
+        296,
+        296
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97117,8 +97286,8 @@
       "name": "_tree",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        367,
-        367
+        312,
+        312
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97130,8 +97299,8 @@
       "name": "test_forbidden_form_reports_exact_message",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        639,
-        639
+        545,
+        545
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97143,8 +97312,8 @@
       "name": "test_allowed_tree_reports_nothing",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        646,
-        646
+        552,
+        552
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97156,8 +97325,8 @@
       "name": "test_real_tree_has_no_violations",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        659,
-        659
+        565,
+        565
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97169,8 +97338,8 @@
       "name": "test_real_tree_top_level_layout",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        664,
-        664
+        570,
+        570
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97182,8 +97351,8 @@
       "name": "_layout",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        668,
-        668
+        574,
+        574
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97195,8 +97364,8 @@
       "name": "test_layout_reports_exact_message",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        718,
-        718
+        624,
+        624
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97208,8 +97377,8 @@
       "name": "test_real_tree_scans_every_module",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        725,
-        725
+        631,
+        631
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97221,8 +97390,8 @@
       "name": "test_real_tree_has_every_allowed_direction",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        730,
-        730
+        636,
+        636
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97234,8 +97403,8 @@
       "name": "test_fresh_interpreter_imports_module",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        749,
-        749
+        655,
+        655
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97247,8 +97416,8 @@
       "name": "test_fresh_interpreter_cli_help_exits_zero",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        761,
-        761
+        667,
+        667
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97260,8 +97429,8 @@
       "name": "test_fresh_interpreter_light_import_skips_engine",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        780,
-        780
+        686,
+        686
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -97273,8 +97442,8 @@
       "name": "test_context_lazy_exports_cover_all_and_resolve",
       "path": "tests/test_import_boundaries.py",
       "range": [
-        803,
-        803
+        709,
+        709
       ],
       "parent": "tests_test_import_boundaries_py",
       "docstring": null,
@@ -103552,8 +103721,8 @@
       "name": "test_gc_skill_batch_sweep_phrases",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        408,
-        408
+        413,
+        413
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103565,8 +103734,8 @@
       "name": "test_plan_skill_uses_host_native_critics",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        430,
-        430
+        435,
+        435
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103578,8 +103747,8 @@
       "name": "test_plan_prepares_shared_capabilities_without_assuming_native_tools",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        438,
-        438
+        443,
+        443
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103591,8 +103760,8 @@
       "name": "test_build_delegates_selected_capability_and_policy_on_every_host",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        447,
-        447
+        452,
+        452
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103604,8 +103773,8 @@
       "name": "test_skills_apply_ponytail_by_default_and_never_install_silently",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        458,
-        458
+        463,
+        463
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103617,8 +103786,8 @@
       "name": "test_equip_prepares_shared_bodies_with_optional_native_adapters",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        472,
-        472
+        477,
+        477
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103630,8 +103799,8 @@
       "name": "test_codex_onboarding_and_audit_use_current_without_claude_hooks",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        483,
-        483
+        488,
+        488
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103643,8 +103812,8 @@
       "name": "test_plan_skill_keeps_open_decisions_out_of_checklist",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        498,
-        498
+        503,
+        503
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103656,8 +103825,8 @@
       "name": "test_plan_skill_says_read_before_editing",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        512,
-        512
+        517,
+        517
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103669,8 +103838,8 @@
       "name": "_equip_skill",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        521,
-        521
+        526,
+        526
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103682,8 +103851,8 @@
       "name": "test_equip_uses_real_project_checks_and_hash_owned_learning",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        526,
-        526
+        531,
+        531
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103695,8 +103864,8 @@
       "name": "test_update_skill_documents_version_pinning",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        539,
-        539
+        544,
+        544
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103708,8 +103877,8 @@
       "name": "test_update_skill_documents_automatic_upgrade",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        548,
-        548
+        553,
+        553
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103721,8 +103890,8 @@
       "name": "test_gc_skill_keeps_dead_docs_and_equipment_text_separate",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        562,
-        562
+        567,
+        567
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103734,8 +103903,8 @@
       "name": "test_update_skill_restyle_runs_after_verify_step",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        577,
-        577
+        584,
+        584
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103747,8 +103916,8 @@
       "name": "test_update_skill_restyle_gate_and_report_lines",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        596,
-        596
+        603,
+        603
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103760,8 +103929,8 @@
       "name": "test_update_skill_layers_at_target_still_run_restyle_check",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        607,
-        607
+        614,
+        614
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103773,8 +103942,8 @@
       "name": "test_update_skill_taxonomy_rule_lists_names_ids_and_file_sets",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        619,
-        619
+        626,
+        626
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103786,8 +103955,8 @@
       "name": "test_trivial_filter_doc_locates_count_fields_in_index_json",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        632,
-        632
+        639,
+        639
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103799,8 +103968,8 @@
       "name": "test_how_to_use_describes_reconcile_as_read_only",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        646,
-        646
+        653,
+        653
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103812,8 +103981,8 @@
       "name": "test_how_to_use_drops_blanket_no_handedit_rule",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        656,
-        656
+        663,
+        663
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103825,8 +103994,8 @@
       "name": "test_how_to_use_documents_index_json_field_names",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        663,
-        663
+        670,
+        670
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103838,8 +104007,8 @@
       "name": "test_how_to_use_user_overrides_index",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        671,
-        671
+        678,
+        678
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103851,8 +104020,8 @@
       "name": "test_managed_block_describes_reconcile_correctly",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        677,
-        677
+        684,
+        684
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103864,8 +104033,8 @@
       "name": "_scan_council_doc",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        690,
-        690
+        697,
+        697
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103877,8 +104046,8 @@
       "name": "test_codebase_scan_doc_edits_the_ranked_seed",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        695,
-        695
+        702,
+        702
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103890,8 +104059,8 @@
       "name": "test_codebase_scan_doc_requires_symbol_ref_and_evidence",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        705,
-        705
+        712,
+        712
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103903,8 +104072,8 @@
       "name": "test_codebase_scan_doc_carries_current_caps",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        719,
-        719
+        726,
+        726
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103916,8 +104085,8 @@
       "name": "test_codebase_scan_doc_keeps_strong_sections",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        731,
-        731
+        738,
+        738
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103929,8 +104098,8 @@
       "name": "test_skill_md_scan_phase_matches_current_caps",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        742,
-        742
+        749,
+        749
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103942,8 +104111,8 @@
       "name": "test_playbooks_pair_rebuild_with_reconcile_for_new_files",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        750,
-        750
+        757,
+        757
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103955,8 +104124,8 @@
       "name": "_fleet_skill",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        766,
-        766
+        773,
+        773
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103968,8 +104137,8 @@
       "name": "test_fleet_skill_carries_resume_from_state_and_foreground_rules",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        771,
-        771
+        778,
+        778
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103981,8 +104150,8 @@
       "name": "test_fleet_skill_has_no_hardcoded_project_identifiers",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        792,
-        792
+        799,
+        799
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -103994,8 +104163,8 @@
       "name": "test_packaged_skill_word_counts_within_ratchet",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        813,
-        813
+        820,
+        820
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -104007,8 +104176,8 @@
       "name": "test_skill_ratchet_covers_every_packaged_skill_without_stale_entries",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        823,
-        823
+        830,
+        830
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -104020,8 +104189,8 @@
       "name": "test_primary_skill_documents_placement_rule",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        839,
-        839
+        846,
+        846
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -104033,8 +104202,8 @@
       "name": "test_plan_skill_carries_no_live_testing_rule",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        845,
-        845
+        852,
+        852
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,
@@ -104046,8 +104215,8 @@
       "name": "test_context_doc_budget_ratchet_exists_and_passes",
       "path": "tests/test_skills_doc_hygiene.py",
       "range": [
-        852,
-        852
+        859,
+        859
       ],
       "parent": "tests_test_skills_doc_hygiene_py",
       "docstring": null,

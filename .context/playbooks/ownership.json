@@ -18,7 +18,7 @@
     },
     "gc-context": {
       "file": "sha256:c6c3eb803bba47f561ff69022daf547fdb353133f8382346d5b1c46e72cb8189",
-      "template": "sha256:049c3a4cb5c2fdd5c68ceb8c19a7092bf3fd8cf9ba3ef24fdf1b03584f2d8b7c",
+      "template": "sha256:810552bbc4a935808db22f554ea866dff4f9a09b107a492535ec1e8f8f92ddb3",
       "edited": true
     },
     "refactor": {

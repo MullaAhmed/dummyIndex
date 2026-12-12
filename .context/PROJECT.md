@@ -8,10 +8,10 @@ Claude Code and Codex skills that index any codebase into a navigable .context/ 
 
 - **Languages:** powershell, python, typescript
 - **Files:** 724
-- **Symbols:** 8013
+- **Symbols:** 8026
 - **Documents:** 74
 - **Root:** `.`
-- **Last indexed:** 2026-12-12T02:29:34+00:00
+- **Last indexed:** 2026-12-12T14:29:45+00:00
 - **dummyIndex version:** 0.40.0
 
 ## Entry points

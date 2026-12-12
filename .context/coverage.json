@@ -2014,7 +2014,7 @@
     {
       "path": "dummyindex/context/domains/gc/delete.py",
       "language": "python",
-      "symbols": 20,
+      "symbols": 21,
       "owners": [
         "gc"
       ],
@@ -4709,7 +4709,7 @@
     {
       "path": "tests/context/cli/test_gc_cli.py",
       "language": "python",
-      "symbols": 57,
+      "symbols": 69,
       "owners": [
         "gc"
       ],
@@ -7306,7 +7306,7 @@
     }
   ],
   "source_count": 724,
-  "symbol_count": 8013,
+  "symbol_count": 8026,
   "unassigned": [],
   "excluded": [
     {

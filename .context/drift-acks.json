@@ -14,6 +14,20 @@
       "acked_sha": "90714808e40c1273664ee8d9be03e6fac3e20c9b",
       "reason": "Docstring-only: the spec pointer moves from the deleted proposal to .context/features/behavior-gate/spec.md. No behavior change.",
       "ts": "2026-12-12T19:18:30.943279"
+    },
+    {
+      "feature_id": "bootstrap",
+      "path": "tests/test_skills_doc_hygiene.py",
+      "acked_sha": "9fb04286328b0f5f30404bf47ea6d897ead5b25f",
+      "reason": "Shared doc-hygiene test: new pins for the GC council delete step (973b038b). No bootstrap behavior change.",
+      "ts": "2026-12-12T20:00:52.279931"
+    },
+    {
+      "feature_id": "repo-tooling",
+      "path": "tests/test_import_boundaries.py",
+      "acked_sha": "041defee468212145e2588ca76973fef7e60cba6",
+      "reason": "Test-only: removed dead MOVED and EVOLVE_OLD_DOMAINS data for the deleted evolve layer (a907a709). Boundary rules unchanged.",
+      "ts": "2026-12-12T20:00:55.530913"
     }
   ]
 }

@@ -8224,10 +8224,10 @@
                         "title": "_context_dir",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          417,
-                          417
+                          421,
+                          421
                         ],
-                        "abstract": "Function _context_dir at dummyindex/context/cli/gc.py:417.",
+                        "abstract": "Function _context_dir at dummyindex/context/cli/gc.py:421.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8241,10 +8241,10 @@
                         "title": "_equipment_count",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          312,
-                          312
+                          315,
+                          315
                         ],
-                        "abstract": "Function _equipment_count at dummyindex/context/cli/gc.py:312.",
+                        "abstract": "Function _equipment_count at dummyindex/context/cli/gc.py:315.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8258,10 +8258,10 @@
                         "title": "_gc_closeout",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          72,
-                          72
+                          74,
+                          74
                         ],
-                        "abstract": "Function _gc_closeout at dummyindex/context/cli/gc.py:72.",
+                        "abstract": "Function _gc_closeout at dummyindex/context/cli/gc.py:74.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8275,10 +8275,10 @@
                         "title": "_gc_delete",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          146,
-                          146
+                          148,
+                          148
                         ],
-                        "abstract": "Function _gc_delete at dummyindex/context/cli/gc.py:146.",
+                        "abstract": "Function _gc_delete at dummyindex/context/cli/gc.py:148.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8292,10 +8292,10 @@
                         "title": "_gc_signal",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          265,
-                          265
+                          268,
+                          268
                         ],
-                        "abstract": "Function _gc_signal at dummyindex/context/cli/gc.py:265.",
+                        "abstract": "Function _gc_signal at dummyindex/context/cli/gc.py:268.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8309,10 +8309,10 @@
                         "title": "_gc_stamp",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          245,
-                          245
+                          248,
+                          248
                         ],
-                        "abstract": "Function _gc_stamp at dummyindex/context/cli/gc.py:245.",
+                        "abstract": "Function _gc_stamp at dummyindex/context/cli/gc.py:248.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8326,10 +8326,10 @@
                         "title": "_gc_status",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          124,
-                          124
+                          126,
+                          126
                         ],
-                        "abstract": "Function _gc_status at dummyindex/context/cli/gc.py:124.",
+                        "abstract": "Function _gc_status at dummyindex/context/cli/gc.py:126.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8343,10 +8343,10 @@
                         "title": "_missing_context",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          431,
-                          431
+                          435,
+                          435
                         ],
-                        "abstract": "Function _missing_context at dummyindex/context/cli/gc.py:431.",
+                        "abstract": "Function _missing_context at dummyindex/context/cli/gc.py:435.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8360,10 +8360,10 @@
                         "title": "_parse_flags",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          440,
-                          440
+                          444,
+                          444
                         ],
-                        "abstract": "Function _parse_flags at dummyindex/context/cli/gc.py:440.",
+                        "abstract": "Function _parse_flags at dummyindex/context/cli/gc.py:444.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8377,10 +8377,10 @@
                         "title": "_print_status",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          354,
-                          354
+                          357,
+                          357
                         ],
-                        "abstract": "Function _print_status at dummyindex/context/cli/gc.py:354.",
+                        "abstract": "Function _print_status at dummyindex/context/cli/gc.py:357.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8394,10 +8394,10 @@
                         "title": "_recommendation_counts",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          388,
-                          388
+                          391,
+                          391
                         ],
-                        "abstract": "Function _recommendation_counts at dummyindex/context/cli/gc.py:388.",
+                        "abstract": "Function _recommendation_counts at dummyindex/context/cli/gc.py:391.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8411,10 +8411,10 @@
                         "title": "_resolve_kind",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          398,
-                          398
+                          401,
+                          401
                         ],
-                        "abstract": "Function _resolve_kind at dummyindex/context/cli/gc.py:398.",
+                        "abstract": "Function _resolve_kind at dummyindex/context/cli/gc.py:401.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8428,10 +8428,10 @@
                         "title": "run",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          45,
-                          45
+                          47,
+                          47
                         ],
-                        "abstract": "Function run at dummyindex/context/cli/gc.py:45.",
+                        "abstract": "Function run at dummyindex/context/cli/gc.py:47.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8445,10 +8445,10 @@
                         "title": "_status_payload",
                         "path": "dummyindex/context/cli/gc.py",
                         "range": [
-                          328,
-                          328
+                          331,
+                          331
                         ],
-                        "abstract": "Function _status_payload at dummyindex/context/cli/gc.py:328.",
+                        "abstract": "Function _status_payload at dummyindex/context/cli/gc.py:331.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8660,10 +8660,10 @@
                         "title": "_is_subcommand_line",
                         "path": "dummyindex/context/cli/help.py",
                         "range": [
-                          798,
-                          798
+                          806,
+                          806
                         ],
-                        "abstract": "Function _is_subcommand_line at dummyindex/context/cli/help.py:798.",
+                        "abstract": "Function _is_subcommand_line at dummyindex/context/cli/help.py:806.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8677,10 +8677,10 @@
                         "title": "_line_starts_subcommand",
                         "path": "dummyindex/context/cli/help.py",
                         "range": [
-                          807,
-                          807
+                          815,
+                          815
                         ],
-                        "abstract": "Function _line_starts_subcommand at dummyindex/context/cli/help.py:807.",
+                        "abstract": "Function _line_starts_subcommand at dummyindex/context/cli/help.py:815.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -8694,10 +8694,10 @@
                         "title": "usage_for",
                         "path": "dummyindex/context/cli/help.py",
                         "range": [
-                          820,
-                          820
+                          828,
+                          828
                         ],
-                        "abstract": "Function usage_for at dummyindex/context/cli/help.py:820.",
+                        "abstract": "Function usage_for at dummyindex/context/cli/help.py:828.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -23350,7 +23350,7 @@
                         "title": "delete.py",
                         "path": "dummyindex/context/domains/gc/delete.py",
                         "range": null,
-                        "abstract": "python file at dummyindex/context/domains/gc/delete.py (20 top-level definitions).",
+                        "abstract": "python file at dummyindex/context/domains/gc/delete.py (21 top-level definitions).",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -23363,10 +23363,27 @@
                             "title": "_confirm_hint",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              282,
-                              282
+                              383,
+                              383
                             ],
-                            "abstract": "Function _confirm_hint at dummyindex/context/domains/gc/delete.py:282.",
+                            "abstract": "Function _confirm_hint at dummyindex/context/domains/gc/delete.py:383.",
+                            "overview_ref": null,
+                            "detail_ref": null,
+                            "confidence": "EXTRACTED",
+                            "labels": [],
+                            "evidence": [],
+                            "children": []
+                          },
+                          {
+                            "node_id": "delete_delete_council_locked",
+                            "kind": "function",
+                            "title": "_delete_council_locked",
+                            "path": "dummyindex/context/domains/gc/delete.py",
+                            "range": [
+                              280,
+                              280
+                            ],
+                            "abstract": "Function _delete_council_locked at dummyindex/context/domains/gc/delete.py:280.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23380,10 +23397,10 @@
                             "title": "delete_equipment_item",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              369,
-                              369
+                              470,
+                              470
                             ],
-                            "abstract": "Function delete_equipment_item at dummyindex/context/domains/gc/delete.py:369.",
+                            "abstract": "Function delete_equipment_item at dummyindex/context/domains/gc/delete.py:470.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23397,10 +23414,10 @@
                             "title": "delete_workspace",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              90,
-                              90
+                              92,
+                              92
                             ],
-                            "abstract": "Function delete_workspace at dummyindex/context/domains/gc/delete.py:90.",
+                            "abstract": "Function delete_workspace at dummyindex/context/domains/gc/delete.py:92.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23414,10 +23431,10 @@
                             "title": "_delete_workspace_locked",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              151,
-                              151
+                              150,
+                              150
                             ],
-                            "abstract": "Function _delete_workspace_locked at dummyindex/context/domains/gc/delete.py:151.",
+                            "abstract": "Function _delete_workspace_locked at dummyindex/context/domains/gc/delete.py:150.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23431,10 +23448,10 @@
                             "title": "_describe",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              520,
-                              520
+                              621,
+                              621
                             ],
-                            "abstract": "Function _describe at dummyindex/context/domains/gc/delete.py:520.",
+                            "abstract": "Function _describe at dummyindex/context/domains/gc/delete.py:621.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23448,10 +23465,10 @@
                             "title": "_drop_ledger_rows",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              314,
-                              314
+                              415,
+                              415
                             ],
-                            "abstract": "Function _drop_ledger_rows at dummyindex/context/domains/gc/delete.py:314.",
+                            "abstract": "Function _drop_ledger_rows at dummyindex/context/domains/gc/delete.py:415.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23465,10 +23482,10 @@
                             "title": "_equipment_apply",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              477,
-                              477
+                              578,
+                              578
                             ],
-                            "abstract": "Function _equipment_apply at dummyindex/context/domains/gc/delete.py:477.",
+                            "abstract": "Function _equipment_apply at dummyindex/context/domains/gc/delete.py:578.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23482,10 +23499,10 @@
                             "title": "_equipment_plan",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              403,
-                              403
+                              504,
+                              504
                             ],
-                            "abstract": "Function _equipment_plan at dummyindex/context/domains/gc/delete.py:403.",
+                            "abstract": "Function _equipment_plan at dummyindex/context/domains/gc/delete.py:504.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23499,10 +23516,10 @@
                             "title": "_EquipmentPlan",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              354,
-                              354
+                              455,
+                              455
                             ],
-                            "abstract": "Function _EquipmentPlan at dummyindex/context/domains/gc/delete.py:354.",
+                            "abstract": "Function _EquipmentPlan at dummyindex/context/domains/gc/delete.py:455.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23516,10 +23533,10 @@
                             "title": "_is_git_repo",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              586,
-                              586
+                              687,
+                              687
                             ],
-                            "abstract": "Function _is_git_repo at dummyindex/context/domains/gc/delete.py:586.",
+                            "abstract": "Function _is_git_repo at dummyindex/context/domains/gc/delete.py:687.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23533,10 +23550,10 @@
                             "title": "_is_project_row",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              473,
-                              473
+                              574,
+                              574
                             ],
-                            "abstract": "Function _is_project_row at dummyindex/context/domains/gc/delete.py:473.",
+                            "abstract": "Function _is_project_row at dummyindex/context/domains/gc/delete.py:574.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23550,10 +23567,10 @@
                             "title": "_is_relative_to",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              601,
-                              601
+                              702,
+                              702
                             ],
-                            "abstract": "Function _is_relative_to at dummyindex/context/domains/gc/delete.py:601.",
+                            "abstract": "Function _is_relative_to at dummyindex/context/domains/gc/delete.py:702.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23567,10 +23584,10 @@
                             "title": "_is_tracked",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              554,
-                              554
+                              655,
+                              655
                             ],
-                            "abstract": "Function _is_tracked at dummyindex/context/domains/gc/delete.py:554.",
+                            "abstract": "Function _is_tracked at dummyindex/context/domains/gc/delete.py:655.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23584,10 +23601,10 @@
                             "title": "_kind_root",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              328,
-                              328
+                              429,
+                              429
                             ],
-                            "abstract": "Function _kind_root at dummyindex/context/domains/gc/delete.py:328.",
+                            "abstract": "Function _kind_root at dummyindex/context/domains/gc/delete.py:429.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23601,10 +23618,10 @@
                             "title": "_knowledge_block",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              268,
-                              268
+                              369,
+                              369
                             ],
-                            "abstract": "Function _knowledge_block at dummyindex/context/domains/gc/delete.py:268.",
+                            "abstract": "Function _knowledge_block at dummyindex/context/domains/gc/delete.py:369.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23618,10 +23635,10 @@
                             "title": "_reject_sentinel",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              537,
-                              537
+                              638,
+                              638
                             ],
-                            "abstract": "Function _reject_sentinel at dummyindex/context/domains/gc/delete.py:537.",
+                            "abstract": "Function _reject_sentinel at dummyindex/context/domains/gc/delete.py:638.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23635,10 +23652,10 @@
                             "title": "_require_one_workspace",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              297,
-                              297
+                              398,
+                              398
                             ],
-                            "abstract": "Function _require_one_workspace at dummyindex/context/domains/gc/delete.py:297.",
+                            "abstract": "Function _require_one_workspace at dummyindex/context/domains/gc/delete.py:398.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23652,10 +23669,10 @@
                             "title": "_restore_bytes",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              513,
-                              513
+                              614,
+                              614
                             ],
-                            "abstract": "Function _restore_bytes at dummyindex/context/domains/gc/delete.py:513.",
+                            "abstract": "Function _restore_bytes at dummyindex/context/domains/gc/delete.py:614.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23669,10 +23686,10 @@
                             "title": "_validate",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              338,
-                              338
+                              439,
+                              439
                             ],
-                            "abstract": "Function _validate at dummyindex/context/domains/gc/delete.py:338.",
+                            "abstract": "Function _validate at dummyindex/context/domains/gc/delete.py:439.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -23686,10 +23703,10 @@
                             "title": "_without_project_skill",
                             "path": "dummyindex/context/domains/gc/delete.py",
                             "range": [
-                              460,
-                              460
+                              561,
+                              561
                             ],
-                            "abstract": "Function _without_project_skill at dummyindex/context/domains/gc/delete.py:460.",
+                            "abstract": "Function _without_project_skill at dummyindex/context/domains/gc/delete.py:561.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -24471,10 +24488,10 @@
                             "title": "_git",
                             "path": "dummyindex/context/domains/gc/recoverable.py",
                             "range": [
-                              94,
-                              94
+                              105,
+                              105
                             ],
-                            "abstract": "Function _git at dummyindex/context/domains/gc/recoverable.py:94.",
+                            "abstract": "Function _git at dummyindex/context/domains/gc/recoverable.py:105.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -24488,10 +24505,10 @@
                             "title": "holds_git",
                             "path": "dummyindex/context/domains/gc/recoverable.py",
                             "range": [
-                              81,
-                              81
+                              92,
+                              92
                             ],
-                            "abstract": "Function holds_git at dummyindex/context/domains/gc/recoverable.py:81.",
+                            "abstract": "Function holds_git at dummyindex/context/domains/gc/recoverable.py:92.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -24522,10 +24539,10 @@
                             "title": "unrecoverable_files",
                             "path": "dummyindex/context/domains/gc/recoverable.py",
                             "range": [
-                              44,
-                              44
+                              55,
+                              55
                             ],
-                            "abstract": "Function unrecoverable_files at dummyindex/context/domains/gc/recoverable.py:44.",
+                            "abstract": "Function unrecoverable_files at dummyindex/context/domains/gc/recoverable.py:55.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -24539,10 +24556,10 @@
                             "title": "_walk",
                             "path": "dummyindex/context/domains/gc/recoverable.py",
                             "range": [
-                              86,
-                              86
+                              97,
+                              97
                             ],
-                            "abstract": "Function _walk at dummyindex/context/domains/gc/recoverable.py:86.",
+                            "abstract": "Function _walk at dummyindex/context/domains/gc/recoverable.py:97.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -43376,10 +43393,10 @@
                         "title": "_DirSummary",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          250,
-                          250
+                          251,
+                          251
                         ],
-                        "abstract": "Function _DirSummary at dummyindex/context/output/instructions.py:250.",
+                        "abstract": "Function _DirSummary at dummyindex/context/output/instructions.py:251.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43393,10 +43410,10 @@
                         "title": "_disk_hash",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          687,
-                          687
+                          692,
+                          692
                         ],
-                        "abstract": "Function _disk_hash at dummyindex/context/output/instructions.py:687.",
+                        "abstract": "Function _disk_hash at dummyindex/context/output/instructions.py:692.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43410,10 +43427,10 @@
                         "title": "_doc_hash",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          680,
-                          680
+                          685,
+                          685
                         ],
-                        "abstract": "Function _doc_hash at dummyindex/context/output/instructions.py:680.",
+                        "abstract": "Function _doc_hash at dummyindex/context/output/instructions.py:685.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43427,10 +43444,10 @@
                         "title": "generate_architecture_overview_md",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          258,
-                          258
+                          259,
+                          259
                         ],
-                        "abstract": "Function generate_architecture_overview_md at dummyindex/context/output/instructions.py:258.",
+                        "abstract": "Function generate_architecture_overview_md at dummyindex/context/output/instructions.py:259.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43444,10 +43461,10 @@
                         "title": "generate_how_to_use_md",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          186,
-                          186
+                          187,
+                          187
                         ],
-                        "abstract": "Function generate_how_to_use_md at dummyindex/context/output/instructions.py:186.",
+                        "abstract": "Function generate_how_to_use_md at dummyindex/context/output/instructions.py:187.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43461,10 +43478,10 @@
                         "title": "generate_playbook_md",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          626,
-                          626
+                          631,
+                          631
                         ],
-                        "abstract": "Function generate_playbook_md at dummyindex/context/output/instructions.py:626.",
+                        "abstract": "Function generate_playbook_md at dummyindex/context/output/instructions.py:631.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43478,10 +43495,10 @@
                         "title": "_group_files_by_top_level_dir",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          355,
-                          355
+                          356,
+                          356
                         ],
-                        "abstract": "Function _group_files_by_top_level_dir at dummyindex/context/output/instructions.py:355.",
+                        "abstract": "Function _group_files_by_top_level_dir at dummyindex/context/output/instructions.py:356.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43495,10 +43512,10 @@
                         "title": "_group_symbols_by_top_level_dir",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          365,
-                          365
+                          366,
+                          366
                         ],
-                        "abstract": "Function _group_symbols_by_top_level_dir at dummyindex/context/output/instructions.py:365.",
+                        "abstract": "Function _group_symbols_by_top_level_dir at dummyindex/context/output/instructions.py:366.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43512,10 +43529,10 @@
                         "title": "_read_ownership",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          694,
-                          694
+                          699,
+                          699
                         ],
-                        "abstract": "Function _read_ownership at dummyindex/context/output/instructions.py:694.",
+                        "abstract": "Function _read_ownership at dummyindex/context/output/instructions.py:699.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43529,10 +43546,10 @@
                         "title": "_role_hint_for",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          375,
-                          375
+                          376,
+                          376
                         ],
-                        "abstract": "Function _role_hint_for at dummyindex/context/output/instructions.py:375.",
+                        "abstract": "Function _role_hint_for at dummyindex/context/output/instructions.py:376.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43546,10 +43563,10 @@
                         "title": "_select_architecture_docs",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          391,
-                          391
+                          392,
+                          392
                         ],
-                        "abstract": "Function _select_architecture_docs at dummyindex/context/output/instructions.py:391.",
+                        "abstract": "Function _select_architecture_docs at dummyindex/context/output/instructions.py:392.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43563,10 +43580,10 @@
                         "title": "TemplateDocsResult",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          668,
-                          668
+                          673,
+                          673
                         ],
-                        "abstract": "Function TemplateDocsResult at dummyindex/context/output/instructions.py:668.",
+                        "abstract": "Function TemplateDocsResult at dummyindex/context/output/instructions.py:673.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43580,10 +43597,10 @@
                         "title": "write_architecture_overview_md",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          641,
-                          641
+                          646,
+                          646
                         ],
-                        "abstract": "Function write_architecture_overview_md at dummyindex/context/output/instructions.py:641.",
+                        "abstract": "Function write_architecture_overview_md at dummyindex/context/output/instructions.py:646.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43597,10 +43614,10 @@
                         "title": "write_how_to_use_md",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          637,
-                          637
+                          642,
+                          642
                         ],
-                        "abstract": "Function write_how_to_use_md at dummyindex/context/output/instructions.py:637.",
+                        "abstract": "Function write_how_to_use_md at dummyindex/context/output/instructions.py:642.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43614,10 +43631,10 @@
                         "title": "write_playbook_md",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          658,
-                          658
+                          663,
+                          663
                         ],
-                        "abstract": "Function write_playbook_md at dummyindex/context/output/instructions.py:658.",
+                        "abstract": "Function write_playbook_md at dummyindex/context/output/instructions.py:663.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -43631,10 +43648,10 @@
                         "title": "write_template_docs",
                         "path": "dummyindex/context/output/instructions.py",
                         "range": [
-                          711,
-                          711
+                          716,
+                          716
                         ],
-                        "abstract": "Function write_template_docs at dummyindex/context/output/instructions.py:711.",
+                        "abstract": "Function write_template_docs at dummyindex/context/output/instructions.py:716.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64162,10 +64179,10 @@
                         "title": "_context_usage",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          248,
-                          248
+                          249,
+                          249
                         ],
-                        "abstract": "Function _context_usage at tests/context/cli/test_cli_doc_sync.py:248.",
+                        "abstract": "Function _context_usage at tests/context/cli/test_cli_doc_sync.py:249.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64196,10 +64213,10 @@
                         "title": "test_command_reference_documents_platform_agents_and_dedupe",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          323,
-                          323
+                          324,
+                          324
                         ],
-                        "abstract": "Function test_command_reference_documents_platform_agents_and_dedupe at tests/context/cli/test_cli_doc_sync.py:323.",
+                        "abstract": "Function test_command_reference_documents_platform_agents_and_dedupe at tests/context/cli/test_cli_doc_sync.py:324.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64213,10 +64230,10 @@
                         "title": "test_default_plugin_docs_pin_host_scope_and_opt_out_layers",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          200,
-                          200
+                          201,
+                          201
                         ],
-                        "abstract": "Function test_default_plugin_docs_pin_host_scope_and_opt_out_layers at tests/context/cli/test_cli_doc_sync.py:200.",
+                        "abstract": "Function test_default_plugin_docs_pin_host_scope_and_opt_out_layers at tests/context/cli/test_cli_doc_sync.py:201.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64230,10 +64247,10 @@
                         "title": "test_default_plugin_docs_pin_targets_and_reviewed_trust",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          162,
-                          162
+                          163,
+                          163
                         ],
-                        "abstract": "Function test_default_plugin_docs_pin_targets_and_reviewed_trust at tests/context/cli/test_cli_doc_sync.py:162.",
+                        "abstract": "Function test_default_plugin_docs_pin_targets_and_reviewed_trust at tests/context/cli/test_cli_doc_sync.py:163.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64264,10 +64281,10 @@
                         "title": "test_skill_routing_names_every_top_level_command",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          338,
-                          338
+                          339,
+                          339
                         ],
-                        "abstract": "Function test_skill_routing_names_every_top_level_command at tests/context/cli/test_cli_doc_sync.py:338.",
+                        "abstract": "Function test_skill_routing_names_every_top_level_command at tests/context/cli/test_cli_doc_sync.py:339.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64281,10 +64298,10 @@
                         "title": "test_top_level_help_labels_default_plugin_opt_out_alias",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          140,
-                          140
+                          141,
+                          141
                         ],
-                        "abstract": "Function test_top_level_help_labels_default_plugin_opt_out_alias at tests/context/cli/test_cli_doc_sync.py:140.",
+                        "abstract": "Function test_top_level_help_labels_default_plugin_opt_out_alias at tests/context/cli/test_cli_doc_sync.py:141.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64298,10 +64315,10 @@
                         "title": "test_top_level_help_lists_every_subcommand",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          127,
-                          127
+                          128,
+                          128
                         ],
-                        "abstract": "Function test_top_level_help_lists_every_subcommand at tests/context/cli/test_cli_doc_sync.py:127.",
+                        "abstract": "Function test_top_level_help_lists_every_subcommand at tests/context/cli/test_cli_doc_sync.py:128.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64315,10 +64332,10 @@
                         "title": "test_upgrade_and_equipment_delete_documented_in_help_and_docs",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          113,
-                          113
+                          114,
+                          114
                         ],
-                        "abstract": "Function test_upgrade_and_equipment_delete_documented_in_help_and_docs at tests/context/cli/test_cli_doc_sync.py:113.",
+                        "abstract": "Function test_upgrade_and_equipment_delete_documented_in_help_and_docs at tests/context/cli/test_cli_doc_sync.py:114.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64332,10 +64349,10 @@
                         "title": "test_usage_build_status_names_the_real_loop_closer",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          307,
-                          307
+                          308,
+                          308
                         ],
-                        "abstract": "Function test_usage_build_status_names_the_real_loop_closer at tests/context/cli/test_cli_doc_sync.py:307.",
+                        "abstract": "Function test_usage_build_status_names_the_real_loop_closer at tests/context/cli/test_cli_doc_sync.py:308.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64349,10 +64366,10 @@
                         "title": "test_usage_documents_build_verbs",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          275,
-                          275
+                          276,
+                          276
                         ],
-                        "abstract": "Function test_usage_documents_build_verbs at tests/context/cli/test_cli_doc_sync.py:275.",
+                        "abstract": "Function test_usage_documents_build_verbs at tests/context/cli/test_cli_doc_sync.py:276.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64366,10 +64383,10 @@
                         "title": "test_usage_documents_council_batch_scoping_flags",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          285,
-                          285
+                          286,
+                          286
                         ],
-                        "abstract": "Function test_usage_documents_council_batch_scoping_flags at tests/context/cli/test_cli_doc_sync.py:285.",
+                        "abstract": "Function test_usage_documents_council_batch_scoping_flags at tests/context/cli/test_cli_doc_sync.py:286.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64383,10 +64400,10 @@
                         "title": "test_usage_documents_every_equip_verb",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          262,
-                          262
+                          263,
+                          263
                         ],
-                        "abstract": "Function test_usage_documents_every_equip_verb at tests/context/cli/test_cli_doc_sync.py:262.",
+                        "abstract": "Function test_usage_documents_every_equip_verb at tests/context/cli/test_cli_doc_sync.py:263.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -64434,10 +64451,10 @@
                         "title": "test_usage_equipment_schema_version_current",
                         "path": "tests/context/cli/test_cli_doc_sync.py",
                         "range": [
-                          294,
-                          294
+                          295,
+                          295
                         ],
-                        "abstract": "Function test_usage_equipment_schema_version_current at tests/context/cli/test_cli_doc_sync.py:294.",
+                        "abstract": "Function test_usage_equipment_schema_version_current at tests/context/cli/test_cli_doc_sync.py:295.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -65959,7 +65976,7 @@
                     "title": "test_gc_cli.py",
                     "path": "tests/context/cli/test_gc_cli.py",
                     "range": null,
-                    "abstract": "python file at tests/context/cli/test_gc_cli.py (57 top-level definitions).",
+                    "abstract": "python file at tests/context/cli/test_gc_cli.py (69 top-level definitions).",
                     "overview_ref": null,
                     "detail_ref": null,
                     "confidence": "EXTRACTED",
@@ -65972,10 +65989,10 @@
                         "title": "_auto_args",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1254,
-                          1254
+                          1256,
+                          1256
                         ],
-                        "abstract": "Function _auto_args at tests/context/cli/test_gc_cli.py:1254.",
+                        "abstract": "Function _auto_args at tests/context/cli/test_gc_cli.py:1256.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -65989,10 +66006,10 @@
                         "title": "_closed_out",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          98,
-                          98
+                          100,
+                          100
                         ],
-                        "abstract": "Function _closed_out at tests/context/cli/test_gc_cli.py:98.",
+                        "abstract": "Function _closed_out at tests/context/cli/test_gc_cli.py:100.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66006,10 +66023,27 @@
                         "title": "_commit_all",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          84,
-                          84
+                          86,
+                          86
                         ],
-                        "abstract": "Function _commit_all at tests/context/cli/test_gc_cli.py:84.",
+                        "abstract": "Function _commit_all at tests/context/cli/test_gc_cli.py:86.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_council_args",
+                        "kind": "function",
+                        "title": "_council_args",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1373,
+                          1373
+                        ],
+                        "abstract": "Function _council_args at tests/context/cli/test_gc_cli.py:1373.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66023,10 +66057,10 @@
                         "title": "_fill_draft",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          90,
-                          90
+                          92,
+                          92
                         ],
-                        "abstract": "Function _fill_draft at tests/context/cli/test_gc_cli.py:90.",
+                        "abstract": "Function _fill_draft at tests/context/cli/test_gc_cli.py:92.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66040,10 +66074,10 @@
                         "title": "_git",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          36,
-                          36
+                          38,
+                          38
                         ],
-                        "abstract": "Function _git at tests/context/cli/test_gc_cli.py:36.",
+                        "abstract": "Function _git at tests/context/cli/test_gc_cli.py:38.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66057,10 +66091,27 @@
                         "title": "_init_repo",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          45,
-                          45
+                          47,
+                          47
                         ],
-                        "abstract": "Function _init_repo at tests/context/cli/test_gc_cli.py:45.",
+                        "abstract": "Function _init_repo at tests/context/cli/test_gc_cli.py:47.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_link_dir",
+                        "kind": "function",
+                        "title": "_link_dir",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1516,
+                          1516
+                        ],
+                        "abstract": "Function _link_dir at tests/context/cli/test_gc_cli.py:1516.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66074,10 +66125,10 @@
                         "title": "_orphan_anchor",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          148,
-                          148
+                          150,
+                          150
                         ],
-                        "abstract": "Function _orphan_anchor at tests/context/cli/test_gc_cli.py:148.",
+                        "abstract": "Function _orphan_anchor at tests/context/cli/test_gc_cli.py:150.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66091,10 +66142,10 @@
                         "title": "_seed_equipment",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          994,
-                          994
+                          996,
+                          996
                         ],
-                        "abstract": "Function _seed_equipment at tests/context/cli/test_gc_cli.py:994.",
+                        "abstract": "Function _seed_equipment at tests/context/cli/test_gc_cli.py:996.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66108,10 +66159,10 @@
                         "title": "test_closeout_draft_never_overwrites_and_rejects_bad_input",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          629,
-                          629
+                          631,
+                          631
                         ],
-                        "abstract": "Function test_closeout_draft_never_overwrites_and_rejects_bad_input at tests/context/cli/test_gc_cli.py:629.",
+                        "abstract": "Function test_closeout_draft_never_overwrites_and_rejects_bad_input at tests/context/cli/test_gc_cli.py:631.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66125,10 +66176,10 @@
                         "title": "test_closeout_flow_status_to_gc_delete",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          664,
-                          664
+                          666,
+                          666
                         ],
-                        "abstract": "Function test_closeout_flow_status_to_gc_delete at tests/context/cli/test_gc_cli.py:664.",
+                        "abstract": "Function test_closeout_flow_status_to_gc_delete at tests/context/cli/test_gc_cli.py:666.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66142,10 +66193,10 @@
                         "title": "test_delete_archive_sentinel_slug_exits_2",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          470,
-                          470
+                          472,
+                          472
                         ],
-                        "abstract": "Function test_delete_archive_sentinel_slug_exits_2 at tests/context/cli/test_gc_cli.py:470.",
+                        "abstract": "Function test_delete_archive_sentinel_slug_exits_2 at tests/context/cli/test_gc_cli.py:472.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66159,10 +66210,10 @@
                         "title": "test_delete_auto_after_closeout_needs_the_commit_the_skill_names",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1297,
-                          1297
+                          1299,
+                          1299
                         ],
-                        "abstract": "Function test_delete_auto_after_closeout_needs_the_commit_the_skill_names at tests/context/cli/test_gc_cli.py:1297.",
+                        "abstract": "Function test_delete_auto_after_closeout_needs_the_commit_the_skill_names at tests/context/cli/test_gc_cli.py:1299.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66176,10 +66227,10 @@
                         "title": "test_delete_auto_never_applies_to_equipment",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1323,
-                          1323
+                          1325,
+                          1325
                         ],
-                        "abstract": "Function test_delete_auto_never_applies_to_equipment at tests/context/cli/test_gc_cli.py:1323.",
+                        "abstract": "Function test_delete_auto_never_applies_to_equipment at tests/context/cli/test_gc_cli.py:1325.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66193,10 +66244,10 @@
                         "title": "test_delete_auto_refusal_exits_nonzero_and_asks_for_confirmation",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1283,
-                          1283
+                          1285,
+                          1285
                         ],
-                        "abstract": "Function test_delete_auto_refusal_exits_nonzero_and_asks_for_confirmation at tests/context/cli/test_gc_cli.py:1283.",
+                        "abstract": "Function test_delete_auto_refusal_exits_nonzero_and_asks_for_confirmation at tests/context/cli/test_gc_cli.py:1285.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66210,10 +66261,10 @@
                         "title": "test_delete_auto_rejects_confirm_flags",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1314,
-                          1314
+                          1316,
+                          1316
                         ],
-                        "abstract": "Function test_delete_auto_rejects_confirm_flags at tests/context/cli/test_gc_cli.py:1314.",
+                        "abstract": "Function test_delete_auto_rejects_confirm_flags at tests/context/cli/test_gc_cli.py:1316.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66227,10 +66278,163 @@
                         "title": "test_delete_auto_removes_committed_clean_and_prints_restore",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1269,
-                          1269
+                          1271,
+                          1271
                         ],
-                        "abstract": "Function test_delete_auto_removes_committed_clean_and_prints_restore at tests/context/cli/test_gc_cli.py:1269.",
+                        "abstract": "Function test_delete_auto_removes_committed_clean_and_prints_restore at tests/context/cli/test_gc_cli.py:1271.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_auto_refuses_a_changed_tracked_log",
+                        "kind": "function",
+                        "title": "test_delete_council_auto_refuses_a_changed_tracked_log",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1527,
+                          1527
+                        ],
+                        "abstract": "Function test_delete_council_auto_refuses_a_changed_tracked_log at tests/context/cli/test_gc_cli.py:1527.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_auto_refuses_what_git_cannot_restore",
+                        "kind": "function",
+                        "title": "test_delete_council_auto_refuses_what_git_cannot_restore",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1449,
+                          1449
+                        ],
+                        "abstract": "Function test_delete_council_auto_refuses_what_git_cannot_restore at tests/context/cli/test_gc_cli.py:1449.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_auto_restores_from_git",
+                        "kind": "function",
+                        "title": "test_delete_council_auto_restores_from_git",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1432,
+                          1432
+                        ],
+                        "abstract": "Function test_delete_council_auto_restores_from_git at tests/context/cli/test_gc_cli.py:1432.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_keeps_the_stage_log",
+                        "kind": "function",
+                        "title": "test_delete_council_keeps_the_stage_log",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1410,
+                          1410
+                        ],
+                        "abstract": "Function test_delete_council_keeps_the_stage_log at tests/context/cli/test_gc_cli.py:1410.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_rejects_a_bad_slug",
+                        "kind": "function",
+                        "title": "test_delete_council_rejects_a_bad_slug",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1481,
+                          1481
+                        ],
+                        "abstract": "Function test_delete_council_rejects_a_bad_slug at tests/context/cli/test_gc_cli.py:1481.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_rejects_a_linked_dir",
+                        "kind": "function",
+                        "title": "test_delete_council_rejects_a_linked_dir",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1501,
+                          1501
+                        ],
+                        "abstract": "Function test_delete_council_rejects_a_linked_dir at tests/context/cli/test_gc_cli.py:1501.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_rejects_path",
+                        "kind": "function",
+                        "title": "test_delete_council_rejects_path",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1491,
+                          1491
+                        ],
+                        "abstract": "Function test_delete_council_rejects_path at tests/context/cli/test_gc_cli.py:1491.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_takes_every_slug_status_prints",
+                        "kind": "function",
+                        "title": "test_delete_council_takes_every_slug_status_prints",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1388,
+                          1388
+                        ],
+                        "abstract": "Function test_delete_council_takes_every_slug_status_prints at tests/context/cli/test_gc_cli.py:1388.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_test_delete_council_untracked_needs_allow_untracked",
+                        "kind": "function",
+                        "title": "test_delete_council_untracked_needs_allow_untracked",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1466,
+                          1466
+                        ],
+                        "abstract": "Function test_delete_council_untracked_needs_allow_untracked at tests/context/cli/test_gc_cli.py:1466.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66244,10 +66448,10 @@
                         "title": "test_delete_dry_run_closed_out_reports_would_delete",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          346,
-                          346
+                          348,
+                          348
                         ],
-                        "abstract": "Function test_delete_dry_run_closed_out_reports_would_delete at tests/context/cli/test_gc_cli.py:346.",
+                        "abstract": "Function test_delete_dry_run_closed_out_reports_would_delete at tests/context/cli/test_gc_cli.py:348.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66261,10 +66465,10 @@
                         "title": "test_delete_dry_run_marks_files_git_cannot_restore",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          400,
-                          400
+                          402,
+                          402
                         ],
-                        "abstract": "Function test_delete_dry_run_marks_files_git_cannot_restore at tests/context/cli/test_gc_cli.py:400.",
+                        "abstract": "Function test_delete_dry_run_marks_files_git_cannot_restore at tests/context/cli/test_gc_cli.py:402.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66278,10 +66482,10 @@
                         "title": "test_delete_dry_run_untracked_refused",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          374,
-                          374
+                          376,
+                          376
                         ],
-                        "abstract": "Function test_delete_dry_run_untracked_refused at tests/context/cli/test_gc_cli.py:374.",
+                        "abstract": "Function test_delete_dry_run_untracked_refused at tests/context/cli/test_gc_cli.py:376.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66295,10 +66499,10 @@
                         "title": "test_delete_dry_run_without_receipt_is_guard_error",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          318,
-                          318
+                          320,
+                          320
                         ],
-                        "abstract": "Function test_delete_dry_run_without_receipt_is_guard_error at tests/context/cli/test_gc_cli.py:318.",
+                        "abstract": "Function test_delete_dry_run_without_receipt_is_guard_error at tests/context/cli/test_gc_cli.py:320.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66312,10 +66516,10 @@
                         "title": "test_delete_kind_root_by_path_exits_nonzero",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1334,
-                          1334
+                          1336,
+                          1336
                         ],
-                        "abstract": "Function test_delete_kind_root_by_path_exits_nonzero at tests/context/cli/test_gc_cli.py:1334.",
+                        "abstract": "Function test_delete_kind_root_by_path_exits_nonzero at tests/context/cli/test_gc_cli.py:1336.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66329,10 +66533,10 @@
                         "title": "test_delete_missing_target_exits_0_nothing_to_delete",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          526,
-                          526
+                          528,
+                          528
                         ],
-                        "abstract": "Function test_delete_missing_target_exits_0_nothing_to_delete at tests/context/cli/test_gc_cli.py:526.",
+                        "abstract": "Function test_delete_missing_target_exits_0_nothing_to_delete at tests/context/cli/test_gc_cli.py:528.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66346,10 +66550,10 @@
                         "title": "test_delete_partial_proposal_refused_without_force_partial",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          499,
-                          499
+                          501,
+                          501
                         ],
-                        "abstract": "Function test_delete_partial_proposal_refused_without_force_partial at tests/context/cli/test_gc_cli.py:499.",
+                        "abstract": "Function test_delete_partial_proposal_refused_without_force_partial at tests/context/cli/test_gc_cli.py:501.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66363,10 +66567,10 @@
                         "title": "test_delete_requires_kind",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          604,
-                          604
+                          606,
+                          606
                         ],
-                        "abstract": "Function test_delete_requires_kind at tests/context/cli/test_gc_cli.py:604.",
+                        "abstract": "Function test_delete_requires_kind at tests/context/cli/test_gc_cli.py:606.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66380,10 +66584,10 @@
                         "title": "test_delete_requires_slug_or_path",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          615,
-                          615
+                          617,
+                          617
                         ],
-                        "abstract": "Function test_delete_requires_slug_or_path at tests/context/cli/test_gc_cli.py:615.",
+                        "abstract": "Function test_delete_requires_slug_or_path at tests/context/cli/test_gc_cli.py:617.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66397,10 +66601,10 @@
                         "title": "test_delete_traversal_slug_exits_2",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          447,
-                          447
+                          449,
+                          449
                         ],
-                        "abstract": "Function test_delete_traversal_slug_exits_2 at tests/context/cli/test_gc_cli.py:447.",
+                        "abstract": "Function test_delete_traversal_slug_exits_2 at tests/context/cli/test_gc_cli.py:449.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66414,10 +66618,10 @@
                         "title": "test_delete_untracked_refused_without_allow_untracked",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          549,
-                          549
+                          551,
+                          551
                         ],
-                        "abstract": "Function test_delete_untracked_refused_without_allow_untracked at tests/context/cli/test_gc_cli.py:549.",
+                        "abstract": "Function test_delete_untracked_refused_without_allow_untracked at tests/context/cli/test_gc_cli.py:551.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66431,10 +66635,10 @@
                         "title": "test_delete_untracked_removed_with_allow_untracked",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          577,
-                          577
+                          579,
+                          579
                         ],
-                        "abstract": "Function test_delete_untracked_removed_with_allow_untracked at tests/context/cli/test_gc_cli.py:577.",
+                        "abstract": "Function test_delete_untracked_removed_with_allow_untracked at tests/context/cli/test_gc_cli.py:579.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66448,10 +66652,10 @@
                         "title": "test_delete_with_yes_removes_the_workspace",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          419,
-                          419
+                          421,
+                          421
                         ],
-                        "abstract": "Function test_delete_with_yes_removes_the_workspace at tests/context/cli/test_gc_cli.py:419.",
+                        "abstract": "Function test_delete_with_yes_removes_the_workspace at tests/context/cli/test_gc_cli.py:421.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66465,10 +66669,10 @@
                         "title": "test_equipment_delete_prints_config_warning_on_success",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1220,
-                          1220
+                          1222,
+                          1222
                         ],
-                        "abstract": "Function test_equipment_delete_prints_config_warning_on_success at tests/context/cli/test_gc_cli.py:1220.",
+                        "abstract": "Function test_equipment_delete_prints_config_warning_on_success at tests/context/cli/test_gc_cli.py:1222.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66482,10 +66686,10 @@
                         "title": "test_equipment_delete_without_yes_is_a_dry_run",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1065,
-                          1065
+                          1067,
+                          1067
                         ],
-                        "abstract": "Function test_equipment_delete_without_yes_is_a_dry_run at tests/context/cli/test_gc_cli.py:1065.",
+                        "abstract": "Function test_equipment_delete_without_yes_is_a_dry_run at tests/context/cli/test_gc_cli.py:1067.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66499,10 +66703,10 @@
                         "title": "test_equipment_delete_yes_removes_body_and_adapter",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1038,
-                          1038
+                          1040,
+                          1040
                         ],
-                        "abstract": "Function test_equipment_delete_yes_removes_body_and_adapter at tests/context/cli/test_gc_cli.py:1038.",
+                        "abstract": "Function test_equipment_delete_yes_removes_body_and_adapter at tests/context/cli/test_gc_cli.py:1040.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66516,10 +66720,10 @@
                         "title": "test_equipment_slug_leaves_same_named_audit_alone",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1144,
-                          1144
+                          1146,
+                          1146
                         ],
-                        "abstract": "Function test_equipment_slug_leaves_same_named_audit_alone at tests/context/cli/test_gc_cli.py:1144.",
+                        "abstract": "Function test_equipment_slug_leaves_same_named_audit_alone at tests/context/cli/test_gc_cli.py:1146.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66533,10 +66737,10 @@
                         "title": "test_equipment_user_modified_body_exits_2_and_changes_nothing",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1092,
-                          1092
+                          1094,
+                          1094
                         ],
-                        "abstract": "Function test_equipment_user_modified_body_exits_2_and_changes_nothing at tests/context/cli/test_gc_cli.py:1092.",
+                        "abstract": "Function test_equipment_user_modified_body_exits_2_and_changes_nothing at tests/context/cli/test_gc_cli.py:1094.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66550,10 +66754,10 @@
                         "title": "test_equipment_user_modified_body_removed_with_force",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1119,
-                          1119
+                          1121,
+                          1121
                         ],
-                        "abstract": "Function test_equipment_user_modified_body_removed_with_force at tests/context/cli/test_gc_cli.py:1119.",
+                        "abstract": "Function test_equipment_user_modified_body_removed_with_force at tests/context/cli/test_gc_cli.py:1121.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66567,10 +66771,10 @@
                         "title": "test_force_rejected_for_workspace_kinds",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1171,
-                          1171
+                          1173,
+                          1173
                         ],
-                        "abstract": "Function test_force_rejected_for_workspace_kinds at tests/context/cli/test_gc_cli.py:1171.",
+                        "abstract": "Function test_force_rejected_for_workspace_kinds at tests/context/cli/test_gc_cli.py:1173.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66584,10 +66788,10 @@
                         "title": "test_no_verb_exits_2",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          973,
-                          973
+                          975,
+                          975
                         ],
-                        "abstract": "Function test_no_verb_exits_2 at tests/context/cli/test_gc_cli.py:973.",
+                        "abstract": "Function test_no_verb_exits_2 at tests/context/cli/test_gc_cli.py:975.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66601,10 +66805,10 @@
                         "title": "test_signal_emits_over_threshold_then_silent_same_session",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          784,
-                          784
+                          786,
+                          786
                         ],
-                        "abstract": "Function test_signal_emits_over_threshold_then_silent_same_session at tests/context/cli/test_gc_cli.py:784.",
+                        "abstract": "Function test_signal_emits_over_threshold_then_silent_same_session at tests/context/cli/test_gc_cli.py:786.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66618,10 +66822,10 @@
                         "title": "test_signal_json_equipment_count_is_null_when_silent",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          945,
-                          945
+                          947,
+                          947
                         ],
-                        "abstract": "Function test_signal_json_equipment_count_is_null_when_silent at tests/context/cli/test_gc_cli.py:945.",
+                        "abstract": "Function test_signal_json_equipment_count_is_null_when_silent at tests/context/cli/test_gc_cli.py:947.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66635,10 +66839,10 @@
                         "title": "test_signal_json_reports_equipment_count_when_firing",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          927,
-                          927
+                          929,
+                          929
                         ],
-                        "abstract": "Function test_signal_json_reports_equipment_count_when_firing at tests/context/cli/test_gc_cli.py:927.",
+                        "abstract": "Function test_signal_json_reports_equipment_count_when_firing at tests/context/cli/test_gc_cli.py:929.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66652,10 +66856,10 @@
                         "title": "test_signal_nudge_counts_equipment_candidates",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          909,
-                          909
+                          911,
+                          911
                         ],
-                        "abstract": "Function test_signal_nudge_counts_equipment_candidates at tests/context/cli/test_gc_cli.py:909.",
+                        "abstract": "Function test_signal_nudge_counts_equipment_candidates at tests/context/cli/test_gc_cli.py:911.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66669,10 +66873,10 @@
                         "title": "test_signal_nudge_survives_equipment_count_failure",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          1196,
-                          1196
+                          1198,
+                          1198
                         ],
-                        "abstract": "Function test_signal_nudge_survives_equipment_count_failure at tests/context/cli/test_gc_cli.py:1196.",
+                        "abstract": "Function test_signal_nudge_survives_equipment_count_failure at tests/context/cli/test_gc_cli.py:1198.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66686,10 +66890,10 @@
                         "title": "test_signal_nudges_on_orphaned_anchor",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          841,
-                          841
+                          843,
+                          843
                         ],
-                        "abstract": "Function test_signal_nudges_on_orphaned_anchor at tests/context/cli/test_gc_cli.py:841.",
+                        "abstract": "Function test_signal_nudges_on_orphaned_anchor at tests/context/cli/test_gc_cli.py:843.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66703,10 +66907,10 @@
                         "title": "test_signal_silent_under_threshold",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          816,
-                          816
+                          818,
+                          818
                         ],
-                        "abstract": "Function test_signal_silent_under_threshold at tests/context/cli/test_gc_cli.py:816.",
+                        "abstract": "Function test_signal_silent_under_threshold at tests/context/cli/test_gc_cli.py:818.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66720,10 +66924,10 @@
                         "title": "test_stamp_writes_anchor_and_zeroes_commits_since",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          758,
-                          758
+                          760,
+                          760
                         ],
-                        "abstract": "Function test_stamp_writes_anchor_and_zeroes_commits_since at tests/context/cli/test_gc_cli.py:758.",
+                        "abstract": "Function test_stamp_writes_anchor_and_zeroes_commits_since at tests/context/cli/test_gc_cli.py:760.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66737,10 +66941,10 @@
                         "title": "test_status_all_keep_reports_nothing_to_retire",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          299,
-                          299
+                          301,
+                          301
                         ],
-                        "abstract": "Function test_status_all_keep_reports_nothing_to_retire at tests/context/cli/test_gc_cli.py:299.",
+                        "abstract": "Function test_status_all_keep_reports_nothing_to_retire at tests/context/cli/test_gc_cli.py:301.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66754,10 +66958,10 @@
                         "title": "test_status_empty_reports_nothing_to_retire",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          287,
-                          287
+                          289,
+                          289
                         ],
-                        "abstract": "Function test_status_empty_reports_nothing_to_retire at tests/context/cli/test_gc_cli.py:287.",
+                        "abstract": "Function test_status_empty_reports_nothing_to_retire at tests/context/cli/test_gc_cli.py:289.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66771,10 +66975,10 @@
                         "title": "test_status_human_lists_candidates_with_signals",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          166,
-                          166
+                          168,
+                          168
                         ],
-                        "abstract": "Function test_status_human_lists_candidates_with_signals at tests/context/cli/test_gc_cli.py:166.",
+                        "abstract": "Function test_status_human_lists_candidates_with_signals at tests/context/cli/test_gc_cli.py:168.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66788,10 +66992,10 @@
                         "title": "test_status_json_emits_expected_shape",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          190,
-                          190
+                          192,
+                          192
                         ],
-                        "abstract": "Function test_status_json_emits_expected_shape at tests/context/cli/test_gc_cli.py:190.",
+                        "abstract": "Function test_status_json_emits_expected_shape at tests/context/cli/test_gc_cli.py:192.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66805,10 +67009,10 @@
                         "title": "test_status_json_orphaned_anchor_should_signal",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          859,
-                          859
+                          861,
+                          861
                         ],
-                        "abstract": "Function test_status_json_orphaned_anchor_should_signal at tests/context/cli/test_gc_cli.py:859.",
+                        "abstract": "Function test_status_json_orphaned_anchor_should_signal at tests/context/cli/test_gc_cli.py:861.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66822,10 +67026,10 @@
                         "title": "test_status_missing_context_exits_2",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          981,
-                          981
+                          983,
+                          983
                         ],
-                        "abstract": "Function test_status_missing_context_exits_2 at tests/context/cli/test_gc_cli.py:981.",
+                        "abstract": "Function test_status_missing_context_exits_2 at tests/context/cli/test_gc_cli.py:983.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66839,10 +67043,10 @@
                         "title": "test_status_recommends_an_action_per_candidate",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          255,
-                          255
+                          257,
+                          257
                         ],
-                        "abstract": "Function test_status_recommends_an_action_per_candidate at tests/context/cli/test_gc_cli.py:255.",
+                        "abstract": "Function test_status_recommends_an_action_per_candidate at tests/context/cli/test_gc_cli.py:257.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66856,10 +67060,10 @@
                         "title": "test_status_surfaces_anchor_orphaned_hint",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          232,
-                          232
+                          234,
+                          234
                         ],
-                        "abstract": "Function test_status_surfaces_anchor_orphaned_hint at tests/context/cli/test_gc_cli.py:232.",
+                        "abstract": "Function test_status_surfaces_anchor_orphaned_hint at tests/context/cli/test_gc_cli.py:234.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66873,10 +67077,10 @@
                         "title": "test_unknown_verb_exits_2",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          963,
-                          963
+                          965,
+                          965
                         ],
-                        "abstract": "Function test_unknown_verb_exits_2 at tests/context/cli/test_gc_cli.py:963.",
+                        "abstract": "Function test_unknown_verb_exits_2 at tests/context/cli/test_gc_cli.py:965.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66890,10 +67094,27 @@
                         "title": "_write_audit",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          73,
-                          73
+                          75,
+                          75
                         ],
-                        "abstract": "Function _write_audit at tests/context/cli/test_gc_cli.py:73.",
+                        "abstract": "Function _write_audit at tests/context/cli/test_gc_cli.py:75.",
+                        "overview_ref": null,
+                        "detail_ref": null,
+                        "confidence": "EXTRACTED",
+                        "labels": [],
+                        "evidence": [],
+                        "children": []
+                      },
+                      {
+                        "node_id": "test_gc_cli_write_council",
+                        "kind": "function",
+                        "title": "_write_council",
+                        "path": "tests/context/cli/test_gc_cli.py",
+                        "range": [
+                          1357,
+                          1357
+                        ],
+                        "abstract": "Function _write_council at tests/context/cli/test_gc_cli.py:1357.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66907,10 +67128,10 @@
                         "title": "_write_equipment_task_item",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          870,
-                          870
+                          872,
+                          872
                         ],
-                        "abstract": "Function _write_equipment_task_item at tests/context/cli/test_gc_cli.py:870.",
+                        "abstract": "Function _write_equipment_task_item at tests/context/cli/test_gc_cli.py:872.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -66924,10 +67145,10 @@
                         "title": "_write_proposal",
                         "path": "tests/context/cli/test_gc_cli.py",
                         "range": [
-                          56,
-                          56
+                          58,
+                          58
                         ],
-                        "abstract": "Function _write_proposal at tests/context/cli/test_gc_cli.py:56.",
+                        "abstract": "Function _write_proposal at tests/context/cli/test_gc_cli.py:58.",
                         "overview_ref": null,
                         "detail_ref": null,
                         "confidence": "EXTRACTED",
@@ -95799,10 +96020,10 @@
                             "title": "_candidate",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              101,
-                              101
+                              100,
+                              100
                             ],
-                            "abstract": "Function _candidate at tests/context/domains/gc/test_enumerate_families.py:101.",
+                            "abstract": "Function _candidate at tests/context/domains/gc/test_enumerate_families.py:100.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95816,10 +96037,10 @@
                             "title": "context_dir",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              37,
-                              37
+                              36,
+                              36
                             ],
-                            "abstract": "Function context_dir at tests/context/domains/gc/test_enumerate_families.py:37.",
+                            "abstract": "Function context_dir at tests/context/domains/gc/test_enumerate_families.py:36.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95833,10 +96054,10 @@
                             "title": "_council",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              28,
-                              28
+                              27,
+                              27
                             ],
-                            "abstract": "Function _council at tests/context/domains/gc/test_enumerate_families.py:28.",
+                            "abstract": "Function _council at tests/context/domains/gc/test_enumerate_families.py:27.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95850,10 +96071,10 @@
                             "title": "_council_candidates",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              43,
-                              43
+                              42,
+                              42
                             ],
-                            "abstract": "Function _council_candidates at tests/context/domains/gc/test_enumerate_families.py:43.",
+                            "abstract": "Function _council_candidates at tests/context/domains/gc/test_enumerate_families.py:42.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95867,10 +96088,10 @@
                             "title": "test_council_dir_is_a_candidate",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              47,
-                              47
+                              46,
+                              46
                             ],
-                            "abstract": "Function test_council_dir_is_a_candidate at tests/context/domains/gc/test_enumerate_families.py:47.",
+                            "abstract": "Function test_council_dir_is_a_candidate at tests/context/domains/gc/test_enumerate_families.py:46.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95884,10 +96105,10 @@
                             "title": "test_council_file_instead_of_dir_is_ignored",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              82,
-                              82
+                              81,
+                              81
                             ],
-                            "abstract": "Function test_council_file_instead_of_dir_is_ignored at tests/context/domains/gc/test_enumerate_families.py:82.",
+                            "abstract": "Function test_council_file_instead_of_dir_is_ignored at tests/context/domains/gc/test_enumerate_families.py:81.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95896,15 +96117,15 @@
                             "children": []
                           },
                           {
-                            "node_id": "test_enumerate_families_test_delete_workspace_refuses_council_and_removes_nothing",
+                            "node_id": "test_enumerate_families_test_delete_workspace_council_never_reaches_a_same_slug_audit",
                             "kind": "function",
-                            "title": "test_delete_workspace_refuses_council_and_removes_nothing",
+                            "title": "test_delete_workspace_council_never_reaches_a_same_slug_audit",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              128,
-                              128
+                              127,
+                              127
                             ],
-                            "abstract": "Function test_delete_workspace_refuses_council_and_removes_nothing at tests/context/domains/gc/test_enumerate_families.py:128.",
+                            "abstract": "Function test_delete_workspace_council_never_reaches_a_same_slug_audit at tests/context/domains/gc/test_enumerate_families.py:127.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95918,10 +96139,10 @@
                             "title": "test_feature_named_council_is_not_itself_a_candidate",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              59,
-                              59
+                              58,
+                              58
                             ],
-                            "abstract": "Function test_feature_named_council_is_not_itself_a_candidate at tests/context/domains/gc/test_enumerate_families.py:59.",
+                            "abstract": "Function test_feature_named_council_is_not_itself_a_candidate at tests/context/domains/gc/test_enumerate_families.py:58.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95935,10 +96156,10 @@
                             "title": "test_log_only_dir_is_not_a_candidate",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              69,
-                              69
+                              68,
+                              68
                             ],
-                            "abstract": "Function test_log_only_dir_is_not_a_candidate at tests/context/domains/gc/test_enumerate_families.py:69.",
+                            "abstract": "Function test_log_only_dir_is_not_a_candidate at tests/context/domains/gc/test_enumerate_families.py:68.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95952,10 +96173,10 @@
                             "title": "test_one_candidate_per_feature_sorted",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              53,
-                              53
+                              52,
+                              52
                             ],
-                            "abstract": "Function test_one_candidate_per_feature_sorted at tests/context/domains/gc/test_enumerate_families.py:53.",
+                            "abstract": "Function test_one_candidate_per_feature_sorted at tests/context/domains/gc/test_enumerate_families.py:52.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95969,10 +96190,10 @@
                             "title": "test_recent_council_is_kept_old_one_reviewed",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              107,
-                              107
+                              106,
+                              106
                             ],
-                            "abstract": "Function test_recent_council_is_kept_old_one_reviewed at tests/context/domains/gc/test_enumerate_families.py:107.",
+                            "abstract": "Function test_recent_council_is_kept_old_one_reviewed at tests/context/domains/gc/test_enumerate_families.py:106.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -95986,10 +96207,10 @@
                             "title": "test_recommend_never_deletes_council_even_with_audit_receipt",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              117,
-                              117
+                              116,
+                              116
                             ],
-                            "abstract": "Function test_recommend_never_deletes_council_even_with_audit_receipt at tests/context/domains/gc/test_enumerate_families.py:117.",
+                            "abstract": "Function test_recommend_never_deletes_council_even_with_audit_receipt at tests/context/domains/gc/test_enumerate_families.py:116.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -96003,10 +96224,10 @@
                             "title": "test_scan_reports_council_with_recommendation",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              143,
-                              143
+                              144,
+                              144
                             ],
-                            "abstract": "Function test_scan_reports_council_with_recommendation at tests/context/domains/gc/test_enumerate_families.py:143.",
+                            "abstract": "Function test_scan_reports_council_with_recommendation at tests/context/domains/gc/test_enumerate_families.py:144.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -96020,10 +96241,10 @@
                             "title": "test_sentinel_feature_dirs_and_missing_features_root",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              75,
-                              75
+                              74,
+                              74
                             ],
-                            "abstract": "Function test_sentinel_feature_dirs_and_missing_features_root at tests/context/domains/gc/test_enumerate_families.py:75.",
+                            "abstract": "Function test_sentinel_feature_dirs_and_missing_features_root at tests/context/domains/gc/test_enumerate_families.py:74.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -96037,10 +96258,10 @@
                             "title": "test_signals_count_files_and_size",
                             "path": "tests/context/domains/gc/test_enumerate_families.py",
                             "range": [
-                              89,
-                              89
+                              88,
+                              88
                             ],
-                            "abstract": "Function test_signals_count_files_and_size at tests/context/domains/gc/test_enumerate_families.py:89.",
+                            "abstract": "Function test_signals_count_files_and_size at tests/context/domains/gc/test_enumerate_families.py:88.",
                             "overview_ref": null,
                             "detail_ref": null,
                             "confidence": "EXTRACTED",
@@ -138996,10 +139217,10 @@
                 "title": "Dynamic",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  127,
-                  127
+                  74,
+                  74
                 ],
-                "abstract": "Function Dynamic at tests/test_import_boundaries.py:127.",
+                "abstract": "Function Dynamic at tests/test_import_boundaries.py:74.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139013,10 +139234,10 @@
                 "title": "Edge",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  116,
-                  116
+                  63,
+                  63
                 ],
-                "abstract": "Function Edge at tests/test_import_boundaries.py:116.",
+                "abstract": "Function Edge at tests/test_import_boundaries.py:63.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139030,10 +139251,10 @@
                 "title": "_edge_violations",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  297,
-                  297
+                  244,
+                  244
                 ],
-                "abstract": "Function _edge_violations at tests/test_import_boundaries.py:297.",
+                "abstract": "Function _edge_violations at tests/test_import_boundaries.py:244.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139047,10 +139268,10 @@
                 "title": "_file_edges",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  206,
-                  206
+                  153,
+                  153
                 ],
-                "abstract": "Function _file_edges at tests/test_import_boundaries.py:206.",
+                "abstract": "Function _file_edges at tests/test_import_boundaries.py:153.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139064,10 +139285,10 @@
                 "title": "_from_edges",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  182,
-                  182
+                  129,
+                  129
                 ],
-                "abstract": "Function _from_edges at tests/test_import_boundaries.py:182.",
+                "abstract": "Function _from_edges at tests/test_import_boundaries.py:129.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139081,10 +139302,10 @@
                 "title": "_layer",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  142,
-                  142
+                  89,
+                  89
                 ],
-                "abstract": "Function _layer at tests/test_import_boundaries.py:142.",
+                "abstract": "Function _layer at tests/test_import_boundaries.py:89.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139098,10 +139319,10 @@
                 "title": "_layout",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  668,
-                  668
+                  574,
+                  574
                 ],
-                "abstract": "Function _layout at tests/test_import_boundaries.py:668.",
+                "abstract": "Function _layout at tests/test_import_boundaries.py:574.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139115,10 +139336,10 @@
                 "title": "layout_violations",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  351,
-                  351
+                  296,
+                  296
                 ],
-                "abstract": "Function layout_violations at tests/test_import_boundaries.py:351.",
+                "abstract": "Function layout_violations at tests/test_import_boundaries.py:296.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139132,10 +139353,10 @@
                 "title": "_lazy_nodes",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  174,
-                  174
+                  121,
+                  121
                 ],
-                "abstract": "Function _lazy_nodes at tests/test_import_boundaries.py:174.",
+                "abstract": "Function _lazy_nodes at tests/test_import_boundaries.py:121.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139149,10 +139370,10 @@
                 "title": "_module_layer",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  148,
-                  148
+                  95,
+                  95
                 ],
-                "abstract": "Function _module_layer at tests/test_import_boundaries.py:148.",
+                "abstract": "Function _module_layer at tests/test_import_boundaries.py:95.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139166,10 +139387,10 @@
                 "title": "_module_name",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  155,
-                  155
+                  102,
+                  102
                 ],
-                "abstract": "Function _module_name at tests/test_import_boundaries.py:155.",
+                "abstract": "Function _module_name at tests/test_import_boundaries.py:102.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139183,10 +139404,10 @@
                 "title": "_only_pycache",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  346,
-                  346
+                  291,
+                  291
                 ],
-                "abstract": "Function _only_pycache at tests/test_import_boundaries.py:346.",
+                "abstract": "Function _only_pycache at tests/test_import_boundaries.py:291.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139200,10 +139421,10 @@
                 "title": "_relative_base",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  162,
-                  162
+                  109,
+                  109
                 ],
-                "abstract": "Function _relative_base at tests/test_import_boundaries.py:162.",
+                "abstract": "Function _relative_base at tests/test_import_boundaries.py:109.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139217,10 +139438,10 @@
                 "title": "Scan",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  134,
-                  134
+                  81,
+                  81
                 ],
-                "abstract": "Function Scan at tests/test_import_boundaries.py:134.",
+                "abstract": "Function Scan at tests/test_import_boundaries.py:81.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139234,10 +139455,10 @@
                 "title": "Scan",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  134,
-                  134
+                  81,
+                  81
                 ],
-                "abstract": "Function Scan at tests/test_import_boundaries.py:134.",
+                "abstract": "Function Scan at tests/test_import_boundaries.py:81.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139251,10 +139472,10 @@
                 "title": "test_allowed_tree_reports_nothing",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  646,
-                  646
+                  552,
+                  552
                 ],
-                "abstract": "Function test_allowed_tree_reports_nothing at tests/test_import_boundaries.py:646.",
+                "abstract": "Function test_allowed_tree_reports_nothing at tests/test_import_boundaries.py:552.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139268,10 +139489,10 @@
                 "title": "test_context_lazy_exports_cover_all_and_resolve",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  803,
-                  803
+                  709,
+                  709
                 ],
-                "abstract": "Function test_context_lazy_exports_cover_all_and_resolve at tests/test_import_boundaries.py:803.",
+                "abstract": "Function test_context_lazy_exports_cover_all_and_resolve at tests/test_import_boundaries.py:709.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139285,10 +139506,10 @@
                 "title": "test_forbidden_form_reports_exact_message",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  639,
-                  639
+                  545,
+                  545
                 ],
-                "abstract": "Function test_forbidden_form_reports_exact_message at tests/test_import_boundaries.py:639.",
+                "abstract": "Function test_forbidden_form_reports_exact_message at tests/test_import_boundaries.py:545.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139302,10 +139523,10 @@
                 "title": "test_fresh_interpreter_cli_help_exits_zero",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  761,
-                  761
+                  667,
+                  667
                 ],
-                "abstract": "Function test_fresh_interpreter_cli_help_exits_zero at tests/test_import_boundaries.py:761.",
+                "abstract": "Function test_fresh_interpreter_cli_help_exits_zero at tests/test_import_boundaries.py:667.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139319,10 +139540,10 @@
                 "title": "test_fresh_interpreter_imports_module",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  749,
-                  749
+                  655,
+                  655
                 ],
-                "abstract": "Function test_fresh_interpreter_imports_module at tests/test_import_boundaries.py:749.",
+                "abstract": "Function test_fresh_interpreter_imports_module at tests/test_import_boundaries.py:655.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139336,10 +139557,10 @@
                 "title": "test_fresh_interpreter_light_import_skips_engine",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  780,
-                  780
+                  686,
+                  686
                 ],
-                "abstract": "Function test_fresh_interpreter_light_import_skips_engine at tests/test_import_boundaries.py:780.",
+                "abstract": "Function test_fresh_interpreter_light_import_skips_engine at tests/test_import_boundaries.py:686.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139353,10 +139574,10 @@
                 "title": "test_layout_reports_exact_message",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  718,
-                  718
+                  624,
+                  624
                 ],
-                "abstract": "Function test_layout_reports_exact_message at tests/test_import_boundaries.py:718.",
+                "abstract": "Function test_layout_reports_exact_message at tests/test_import_boundaries.py:624.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139370,10 +139591,10 @@
                 "title": "test_real_tree_has_every_allowed_direction",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  730,
-                  730
+                  636,
+                  636
                 ],
-                "abstract": "Function test_real_tree_has_every_allowed_direction at tests/test_import_boundaries.py:730.",
+                "abstract": "Function test_real_tree_has_every_allowed_direction at tests/test_import_boundaries.py:636.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139387,10 +139608,10 @@
                 "title": "test_real_tree_has_no_violations",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  659,
-                  659
+                  565,
+                  565
                 ],
-                "abstract": "Function test_real_tree_has_no_violations at tests/test_import_boundaries.py:659.",
+                "abstract": "Function test_real_tree_has_no_violations at tests/test_import_boundaries.py:565.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139404,10 +139625,10 @@
                 "title": "test_real_tree_scans_every_module",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  725,
-                  725
+                  631,
+                  631
                 ],
-                "abstract": "Function test_real_tree_scans_every_module at tests/test_import_boundaries.py:725.",
+                "abstract": "Function test_real_tree_scans_every_module at tests/test_import_boundaries.py:631.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139421,10 +139642,10 @@
                 "title": "test_real_tree_top_level_layout",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  664,
-                  664
+                  570,
+                  570
                 ],
-                "abstract": "Function test_real_tree_top_level_layout at tests/test_import_boundaries.py:664.",
+                "abstract": "Function test_real_tree_top_level_layout at tests/test_import_boundaries.py:570.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139438,10 +139659,10 @@
                 "title": "_tree",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  367,
-                  367
+                  312,
+                  312
                 ],
-                "abstract": "Function _tree at tests/test_import_boundaries.py:367.",
+                "abstract": "Function _tree at tests/test_import_boundaries.py:312.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -139455,10 +139676,10 @@
                 "title": "violations",
                 "path": "tests/test_import_boundaries.py",
                 "range": [
-                  332,
-                  332
+                  277,
+                  277
                 ],
-                "abstract": "Function violations at tests/test_import_boundaries.py:332.",
+                "abstract": "Function violations at tests/test_import_boundaries.py:277.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147484,10 +147705,10 @@
                 "title": "_equip_skill",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  521,
-                  521
+                  526,
+                  526
                 ],
-                "abstract": "Function _equip_skill at tests/test_skills_doc_hygiene.py:521.",
+                "abstract": "Function _equip_skill at tests/test_skills_doc_hygiene.py:526.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147501,10 +147722,10 @@
                 "title": "_fleet_skill",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  766,
-                  766
+                  773,
+                  773
                 ],
-                "abstract": "Function _fleet_skill at tests/test_skills_doc_hygiene.py:766.",
+                "abstract": "Function _fleet_skill at tests/test_skills_doc_hygiene.py:773.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147586,10 +147807,10 @@
                 "title": "_scan_council_doc",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  690,
-                  690
+                  697,
+                  697
                 ],
-                "abstract": "Function _scan_council_doc at tests/test_skills_doc_hygiene.py:690.",
+                "abstract": "Function _scan_council_doc at tests/test_skills_doc_hygiene.py:697.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147603,10 +147824,10 @@
                 "title": "test_build_delegates_selected_capability_and_policy_on_every_host",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  447,
-                  447
+                  452,
+                  452
                 ],
-                "abstract": "Function test_build_delegates_selected_capability_and_policy_on_every_host at tests/test_skills_doc_hygiene.py:447.",
+                "abstract": "Function test_build_delegates_selected_capability_and_policy_on_every_host at tests/test_skills_doc_hygiene.py:452.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147705,10 +147926,10 @@
                 "title": "test_codebase_scan_doc_carries_current_caps",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  719,
-                  719
+                  726,
+                  726
                 ],
-                "abstract": "Function test_codebase_scan_doc_carries_current_caps at tests/test_skills_doc_hygiene.py:719.",
+                "abstract": "Function test_codebase_scan_doc_carries_current_caps at tests/test_skills_doc_hygiene.py:726.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147722,10 +147943,10 @@
                 "title": "test_codebase_scan_doc_edits_the_ranked_seed",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  695,
-                  695
+                  702,
+                  702
                 ],
-                "abstract": "Function test_codebase_scan_doc_edits_the_ranked_seed at tests/test_skills_doc_hygiene.py:695.",
+                "abstract": "Function test_codebase_scan_doc_edits_the_ranked_seed at tests/test_skills_doc_hygiene.py:702.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147739,10 +147960,10 @@
                 "title": "test_codebase_scan_doc_keeps_strong_sections",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  731,
-                  731
+                  738,
+                  738
                 ],
-                "abstract": "Function test_codebase_scan_doc_keeps_strong_sections at tests/test_skills_doc_hygiene.py:731.",
+                "abstract": "Function test_codebase_scan_doc_keeps_strong_sections at tests/test_skills_doc_hygiene.py:738.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147756,10 +147977,10 @@
                 "title": "test_codebase_scan_doc_requires_symbol_ref_and_evidence",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  705,
-                  705
+                  712,
+                  712
                 ],
-                "abstract": "Function test_codebase_scan_doc_requires_symbol_ref_and_evidence at tests/test_skills_doc_hygiene.py:705.",
+                "abstract": "Function test_codebase_scan_doc_requires_symbol_ref_and_evidence at tests/test_skills_doc_hygiene.py:712.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147773,10 +147994,10 @@
                 "title": "test_codex_onboarding_and_audit_use_current_without_claude_hooks",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  483,
-                  483
+                  488,
+                  488
                 ],
-                "abstract": "Function test_codex_onboarding_and_audit_use_current_without_claude_hooks at tests/test_skills_doc_hygiene.py:483.",
+                "abstract": "Function test_codex_onboarding_and_audit_use_current_without_claude_hooks at tests/test_skills_doc_hygiene.py:488.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147790,10 +148011,10 @@
                 "title": "test_context_doc_budget_ratchet_exists_and_passes",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  852,
-                  852
+                  859,
+                  859
                 ],
-                "abstract": "Function test_context_doc_budget_ratchet_exists_and_passes at tests/test_skills_doc_hygiene.py:852.",
+                "abstract": "Function test_context_doc_budget_ratchet_exists_and_passes at tests/test_skills_doc_hygiene.py:859.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147807,10 +148028,10 @@
                 "title": "test_equip_prepares_shared_bodies_with_optional_native_adapters",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  472,
-                  472
+                  477,
+                  477
                 ],
-                "abstract": "Function test_equip_prepares_shared_bodies_with_optional_native_adapters at tests/test_skills_doc_hygiene.py:472.",
+                "abstract": "Function test_equip_prepares_shared_bodies_with_optional_native_adapters at tests/test_skills_doc_hygiene.py:477.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147824,10 +148045,10 @@
                 "title": "test_equip_uses_real_project_checks_and_hash_owned_learning",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  526,
-                  526
+                  531,
+                  531
                 ],
-                "abstract": "Function test_equip_uses_real_project_checks_and_hash_owned_learning at tests/test_skills_doc_hygiene.py:526.",
+                "abstract": "Function test_equip_uses_real_project_checks_and_hash_owned_learning at tests/test_skills_doc_hygiene.py:531.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147841,10 +148062,10 @@
                 "title": "test_fleet_skill_carries_resume_from_state_and_foreground_rules",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  771,
-                  771
+                  778,
+                  778
                 ],
-                "abstract": "Function test_fleet_skill_carries_resume_from_state_and_foreground_rules at tests/test_skills_doc_hygiene.py:771.",
+                "abstract": "Function test_fleet_skill_carries_resume_from_state_and_foreground_rules at tests/test_skills_doc_hygiene.py:778.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147858,10 +148079,10 @@
                 "title": "test_fleet_skill_has_no_hardcoded_project_identifiers",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  792,
-                  792
+                  799,
+                  799
                 ],
-                "abstract": "Function test_fleet_skill_has_no_hardcoded_project_identifiers at tests/test_skills_doc_hygiene.py:792.",
+                "abstract": "Function test_fleet_skill_has_no_hardcoded_project_identifiers at tests/test_skills_doc_hygiene.py:799.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147892,10 +148113,10 @@
                 "title": "test_gc_skill_batch_sweep_phrases",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  408,
-                  408
+                  413,
+                  413
                 ],
-                "abstract": "Function test_gc_skill_batch_sweep_phrases at tests/test_skills_doc_hygiene.py:408.",
+                "abstract": "Function test_gc_skill_batch_sweep_phrases at tests/test_skills_doc_hygiene.py:413.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147926,10 +148147,10 @@
                 "title": "test_gc_skill_keeps_dead_docs_and_equipment_text_separate",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  562,
-                  562
+                  567,
+                  567
                 ],
-                "abstract": "Function test_gc_skill_keeps_dead_docs_and_equipment_text_separate at tests/test_skills_doc_hygiene.py:562.",
+                "abstract": "Function test_gc_skill_keeps_dead_docs_and_equipment_text_separate at tests/test_skills_doc_hygiene.py:567.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -147994,10 +148215,10 @@
                 "title": "test_how_to_use_describes_reconcile_as_read_only",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  646,
-                  646
+                  653,
+                  653
                 ],
-                "abstract": "Function test_how_to_use_describes_reconcile_as_read_only at tests/test_skills_doc_hygiene.py:646.",
+                "abstract": "Function test_how_to_use_describes_reconcile_as_read_only at tests/test_skills_doc_hygiene.py:653.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148011,10 +148232,10 @@
                 "title": "test_how_to_use_documents_index_json_field_names",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  663,
-                  663
+                  670,
+                  670
                 ],
-                "abstract": "Function test_how_to_use_documents_index_json_field_names at tests/test_skills_doc_hygiene.py:663.",
+                "abstract": "Function test_how_to_use_documents_index_json_field_names at tests/test_skills_doc_hygiene.py:670.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148028,10 +148249,10 @@
                 "title": "test_how_to_use_drops_blanket_no_handedit_rule",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  656,
-                  656
+                  663,
+                  663
                 ],
-                "abstract": "Function test_how_to_use_drops_blanket_no_handedit_rule at tests/test_skills_doc_hygiene.py:656.",
+                "abstract": "Function test_how_to_use_drops_blanket_no_handedit_rule at tests/test_skills_doc_hygiene.py:663.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148045,10 +148266,10 @@
                 "title": "test_how_to_use_user_overrides_index",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  671,
-                  671
+                  678,
+                  678
                 ],
-                "abstract": "Function test_how_to_use_user_overrides_index at tests/test_skills_doc_hygiene.py:671.",
+                "abstract": "Function test_how_to_use_user_overrides_index at tests/test_skills_doc_hygiene.py:678.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148079,10 +148300,10 @@
                 "title": "test_managed_block_describes_reconcile_correctly",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  677,
-                  677
+                  684,
+                  684
                 ],
-                "abstract": "Function test_managed_block_describes_reconcile_correctly at tests/test_skills_doc_hygiene.py:677.",
+                "abstract": "Function test_managed_block_describes_reconcile_correctly at tests/test_skills_doc_hygiene.py:684.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148147,10 +148368,10 @@
                 "title": "test_packaged_skill_word_counts_within_ratchet",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  813,
-                  813
+                  820,
+                  820
                 ],
-                "abstract": "Function test_packaged_skill_word_counts_within_ratchet at tests/test_skills_doc_hygiene.py:813.",
+                "abstract": "Function test_packaged_skill_word_counts_within_ratchet at tests/test_skills_doc_hygiene.py:820.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148164,10 +148385,10 @@
                 "title": "test_plan_prepares_shared_capabilities_without_assuming_native_tools",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  438,
-                  438
+                  443,
+                  443
                 ],
-                "abstract": "Function test_plan_prepares_shared_capabilities_without_assuming_native_tools at tests/test_skills_doc_hygiene.py:438.",
+                "abstract": "Function test_plan_prepares_shared_capabilities_without_assuming_native_tools at tests/test_skills_doc_hygiene.py:443.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148181,10 +148402,10 @@
                 "title": "test_plan_skill_carries_no_live_testing_rule",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  845,
-                  845
+                  852,
+                  852
                 ],
-                "abstract": "Function test_plan_skill_carries_no_live_testing_rule at tests/test_skills_doc_hygiene.py:845.",
+                "abstract": "Function test_plan_skill_carries_no_live_testing_rule at tests/test_skills_doc_hygiene.py:852.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148198,10 +148419,10 @@
                 "title": "test_plan_skill_keeps_open_decisions_out_of_checklist",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  498,
-                  498
+                  503,
+                  503
                 ],
-                "abstract": "Function test_plan_skill_keeps_open_decisions_out_of_checklist at tests/test_skills_doc_hygiene.py:498.",
+                "abstract": "Function test_plan_skill_keeps_open_decisions_out_of_checklist at tests/test_skills_doc_hygiene.py:503.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148215,10 +148436,10 @@
                 "title": "test_plan_skill_says_read_before_editing",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  512,
-                  512
+                  517,
+                  517
                 ],
-                "abstract": "Function test_plan_skill_says_read_before_editing at tests/test_skills_doc_hygiene.py:512.",
+                "abstract": "Function test_plan_skill_says_read_before_editing at tests/test_skills_doc_hygiene.py:517.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148266,10 +148487,10 @@
                 "title": "test_plan_skill_uses_host_native_critics",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  430,
-                  430
+                  435,
+                  435
                 ],
-                "abstract": "Function test_plan_skill_uses_host_native_critics at tests/test_skills_doc_hygiene.py:430.",
+                "abstract": "Function test_plan_skill_uses_host_native_critics at tests/test_skills_doc_hygiene.py:435.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148283,10 +148504,10 @@
                 "title": "test_playbooks_pair_rebuild_with_reconcile_for_new_files",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  750,
-                  750
+                  757,
+                  757
                 ],
-                "abstract": "Function test_playbooks_pair_rebuild_with_reconcile_for_new_files at tests/test_skills_doc_hygiene.py:750.",
+                "abstract": "Function test_playbooks_pair_rebuild_with_reconcile_for_new_files at tests/test_skills_doc_hygiene.py:757.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148300,10 +148521,10 @@
                 "title": "test_primary_skill_documents_placement_rule",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  839,
-                  839
+                  846,
+                  846
                 ],
-                "abstract": "Function test_primary_skill_documents_placement_rule at tests/test_skills_doc_hygiene.py:839.",
+                "abstract": "Function test_primary_skill_documents_placement_rule at tests/test_skills_doc_hygiene.py:846.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148368,10 +148589,10 @@
                 "title": "test_skill_md_scan_phase_matches_current_caps",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  742,
-                  742
+                  749,
+                  749
                 ],
-                "abstract": "Function test_skill_md_scan_phase_matches_current_caps at tests/test_skills_doc_hygiene.py:742.",
+                "abstract": "Function test_skill_md_scan_phase_matches_current_caps at tests/test_skills_doc_hygiene.py:749.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148385,10 +148606,10 @@
                 "title": "test_skill_ratchet_covers_every_packaged_skill_without_stale_entries",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  823,
-                  823
+                  830,
+                  830
                 ],
-                "abstract": "Function test_skill_ratchet_covers_every_packaged_skill_without_stale_entries at tests/test_skills_doc_hygiene.py:823.",
+                "abstract": "Function test_skill_ratchet_covers_every_packaged_skill_without_stale_entries at tests/test_skills_doc_hygiene.py:830.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148402,10 +148623,10 @@
                 "title": "test_skills_apply_ponytail_by_default_and_never_install_silently",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  458,
-                  458
+                  463,
+                  463
                 ],
-                "abstract": "Function test_skills_apply_ponytail_by_default_and_never_install_silently at tests/test_skills_doc_hygiene.py:458.",
+                "abstract": "Function test_skills_apply_ponytail_by_default_and_never_install_silently at tests/test_skills_doc_hygiene.py:463.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148419,10 +148640,10 @@
                 "title": "test_trivial_filter_doc_locates_count_fields_in_index_json",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  632,
-                  632
+                  639,
+                  639
                 ],
-                "abstract": "Function test_trivial_filter_doc_locates_count_fields_in_index_json at tests/test_skills_doc_hygiene.py:632.",
+                "abstract": "Function test_trivial_filter_doc_locates_count_fields_in_index_json at tests/test_skills_doc_hygiene.py:639.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148436,10 +148657,10 @@
                 "title": "test_update_skill_documents_automatic_upgrade",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  548,
-                  548
+                  553,
+                  553
                 ],
-                "abstract": "Function test_update_skill_documents_automatic_upgrade at tests/test_skills_doc_hygiene.py:548.",
+                "abstract": "Function test_update_skill_documents_automatic_upgrade at tests/test_skills_doc_hygiene.py:553.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148453,10 +148674,10 @@
                 "title": "test_update_skill_documents_version_pinning",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  539,
-                  539
+                  544,
+                  544
                 ],
-                "abstract": "Function test_update_skill_documents_version_pinning at tests/test_skills_doc_hygiene.py:539.",
+                "abstract": "Function test_update_skill_documents_version_pinning at tests/test_skills_doc_hygiene.py:544.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148470,10 +148691,10 @@
                 "title": "test_update_skill_layers_at_target_still_run_restyle_check",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  607,
-                  607
+                  614,
+                  614
                 ],
-                "abstract": "Function test_update_skill_layers_at_target_still_run_restyle_check at tests/test_skills_doc_hygiene.py:607.",
+                "abstract": "Function test_update_skill_layers_at_target_still_run_restyle_check at tests/test_skills_doc_hygiene.py:614.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148487,10 +148708,10 @@
                 "title": "test_update_skill_restyle_gate_and_report_lines",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  596,
-                  596
+                  603,
+                  603
                 ],
-                "abstract": "Function test_update_skill_restyle_gate_and_report_lines at tests/test_skills_doc_hygiene.py:596.",
+                "abstract": "Function test_update_skill_restyle_gate_and_report_lines at tests/test_skills_doc_hygiene.py:603.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148504,10 +148725,10 @@
                 "title": "test_update_skill_restyle_runs_after_verify_step",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  577,
-                  577
+                  584,
+                  584
                 ],
-                "abstract": "Function test_update_skill_restyle_runs_after_verify_step at tests/test_skills_doc_hygiene.py:577.",
+                "abstract": "Function test_update_skill_restyle_runs_after_verify_step at tests/test_skills_doc_hygiene.py:584.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",
@@ -148521,10 +148742,10 @@
                 "title": "test_update_skill_taxonomy_rule_lists_names_ids_and_file_sets",
                 "path": "tests/test_skills_doc_hygiene.py",
                 "range": [
-                  619,
-                  619
+                  626,
+                  626
                 ],
-                "abstract": "Function test_update_skill_taxonomy_rule_lists_names_ids_and_file_sets at tests/test_skills_doc_hygiene.py:619.",
+                "abstract": "Function test_update_skill_taxonomy_rule_lists_names_ids_and_file_sets at tests/test_skills_doc_hygiene.py:626.",
                 "overview_ref": null,
                 "detail_ref": null,
                 "confidence": "EXTRACTED",

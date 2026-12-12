@@ -3,7 +3,7 @@
   "docs": {
     "concerns.md": "f80ce6e14414dfb96d795e537a6b7c804d9bb9a4",
     "plan.md": "508351152f92893f7509efa2a963aab9872bdd2a",
-    "spec.md": "3aae9f3ac2bffd61b30ffb9cf1d4146d888e749a"
+    "spec.md": "0467a66fef21413488d0368ecf866442b0003262"
   },
   "feature_id": "gc",
   "files": {
@@ -35,5 +35,5 @@
     "tests/context/domains/gc/test_signals.py": "fbbf3a0839ccfe85f6cdcb41cc2b58fcb9342d66",
     "tests/context/domains/test_buildloop_liveness.py": "1286004d6029e00d33ec9a5d330a0472b98efbd5"
   },
-  "verified_commit": "476e9563473ca07792676f9a0773ed788d56ef5f"
+  "verified_commit": "e49c19853934d2ab936738433ec2a96e319f8300"
 }
