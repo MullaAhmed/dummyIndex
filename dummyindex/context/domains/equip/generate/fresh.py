@@ -158,7 +158,7 @@ def fresh_rendered(
     conventions = list_convention_docs(context_dir)
     grounding = _GROUNDING_BASE + conventions
     proj = project_slug(project_root)
-    forced = specialist_caps_from_manifest(manifest)
+    forced = specialist_caps_from_manifest(manifest, context_dir=context_dir)
     decision = build_catalog(
         profile=profile,
         conventions=conventions,
