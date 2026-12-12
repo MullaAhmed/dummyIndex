@@ -14,6 +14,7 @@ from .checklist import (
     _flip_item_unlocked,
     _mutation_lock,
     _resolve_index,
+    checklist_root,
     find_item,
     flip_item,
     parse_checklist,
@@ -59,7 +60,7 @@ def _run_and_tick(
         raise BuildLoopError(
             "item is deferred; only a bare --check ticks it, by running its check"
         )
-    root = path.parents[3]
+    root = checklist_root(path)
     if receipt is not None:
         _validate_or_wrap(receipt, item, root)  # fail before a long run
     run = run_check(item.check, root, timeout) if must_run else None

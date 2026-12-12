@@ -355,18 +355,21 @@ def skip_item(path: Path, key: int | str, reason: str) -> ChecklistItem:
         return replace(target, done=True, text=f"{target.text}{annotation}")
 
 
+def checklist_root(path: Path) -> Path:
+    """The project root: the parent of the nearest ``.context`` ancestor of ``path``."""
+    for parent in path.absolute().parents:
+        if parent.name == ".context":
+            return parent.parent
+    raise BuildLoopError(f"checklist is not under a .context directory: {path}")
+
+
 @contextmanager
 def _mutation_lock(path: Path):
     """Serialize cooperating task writers, including parallel wave completions."""
     from dummyindex.context.shared.errors import EvolveError
     from dummyindex.context.shared.guard import project_lock
 
-    root = (
-        path.parents[3]
-        if path.parent.parent.name == "proposals"
-        and path.parent.parent.parent.name == ".context"
-        else path.parent
-    )
+    root = checklist_root(path)
     deadline = time.monotonic() + 5
     with ExitStack() as held:
         while True:
