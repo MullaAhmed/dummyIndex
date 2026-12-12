@@ -5,7 +5,7 @@ Use this when generated per-task docs pile up. Examples: abandoned proposal scaf
 The order is: **`gc status` → council walks close/review/delete → `gc closeout --draft` → closeout → dry-run.** Then: **`gc delete --auto` on dead docs → one batch confirm for the rest → `gc delete --yes` → `gc stamp` → sweep report → reconcile if code changed.**
 
 ## 1. Survey the candidates — `gc status`
-- Run `dummyindex context gc status` (`--json` for machine output). It lists each candidate under `proposals/` + `audits/`, with its signals (`orphan-empty`, `status:<v>`, `checklist-complete`/`checklist-partial`, `report-written`, `untracked`, `age-<n>d`). It also shows the commit-throttle state (`commits_since` / `anchor` / `threshold`).
+- Run `dummyindex context gc status` (`--json` for machine output). It lists each candidate under `proposals/`, `audits/`, council scratch and equipment, with its signals (`orphan-empty`, `status:<v>`, `checklist-complete`/`checklist-partial`, `report-written`, `untracked`, `age-<n>d`). It also shows the commit-throttle state (`commits_since` / `anchor` / `threshold`).
 - Each candidate ends in `-> <recommendation>: <reason>`. The recommendation is `delete`, `close`, `review`, or `keep`.
 - Header counts: `context gc status: N candidate(s): D delete, C close, R review, K keep`. With nothing to retire, it prints `context gc status: ran, nothing to retire`.
 - `--json` adds `recommendation` and `reason` per candidate, plus a top-level `summary` with the same counts.
@@ -44,18 +44,18 @@ The order is: **`gc status` → council walks close/review/delete → `gc closeo
 
 ## 5. Delete the dead — by disposition
 - **Dead docs, committed and clean** → `dummyindex context gc delete --kind proposal|audit --slug <slug> --auto`. It needs no confirmation, because git can restore the files. It prints a restore command. Quote that command in the sweep report. Exit 2 means a guard refused the row. Then treat the row as a confirm row.
+- **Dead council scratch** → `dummyindex context gc delete --kind council --slug <feature-id> --auto`, or `--yes` after a confirm. The slug is the feature id. `_council-log.json` stays. Never delete the scratch of a council that still runs.
 - **Other dead docs** (untracked, modified, `in_progress`/`checklist-partial`, or refused by `--auto`) → `dummyindex context gc delete --kind proposal|audit --slug <slug> --yes`, one confirmed row at a time. One failure does not stop the others. A row refused at `--yes` is reported `blocked at delete` with its reason. A git-untracked workspace also needs `--allow-untracked` (the deletion is then permanent). An `in_progress`/`checklist-partial` proposal needs `--force-partial`.
 - **Trivially-dead code** (a 0-caller private symbol that passes every exclusion guard) → route through implementer+tester. Remove it only if the full suite stays green. `gc` never edits source itself.
 - **Broader / riskier dead code** → open a new proposal (`dummyindex context propose`) and take it through build + review. Never auto-remove it.
 
 ## 5b. Loop state lives next door — leave it alone
-- The same `gc/` area can hold inert history of the removed evolve loop: `.context/gc/evolution.jsonl`, `.context/gc/evolve/` and `.context/gc/learning/`. These are **never GC candidates**. The sweep enumerates only `proposals/` + `audits/`. Nothing reads these files. The owner can delete them.
+- The same `gc/` area can hold inert history of the removed evolve loop: `.context/gc/evolution.jsonl`, `.context/gc/evolve/` and `.context/gc/learning/`. These are **never GC candidates**. The sweep does not enumerate `gc/`. Nothing reads these files. The owner can delete them.
 
 ## 6. Re-baseline the throttle — `gc stamp`
 - Run `dummyindex context gc stamp` every run, after the sweep. It advances the committed GC anchor (`.context/gc/state.json`) to HEAD and resets `commits_since` to 0. Blocked rows need human repair. Repeated nudges do not fix them. Off-git, `stamp` is a no-op.
 - Generated `.context/INDEX.md` is not a durable reference, so it no longer blocks retirement. `features/INDEX.md` and other files still block.
 - An orphaned anchor (history rewrite) triggers one nudge per session. Shallow clones stay silent.
-- `HOW_TO_USE.md` still describes the old status output until its template is updated.
 
 ## 6b. Sweep report — chat output only
 - Print the report in chat, not a file. Include counts per recommendation, closed, deleted, blocked (with reason), and kept.
