@@ -189,7 +189,7 @@
         "id": "gc",
         "label": "Context-hygiene GC",
         "kind": "service",
-        "sub": "20 files",
+        "sub": "27 files",
         "detail": "Deterministic plumbing for the commit-throttled hygiene sweep: enumerate generated-doc candidates (proposals/audits/orphans), gather objective signals, throttle a SessionStart nudge against a committ\u2026",
         "sourceRef": "dummyindex/context/cli/gc.py",
         "symbolRef": "enums_candidatekind",
@@ -374,13 +374,13 @@
         "kind": "calls"
       },
       {
-        "from": "required-setup",
-        "to": "equip",
+        "from": "gc",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
-        "from": "gc",
-        "to": "cli-dispatch",
+        "from": "required-setup",
+        "to": "equip",
         "kind": "calls"
       },
       {
@@ -396,6 +396,11 @@
       {
         "from": "index-lifecycle",
         "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "equip",
         "kind": "calls"
       },
       {
@@ -456,11 +461,6 @@
       {
         "from": "extraction-pipeline",
         "to": "graph-query",
-        "kind": "calls"
-      },
-      {
-        "from": "gc",
-        "to": "equip",
         "kind": "calls"
       },
       {
@@ -775,6 +775,11 @@
       },
       {
         "from": "gc",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
         "to": "repo-tooling",
         "kind": "calls"
       },
@@ -791,6 +796,11 @@
       {
         "from": "build-loop",
         "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "build-loop",
+        "to": "gc",
         "kind": "calls"
       },
       {
@@ -920,11 +930,6 @@
       },
       {
         "from": "gc",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "gc",
         "to": "build-loop",
         "kind": "calls"
       },
@@ -970,11 +975,6 @@
       },
       {
         "from": "build-loop",
-        "to": "gc",
-        "kind": "calls"
-      },
-      {
-        "from": "build-loop",
         "to": "managed-doc-homes",
         "kind": "calls"
       },
@@ -1006,6 +1006,11 @@
       {
         "from": "equip",
         "to": "codex-guidance",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "gc",
         "kind": "calls"
       },
       {
@@ -1206,6 +1211,16 @@
       {
         "from": "fleet",
         "to": "build-loop",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "doc-budget",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "preflight",
         "kind": "calls"
       },
       {

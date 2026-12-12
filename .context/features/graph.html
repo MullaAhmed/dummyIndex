@@ -558,14 +558,14 @@ aside li.member .ref {
         "to": "equip"
       },
       {
-        "from": "required-setup",
-        "kind": "calls",
-        "to": "equip"
-      },
-      {
         "from": "gc",
         "kind": "calls",
         "to": "cli-dispatch"
+      },
+      {
+        "from": "required-setup",
+        "kind": "calls",
+        "to": "equip"
       },
       {
         "from": "gc",
@@ -581,6 +581,11 @@ aside li.member .ref {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "cli-dispatch"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
+        "to": "equip"
       },
       {
         "from": "feature-taxonomy",
@@ -641,11 +646,6 @@ aside li.member .ref {
         "from": "extraction-pipeline",
         "kind": "calls",
         "to": "graph-query"
-      },
-      {
-        "from": "gc",
-        "kind": "calls",
-        "to": "equip"
       },
       {
         "from": "session-memory",
@@ -960,6 +960,11 @@ aside li.member .ref {
       {
         "from": "gc",
         "kind": "calls",
+        "to": "audit-panel"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
         "to": "repo-tooling"
       },
       {
@@ -976,6 +981,11 @@ aside li.member .ref {
         "from": "build-loop",
         "kind": "calls",
         "to": "audit-panel"
+      },
+      {
+        "from": "build-loop",
+        "kind": "calls",
+        "to": "gc"
       },
       {
         "from": "codex-guidance",
@@ -1105,11 +1115,6 @@ aside li.member .ref {
       {
         "from": "gc",
         "kind": "calls",
-        "to": "audit-panel"
-      },
-      {
-        "from": "gc",
-        "kind": "calls",
         "to": "build-loop"
       },
       {
@@ -1155,11 +1160,6 @@ aside li.member .ref {
       {
         "from": "build-loop",
         "kind": "calls",
-        "to": "gc"
-      },
-      {
-        "from": "build-loop",
-        "kind": "calls",
         "to": "managed-doc-homes"
       },
       {
@@ -1191,6 +1191,11 @@ aside li.member .ref {
         "from": "equip",
         "kind": "calls",
         "to": "codex-guidance"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
+        "to": "gc"
       },
       {
         "from": "equip",
@@ -1391,6 +1396,16 @@ aside li.member .ref {
         "from": "fleet",
         "kind": "calls",
         "to": "build-loop"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
+        "to": "doc-budget"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
+        "to": "preflight"
       },
       {
         "from": "graph-query",
@@ -1686,7 +1701,7 @@ aside li.member .ref {
         "kind": "service",
         "label": "Context-hygiene GC",
         "sourceRef": "dummyindex/context/cli/gc.py",
-        "sub": "20 files",
+        "sub": "27 files",
         "symbolRef": "enums_candidatekind"
       },
       {
