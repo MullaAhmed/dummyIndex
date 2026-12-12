@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "eeb402aa02897e3ce8fed8b93cdb4186bb509670",
-    "plan.md": "1a9291e4c1693a3d8b314a578f3b2e536332ad12",
-    "spec.md": "28dd6964971b33ede3c6b4f9f1d9186258a825d0",
+    "concerns.md": "cadc75db77d3860f964e0a7eb2b9c1a4edb3f666",
+    "plan.md": "fc6f20e7bad0a8007d708c34f1233d15aa63349a",
+    "spec.md": "3dbc6cdf462fbf2059889260f6fd65a98050c258",
     "supporting.md": "a0c3f2d2d52592bf43a21dcaed32658f376db01a"
   },
   "feature_id": "feature-taxonomy",
@@ -14,11 +14,11 @@
     "dummyindex/context/domains/features/constants.py": "160b3e75e0f55a80299afdc2be93d13358c9bfaa",
     "dummyindex/context/domains/features/docs.py": "e98d35870750a2e8c0b88d3728c28a4a188ec895",
     "dummyindex/context/domains/features/errors.py": "be735c3df0a21b36952a5b0634badcd263ac1b38",
-    "dummyindex/context/domains/features/helpers.py": "4037dd0acb214b9e7f4413ff36f10a4414b90078",
-    "dummyindex/context/domains/features/indexes.py": "b45a91f05aded01e74957a3a391d26e40d905743",
+    "dummyindex/context/domains/features/helpers.py": "0fa7d966d58142d116134f5533d1927de10fa4eb",
+    "dummyindex/context/domains/features/indexes.py": "0c129bc78cba0a636102ae790c5c350ade7dcad2",
     "dummyindex/context/domains/features/models.py": "7d874922a71480c097de66b1d0d3a19a38f3873d",
-    "dummyindex/context/domains/features/ops.py": "34e96a334797e23249569ffb91d7561139cf1e00",
-    "dummyindex/context/domains/features/placement.py": "d650fb128b59f01499bb195a67a1b7f432917b9d",
+    "dummyindex/context/domains/features/ops.py": "00a4b92d9c465e0e159d80640839e0050a1891fe",
+    "dummyindex/context/domains/features/placement.py": "98dd07f274cae7ca44620ee980a043ec87704682",
     "dummyindex/context/domains/features/render.py": "4f291d5214445110577d7bdb1867c4d13cec1cac",
     "dummyindex/context/domains/features/scan/__init__.py": "909afba19b1165dd1219f9a9af62f42c5ae1a140",
     "dummyindex/context/domains/features/scan/models.py": "2b7b6fcf434989f529704c5ac4a38fa5c80e6a25",
@@ -27,7 +27,7 @@
     "dummyindex/context/domains/features/scan/refs.py": "40cb3a6b7149e0cd3d7d18999be15102ef6152e8",
     "dummyindex/context/domains/features/scan/seed.py": "85a092f9b82ffa8abc9a4189a0a3456af7ea3b7c",
     "dummyindex/context/domains/features/scan/validate.py": "f3c8b5563564b67690c8d8c7916afcc0ee940b2c",
-    "dummyindex/context/domains/features_list.py": "6c986f9b6e38aab04bf7d3b69d6f38f3e37f6641",
+    "dummyindex/context/domains/features_list.py": "2d997828b9213499b42b170c6272191918e183a7",
     "dummyindex/context/output/viewer/__init__.py": "c7a48013b0f25d0a9faae27a22070c2e344cb80b",
     "dummyindex/context/output/viewer/extras.py": "5340353857df68ef927a5c6578711497bc7db7ef",
     "dummyindex/context/output/viewer/script.py": "18d0287783e88b5492f4b81de314e3041d6f33c7",
@@ -35,12 +35,13 @@
     "dummyindex/context/output/viewer/tiers.py": "9e606fdffeef9dd71ff5894b19733234de02f02a",
     "dummyindex/context/pipeline/enums.py": "21da6bb767f118785d8b2dd722430c948555c397",
     "tests/context/cli/test_features_list_cli.py": "635beafee0b47dd49fe87a40b12e1b47fe21a3d5",
-    "tests/context/cli/test_features_lock_cli.py": "38ca0b83f85e56393e199177c7649f3933fabf09",
+    "tests/context/cli/test_features_lock_cli.py": "f7f14b2a276b4a7a8e9b591b9bb530f796280c08",
     "tests/context/domains/features/test_communities.py": "c4e80e399032bfa380474e939845879d7a5c88ba",
     "tests/context/domains/features/test_docs_regen.py": "842ff98c92c01297cd6844b9fa754e02d9ac5def",
     "tests/context/domains/features/test_features.py": "415f56cba48a7192007d121b7973a41770010741",
-    "tests/context/domains/features/test_index_rebuild.py": "0877a0177b900676ffc503df74491b0479bff85f",
-    "tests/context/domains/features/test_lock_safety.py": "1204b1d8cd85f2b8aff5211f847239a7baeb403a",
+    "tests/context/domains/features/test_id_guards.py": "18055a2cc69953d3a07680fd016b157448645c6f",
+    "tests/context/domains/features/test_index_rebuild.py": "e86cae0a9f0d61999ecc533ce7dae9fdef9fbd5d",
+    "tests/context/domains/features/test_lock_safety.py": "4e5ac1f216143148d0cb4c056a156579091009dd",
     "tests/context/domains/features/test_placement.py": "a234b8e10f68a25ab5a37a612b88872dc5193b4c",
     "tests/context/domains/features/test_scan.py": "94c636d0e1563721b5ce978bf0f0ab369ff59b6a",
     "tests/context/domains/features/test_scan_artifact.py": "33b1403a4d7b43200f96b7eb2b9c59c0bd3d531f",
@@ -53,5 +54,5 @@
     "tests/fixtures/features-list/.context/features/INDEX.json": "8b6bed932f2baf408e1cc146fd7466c2fb54c60f",
     "tests/fixtures/sample_repo/helpers.py": "3e9a5615d2819a58ac32de96a16993caa40a46e1"
   },
-  "verified_commit": "6dd3f69deb1cec161b4a9111173cb6506660caff"
+  "verified_commit": "34bb432aeebc35127d31c4b87c9cf6930ad15604"
 }

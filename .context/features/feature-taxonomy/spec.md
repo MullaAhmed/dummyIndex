@@ -12,7 +12,7 @@ The ops never re-cluster. They never clobber LLM-enriched prose. Members are re-
 
 Each `feature.json` is the one record of a feature. `INDEX.json`, `INDEX.md`, `docs.md` and the seed scan are derived from it, never patched.
 
-Every op validates fully before its first write. Writes go through `write_text_atomic` (`helpers.py:167-172`). Rename, merge, `remove_flow` and the placement ops write under the `.context` write lock. `write_section` and `clear_pending_enrichment` do not. A rejected op leaves the tree byte-identical.
+Every op validates fully before its first write. Writes go through `write_text_atomic` (`dummyindex/context/domains/features/helpers.py:167-172`). Every op writes under the `.context` write lock. An unreadable `feature.json` in any folder refuses the op before its first write (`ensure_records_readable`, `dummyindex/context/domains/features/indexes.py:125-139`). A rejected op leaves the tree byte-identical.
 
 The domain also owns the **codebase scan** (`features/graph.json`, schema v2) and its self-contained three-tier viewer (`context/output/viewer/`). The viewer answers "how does this repo work, and how does it use AI?" for humans.
 
@@ -26,13 +26,13 @@ The CLI maps domain `FeatureRenameError` to exit 2. A busy write lock (`TimeoutE
 
 - **features-rename** (`run_rename`, `cli/features.py:41-125`): moves `features/<from>/` to `features/<to>/`. Rewrites `feature_id`, `name`, and `summary` in `feature.json` and `feature_id` in every `flows/*.json`. Re-derives the indexes and `docs.md`. Edits the `graph.json` node in place. Idempotent when `from == to`. Setting `--name` or `--summary` flips confidence to `INFERRED`.
 - **features-merge** (`run_merge`, `cli/features.py:128-180`): absorbs a trivial feature `--from` into `--into` as the `supporting` section. Appends the source `spec.md` prose into `<into>/supporting.md`, wrapped in sentinels. Re-merge appends, never clobbers. Unions `members`, `files`, and `entry_points` into the target. Deletes the source folder and drops it from `graph.json`. Logs a stage-0 architect entry. Rejects self-merge and unknown sections.
-- **scaffold-feature** (`run_scaffold`, `cli/features.py:319-369`): creates `features/<id>/` for net-new `--file`s. Writes `feature.json` (members from symbols, `EXTRACTED`), a `spec.md` stub, a `.pending-enrichment` marker, and `docs.md` on catalog matches. Rejects an existing id, a reserved `community-*` id, no files, and a file missing or outside the repo.
-- **assign-files** / **unassign-files** (`run_assign_files`/`run_unassign_files`, `cli/features.py:372-464`): add or remove `--file`s on an existing feature. Recompute members over the surviving file set. Re-derive the indexes and `docs.md`. Re-drop the pending marker. **Preserve** enriched `spec.md`, `plan.md`, and `concerns.md`. Unassign tolerates deleted paths and refuses to empty a feature.
-- **features-remove** (`run_remove`, `cli/features.py:467-510`): deletes a dead feature's folder. The re-derived index then omits it. Refuses while the feature owns on-disk files or its `feature.json` is corrupt, unless `--force` is set.
-- **mark-enriched** (`run_mark_enriched`, `cli/features.py:513-552`): clears the `.pending-enrichment` marker. A no-op when the marker is absent.
-- **section-write** (`run_section_write`, `cli/features.py:260-316`): atomically places a markdown file into `features/<id>/<section>.md`. Sections `spec`, `plan`, and `concerns` are always writable. Legacy names are update-only. Other names need `--allow-new-section` (`_validate_section_name`, `cli/features.py:227-257`).
+- **scaffold-feature** (`run_scaffold`, `cli/features.py:321-371`): creates `features/<id>/` for net-new `--file`s. Writes `feature.json` (members from symbols, `EXTRACTED`), a `spec.md` stub, a `.pending-enrichment` marker, and `docs.md` on catalog matches. Rejects an existing id, a reserved `community-*` id, no files, and a file missing or outside the repo.
+- **assign-files** / **unassign-files** (`run_assign_files`/`run_unassign_files`, `cli/features.py:374-466`): add or remove `--file`s on an existing feature. Recompute members over the surviving file set. Re-derive the indexes and `docs.md`. Re-drop the pending marker. **Preserve** enriched `spec.md`, `plan.md`, and `concerns.md`. Unassign tolerates deleted paths and refuses to empty a feature.
+- **features-remove** (`run_remove`, `cli/features.py:469-512`): deletes a dead feature's folder. The re-derived index then omits it. Refuses while the feature owns on-disk files or its `feature.json` is corrupt, unless `--force` is set.
+- **mark-enriched** (`run_mark_enriched`, `cli/features.py:515-556`): clears the `.pending-enrichment` marker. A no-op when the marker is absent.
+- **section-write** (`run_section_write`, `cli/features.py:260-318`): atomically places a markdown file into `features/<id>/<section>.md`. Sections `spec`, `plan`, and `concerns` are always writable. Legacy names are update-only. Other names need `--allow-new-section` (`_validate_section_name`, `cli/features.py:227-257`).
 - **flow-remove** (`run_flow_remove`, `cli/features.py:183-224`): deletes a noise flow's `flows/<id>.{json,md}`. Prunes it from `feature.json`, the index, and `graph.json`.
-- **features-list** (`run_features_list`, `cli/features.py:555-587`): `features-list --json` prints the machine listing for GUI callers. `list_features` (`features_list.py:33-88`) reads `INDEX.json` and accepts only integer `schema_version` 1. It drops an entry that breaks the minimum item shape and counts it in `skipped` (`_feature_item`, `features_list.py:91-124`). A failure prints `{"error": {"code", "message"}}` and exits 1. A usage error exits 2.
+- **features-list** (`run_features_list`, `cli/features.py:559-591`): `features-list --json` prints the machine listing for GUI callers. `list_features` (`features_list.py:32-87`) reads `INDEX.json` and accepts only integer `schema_version` 1. It drops an entry that breaks the minimum item shape and counts it in `skipped` (`_feature_item`, `features_list.py:90-123`). A failure prints `{"error": {"code", "message"}}` and exits 1. A usage error exits 2.
 - **INDEX + scan artifacts**: `INDEX.json` is the agent-readable feature list. `INDEX.md` is the rendered table. `graph.json` is the **curated codebase scan**. `graph.html` is its viewer. It opens over `file://` with data inlined: no server, no network.
 
 The viewer has **three tiers**:
@@ -61,7 +61,7 @@ All tiers ship in one file, through a second `graph-extras` data island. When th
   - Output is deterministic. `project.date` stays unset, so a rebuild creates no git noise.
   - The seed knows code shape, not meaning. It cannot see the AI surface.
 - **Curated**: the `council/58-codebase-scan.md` stage rewrites it against real source and flips `confidence` to `INFERRED`.
-- **Preserved**: `rebuild_features_graph` regenerates an `EXTRACTED` scan. It leaves an `INFERRED` scan verbatim (`_curated_scan`, `indexes.py:416-434`).
+- **Preserved**: `rebuild_features_graph` regenerates an `EXTRACTED` scan. It leaves an `INFERRED` scan verbatim (`_curated_scan`, `indexes.py:453-471`).
   - The check keys on confidence **alone, not validity**. A curated map cannot be re-derived.
   - A cap violation means run `scan-check`. It never means delete the map.
 
@@ -76,22 +76,22 @@ Public surface re-exported from `dummyindex/context/domains/features/__init__.py
 - `scaffold_features(context_dir, graph_data, *, root=None, flow_depth=_DEFAULT_FLOW_DEPTH, doc_catalog=None) -> ScaffoldResult`: `builder.py:39-179`. Build-time scaffolder: Leiden communities become features, and in-degree-0 call nodes become BFS flows.
   - Drops parser-artifact `__init__.py`-only communities (`_is_parser_artifact`, `builder.py:183-196`).
   - Reads the on-disk ranked shortlist (`load_seed_rank`, `builder.py:162`), so scaffold and rebuild cannot drift.
-- `rename_feature(features_dir, *, from_id, to_id, new_name=None, new_summary=None) -> RenameResult`: `ops.py:94-177`.
-- `merge_feature(features_dir, *, from_id, into_id, as_section, note=None) -> MergeResult`: `ops.py:184-287`.
-- `remove_flow(features_dir, *, feature_id, flow_id) -> RenameResult`: `ops.py:291-342`.
-- `write_section(features_dir, *, feature_id, section, source_file) -> Path`: `ops.py:345-377`. The domain accepts any slug-safe name. The CLI does the section gating.
-- `scaffold_feature(features_dir, *, repo_root, feature_id, name, files, summary=None) -> PlacementResult`: `placement.py:38-112`.
-- `assign_files(features_dir, *, repo_root, feature_id, files) -> PlacementResult`: `placement.py:115-167`.
-- `unassign_files(features_dir, *, repo_root, feature_id, files) -> PlacementResult`: `placement.py:170-227`.
-- `remove_feature(features_dir, *, feature_id, repo_root, force=False) -> RemoveResult`: `placement.py:230-277`.
-- `clear_pending_enrichment(features_dir, feature_id) -> Optional[str]`: `placement.py:306-323`.
-- `rebuild_index(context_dir, *, write=True) -> IndexRebuild`: `indexes.py:100-112`. Derives `INDEX.json` from the `feature.json` files, sorted by id.
+- `rename_feature(features_dir, *, from_id, to_id, new_name=None, new_summary=None) -> RenameResult`: `ops.py:111-194`.
+- `merge_feature(features_dir, *, from_id, into_id, as_section, note=None) -> MergeResult`: `ops.py:200-241`. `_merge_locked` (`ops.py:244-319`) does the merge under the write lock. `merge_feature` then appends the council log entry, because `append_log` takes the same non-re-entrant lock.
+- `remove_flow(features_dir, *, feature_id, flow_id) -> RenameResult`: `ops.py:323-376`.
+- `write_section(features_dir, *, feature_id, section, source_file) -> Path`: `ops.py:379-413`. The domain rejects an empty name, `/`, `\`, and a leading `.`. The CLI does the section gating.
+- `scaffold_feature(features_dir, *, repo_root, feature_id, name, files, summary=None) -> PlacementResult`: `placement.py:39-114`.
+- `assign_files(features_dir, *, repo_root, feature_id, files) -> PlacementResult`: `placement.py:117-171`.
+- `unassign_files(features_dir, *, repo_root, feature_id, files) -> PlacementResult`: `placement.py:174-233`.
+- `remove_feature(features_dir, *, feature_id, repo_root, force=False) -> RemoveResult`: `placement.py:236-284`.
+- `clear_pending_enrichment(features_dir, feature_id) -> Optional[str]`: `placement.py:313-332`.
+- `rebuild_index(context_dir, *, write=True) -> IndexRebuild`: `indexes.py:109-122`. Derives `INDEX.json` from the `feature.json` files, sorted by id.
   - A spliced, duplicated or stale index heals. Extra top-level keys carry over. It writes only on change. `write=False` is a dry run.
-  - An unreadable record is skipped with a stderr warning (`_read_records`, `indexes.py:56-83`). The folder name wins over a mismatched `feature_id`.
-  - Legacy migration: a record without `name`, `summary` or `confidence` takes them from the old index entry (`_backfill_legacy_metadata`, `indexes.py:185-252`). It never overwrites a key.
-  - `IndexRebuild.problems` lists duplicate or absent ids and folder mismatches (`_index_problems`, `indexes.py:155-178`). `context check` fails on them.
-- `refresh_features_index_md(features_dir) -> Path`: `indexes.py:289-303`. Re-derives `INDEX.json` first, then renders `INDEX.md`. It creates a missing `INDEX.json`. It raises `FileNotFoundError` when no `INDEX.json` and no `feature.json` exist.
-- `rebuild_features_graph(features_dir) -> tuple[Path, Path]`: `indexes.py:306-394`. It loads the same on-disk `seed-rank.json` the scaffolder consumed (`indexes.py:386`), so both paths stay byte-identical.
+  - A rebuild with `write=True` raises `FeatureRenameError` over an unreadable record (`_rebuild_index`, `indexes.py:150-189`). The index then never drops it. A dry run skips the record with a stderr warning (`_read_records`, `indexes.py:57-92`). The folder name wins over a mismatched `feature_id`.
+  - Legacy migration: a record without `name`, `summary` or `confidence` takes them from the old index entry (`_backfill_legacy_metadata`, `indexes.py:222-289`). It never overwrites a key.
+  - `IndexRebuild.problems` lists duplicate or absent ids and folder mismatches (`_index_problems`, `indexes.py:192-215`). `context check` fails on them.
+- `refresh_features_index_md(features_dir) -> Path`: `indexes.py:326-340`. Re-derives `INDEX.json` first, then renders `INDEX.md`. It creates a missing `INDEX.json`. It raises `FileNotFoundError` when no `INDEX.json` and no `feature.json` exist. It raises `FeatureRenameError` over an unreadable record.
+- `rebuild_features_graph(features_dir) -> tuple[Path, Path]`: `indexes.py:343-431`. It loads the same on-disk `seed-rank.json` the scaffolder consumed (`indexes.py:423`), so both paths stay byte-identical.
 - `regenerate_feature_docs(context_dir, *, only=None, write=True) -> DocsRegen`: `docs.py:50-84`. `docs.md` is a pure function of `feature.json`, the source-docs catalog and `map/symbols.json`. It deletes the `docs.md` of a feature with no match. Rename, merge and every placement op call it.
   - A doc matches on a feature path, a backticked member symbol, or the feature name in its title (`_doc_matches_feature`, `docs.py:224-262`).
   - A symbol name that several features use links nothing. Dunders and file names are generic (`_is_generic_symbol`, `docs.py:217-221`).
@@ -107,12 +107,11 @@ Public surface re-exported from `dummyindex/context/domains/features/__init__.py
   - Colliding slugs get deterministic ordinals (`_dedupe_slugs`, `:196-223`).
 - `validate_scan(payload, *, symbol_refs=None) -> tuple[ScanViolation, ...]`: `scan/validate.py:84-129`. `ScanViolation(code, path, message, severity=ERROR)`: `scan/validate.py:68-81`.
   - Pure: returns violations, raises nothing.
-  - `severity` is `ScanViolationSeverity` (`context/enums.py:86`). `ERROR` breaks the exit code. `WARNING` marks a check that could not run.
-- `rename_node` / `drop_nodes` / `drop_feature`: `scan/mutate.py:40,83,101`. Each returns a **new** payload, or `None` when nothing matched, so `ops._rewrite_scan` (`ops.py:64-90`) can skip the write.
-  - The ops edit the scan in place. A rebuild would *preserve* a curated scan and leave the removed feature on the map.
+  - `severity` is `ScanViolationSeverity` (`dummyindex/context/enums.py:86`). `ERROR` breaks the exit code. `WARNING` marks a check that could not run.
+- `rename_node` / `drop_nodes` / `drop_feature`: `scan/mutate.py:40,83,101`. Each returns a **new** payload, or `None` when nothing matched, so `ops._rewrite_scan` (`ops.py:81-107`) can skip the write.
 - Frozen scan models `Scan`/`ScanNode`/`ScanEdge`/`ScanChip`/`ScanProject`/`ScanStats`: `scan/models.py`. Optional fields are omitted from the wire shape, not emitted as `null`.
   - `ScanNode` has two optional graph-consumption fields (`scan/models.py:68-69`). `symbol_ref` (wire `symbolRef`) pins the box to a `symbol-graph.json` node id or a community slug.
-  - `evidence` is a `ScanEvidence` value (`context/enums.py:71`). `EXTRACTED` means the node survived the seed verbatim. `INFERRED` means the authoring stage added or reshaped it.
+  - `evidence` is a `ScanEvidence` value (`dummyindex/context/enums.py:71`). `EXTRACTED` means the node survived the seed verbatim. `INFERRED` means the authoring stage added or reshaped it.
   - `evidence` is not `ConfidenceLevel` (`pipeline/enums.py:13`). That enum grades whole artifacts and has a third member the wire format forbids.
 - `render_viewer_html(scan, *, features_dir=None) -> str`: `context/output/viewer/__init__.py:79-95`. Template `VIEWER_HTML` lives in the same module (`:26-76`), split across `viewer/styles.py`, `viewer/script.py`, and `viewer/tiers.py`.
   - With `features_dir`, the tier-2 and tier-3 extras come from the on-disk artifacts and inline as a second data island. Without it, the empty placeholder stays.

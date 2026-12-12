@@ -535,6 +535,7 @@
     "tests/context/domains/features/test_communities.py",
     "tests/context/domains/features/test_docs_regen.py",
     "tests/context/domains/features/test_features.py",
+    "tests/context/domains/features/test_id_guards.py",
     "tests/context/domains/features/test_index_rebuild.py",
     "tests/context/domains/features/test_lock_safety.py",
     "tests/context/domains/features/test_placement.py",

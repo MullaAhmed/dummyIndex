@@ -5,10 +5,10 @@ _35 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | Feature | Members | Files | Entry points | Flows | Confidence |
 |---|---|---|---|---|---|
 | [`Agent-facing instruction docs`](./agent-instructions/) | 130 | 7 | 5 | 0 | INFERRED |
-| [`Audit panel & onboarding`](./audit-panel/) | 343 | 18 | 12 | 0 | INFERRED |
+| [`Audit panel & onboarding`](./audit-panel/) | 342 | 17 | 12 | 0 | INFERRED |
 | [`Behavior gate`](./behavior-gate/) | 65 | 6 | 0 | 0 | EXTRACTED |
 | [`Bootstrap renderer`](./bootstrap/) | 161 | 10 | 3 | 0 | INFERRED |
-| [`Build-loop checklist & waves`](./build-loop/) | 373 | 29 | 14 | 0 | INFERRED |
+| [`Build-loop checklist & waves`](./build-loop/) | 373 | 27 | 14 | 0 | INFERRED |
 | [`CLI command dispatch`](./cli-dispatch/) | 248 | 39 | 14 | 0 | INFERRED |
 | [`Codex Guidance`](./codex-guidance/) | 79 | 3 | 0 | 0 | EXTRACTED |
 | [`Context retrieval query`](./context-query/) | 65 | 4 | 10 | 0 | INFERRED |
@@ -18,7 +18,7 @@ _35 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Documentation reorganizer`](./doc-reorg/) | 33 | 8 | 0 | 0 | INFERRED |
 | [`Project equipment toolkit`](./equip/) | 1013 | 118 | 39 | 0 | INFERRED |
 | [`Extraction & graph backbone`](./extraction-pipeline/) | 313 | 50 | 9 | 0 | INFERRED |
-| [`Feature taxonomy engine`](./feature-taxonomy/) | 497 | 44 | 6 | 0 | INFERRED |
+| [`Feature taxonomy engine`](./feature-taxonomy/) | 497 | 45 | 6 | 0 | INFERRED |
 | [`Fleet orchestration`](./fleet/) | 147 | 6 | 2 | 0 | EXTRACTED |
 | [`Context freshness statusline`](./freshness-statusline/) | 22 | 6 | 0 | 0 | INFERRED |
 | [`Context-hygiene GC`](./gc/) | 356 | 27 | 0 | 0 | EXTRACTED |
@@ -34,7 +34,7 @@ _35 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Release & test scaffolding`](./repo-tooling/) | 112 | 29 | 10 | 0 | INFERRED |
 | [`Required-setup manifest and gate`](./required-setup/) | 293 | 21 | 0 | 0 | EXTRACTED |
 | [`Correctness-gated retrieval eval`](./retrieval-eval/) | 10 | 4 | 0 | 0 | INFERRED |
-| [`Session memory & drift signal`](./session-memory/) | 449 | 49 | 29 | 0 | INFERRED |
+| [`Session memory & drift signal`](./session-memory/) | 450 | 48 | 29 | 0 | INFERRED |
 | [`Prose source-doc catalog`](./source-docs/) | 143 | 20 | 15 | 0 | INFERRED |
 | [`GUI toolkit facade`](./toolkit-facade/) | 254 | 25 | 0 | 0 | EXTRACTED |
 | [`Tree abstract enrichment`](./tree-enrich/) | 665 | 36 | 24 | 0 | INFERRED |

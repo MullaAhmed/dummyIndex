@@ -175,7 +175,7 @@
       "name": "Feature taxonomy engine",
       "summary": "The `context/domains/features/` domain that builds, validates, places and renders per-feature `.context/features/<id>/` docs and indexes, plus the bundled HTML graph viewer shipped beside `features/graph.json`.",
       "member_count": 497,
-      "file_count": 44,
+      "file_count": 45,
       "entry_point_count": 6,
       "flow_count": 0,
       "confidence": "INFERRED",
