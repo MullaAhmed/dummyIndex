@@ -3,7 +3,7 @@
   "docs": {
     "concerns.md": "e79f158d05164d4f3fc860f56ea187caa5bc306f",
     "plan.md": "0a60978cc53484179268f9c769a3dc382f4a6c11",
-    "spec.md": "bba43b4a00257a1d3c52a04ca668b0e486683ab2",
+    "spec.md": "eb4fdc21173f59d00048b0e082d142ca772c33b2",
     "supporting.md": "8cd0c48e56e11fd15754a86ef94ae8f89929c0bd"
   },
   "feature_id": "repo-tooling",
@@ -20,7 +20,7 @@
     "tests/conftest.py": "a7e25e4dfa9e1affbbecf8ff6b8089db836b694b",
     "tests/context/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "tests/context/cli/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-    "tests/context/cli/test_subcommand_help.py": "7c19689085c34948c819dc26bc137ae3f6f7f4ad",
+    "tests/context/cli/test_subcommand_help.py": "fb5e5859330c6708e633b24509803151af74510d",
     "tests/context/cli/test_update_skill_doc.py": "77d9314b7eb1a9cddf3fdaa5b469f9a22617e579",
     "tests/context/domains/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "tests/context/domains/audit/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -38,5 +38,5 @@
     "tests/test_import_boundaries.py": "2c247533d4f0b8bfcf723219f0cb93feb9be75b9",
     "tests/test_release_script.py": "2321b836dea3d684f88b9c8a870726d86b73402f"
   },
-  "verified_commit": "9b150538f362a82b0717bb39915d8acdcde0d790"
+  "verified_commit": "3882bef7f7c00726b8ac1f44fc83fb0f0b33dce2"
 }

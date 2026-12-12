@@ -42,6 +42,7 @@ Guard tests (executable docs-consistency contracts, all `@pytest.mark.unit`):
 
 - Every `context` subcommand answers `-h`/`--help` with exit 0 and a non-empty usage block naming it. Zero writes to cwd (`tests/context/cli/test_subcommand_help.py:26-49`).
 - Top-level `install`/`ingest --help` exit 0 with no side effects (`tests/context/cli/test_subcommand_help.py:155-206`).
+- `plan-update` help names `reconcile-stamp --feature <id>` (`tests/context/cli/test_subcommand_help.py:265-273`).
 - The shipped `/dummyindex-update` SKILL.md must not reference the non-existent `.context/cache/_meta.json`. It must reference the real `.context/meta.json` (`tests/context/cli/test_update_skill_doc.py:19-30`).
 - It must drop the false non-destructive `build_all(bootstrap=True)` claim in favour of "curated"-preservation language (`tests/context/cli/test_update_skill_doc.py:45-53`).
 - `tests/test_import_boundaries.py` scans `dummyindex/**/*.py` with `ast`. It enforces the `shared` and `context` layer direction and the top-level layout. It imports each split package in a fresh interpreter.
