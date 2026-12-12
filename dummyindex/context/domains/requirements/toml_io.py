@@ -428,7 +428,11 @@ def _apply_changes(text: str, cur: Requirements, new: Requirements) -> str:
 
 
 def write_requirements(path: Path, req: Requirements) -> None:
-    """Create the file in full, or edit the existing one line by line."""
+    """Create the file in full, or edit the existing one line by line.
+
+    Takes no lock: it writes the caller's whole state. A caller that reads first
+    holds ``context_write_lock`` across its read and this write.
+    """
     text = _decode(path) if path.exists() else ""
     body = text[1:] if text.startswith(_BOM) else text
     if not body.strip():

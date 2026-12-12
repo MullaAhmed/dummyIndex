@@ -7,11 +7,13 @@ import re
 from pathlib import Path
 
 from dummyindex.context.enums import DocConfidence
-from dummyindex.context.shared.atomic_io import write_text_unless_stamp_only
+from dummyindex.context.shared.atomic_io import (
+    write_text_atomic,
+    write_text_unless_stamp_only,
+)
 
 from .constants import _ADVISORY_BANNER
 from .models import DocCatalog, DocEntry, _confidence_breakdown
-
 
 _GENERATED_AT = re.compile(r'(?m)^  "generated_at": "[^"]*",?$')
 
@@ -27,7 +29,7 @@ def write_catalog(context_dir: Path, catalog: DocCatalog) -> tuple[Path, Path]:
     payload = catalog.to_dict()
     text = json.dumps(payload, indent=2, sort_keys=False) + "\n"
     write_text_unless_stamp_only(json_path, text, _GENERATED_AT)
-    _atomic_write(md_path, _render_catalog_md(catalog))
+    write_text_atomic(md_path, _render_catalog_md(catalog))
     return json_path, md_path
 
 
@@ -115,10 +117,3 @@ def _md_link_target(entry: DocEntry) -> str:
     if entry.is_external:
         return entry.abs_path
     return f"../../{entry.path}"
-
-
-def _atomic_write(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(content, encoding="utf-8")
-    tmp.replace(path)

@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..default_plugins import WiredEntry, WiredKind, default_wired
+from ..shared.atomic_io import context_write_lock, write_text_atomic
 
 if TYPE_CHECKING:
     from .requirements.models import Requirements
@@ -560,20 +561,22 @@ def upsert_toml_wired(context_dir: Path, entries: tuple[WiredEntry, ...]) -> Non
     from .requirements.seed import _constraint
     from .requirements.toml_io import write_requirements
 
-    cur = _load_toml(context_dir)
-    owned = {p.id for p in cur.plugins}
-    added = [
-        PluginRequirement(id=e.target, version=_constraint(e.version))
-        for e in entries
-        if e.kind is WiredKind.PLUGIN and e.target not in owned
-    ]
-    if not added:
-        return
-    merged = (*cur.plugins, *added)
-    try:
-        write_requirements(context_dir / _TOML_NAME, replace(cur, plugins=merged))
-    except RequirementsError as exc:
-        raise ConfigError(f"could not write config.toml: {exc}") from exc
+    # The read and the write share one lock, or a parallel writer's plugin is lost.
+    with context_write_lock(context_dir):
+        cur = _load_toml(context_dir)
+        owned = {p.id for p in cur.plugins}
+        added = [
+            PluginRequirement(id=e.target, version=_constraint(e.version))
+            for e in entries
+            if e.kind is WiredKind.PLUGIN and e.target not in owned
+        ]
+        if not added:
+            return
+        merged = (*cur.plugins, *added)
+        try:
+            write_requirements(context_dir / _TOML_NAME, replace(cur, plugins=merged))
+        except RequirementsError as exc:
+            raise ConfigError(f"could not write config.toml: {exc}") from exc
 
 
 def read_doc_guard_settings(context_dir: Path) -> tuple[bool, tuple[str, ...]]:
@@ -756,9 +759,5 @@ def write_config(context_dir: Path, config: Config) -> Path:
 
     stamped = replace(config, dummyindex_version=current_dummyindex_version())
     payload = stamped.to_dict()
-    tmp = out_path.with_suffix(out_path.suffix + ".tmp")
-    tmp.write_text(
-        json.dumps(payload, indent=2, sort_keys=False) + "\n", encoding="utf-8"
-    )
-    tmp.replace(out_path)
+    write_text_atomic(out_path, json.dumps(payload, indent=2, sort_keys=False) + "\n")
     return out_path
