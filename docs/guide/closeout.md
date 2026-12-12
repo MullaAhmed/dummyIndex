@@ -109,6 +109,6 @@ Keep the manifest outside `.context/audits/`.
 ## Reusable lessons
 
 Closeout records that the work is complete.
-It accepts a `learning_reflection` key in the manifest and ignores it.
+It refuses an unknown manifest key, such as `learning_reflection`, with exit 2.
 If a closeout verified one reusable lesson, the agent shows the user the diff to the convention file.
 The agent applies the diff only after the user approves it.

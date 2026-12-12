@@ -2,7 +2,7 @@
 
 After the per-feature pipeline produces `plan.md` + `concerns.md`, run a
 fact-check on their concrete claims. Do this before flow narration in Phase 4. `spec.md`
-is intent-level prose. Its `path:N` citations are line-checked; its other claims are not.
+is intent-level prose. Its `path:N` citations are line-checked. Its other claims are not.
 
 ## Why this exists
 
