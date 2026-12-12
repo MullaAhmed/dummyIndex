@@ -24,19 +24,20 @@ Determinism is first-class. The same inputs give the same node IDs, the same com
 - The pass favors precision. A `module.attr` value resolves only when the object name is import-bound in the same file. A `(module stem, name)` key claimed by more than one source is skipped (`dummyindex/context/pipeline/extract/python_dispatch.py:62-86`).
 - A failure in a resolver degrades to a logged warning and never aborts `extract` (`dummyindex/context/pipeline/extract/__init__.py:195-216,252-281`).
 
-**Single-read invariant (P2).** One `extract` call reads each source file once. `extract` opens one `build_read_cache()` (`dummyindex/context/pipeline/extract/__init__.py:147`). The hash read, the extractor read, the rationale post-pass, and the cross-file re-parse all use `read_source_bytes` (`dummyindex/context/pipeline/io/cache.py:57-102`). `file_bytes` carries those bytes to the textual-reference pass, which decodes them and does not read disk again (`dummyindex/context/pipeline/build/references.py:156-168`).
+**Single-read invariant (P2).** One `extract` call reads each source file once. `extract` opens one `build_read_cache()` (`dummyindex/context/pipeline/extract/__init__.py:147`). The hash read, the extractor read, the rationale post-pass, and the cross-file re-parse all use `read_source_bytes` (`dummyindex/context/pipeline/io/cache.py:60-105`). `file_bytes` carries those bytes to the textual-reference pass, which decodes them and does not read disk again (`dummyindex/context/pipeline/build/references.py:156-168`).
 
 **File collection.** `collect_files(target, *, follow_symlinks=False, root=None)` returns sorted paths (`dummyindex/context/pipeline/extract/__init__.py:332-415`). With `follow_symlinks=True`, a leaf whose real path leaves the containment root is dropped at emission (`dummyindex/context/pipeline/extract/__init__.py:387-412`). The filter runs before any read. It acts at walk time only. A swap after the walk is a known residual.
 
 **Per-file cache.**
 
-- The key is the SHA256 of the content, with no path part (`dummyindex/context/pipeline/io/cache.py:132-146`). A move or a different working directory still hits.
-- For `.md` files, YAML frontmatter is stripped before the hash. The closing fence is a bare `---` line (`dummyindex/context/pipeline/io/cache.py:23-25,116-129`).
-- `load_cached` returns a miss for a corrupt or foreign-shaped entry. The caller then re-extracts and never merges (`dummyindex/context/pipeline/io/cache.py:340-386`). A hit refreshes the entry mtime (`dummyindex/context/pipeline/io/cache.py:384-385`).
-- `save_cached` writes through a unique temp file and swallows an `OSError`, so a locked disk costs one re-extraction (`dummyindex/context/pipeline/io/cache.py:169-199,389-408`).
-- **Pruning.** The outermost `build_read_cache()` block ends with `prune_cache` for each cache dir it touched (`dummyindex/context/pipeline/io/cache.py:56-83`). It deletes entries older than 30 days by mtime. It then deletes the oldest entries while the total passes 64 MiB. It also removes orphan temp files older than one day (`dummyindex/context/pipeline/io/cache.py:39-47,207-274`). It spares every entry that the build hit or wrote, so the byte cap is soft for a large build.
-- **Version scope.** `scope_cache_to_version` deletes entries that another package version wrote and then rewrites the `extraction-version` stamp (`dummyindex/context/pipeline/io/cache.py:295-337`). `dummyindex/context/build/upgrade.py:549-554` calls it.
-- `cache_dir` honors a trusted in-process override without checks. It confines the `DUMMYINDEX_CACHE_DIR` variable to the repo root and ignores an outside value (`dummyindex/context/pipeline/io/cache.py:149-166`).
+- The key is the SHA256 of the content, with no path part (`dummyindex/context/pipeline/io/cache.py:135-149`). A move or a different working directory still hits.
+- For `.md` files, YAML frontmatter is stripped before the hash. The closing fence is a bare `---` line (`dummyindex/context/pipeline/io/cache.py:23-25,119-132`).
+- `load_cached` returns a miss for a corrupt or foreign-shaped entry. The caller then re-extracts and never merges (`dummyindex/context/pipeline/io/cache.py:343-389`). A hit refreshes the entry mtime (`dummyindex/context/pipeline/io/cache.py:387-388`).
+- `save_cached` writes through a unique temp file and swallows an `OSError`, so a locked disk costs one re-extraction (`dummyindex/context/pipeline/io/cache.py:172-202,392-411`).
+- **Pruning.** The outermost `build_read_cache()` block ends with `prune_cache` for each cache dir it touched (`dummyindex/context/pipeline/io/cache.py:59-86`). It deletes entries older than 30 days by mtime, then the oldest entries while the total passes 64 MiB. It also removes orphan temp files older than one day (`dummyindex/context/pipeline/io/cache.py:39-50,210-277`). It spares every entry that the build hit or wrote, so the byte cap is soft for a large build. The spare time is the build start minus `_SPARE_CLOCK_SLACK_SECONDS` (2 s), because file clocks are coarse (`dummyindex/context/pipeline/io/cache.py:47-50,81-86`).
+- **Clock slack.** File times come from a coarser clock than `time.time()`. Linux before 6.13 stamps a file up to one tick late. FAT rounds to 2 s. The slack keeps the build's own entries safe.
+- **Version scope.** `scope_cache_to_version` deletes entries that another package version wrote and then rewrites the `extraction-version` stamp (`dummyindex/context/pipeline/io/cache.py:298-340`). `dummyindex/context/build/upgrade.py:560-566` calls it. The same upgrade deletes the retired scratch paths `cache/evolution`, `cache/native` and `cache/evidence-sources.json` (retired in 0.40.0) with no backup (`dummyindex/context/build/upgrade.py:294-297,323-326`).
+- `cache_dir` honors a trusted in-process override without checks. It confines the `DUMMYINDEX_CACHE_DIR` variable to the repo root and ignores an outside value (`dummyindex/context/pipeline/io/cache.py:152-169`).
 
 **Clustering.** `cluster(G)` returns `{community_id: [node_ids]}` (`dummyindex/context/analysis/cluster.py:80-125`). The partition is seeded with `_RANDOM_SEED = 42`. IDs re-index by `(-size, smallest member)`, so community 0 is the largest. A community above 25% of the graph, with at least 10 nodes, gets a second pass. The committed `community` field comes from NetworkX-Louvain only (`dummyindex/context/analysis/cluster.py:32-45,67-73`). Leiden stays available for off-path use (`dummyindex/context/analysis/cluster.py:48-64`).
 
@@ -62,9 +63,9 @@ Path guards (`dummyindex/context/pipeline/io/paths.py`):
 
 Read seam (`dummyindex/context/pipeline/io/cache.py`):
 
-- `read_source_bytes(path) -> bytes` is the one seam for source reads. Inside a cache block the first read is kept by `str(path)` (`dummyindex/context/pipeline/io/cache.py:86-102`).
-- `build_read_cache()` is a context manager. Nested entries reuse the outer cache. It clears on exit and then prunes (`dummyindex/context/pipeline/io/cache.py:56-83`).
-- `prune_cache(cache_dir, *, max_age_days, max_bytes, spare_after) -> int` returns the number of deleted files (`dummyindex/context/pipeline/io/cache.py:207-274`).
+- `read_source_bytes(path) -> bytes` is the one seam for source reads. Inside a cache block the first read is kept by `str(path)` (`dummyindex/context/pipeline/io/cache.py:89-105`).
+- `build_read_cache()` is a context manager. Nested entries reuse the outer cache. It clears on exit and then prunes (`dummyindex/context/pipeline/io/cache.py:59-86`).
+- `prune_cache(cache_dir, *, max_age_days, max_bytes, spare_after) -> int` returns the number of deleted files (`dummyindex/context/pipeline/io/cache.py:210-277`).
 
 Extraction driver:
 

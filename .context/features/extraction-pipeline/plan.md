@@ -14,7 +14,7 @@
 - `dummyindex/context/export/` holds `graph.py` (`to_json`), `common.py` (small helpers), and `storage.py` (plain or sharded JSON storage).
 - `dummyindex/context/build/communities.py` derives `features/seed-rank.json` and `features/graph-communities.json`. This feature owns that module only.
 - The `index-lifecycle` feature owns the wiring hosts: `dummyindex/context/build/graph.py`, `dummyindex/context/build/runner.py`, `dummyindex/context/build/incremental.py`, `dummyindex/context/build/enriched_refresh.py`, `dummyindex/context/pipeline/build/references.py`, and `dummyindex/context/pipeline/build/structure.py`. The `source-docs` feature owns `dummyindex/context/pipeline/io/detect.py`.
-- Tests sit under `tests/context/pipeline/extract`, `tests/context/pipeline/io`, `tests/context/pipeline/build`, `tests/context/analysis`, `tests/context/export`, and `tests/context/build/test_communities.py`. `tests/context/pipeline/test_cache_prune.py` covers pruning, and `tests/context/export/test_shard_stability.py` covers shard cuts.
+- Tests sit under `tests/context/pipeline/extract`, `tests/context/pipeline/io`, `tests/context/pipeline/build`, `tests/context/analysis`, `tests/context/export`, and `tests/context/build/test_communities.py`. `tests/context/pipeline/test_cache_prune.py` covers pruning, including an entry stamped one clock tick before the build start (`tests/context/pipeline/test_cache_prune.py:168-180`), and `tests/context/export/test_shard_stability.py` covers shard cuts.
 
 ## Architecture
 
@@ -33,7 +33,7 @@
 - **`extract()` return**: `nodes`, `edges`, `file_status`, `file_bytes`, and two zero token counts (`dummyindex/context/pipeline/extract/__init__.py:322-329`). The per-file result also carries `raw_calls` for the global-label loop (`dummyindex/context/pipeline/extract/generic.py:432,773`).
 - **`file_status`** maps `str(path)` to `{state, reason}`. The state is `parsed`, `unsupported`, or `pending` (`dummyindex/context/pipeline/extract/__init__.py:158-181`).
 - **Communities**: `dict[int, list[str]]`. Key 0 is the largest. Each value is a sorted node-ID list (`dummyindex/context/analysis/cluster.py:125`).
-- **Cache entry**: `.context/cache/<sha256>.json`, one per file content (`dummyindex/context/pipeline/io/cache.py:389-408`).
+- **Cache entry**: `.context/cache/<sha256>.json`, one per file content (`dummyindex/context/pipeline/io/cache.py:392-411`).
 - **`symbol-graph.json`** is node-link JSON. Nodes gain `community` and `norm_label`, and links gain `confidence_score` (`dummyindex/context/export/graph.py:30-42`). Past the byte cap, the file is a manifest with `format`, `version`, `max_file_bytes`, `graph_sha256`, `counts`, `metadata`, and `shards` (`dummyindex/context/export/storage.py:392-400`). Each shard is `{kind, records}` under `symbol-graph.parts/<sha256>.json` (`dummyindex/context/export/storage.py:197-221,381`).
 - **`seed-rank.json`** is `SeedRank.to_dict()`, the top 500 `RankEntry{id, score}` rows (`dummyindex/context/build/communities.py:116-132`). The scan seed consumes it.
 - **`graph-communities.json`** has one card per Louvain community, built by `rollup_communities` (`dummyindex/context/build/communities.py:135-171`). The owning feature comes from the on-disk taxonomy and is absent on a fresh ingest.
@@ -42,8 +42,8 @@
 
 - **Determinism is enforced at named seams.** Both partition paths take `_RANDOM_SEED` (`dummyindex/context/analysis/cluster.py:19,41,61`). Size ties break on the smallest member (`dummyindex/context/analysis/cluster.py:124`). The storage writer sorts all records (`dummyindex/context/export/storage.py:144-188`). `collect_files` returns sorted paths (`dummyindex/context/pipeline/extract/__init__.py:382,415`).
 - **One parametric driver over many extractors.** `_extract_generic` absorbs the common tree walk and call-graph logic. The module keeps it whole on purpose, because a split would thread too much state (`dummyindex/context/pipeline/extract/generic.py:1-7`).
-- **The cache key is content, not path.** `file_hash` ignores its `root` argument (`dummyindex/context/pipeline/io/cache.py:132-146`). A move or a different working directory hits the same entry.
-- **The cache cleans itself.** A build prunes stale and oversize entries at its end and spares what it used. Pruning is best effort, so it never fails a build (`dummyindex/context/pipeline/io/cache.py:207-274`).
+- **The cache key is content, not path.** `file_hash` ignores its `root` argument (`dummyindex/context/pipeline/io/cache.py:135-149`). A move or a different working directory hits the same entry.
+- **The cache cleans itself.** A build prunes stale and oversize entries at its end and spares what it used. The spare time adds a 2 s slack for coarse file clocks (`dummyindex/context/pipeline/io/cache.py:47-50`). Pruning is best effort, so it never fails a build (`dummyindex/context/pipeline/io/cache.py:210-277`).
 - **Errors stay local.** A parse error gives a `pending` entry. A resolver error gives a logged warning (`dummyindex/context/pipeline/extract/__init__.py:173-181,195-216`).
 - **Committed bytes never depend on an optional backend.** Communities use Louvain only. Rank uses pure-Python power iteration. The reason is that a backend whose presence varies per machine would change the bytes.
 - **Dispatch resolution favors precision and fails soft.** An edge appears only when the value matches a known symbol. A key claimed by several sources is skipped (`dummyindex/context/pipeline/extract/python_dispatch.py:62-86`).
@@ -54,5 +54,5 @@
 ## Open questions
 
 - The cache limits are fixed constants: 30 days and 64 MiB (`dummyindex/context/pipeline/io/cache.py:41-42`). Decide whether a user needs a setting.
-- `_write_bytes_atomic` repeats `shared/atomic_io.replace_bytes` and says so (`dummyindex/context/pipeline/io/cache.py:169-175`). Merge them when the retry rules agree.
+- `_write_bytes_atomic` repeats `shared/atomic_io.replace_bytes` and says so (`dummyindex/context/pipeline/io/cache.py:172-178`). Merge them when the retry rules agree.
 - `is_safe_read_target` is not on the extractor read path. Only `domains/reality_check/verify.py` uses it. A read-time guard would belong in `generic.py` (`dummyindex/context/pipeline/io/paths.py:37-53`).

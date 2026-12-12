@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "bdc4606f1930d2226d183292119510bc52d7785b",
-    "plan.md": "1fe5fe37036af147ba3083c373dc62dffa273b1b",
-    "spec.md": "ab5abb462286fde7a2c6b1eac637bbe9fcd2532a",
+    "concerns.md": "42c362a59d64f6fda4beae82154e002d99bb00e7",
+    "plan.md": "1207628a96029da63eb2bdd83e66fb312d293649",
+    "spec.md": "f3ce37aa18f1cdbd66c8f29725d9c83440f23048",
     "supporting.md": "52de1c8794d36448620b54582bd78e5c3190cf99"
   },
   "feature_id": "extraction-pipeline",
@@ -36,7 +36,7 @@
     "dummyindex/context/pipeline/extract/python_rationale.py": "5c91bc8f81003ea38f1defb9298dfa875b1740fe",
     "dummyindex/context/pipeline/extract/resolve.py": "a7b3244a5492ae79841f52647f3d918744d9b873",
     "dummyindex/context/pipeline/io/__init__.py": "7a374b950cff47719571ac9ac85ff0f14b0941c2",
-    "dummyindex/context/pipeline/io/cache.py": "f9d852bed82d93337c40f4e47b4b32d24984f712",
+    "dummyindex/context/pipeline/io/cache.py": "d70f091875dcea11c161b81d4da21300a6a5357b",
     "dummyindex/context/pipeline/io/git.py": "e9213d320b42ca8dab77f5d2d1cad070a16b1e11",
     "dummyindex/context/pipeline/io/paths.py": "53495cf2bf683f622747540657efe4df6941033d",
     "tests/context/analysis/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
@@ -57,7 +57,7 @@
     "tests/context/pipeline/io/test_cache.py": "83cd562dd19eb254407f92b3adfb0f0a169f1b60",
     "tests/context/pipeline/io/test_git.py": "b864fad55589fefbcbe81313625fcd94aa688bd2",
     "tests/context/pipeline/io/test_paths.py": "430a5b6290d6aad6e0fcce26f8a386d3b53902f8",
-    "tests/context/pipeline/test_cache_prune.py": "40f2b761d2bf946876030e8d663c8f06d7c66a72"
+    "tests/context/pipeline/test_cache_prune.py": "d509d827719e613c5abda66cc20d5ff0545bbdc0"
   },
-  "verified_commit": "4c2fbc8092a06d27fa9cef3712f9a37111e22339"
+  "verified_commit": "7af3cba28d62fc2d313f36192eadee620056a2a2"
 }

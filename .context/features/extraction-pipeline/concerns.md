@@ -6,19 +6,19 @@
 
 - **`collect_files` skips languages that `extract` handles.** `_EXTENSIONS` has 24 entries (`dummyindex/context/pipeline/extract/__init__.py:337-362`). `_DISPATCH` also handles `.ex`, `.exs`, `.jl`, `.vue`, `.svelte`, `.dart`, `.v`, and `.sv` (`dummyindex/context/pipeline/extract/__init__.py:71-105`). The build path takes its file list from `detect()`, so only direct callers and the module command line lose those files. The risk is low. Fix: derive `_EXTENSIONS` from `_DISPATCH`.
 
-- **The read cache and prune state are module globals.** `_BUILD_READ_CACHE`, `_BUILD_CACHE_DIRS`, and `_BUILD_STARTED_AT` are shared by every thread in a process (`dummyindex/context/pipeline/io/cache.py:45-53`). Two builds in one process would share one byte-state and one prune start time. The CLI runs one build per process, so the risk is low.
+- **The read cache and prune state are module globals.** `_BUILD_READ_CACHE`, `_BUILD_CACHE_DIRS`, and `_BUILD_STARTED_AT` are shared by every thread in a process (`dummyindex/context/pipeline/io/cache.py:45-47,59`). Two builds in one process would share one byte-state and one prune start time. The CLI runs one build per process, so the risk is low.
 
-- **A hit refreshes age on a best-effort basis.** `os.utime` failures are swallowed (`dummyindex/context/pipeline/io/cache.py:384-385`). On a read-only checkout a used entry keeps its old mtime. The 30-day prune can then delete it, which costs one re-extraction (`dummyindex/context/pipeline/io/cache.py:207-274`). The risk is low.
+- **A hit refreshes age on a best-effort basis.** `os.utime` failures are swallowed (`dummyindex/context/pipeline/io/cache.py:387-388`). On a read-only checkout a used entry keeps its old mtime. The 30-day prune can then delete it, which costs one re-extraction (`dummyindex/context/pipeline/io/cache.py:210-277`). The risk is low.
 
 - **Pruning keeps a concurrent writer's generation.** `_prune_shards` re-reads the live manifest and keeps its shards, so a concurrent writer's generation survives (`dummyindex/context/export/storage.py:302-303`). New shards are touched before the publish (`dummyindex/context/export/storage.py:270-278,410`). A publish slower than the grace period is the one gap. No concern at 600 seconds.
 
-- **Cache key and frontmatter rule are deliberate.** A frontmatter-only edit to a `.md` file is a cache hit, because the hash covers the body only (`dummyindex/context/pipeline/io/cache.py:116-146`). A caller who expects a re-index sees no change. No concern, but it surprises users.
+- **Cache key and frontmatter rule are deliberate.** A frontmatter-only edit to a `.md` file is a cache hit, because the hash covers the body only (`dummyindex/context/pipeline/io/cache.py:119-149`). A caller who expects a re-index sees no change. No concern, but it surprises users.
 
 ## Security
 
-- **Cache entries are trusted when well formed.** `_is_valid_cache_payload` checks shape only (`dummyindex/context/pipeline/io/cache.py:340-357`). A well-formed hostile entry still joins the graph. The real containment is the cache-dir confinement (`dummyindex/context/pipeline/io/cache.py:149-166`). A writer who can create `.context/cache/<hash>.json` in the repo can plant graph content. The team accepts this risk.
+- **Cache entries are trusted when well formed.** `_is_valid_cache_payload` checks shape only (`dummyindex/context/pipeline/io/cache.py:343-360`). A well-formed hostile entry still joins the graph. The real containment is the cache-dir confinement (`dummyindex/context/pipeline/io/cache.py:152-169`). A writer who can create `.context/cache/<hash>.json` in the repo can plant graph content. The team accepts this risk.
 
-- **Symlink containment is walk-time only.** `collect_files` drops an escaping leaf at emission (`dummyindex/context/pipeline/extract/__init__.py:407-412`). A symlink swapped after the walk is read anyway, because `read_source_bytes` reads with `Path.read_bytes` and runs no check (`dummyindex/context/pipeline/io/cache.py:94-102`). `is_safe_read_target` is the primitive for a read-time guard. Only `domains/reality_check/verify.py` calls it. The risk is low and needs a hostile repo.
+- **Symlink containment is walk-time only.** `collect_files` drops an escaping leaf at emission (`dummyindex/context/pipeline/extract/__init__.py:407-412`). A symlink swapped after the walk is read anyway, because `read_source_bytes` reads with `Path.read_bytes` and runs no check (`dummyindex/context/pipeline/io/cache.py:97-105`). `is_safe_read_target` is the primitive for a read-time guard. Only `domains/reality_check/verify.py` calls it. The risk is low and needs a hostile repo.
 
 - **`git.py` returns attacker-shaped paths.** `resolve_git_dir` and `submodule_paths` return resolved paths from `gitdir:`, `commondir`, and `.gitmodules` content (`dummyindex/context/pipeline/io/git.py:33-74`). Such content can point anywhere on disk. Each caller must contain the result. The module runs no subprocess, so no command injection exists (`dummyindex/context/pipeline/io/git.py:1-8`).
 
@@ -26,7 +26,7 @@
 
 - **Graph storage refuses linked paths.** `_plain_path` rejects links, reparse points, drive paths, and `..` parts (`dummyindex/context/export/storage.py:72-106`). Reads use `O_NOFOLLOW` and a byte cap (`dummyindex/context/export/storage.py:109-131`). Pruning never deletes links, non-files, or foreign names (`dummyindex/context/export/storage.py:309-318`). The tests cover each case (`tests/context/export/test_graph_storage.py:372-406,489-530`). No concern.
 
-- **Cache pruning only touches plain entries.** Only direct children named `<sha256>.json`, or orphan temp names, that are regular unlinked files qualify (`dummyindex/context/pipeline/io/cache.py:233-246`). The version stamp and foreign files stay. No concern.
+- **Cache pruning only touches plain entries.** Only direct children named `<sha256>.json`, or orphan temp names, that are regular unlinked files qualify (`dummyindex/context/pipeline/io/cache.py:236-249`). The version stamp and foreign files stay. No concern.
 
 ## Product surface
 
