@@ -6893,7 +6893,9 @@
       "path": "tests/context/shared/test_atomic_io_lock.py",
       "language": "python",
       "symbols": 10,
-      "owners": [],
+      "owners": [
+        "session-memory"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6951,7 +6953,9 @@
       "path": "tests/context/test_drift_basis_v2.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "session-memory"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7000,7 +7004,9 @@
       "path": "tests/context/test_reconcile_gate_wording.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "session-memory"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7557,9 +7563,6 @@
     "tests/context/output/test_equip_template_style.py",
     "tests/context/output/test_template_style.py",
     "tests/context/pipeline/test_cache_prune.py",
-    "tests/context/shared/test_atomic_io_lock.py",
-    "tests/context/test_drift_basis_v2.py",
-    "tests/context/test_reconcile_gate_wording.py",
     "tests/evolve/__init__.py",
     "tests/evolve/cli/__init__.py",
     "tests/evolve/cli/test_evolve_cli.py",

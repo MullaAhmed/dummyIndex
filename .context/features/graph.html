@@ -578,6 +578,11 @@ aside li.member .ref {
         "to": "index-lifecycle"
       },
       {
+        "from": "session-memory",
+        "kind": "calls",
+        "to": "index-lifecycle"
+      },
+      {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -586,11 +591,6 @@ aside li.member .ref {
         "from": "proposals",
         "kind": "calls",
         "to": "equip"
-      },
-      {
-        "from": "session-memory",
-        "kind": "calls",
-        "to": "index-lifecycle"
       },
       {
         "from": "required-setup",
@@ -633,6 +633,11 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
+        "from": "session-memory",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "tree-enrich",
         "kind": "calls",
         "to": "context-query"
@@ -641,11 +646,6 @@ aside li.member .ref {
         "from": "extraction-pipeline",
         "kind": "calls",
         "to": "graph-query"
-      },
-      {
-        "from": "session-memory",
-        "kind": "calls",
-        "to": "equip"
       },
       {
         "from": "cli-dispatch",
@@ -793,6 +793,11 @@ aside li.member .ref {
         "to": "agent-instructions"
       },
       {
+        "from": "index-lifecycle",
+        "kind": "calls",
+        "to": "session-memory"
+      },
+      {
         "from": "install-surface",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -821,6 +826,11 @@ aside li.member .ref {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "maintenance"
+      },
+      {
+        "from": "maintenance",
+        "kind": "calls",
+        "to": "session-memory"
       },
       {
         "from": "required-setup",
@@ -863,6 +873,11 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
+        "from": "session-memory",
+        "kind": "calls",
+        "to": "maintenance"
+      },
+      {
         "from": "cli-dispatch",
         "kind": "calls",
         "to": "doc-budget"
@@ -876,6 +891,11 @@ aside li.member .ref {
         "from": "feature-taxonomy",
         "kind": "calls",
         "to": "index-lifecycle"
+      },
+      {
+        "from": "feature-taxonomy",
+        "kind": "calls",
+        "to": "session-memory"
       },
       {
         "from": "fleet",
@@ -898,11 +918,6 @@ aside li.member .ref {
         "to": "index-lifecycle"
       },
       {
-        "from": "maintenance",
-        "kind": "calls",
-        "to": "session-memory"
-      },
-      {
         "from": "managed-doc-homes",
         "kind": "calls",
         "to": "audit-panel"
@@ -911,11 +926,6 @@ aside li.member .ref {
         "from": "proposals",
         "kind": "calls",
         "to": "build-loop"
-      },
-      {
-        "from": "session-memory",
-        "kind": "calls",
-        "to": "maintenance"
       },
       {
         "from": "usage-report",
@@ -1006,11 +1016,6 @@ aside li.member .ref {
         "from": "index-lifecycle",
         "kind": "calls",
         "to": "required-setup"
-      },
-      {
-        "from": "index-lifecycle",
-        "kind": "calls",
-        "to": "session-memory"
       },
       {
         "from": "lesson",
@@ -1204,6 +1209,16 @@ aside li.member .ref {
       },
       {
         "from": "required-setup",
+        "kind": "calls",
+        "to": "session-memory"
+      },
+      {
+        "from": "session-memory",
+        "kind": "calls",
+        "to": "extraction-pipeline"
+      },
+      {
+        "from": "source-docs",
         "kind": "calls",
         "to": "session-memory"
       },
@@ -1418,19 +1433,9 @@ aside li.member .ref {
         "to": "extraction-pipeline"
       },
       {
-        "from": "session-memory",
-        "kind": "calls",
-        "to": "extraction-pipeline"
-      },
-      {
         "from": "source-docs",
         "kind": "calls",
         "to": "codex-guidance"
-      },
-      {
-        "from": "source-docs",
-        "kind": "calls",
-        "to": "session-memory"
       },
       {
         "from": "usage-report",
@@ -1486,7 +1491,7 @@ aside li.member .ref {
         "kind": "service",
         "label": "Session memory & drift sign…",
         "sourceRef": "dummyindex/context/cli/memory.py",
-        "sub": "45 files",
+        "sub": "48 files",
         "symbolRef": "enums_confidencelevel"
       },
       {

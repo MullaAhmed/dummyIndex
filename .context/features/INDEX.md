@@ -34,7 +34,7 @@ _34 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Release & test scaffolding`](./repo-tooling/) | 112 | 29 | 10 | 0 | INFERRED |
 | [`Required-setup manifest and gate`](./required-setup/) | 293 | 21 | 0 | 0 | EXTRACTED |
 | [`Correctness-gated retrieval eval`](./retrieval-eval/) | 10 | 4 | 0 | 0 | INFERRED |
-| [`Session memory & drift signal`](./session-memory/) | 422 | 45 | 29 | 0 | INFERRED |
+| [`Session memory & drift signal`](./session-memory/) | 450 | 48 | 29 | 0 | INFERRED |
 | [`Prose source-doc catalog`](./source-docs/) | 143 | 20 | 15 | 0 | INFERRED |
 | [`Tree abstract enrichment`](./tree-enrich/) | 665 | 36 | 24 | 0 | INFERRED |
 | [`Transcript token usage report`](./usage-report/) | 106 | 15 | 14 | 0 | INFERRED |
