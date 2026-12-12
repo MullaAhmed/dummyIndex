@@ -12,12 +12,12 @@ Emit the Claude-facing documents that make `.context/` self-navigable without th
 - Two layers. The deterministic backbone refreshes with `rebuild --changed`. The curated layer updates through read-only `reconcile`, then `/dummyindex --recouncil`, then `reconcile-stamp --feature <id>` for each feature, then a bare `reconcile-stamp` (`:80-92`).
 - A navigation table keyed on `feature_id`, and a "walk the tree, do not grep" procedure. `dummyindex context query` is an optional first cut, capped at 16,000 bytes (`:35-68`).
 - The code wins. The user's explicit instruction overrides a spec or plan (`:92`).
-- Commit policy. Commit all of `.context/` except `cache/` and `_doc_backups/`. The table adds `features/<id>/basis.json`, `drift-acks.json`, `playbooks/ownership.json`, the GC anchor and fleet runs (`:100-121`).
+- Commit policy. Commit all of `.context/` except `cache/` and `_doc_backups/`. The table adds `features/<id>/basis.json`, `drift-acks.json`, `playbooks/ownership.json`, the GC anchor and fleet runs. It marks `gc/evolution.jsonl` and `gc/evolve/` as inert, deletable history (`:100-121`, `tests/context/output/test_instructions.py:98-101`).
 - The GC lifecycle. `gc delete --auto` removes a committed, clean doc without a prompt. All other deletions need confirmation (`:123-150`).
 - An upgrade section. `context upgrade` rewrites this file and each unedited playbook. `.context/config.toml` declares the required setup (`:152-159`).
 - A secret-scanner note. Scope the detect-secrets exclusion to `map/` and `source-docs/INDEX.json` (`:161-172`).
 
-**`architecture/overview.md`** is derived from the file and symbol maps plus meta (`:257-351`). It holds a Stack block and a top-level layout table. Each row has a role hint, file count, symbol count and languages (`:296-310`). It lists root files (`:313-319`). With a `DocCatalog`, it adds a "Documented architecture" section. That section is labelled **advisory only** and sorts high-confidence first (`:321-341`, `:390-406`). Role hints come from a fixed lookup (`:196-245`, `:374-375`). Unknown dirs render `_unknown_`.
+**`architecture/overview.md`** is derived from the file and symbol maps plus meta (`:257-351`). It holds a Stack block and a layout table. Each row has a role hint, file count, symbol count and languages (`:296-310`). It lists root files (`:313-319`). With a `DocCatalog`, it adds a "Documented architecture" section. That section is labelled **advisory only** and sorts high-confidence first (`:321-341`, `:390-406`). Role hints come from a fixed lookup (`:196-245`, `:374-375`).
 
 **`playbooks/*.md`** are six static recipes in `_PLAYBOOK_BODIES` (`:412-619`): `add-endpoint`, `add-feature`, `add-migration`, `fix-bug`, `gc-context` and `refactor`. `generate_playbook_md` raises `KeyError`, listing the valid ids, for an unknown id (`:625-630`).
 
@@ -25,7 +25,7 @@ Emit the Claude-facing documents that make `.context/` self-navigable without th
 - A playbook with no record, or one that equals the template, is written.
 - A playbook that differs from its recorded hash is edited. It stays. If the template changed, the result lists it in `needs_rewrite` once.
 - An unreadable ledger keeps every existing playbook. A malformed entry keeps its own playbook.
-- On a legacy first run with no ledger, a differing playbook is replaced and reported in `replaced`. The old text is in git.
+- On a legacy first run with no ledger, a differing playbook is replaced and reported in `replaced`.
 - `gc-context` was hand-authored in the base release. With no record it stays and is recorded as edited (`:663`).
 
 ## Contracts
