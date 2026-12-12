@@ -17,13 +17,13 @@ CLI owns preparation and lifecycle orchestration. Domain modules own stack analy
 
 ## Lifecycle and ownership decisions
 
-**Hash-based ownership**: equal baseline means pristine. Changed content stays user-owned. Specialist invariant strings separate harmless customization from invariant alarm. They authorize neither overwrite nor rebaselining (`dummyindex/context/domains/equip/lifecycle/status.py:128-152`). Pristine templates must already contain each invariant (`dummyindex/context/domains/equip/generate/plan.py:97`, `tests/context/domains/equip/test_equip_specialist_invariants.py:60-70`).
+**Hash-based ownership**: equal baseline means pristine. Changed content stays user-owned. Specialist invariant strings separate harmless customization from invariant alarm. They authorize neither overwrite nor rebaselining (`dummyindex/context/domains/equip/lifecycle/status.py:129-153`). Pristine templates must already contain each invariant (`dummyindex/context/domains/equip/generate/plan.py:97`, `tests/context/domains/equip/test_equip_specialist_invariants.py:60-70`).
 
-**Sourced items**: `is_sourced` marks upstream bodies, not templates (`dummyindex/context/domains/equip/lifecycle/status.py:123-125`). Refresh never rewrites them (`dummyindex/context/domains/equip/lifecycle/status.py:244-250`). Reset clears origin fields (`dummyindex/context/domains/equip/lifecycle/status.py:331-340`).
+**Sourced items**: `is_sourced` marks upstream bodies, not templates (`dummyindex/context/domains/equip/lifecycle/status.py:124-126`). Refresh never rewrites them (`dummyindex/context/domains/equip/lifecycle/status.py:250-256`). Reset clears origin fields (`dummyindex/context/domains/equip/lifecycle/status.py:342-351`).
 
 **Task scope**: a proposal-only specialist is task scoped. Re-apply renders it only while a ref is live, and GC retires the carried record. Liveness comes from one GC function (`dummyindex/context/domains/equip/generate/fresh.py:33-76`).
 
-`apply_patch` is the exact-once learning seam. It replaces one occurrence, updates content, baseline and version, then persists the manifest (`dummyindex/context/domains/equip/lifecycle/evolve.py:23-68`). Refresh and reset reuse `fresh_rendered`, as apply does (`dummyindex/context/domains/equip/generate/fresh.py:136-179`, `dummyindex/context/domains/equip/lifecycle/status.py:200-349`). Evolved or user-owned bodies never silently become fresh templates.
+`apply_patch` is the exact-once learning seam. It replaces one occurrence, updates content, baseline and version, then persists the manifest (`dummyindex/context/domains/equip/lifecycle/evolve.py:23-68`). Refresh and reset reuse `fresh_rendered`, as apply does (`dummyindex/context/domains/equip/generate/fresh.py:136-179`, `dummyindex/context/domains/equip/lifecycle/status.py:201-360`). Evolved or user-owned bodies never silently become fresh templates.
 
 The specialist library stores body and lesson separately. `reuse_capability` restores a body and re-baselines `origin_hash` (`dummyindex/context/domains/equip/lifecycle/library.py:191-216`). `reverify` returns `needs-reverify` on any changed body or grounding hash (`dummyindex/context/domains/equip/lifecycle/library.py:219-233`).
 

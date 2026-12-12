@@ -8,7 +8,7 @@ Prepare identical capabilities for every host. Keep user ownership across genera
 
 ## Behavior
 
-- `dummyindex context equip apply` prepares implementer, tester, reviewer and verify. On a non-generic stack it adds security, performance and docs specialists (`dummyindex/context/domains/equip/generate/catalog.py:136-160`, `dummyindex/context/domains/equip/generate/specialists.py:38-47`).
+- `dummyindex context equip apply` prepares implementer, tester, reviewer and verify. On a non-generic stack it adds security, performance and docs specialists (`dummyindex/context/domains/equip/generate/catalog.py:136-160`, `dummyindex/context/domains/equip/generate/specialists.py:39-48`).
 - Database and search specialists need stack evidence, a proposal or an explicit ask. Evidence comes from manifest tokens and file patterns. Apply names a specialist without evidence (`dummyindex/context/domains/equip/generate/detect.py:261-282`, `dummyindex/context/cli/equip/dispatch.py:406-410`).
 - Frontend, api, migration and ci specialists need a stack signal, a proposal or an explicit ask (`dummyindex/context/domains/equip/generate/catalog.py:64-93`). `--for-proposal` adds grounding.
 - Default platform `agents` creates no Claude setup. `--platform claude` or `both` adds thin discovery pointers and a formatter hook (`dummyindex/context/cli/equip/dispatch.py:184-191`). Each pointer copies its body description (`dummyindex/context/domains/equip/generate/adapters.py:69-114`).
@@ -27,15 +27,15 @@ Prepare identical capabilities for every host. Keep user ownership across genera
 
 Each item also records `requested_by`, `scope` and `task_refs`. A baseline item is project scope. A proposal-only item is task scope with a `proposal:<slug>` ref. A re-apply stops re-rendering a task-scoped specialist when its refs are finished (`dummyindex/context/cli/equip/dispatch.py:901-953`, `dummyindex/context/domains/equip/generate/fresh.py:33-76`). Apply carries forward that record, unrelated plugins, adopted entries and stale-named generated entries.
 
-Specialist invariants are exact, slot-free literal substrings. Pristine renders must contain each one (`dummyindex/context/domains/equip/generate/specialists.py:173`, `tests/context/domains/equip/test_equip_specialist_invariants.py:60-70`). Manifest invariants are metadata only.
+Specialist invariants are exact, slot-free literal substrings. Pristine renders must contain each one (`dummyindex/context/domains/equip/generate/specialists.py:174`, `tests/context/domains/equip/test_equip_specialist_invariants.py:60-70`). Manifest invariants are metadata only.
 
 Recorded hashes own only their recorded paths. Edited, unreadable and symlinked files are preserved. A pointer is pristine when its skeleton matches, whatever its description (`dummyindex/context/domains/equip/generate/adapters.py:117-120`). Capability attribution hashes raw bytes (`dummyindex/context/domains/equip/identity.py:31-50`).
 
 - `status` reports ownership states and missing plugin usage docs.
-- `refresh` re-renders pristine bodies. User-owned, missing, evolved and sourced bodies are skipped (`dummyindex/context/domains/equip/lifecycle/status.py:244-250`). Broken specialist invariants remain visible.
+- `refresh` re-renders pristine bodies. User-owned, missing, evolved and sourced bodies are skipped (`dummyindex/context/domains/equip/lifecycle/status.py:250-256`). Broken specialist invariants remain visible.
 - `patch --item NAME --from-file F` applies an exact-once old/new replacement, updates the baseline and bumps the patch version (`dummyindex/context/domains/equip/lifecycle/evolve.py:23-68`).
-- `reset NAME` restores the baseline. For sourced items it also clears origin fields and restores template invariants (`dummyindex/context/domains/equip/lifecycle/status.py:309-349`). `remove NAME --delete-file` removes a file-backed entry. `uninstall` keeps user-owned bodies.
-- Sourced items keep `source=generated` plus origin fields (`dummyindex/context/domains/equip/lifecycle/status.py:123-125`). Plain `apply` keeps them and prints `(sourced, kept)`. Upstream change only reports `needs-reverify` (`dummyindex/context/cli/equip/source.py:253-271`).
+- `reset NAME` restores the baseline. For sourced items it also clears origin fields and restores template invariants (`dummyindex/context/domains/equip/lifecycle/status.py:315-360`). `remove NAME --delete-file` removes a file-backed entry. `uninstall` keeps user-owned bodies.
+- Sourced items keep `source=generated` plus origin fields (`dummyindex/context/domains/equip/lifecycle/status.py:124-126`). Plain `apply` keeps them and prints `(sourced, kept)`. Upstream change only reports `needs-reverify` (`dummyindex/context/cli/equip/source.py:253-271`).
 
 The specialist library (`dummyindex/context/domains/equip/lifecycle/library.py:111-135`) stores body and lesson under `.context/equipment/library/`. `_safe_id` rejects unsafe IDs (`dummyindex/context/domains/equip/lifecycle/library.py:79-85`). `reuse_capability` re-baselines `origin_hash` (`dummyindex/context/domains/equip/lifecycle/library.py:191-216`).
 

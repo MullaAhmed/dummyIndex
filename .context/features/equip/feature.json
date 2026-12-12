@@ -1126,6 +1126,7 @@
     "tests/context/domains/equip/test_equip_install_plan.py",
     "tests/context/domains/equip/test_equip_library.py",
     "tests/context/domains/equip/test_equip_lifecycle.py",
+    "tests/context/domains/equip/test_equip_lifecycle_containment.py",
     "tests/context/domains/equip/test_equip_lifecycle_plugins.py",
     "tests/context/domains/equip/test_equip_marketplace.py",
     "tests/context/domains/equip/test_equip_sourced.py",
