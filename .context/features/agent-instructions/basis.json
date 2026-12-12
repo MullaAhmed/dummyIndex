@@ -1,19 +1,19 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "4838d616d818411bf0c8dc8607c280a272795c62",
-    "plan.md": "e94f84b541a6250635e5654a656d65c69200754d",
-    "spec.md": "89db8425b03f0f1a708b2835b14abfe963360c2e"
+    "concerns.md": "6e40fe9d2436351a1c45790d597b9da2e5b3366d",
+    "plan.md": "c17b940717575736073effc0396a5aa6b20d2224",
+    "spec.md": "5891d4ebd7a9f811bc2fb7451cb07f750511300a"
   },
   "feature_id": "agent-instructions",
   "files": {
-    "dummyindex/context/output/instructions.py": "718dd41059064297a133aefb0dc62c7b1aef45f1",
-    "tests/context/output/test_instructions.py": "ab7322740cdf455220db8c9e4cd54239e89ef09e",
+    "dummyindex/context/output/instructions.py": "d88d3aaea4ccffd229f7550d7ce50d5ac8872f15",
+    "tests/context/output/test_instructions.py": "dfcdbcb2a7bc26cc86763dc11e0f760f3e8bfe9e",
     "tests/context/output/test_instructions_import.py": "79cc22866bb98f061b4ca51e3d33ccdb1e791310",
     "tests/context/output/test_update_path_gc_context.py": "732148397ba9e43ec2e48f79f4e0b95a070d1660",
     "tests/context/output/test_update_path_ledger_fixes.py": "3e505b1d9d7f0f6959044652617189320043d625",
     "tests/context/output/test_update_path_templates.py": "c3fb3dc28b3b2b77f0cb0715688117dec8183d38",
-    "tests/test_skills_doc_hygiene.py": "ed0ffe707bfd82b53e4c238895a0a69e79f14937"
+    "tests/test_skills_doc_hygiene.py": "9fb04286328b0f5f30404bf47ea6d897ead5b25f"
   },
-  "verified_commit": "34bb432aeebc35127d31c4b87c9cf6930ad15604"
+  "verified_commit": "3b23538cb7c8a61e57991dc7646baea32cbfd37e"
 }
