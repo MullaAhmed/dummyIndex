@@ -20,7 +20,7 @@ Envelopes stay below 8,192 bytes. A verified envelope needs evidence (`dummyinde
 
 A receipt never speaks for a declared check. The measured run replaces any claim in it (`dummyindex/context/domains/buildloop/receipts.py:89-115`). On Windows a plain command runs directly. Shell syntax goes to Git Bash, never to `cmd.exe` (`dummyindex/context/domains/buildloop/check_runner.py:94-147`).
 
-`build --defer ID --reason WHY` parks an item. `build --skip` closes it as `- [~]`. Both need a reason. A reason that cites a proposal or audit path is refused. Closeout moves each deferred item into `pending_verification` (`dummyindex/context/domains/buildloop/checklist.py:289-355`, `dummyindex/context/domains/proposals/closeout.py:319-337`).
+`build --defer ID --reason WHY` parks an item. `build --skip` closes it as `- [~]`. Both need a reason. `--defer` also refuses a reason that cites a proposal or audit path. Closeout moves each deferred item into `pending_verification` (`dummyindex/context/domains/buildloop/checklist.py:289-355`, `dummyindex/context/domains/proposals/closeout.py:319-337`).
 
 `build --lint` exits 2 for each unticked item without a check. It also flags every GATE item and every live step, unless the item is deferred (`dummyindex/context/domains/buildloop/checklist_lint.py:44-79`). An unticked live step without `<!-- live-ok: reason -->` also makes `--next` and `--next-wave` exit 2 (`dummyindex/context/cli/build_loop/waves.py:393-407`).
 

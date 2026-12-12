@@ -9,7 +9,7 @@ Caps word counts and strict style violations of authored `.context/` docs and `S
 - Three groups, each with a ratchet file. Paths and ceilings: `dummyindex/context/domains/docbudget/constants.py:20-30`.
 - Growth fails. An unrecorded doc over its ceiling fails (`dummyindex/context/domains/docbudget/ratchet.py:179-194`).
 - Strict style rules: sentence over 20 words, paragraph over 6 sentences, contraction, semicolon, filler. `ing-form` and `passive` only print (`dummyindex/context/domains/docbudget/style.py:102-110`).
-- Generated docs carry no entry. Style scope adds flows, playbooks, proposals and audits (`dummyindex/context/domains/docbudget/ratchet.py:50-69`).
+- Generated docs carry no entry. Style scope also covers playbooks, proposals and audits (`dummyindex/context/domains/docbudget/ratchet.py:50-69`).
 - `--update-ratchet` lowers entries and drops deleted docs. It refuses growth and an unrecorded doc over the ceiling, except in STYLE (`dummyindex/context/domains/docbudget/ratchet.py:197-228`).
 - A missing ratchet reads as empty. A malformed line exits 2 (`dummyindex/context/domains/docbudget/ratchet.py:128-145`, `dummyindex/context/cli/check.py:290-293`).
 - The style ratchet header `# ruleset N` marks the rule version. An older header re-seeds (`dummyindex/context/domains/docbudget/ratchet.py:252-264`).
