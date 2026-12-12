@@ -13,13 +13,13 @@
 7. **T7, B4.** Add the reminder test to `tests/context/cli/test_cli_doc_sync_policy_canary.py`.
 8. **T8, B6, B8.** Shorten the template in `output/instructions.py`. Gate the two playbooks in `write_template_docs`. Give `_how_to_navigate_md` a `has_flows` argument with default `True` in `domains/features/render.py`, and pass the real value from the two writers. Update these tests: `test_ingest_writes_all_v0_files`, `test_build_all_writes_instruction_files`, `test_full_build_records_ownership_for_every_playbook`.
 9. **T9, B8, F16.** Change `generate_index_md` and the fixed temporary file in `output/docs.py`. Omit stub text in `domains/features/helpers.py`. Update `test_index_md_handles_unknown_file`.
-10. **T10, F14, F6.** Change `build/runner.py`, `build/incremental.py`, `cli/rebuild.py`, `cli/init.py`, and `installer/install/project_init.py` as the F6 and F14 decisions say. Add `discard_tree` to `build_all`, and pass it through `rebuild_changed`. Check the stamp restore at `incremental.py:164-173`.
-11. **T11, F5.** Use `is_link` in `installer/install/family_write.py`, `installer/install/orchestrate.py`, `installer/install/link_dispatch.py`, `installer/link/classify.py`, `installer/link/create.py`, `installer/common.py`, `installer/uninstall.py`, and `installer/repair.py`. Add the junction branch to `classify.py`. Keep the user-scope allowlist.
+10. **T10, F14, F6.** Change `build/runner.py`, `build/incremental.py`, `cli/rebuild.py`, `cli/init.py`, and `installer/install/project_init.py` as the F6 and F14 decisions say. Add `discard_tree` to `build_all`, and pass it through `rebuild_changed`. Check the stamp restore at `incremental.py:164-173`. On a failed write, keep the old change baseline.
+11. **T11, F5.** Use `is_link` in `installer/install/family_write.py`, `installer/install/orchestrate.py`, `installer/install/link_dispatch.py`, `installer/link/classify.py`, `installer/link/create.py`, `installer/common.py`, `installer/uninstall.py`, `installer/repair.py`, and `cli/check.py`. Add the junction branch to `classify.py`. Keep the user-scope allowlist.
 12. **T12, F3.** Add `--adopt` in `installer/args.py`, a new `installer/adopt.py`, and `installer/install/orchestrate.py`. Reuse `family_is_pristine`, `is_link`, and `compare_versions`. Document the flag in `dummyindex/__main__.py`, `docs/COMMANDS.md`, and `docs/guide/07-cli.md`.
 13. **T13, F16 lock.** Make `_acquire_lock` and `_lock_heartbeat` public in `build/context_upgrade.py`. Add the `PermissionError` case. Take the lock in `cli/rebuild.py`.
 14. **T14, F19.** Change `installer/install/orchestrate.py`, `installer/uninstall.py`, `installer/common.py`, and `output/agents_md.py`. Add the global writer in `output/`. Keep `test_install_user_scope_skips_when_sentinel_present` green.
 15. **T15, F9.** Rewrite steps 1 to 4 in `dummyindex/skills/update/SKILL.md`. Keep the heading `### 4. Verify the result`. Keep `test_update_skill_doc.py`, `test_update_path_skill_text.py`, and `test_skills_doc_hygiene.py` green.
-16. **T16, close.** Add `CHANGELOG.md` entries. Run the tests of this proposal, `ruff`, and the style check.
+16. **T16, close.** Add `CHANGELOG.md` entries, and name `--adopt` in one of them. Run the tests of this proposal, `ruff`, and the style check.
 
 ## Order
 

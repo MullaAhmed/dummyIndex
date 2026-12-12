@@ -16,7 +16,7 @@ All paths are relative to `dummyindex/context/` unless they start with `dummyind
 |---|---|---|---|---|
 | F2 | high | The cache key is content only, but the payload holds a path. `b/mod.py` gets the nodes of the identical `a/mod.py`. | `pipeline/io/cache.py:376,410`, `pipeline/extract/__init__.py:166-168` | Run |
 | F3 | high | The legacy catalogue knows only `0.36.0`. An older skill family stays unproven, and each install exits 1. No flag adopts it. | `installer/legacy_fingerprints.py:7`, `installer/ownership.py:115` | Code |
-| F5 | medium | A Windows junction passes `is_symlink()` as false. The write then refuses, and the install is partial. A rename through a junction can empty its target. | `installer/install/family_write.py:66,128`, `installer/install/orchestrate.py:127,235`, `installer/link/classify.py:220`, `installer/common.py:280` | Run |
+| F5 | medium | A Windows junction passes `is_symlink()` as false. The write then refuses, and the install is partial. A rename through a junction can empty its target. | `installer/install/family_write.py:66,128`, `installer/install/orchestrate.py:127,235`, `installer/link/classify.py:220`, `installer/common.py:280`, `cli/check.py:467,475` | Run |
 | F6 (rest) | medium | A full build writes the new version stamp first. A graph or catalog failure gives only a warning. `init` and `install` then advance the stamp in any case. | `build/runner.py:232,264,387`, `installer/install/project_init.py:173-186`, `cli/init.py:237` | Code |
 | F8 | medium, latent | An editable install reads the version from old package metadata. The two values agree today. | `installer/common.py:15-20` | Code |
 | F9 | medium | The update skill reads one binary, reinstalls a second one, and can verify a third one. | `dummyindex/skills/update/SKILL.md` steps 1 to 4 | Code |
@@ -57,17 +57,18 @@ All paths are relative to `dummyindex/context/` unless they start with `dummyind
 
 ### Adopt and links
 
-- **F3.** Add `install --adopt`. A catalogue for each old tag is rejected, because each version rendered its files differently.
+- **F3.** Add `install --adopt`. The planner rejects a catalogue for each old tag, because each version rendered its files differently.
 - **F3, order.** Adopt runs after all `sys.exit` gates and before the first family write.
-- **F3, safety.** A family with a newer or unknown stamp stays, unless `--force-downgrade` is set. The flag moves with `os.rename` only. It never moves a link, and it refuses a linked backup folder. It never overwrites a backup.
+- **F3, safety.** A family with a newer or unknown stamp stays, unless the person passes `--force-downgrade`. The flag moves with `os.rename` only. It never moves a link, and it refuses a linked backup folder. It never overwrites a backup.
 - **F3, backup.** The folder is `<host-root>/dummyindex-backup/<family>/`. A second backup gets a `.1` suffix. The folder holds a `.gitignore` with `*`.
 - **F3, commands.** Test `tokens.md` alone, not the commands folder. Move only package file names.
 - **F3, default.** Without the flag the behaviour stays the same. The error message names the flag.
-- **F5.** All link tests in `installer/` use `shared/atomic_io.is_link`. The user-scope allowlist stays. A junction to the canonical family gets the same result as a symlink to it. A junction to another target stays, and the installer reports it.
+- **F5.** All link tests in `installer/` and `cli/check.py` use `shared/atomic_io.is_link`. The user-scope allowlist stays. A junction to the canonical family gets the same result as a symlink to it. A junction to another target stays, and the installer reports it.
 
 ### Build and version
 
 - **F6.** `BuildResult` gets a `failed` field. When a graph or catalog write fails, `build_all` restores the stored version and `indexed_commit` before it returns. A new index gets `unknown` and null.
+- **F6, baseline.** A failed build also keeps the old change baseline, as the refresh path does. That baseline is `map/files.json` and the cache manifest. The next `rebuild --changed` then does the work again.
 - **F6, surfaces.** `build_all` then writes `PROJECT.md` again. `init` and `install` pass `failed` to the upgrade step, so the stamp stays. `rebuild` exits 1.
 - **F8.** One function, `installed_version()`, lives in `versioning.py`. A source checkout reads `pyproject.toml`. All other installs read the package metadata. All five version readers use it.
 - **F10.** Compare paths after you remove the `.exe`, `.cmd`, or `.bat` suffix. Use neutral labels. Add a second warning for a repo binary that hides a later binary on `PATH`.
@@ -105,6 +106,7 @@ Each item is a `pytest` test on a temporary folder. `checklist.md` names the tes
 - [ ] `install --adopt` on an edited family exits 0 and keeps the old bytes in the backup folder.
 - [ ] A fake `is_link` shows that the installer handles a junction on each system.
 - [ ] A failed graph write leaves the version stamp and `indexed_commit` unchanged after `build_all` and after `init`.
+- [ ] After a failed full build, the next `rebuild --changed` does not quick-exit.
 - [ ] A full build keeps a curated abstract, and `rebuild --changed --full` discards it.
 - [ ] `write_config` keeps an unknown key.
 - [ ] One binary with two spellings gives no shadow warning.
