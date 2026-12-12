@@ -87,6 +87,30 @@ def _run_and_tick(
         return _flip_item_unlocked(path, key)
 
 
+def record_ruling(path: Path, item_id: str, ruling: str) -> None:
+    """Keep a GATE decision beside the tick record, under the checklist lock.
+
+    ``checks.json`` is keyed by task ID. A parallel wave tick writes the same
+    file, so the read-modify-write must hold the lock the tick holds.
+    """
+    stored_path = path.parent / "checks.json"
+    with _mutation_lock(path):
+        try:
+            stored = (
+                json.loads(stored_path.read_text(encoding="utf-8"))
+                if stored_path.exists()
+                else {}
+            )
+            record = stored.get(item_id, {"task_id": item_id})
+            record["gate_ruling"] = ruling
+            stored[item_id] = record
+            write_text_atomic(
+                stored_path, json.dumps(stored, indent=2, sort_keys=True) + "\n"
+            )
+        except (AttributeError, OSError, TypeError, ValueError) as exc:
+            raise BuildLoopError(f"cannot record the ruling: {exc}") from exc
+
+
 def _store(
     stored_path: Path,
     item: ChecklistItem,
