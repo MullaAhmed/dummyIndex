@@ -1,9 +1,9 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "f2a8730548873c9f3d8fd8a417a9a86a9e049dbe",
-    "plan.md": "d261363815c5d0820ee01bc9b79ddeb420b6ea82",
-    "spec.md": "fc455e76b65eb58df40560f64f7e965e8a52ceb9"
+    "concerns.md": "92dab6a71e4199a297504683ffbf6837a1574c40",
+    "plan.md": "2969fb596e757b5a8d839d68a2be56507cda08a4",
+    "spec.md": "6a9f3f1d63912fbda8d5b87ef747e2fc4a4a59ec"
   },
   "feature_id": "toolkit-facade",
   "files": {
@@ -33,5 +33,5 @@
     "tests/context/domains/toolkit/test_source.py": "6280639004ba0159112f7cb97f62ad3d2993e758",
     "tests/context/domains/toolkit/test_tree_snapshot.py": "a2d08019de1822c43f7f5605a92c6e0d74c0ac1d"
   },
-  "verified_commit": "cd3d0e3b50bec09878b8eae0b630ea0d0efd0ca7"
+  "verified_commit": "cdc669b152625b2fc276a35f3366e0ef33d18cba"
 }

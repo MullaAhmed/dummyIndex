@@ -19,7 +19,7 @@ Every verb accepts `--root DIR` and `--json`. The flag `--json` is accepted, and
 | `list` | Read-only. Prints `{"items": [...]}`. Filters: `--kind`, `--scope`. |
 | `show NAME` | Read-only. Prints one item, its `launch_args`, and its `bundle_dir`. |
 | `add NAME --kind K` | Adds one item. The source is `--config`, `--file`, or `--dir`, by kind. |
-| `remove`, `enable`, `disable NAME` | Change one item. `--kind` is needed only when a name matches two kinds. |
+| `remove`, `enable`, `disable NAME` | Change one item. `--kind` is needed when a name matches two kinds. A plugin key with `@` always needs `--kind plugin`. |
 | `install` | Two-step install from GitHub. See the install section. |
 
 `show` fails with `not_found` for no match and `ambiguous_item` when a name lives in several scopes (`dummyindex/context/domains/toolkit/facade.py:102-109`). A terminal call needs `--terminal ID` and an absolute `--out-dir` outside `.context/` (`dummyindex/context/domains/toolkit/facade.py:43-53`, `dummyindex/context/domains/toolkit/paths.py:131-142`).
@@ -46,7 +46,7 @@ A terminal request for an item that lives only in host config is not proven. Wit
 
 ### Mutations
 
-A mutation prints `action`, `changed`, `item`, `launch_args`, `restart_required`, and `backup_path` (`dummyindex/context/domains/toolkit/mutate.py:565-572`). A repeat of the same request returns `changed: false`. `restart_required` equals `changed`.
+A mutation prints `action`, `changed`, `item`, `launch_args`, `restart_required`, and `backup_path` (`dummyindex/context/domains/toolkit/mutate.py:565-572`). A repeat of `add`, `enable`, or `disable` returns `changed: false`. A repeat of `remove` fails with `not_found`. `restart_required` equals `changed`.
 
 - **MCP.** `add` needs `--config`: a bare server object or `{"mcpServers": {NAME: ...}}`. The server needs a string `command` or `url` (`dummyindex/context/domains/toolkit/mutate.py:129-149`). An existing name with another definition fails with `already_exists`. `disable` moves the definition to the stash, and `enable` moves it back. `remove` drops it from both places (`dummyindex/context/domains/toolkit/mutate.py:165-224`).
 - **Skill.** `add` needs `--file` with the `SKILL.md` text. `disable` works only for a single-file skill, else `skill_has_extra_files` (`dummyindex/context/domains/toolkit/mutate.py:256-269`). `remove` copies `SKILL.md` into `<toolkit dir>/backups/skills/<name>/` before it deletes (`dummyindex/context/domains/toolkit/mutate.py:285-295`).
@@ -65,7 +65,7 @@ The folder `<out-dir>/<terminal-id>/` holds `toolkit.json`, the only source of t
 
 ### Stash, backups, and secrets
 
-A disabled MCP server or skill leaves the host file and moves to `.context/toolkit/disabled.json` (project) or `<claude dir>/toolkit/disabled.json` (user). The stash and the backups hold full definitions, which can carry tokens. Before a project write, the managed `.context/.gitignore` is updated to ignore `/toolkit/` (`dummyindex/context/domains/toolkit/host.py:120-125`).
+A disabled MCP server or skill leaves the host file and moves to `.context/toolkit/disabled.json` (project) or `<claude dir>/toolkit/disabled.json` (user). The stash and the backups hold full definitions, which can carry tokens. Before the stash or a project backup is written, the managed `.context/.gitignore` is updated to ignore `/toolkit/` (`dummyindex/context/domains/toolkit/host.py:120-125`).
 
 Before the first write to a host file in one run, a copy `<name>.bak-<UTC stamp>` is made. Project copies go under `.context/toolkit/backups/`. User copies sit next to the file. `backup_path` reports the first copy (`dummyindex/context/domains/toolkit/host.py:128-158`).
 
@@ -101,4 +101,4 @@ A terminal MCP add returns `launch_args` as separate argv elements, so the GUI n
  "launch_args": ["--strict-mcp-config", "--mcp-config", "<out-dir>/t-1/mcp.json"]}
 ```
 
-A repeat call returns `"changed": false`. A missing item prints `{"error": {"code": "not_found", ...}}` and exits `1` (`tests/context/cli/test_toolkit_cli.py:112-115`).
+A repeat `add` returns `"changed": false`. A missing item prints `{"error": {"code": "not_found", ...}}` and exits `1` (`tests/context/cli/test_toolkit_cli.py:112-115`).

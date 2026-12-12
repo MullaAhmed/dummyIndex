@@ -13,14 +13,14 @@ Callers use five names: `resolve_root`, `toolkit_list`, `toolkit_show`, `toolkit
 ## Where it lives
 
 - `dummyindex/context/cli/toolkit.py` parses arguments, calls the domain, and prints one JSON document (`dummyindex/context/cli/toolkit.py:106-187`). `dummyindex/__main__.py` routes the `toolkit` token to it (`dummyindex/__main__.py:346-350`). The usage text is in `dummyindex/context/cli/help.py:772-788`.
-- `facade.py` holds the five entry points. It checks scope, terminal id, and out dir before any disk access (`dummyindex/context/domains/toolkit/facade.py:25-206`).
-- `listing.py` reads host items and bundle items. It is read-only (`dummyindex/context/domains/toolkit/listing.py:56-106`).
-- `mutate.py` runs `add`, `remove`, `enable`, and `disable`. One function handles each kind at host scope. A second function handles the terminal bundle (`dummyindex/context/domains/toolkit/mutate.py:165-572`).
-- `install.py` builds a `Plan`, previews it, and applies it by hash (`dummyindex/context/domains/toolkit/install.py:217-414`).
-- `host.py` holds `Layout`, JSON read and write, the stash, and the backup session (`dummyindex/context/domains/toolkit/host.py:34-222`).
-- `bundle.py` holds the terminal manifest, the generated files, and `launch_args` (`dummyindex/context/domains/toolkit/bundle.py:42-167`).
-- `paths.py` validates names and ids. It also enforces containment (`dummyindex/context/domains/toolkit/paths.py:23-142`).
-- `source.py` parses the `--source` grammar. `items.py` holds the output record. `constants.py` and `errors.py` hold the alphabets and the error type.
+- `dummyindex/context/domains/toolkit/facade.py:25-206` holds the five entry points. It checks scope, terminal id, and out dir before any disk access.
+- `dummyindex/context/domains/toolkit/listing.py:56-106` reads host items and bundle items. It is read-only.
+- `dummyindex/context/domains/toolkit/mutate.py:165-572` runs `add`, `remove`, `enable`, and `disable`. One function handles each kind at host scope. A second function handles the terminal bundle.
+- `dummyindex/context/domains/toolkit/install.py:217-414` builds a `Plan`, previews it, and applies it by hash.
+- `dummyindex/context/domains/toolkit/host.py:34-222` holds `Layout`, JSON read and write, the stash, and the backup session.
+- `dummyindex/context/domains/toolkit/bundle.py:42-167` holds the terminal manifest, the generated files, and `launch_args`.
+- `dummyindex/context/domains/toolkit/paths.py:23-142` validates names and ids. It also enforces containment.
+- `dummyindex/context/domains/toolkit/source.py:38-69` parses the `--source` grammar. `dummyindex/context/domains/toolkit/items.py:27-85` holds the output record. `dummyindex/context/domains/toolkit/constants.py:14-82` and `dummyindex/context/domains/toolkit/errors.py:10-19` hold the alphabets and the error type.
 - Tests are in `tests/context/domains/toolkit/` and `tests/context/cli/test_toolkit_cli.py`.
 
 ## Architecture
@@ -38,14 +38,14 @@ Each worker returns plain dicts. `ToolkitItem` is the single output record, and 
 - **Containment on write, follow on read.** `safe_target` refuses `..`, separators, and any existing component that resolves outside its base. `read_target` refuses traversal but follows links, so a symlinked settings file stays readable (`dummyindex/context/domains/toolkit/paths.py:98-128`).
 - **Merge by key with one backup.** A host file is read as an object. One key changes. The whole object is written back atomically after one backup for each run (`dummyindex/context/domains/toolkit/host.py:128-158`, `dummyindex/context/domains/toolkit/host.py:194-196`).
 - **Stash for disabled items.** `disable` moves a definition out of host config. `enable` moves it back. Listing reads the stash, so a disabled item stays visible (`dummyindex/context/domains/toolkit/listing.py:18-42`).
-- **Idempotent mutation.** Each branch returns `changed`. A repeat request writes nothing (`dummyindex/context/domains/toolkit/mutate.py:187-193`).
+- **Idempotent mutation.** Each branch returns `changed`. A repeat of `add`, `enable`, or `disable` writes nothing (`dummyindex/context/domains/toolkit/mutate.py:187-193`).
 - **Preview, then apply by hash.** Apply rebuilds the preview and compares the SHA-256 of its canonical JSON (`dummyindex/context/domains/toolkit/install.py:66-70`, `dummyindex/context/domains/toolkit/install.py:396-401`).
 - **Runner seam.** `gh` and `claude` calls go through one callable. Tests inject `FakeGh` and never touch the network (`dummyindex/context/domains/toolkit/facade.py:190`, `tests/context/domains/toolkit/helpers.py:34-80`).
 - **Manifest as truth.** Generated bundle files are rebuilt from `toolkit.json` on each save (`dummyindex/context/domains/toolkit/bundle.py:127-130`).
 
 ## Dependencies
 
-Upstream, `install.py` reuses the equip plugin code: `sources`, `marketplace`, `discover`, `install_plan`, and `blast_radius` (`dummyindex/context/domains/toolkit/install.py:25-37`). `host.py` calls `ensure_context_gitignore` from the build layer (`dummyindex/context/domains/toolkit/host.py:28`). Atomic writes and link checks come from `dummyindex/context/shared/atomic_io.py` (`dummyindex/context/domains/toolkit/bundle.py:23`, `dummyindex/context/domains/toolkit/paths.py:13`). At run time, install needs the `gh` and `claude` binaries.
+Upstream, `dummyindex/context/domains/toolkit/install.py` reuses the equip plugin code: `sources`, `marketplace`, `discover`, `install_plan`, and `blast_radius` (`dummyindex/context/domains/toolkit/install.py:25-37`). `dummyindex/context/domains/toolkit/host.py` calls `ensure_context_gitignore` from the build layer (`dummyindex/context/domains/toolkit/host.py:28`). Atomic writes and link checks come from `dummyindex/context/shared/atomic_io.py` (`dummyindex/context/domains/toolkit/bundle.py:23`, `dummyindex/context/domains/toolkit/paths.py:13`). At run time, install needs the `gh` and `claude` binaries.
 
 Downstream, only the CLI and the dispatcher call the facade. No equip module imports it, so no cycle exists. The managed `.gitignore` list in `dummyindex/context/build/upgrade.py:32-34` carries the `/toolkit/` rule and the legacy cleanup (`dummyindex/context/build/upgrade.py:121-125`).
 
