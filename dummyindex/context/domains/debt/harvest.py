@@ -31,7 +31,9 @@ def harvest_debt(project_root: Path, *, scan_root: Path | None = None) -> DebtLe
     """
     project_root = project_root.resolve()
     walk_root = (scan_root or project_root).resolve()
-    detection = detect(walk_root)
+    # Walk from the project root so its ignore files still apply, then keep
+    # only the files under ``walk_root``.
+    detection = detect(project_root)
     code_paths = (detection.get("files", {}) or {}).get("code", []) or []
 
     rows: list[DebtRow] = []
@@ -40,7 +42,7 @@ def harvest_debt(project_root: Path, *, scan_root: Path | None = None) -> DebtLe
             continue
         path = Path(raw)
         rel = _rel_or_none(path, project_root)
-        if rel is None:
+        if rel is None or _rel_or_none(path, walk_root) is None:
             continue
         try:
             text = path.read_text(encoding="utf-8")

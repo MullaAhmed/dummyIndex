@@ -262,3 +262,16 @@ def test_scan_root_limits_files_read(tmp_path: Path) -> None:
     (tmp_path / "other.py").write_text("# TODO: elsewhere\n", encoding="utf-8")
     rels = [r.rel_path for r in harvest_debt(tmp_path, scan_root=tmp_path / "src").rows]
     assert rels == ["src/a.py"]
+
+
+@pytest.mark.unit
+def test_scoped_scan_honours_root_ignore_file(tmp_path: Path) -> None:
+    (tmp_path / ".git").mkdir()
+    (tmp_path / ".dummyindexignore").write_text("src/gen/\n", encoding="utf-8")
+    (tmp_path / "src" / "gen").mkdir(parents=True)
+    (tmp_path / "src" / "a.py").write_text("# TODO: keep\n", encoding="utf-8")
+    (tmp_path / "src" / "gen" / "b.py").write_text(
+        "# TODO: ignored\n", encoding="utf-8"
+    )
+    rels = [r.rel_path for r in harvest_debt(tmp_path, scan_root=tmp_path / "src").rows]
+    assert rels == ["src/a.py"]
