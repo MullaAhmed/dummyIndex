@@ -122,14 +122,35 @@ def rebuild_index(context_dir: Path, *, write: bool = True) -> IndexRebuild:
     return _rebuild_index(context_dir / "features", write=write)
 
 
+def ensure_records_readable(features_dir: Path, *, exempt: str | None = None) -> None:
+    """Raise ``FeatureRenameError`` when a ``feature.json`` is unreadable.
+
+    The pre-write guard for every op that ends in a rebuild: an index rebuild
+    refuses to run over such a record, and by then the op has already moved or
+    rewritten files. ``exempt`` names a feature the op deletes, so
+    ``remove --force`` can still clear a corrupt folder. A missing ``features/``
+    passes.
+    """
+    if not features_dir.is_dir():
+        return
+    _, _, dropped = _read_records(features_dir)
+    blocked = [d for d in dropped if d.split("/")[1] != exempt]
+    if blocked:
+        raise FeatureRenameError(_refusal(blocked))
+
+
+def _refusal(dropped: list[str] | tuple[str, ...]) -> str:
+    return (
+        f"refusing to rewrite features/INDEX.json: {', '.join(dropped)} "
+        "unreadable or not an object, so the index would drop it. Fix or "
+        "restore it, then run `dummyindex context refresh-indexes`"
+    )
+
+
 def _rebuild_index(features_dir: Path, *, write: bool) -> IndexRebuild:
     records, read_warnings, dropped = _read_records(features_dir)
     if dropped and write:
-        raise FeatureRenameError(
-            f"refusing to rewrite features/INDEX.json: {', '.join(dropped)} "
-            "unreadable or not an object, so the index would drop it. Fix or "
-            "restore it, then run `dummyindex context refresh-indexes`"
-        )
+        raise FeatureRenameError(_refusal(dropped))
     index_path = features_dir / "INDEX.json"
     old = _load_index_payload(index_path)
     backfilled, backfill_warnings = _backfill_legacy_metadata(records, old, write=write)

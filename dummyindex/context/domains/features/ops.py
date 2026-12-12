@@ -32,7 +32,7 @@ from .helpers import (
     _write_json,
     _write_text,
 )
-from .indexes import _index_md_from_index_json, rebuild_index
+from .indexes import _index_md_from_index_json, ensure_records_readable, rebuild_index
 from .models import MergeResult, RenameResult
 from .scan import drop_feature, drop_nodes, rename_node
 
@@ -49,11 +49,15 @@ def _validate_flow_id(value: str) -> str:
 
 
 def _locked(op: Callable[..., Any]) -> Callable[..., Any]:
-    """Run ``op(features_dir, ...)`` under the ``.context`` write lock."""
+    """Run ``op(features_dir, ...)`` under the ``.context`` write lock.
+
+    An unreadable ``feature.json`` refuses the op before its first write.
+    """
 
     @functools.wraps(op)
     def wrapper(features_dir: Path, *args: Any, **kwargs: Any) -> Any:
         with context_write_lock(features_dir.resolve().parent):
+            ensure_records_readable(features_dir.resolve())
             return op(features_dir, *args, **kwargs)
 
     return wrapper

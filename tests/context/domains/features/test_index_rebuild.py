@@ -478,24 +478,83 @@ def test_corrupt_feature_json_warning_reaches_stderr(
     assert "features/broken/feature.json" in err
 
 
-@pytest.mark.unit
-def test_op_on_other_feature_refuses_over_corrupt_sibling(tmp_path: Path) -> None:
+def _tree(root: Path) -> dict[str, bytes]:
+    return {
+        p.relative_to(root).as_posix(): p.read_bytes()
+        for p in sorted(root.rglob("*"))
+        if p.is_file()
+    }
+
+
+@pytest.fixture
+def corrupt_sibling(tmp_path: Path) -> tuple[Path, Path]:
+    """Features ``auth`` and ``other`` (both with flow-001), ``broken`` unreadable."""
     repo, fdir = _repo(tmp_path)
-    _write_feature(fdir, "auth", files=["app/auth.py"], members=[])
+    _write_feature(
+        fdir, "auth", files=["app/auth.py", "app/session.py"], flow_ids=["flow-001"]
+    )
+    _write_feature(fdir, "other", files=["app/other.py"], flow_ids=["flow-001"])
     _write_feature(fdir, "broken")
     rebuild_index(fdir.parent)
-    before = (fdir / "INDEX.json").read_bytes()
     (fdir / "broken" / "feature.json").write_text("{", encoding="utf-8")
+    return repo, fdir
 
-    with pytest.raises(FeatureRenameError, match="features/broken/feature.json"):
-        assign_files(
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "op",
+    ["assign", "unassign", "scaffold", "remove", "rename", "merge", "remove_flow"],
+)
+def test_op_refuses_before_writing_when_a_sibling_is_corrupt(
+    op: str, corrupt_sibling: tuple[Path, Path]
+) -> None:
+    """The refusal comes before the op's first write, so nothing is half-applied."""
+    repo, fdir = corrupt_sibling
+    ops = {
+        "assign": lambda: assign_files(
             fdir,
             repo_root=repo,
             feature_id="auth",
             files=[repo / "app" / "session.py"],
-        )
+        ),
+        "unassign": lambda: unassign_files(
+            fdir, repo_root=repo, feature_id="auth", files=[repo / "app" / "auth.py"]
+        ),
+        "scaffold": lambda: scaffold_feature(
+            fdir,
+            repo_root=repo,
+            feature_id="fresh",
+            name="Fresh",
+            files=[repo / "app" / "session.py"],
+        ),
+        "remove": lambda: remove_feature(
+            fdir, feature_id="other", repo_root=repo, force=True
+        ),
+        "rename": lambda: rename_feature(fdir, from_id="auth", to_id="login"),
+        "merge": lambda: merge_feature(
+            fdir, from_id="other", into_id="auth", as_section="supporting"
+        ),
+        "remove_flow": lambda: remove_flow(fdir, feature_id="auth", flow_id="flow-001"),
+    }
+    before = _tree(fdir.parent)
 
-    assert (fdir / "INDEX.json").read_bytes() == before
+    with pytest.raises(FeatureRenameError, match="features/broken/feature.json"):
+        ops[op]()
+
+    assert _tree(fdir.parent) == before
+
+
+@pytest.mark.unit
+def test_remove_force_still_deletes_the_corrupt_feature_itself(
+    corrupt_sibling: tuple[Path, Path],
+) -> None:
+    repo, fdir = corrupt_sibling
+
+    remove_feature(fdir, feature_id="broken", repo_root=repo, force=True)
+
+    assert not (fdir / "broken").exists()
+    ids = [e["feature_id"] for e in _read_index(fdir)["features"]]
+    assert ids == ["auth", "other"]
 
 
 # --- lane B's per-feature `basis.json` rides with its folder
