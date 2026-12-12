@@ -43,7 +43,11 @@ def run(args: list[str]) -> int:
         return 2
 
     project_root = resolve_context_root(scope, explicit_root=explicit_root)
-    ledger = harvest_debt(project_root)
+    # A scope inside the project limits the scan to that subtree.
+    scan_root = (Path.cwd() / scope).resolve()
+    if scan_root == project_root or not scan_root.is_relative_to(project_root):
+        scan_root = None
+    ledger = harvest_debt(project_root, scan_root=scan_root)
 
     # The persisted file is always the human-readable markdown ledger, even
     # when stdout is JSON — the on-disk ledger is the human view (spec D1).

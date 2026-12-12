@@ -238,3 +238,27 @@ def test_clean_repo_yields_empty_ledger(tmp_path: Path) -> None:
     ledger = harvest_debt(tmp_path)
     assert ledger.rows == ()
     assert ledger.total == 0
+
+
+# --- review fixes: string-literal lookalikes and scan scope
+
+
+@pytest.mark.unit
+def test_marker_inside_multiline_string_is_not_debt(tmp_path: Path) -> None:
+    (tmp_path / "gen.py").write_text(
+        'TEMPLATE = """\n# TODO: not a real marker\n"""\n'
+        "x = 1  # TODO: real comment, mid-line\n"
+        "# FIXME: real comment\n",
+        encoding="utf-8",
+    )
+    rows = harvest_debt(tmp_path).rows
+    assert [(r.marker, r.line) for r in rows] == [("FIXME", 5)]
+
+
+@pytest.mark.unit
+def test_scan_root_limits_files_read(tmp_path: Path) -> None:
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.py").write_text("# TODO: in src\n", encoding="utf-8")
+    (tmp_path / "other.py").write_text("# TODO: elsewhere\n", encoding="utf-8")
+    rels = [r.rel_path for r in harvest_debt(tmp_path, scan_root=tmp_path / "src").rows]
+    assert rels == ["src/a.py"]

@@ -181,3 +181,19 @@ def test_repeated_runs_are_byte_identical(
     debt.run(["--root", str(debt_repo)])
     second = capsys.readouterr().out
     assert first == second
+
+
+# --- a relative scope narrows the scan to that subtree
+
+
+@pytest.mark.integration
+def test_relative_scope_limits_scan_to_subtree(
+    debt_repo: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(debt_repo)
+    assert debt.run(["zzz"]) == 0
+    out = capsys.readouterr().out
+    assert "zzz/last.py" in out
+    assert "api/routes.py" not in out
