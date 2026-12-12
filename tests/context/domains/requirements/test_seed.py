@@ -19,7 +19,7 @@ def _plugin(target: str, version: str | None = None) -> WiredEntry:
 
 def _family() -> set[str]:
     req = seed_requirements(
-        (), default_plugins_enabled=True, cli_version="0.39.0", claude_wired=False
+        (), default_plugins_enabled=True, cli_version="0.39.0", claude_wired=True
     )
     return {s.name for s in req.skills}
 
@@ -73,6 +73,15 @@ def test_non_release_cli_version_omits_min_version(version):
         (), default_plugins_enabled=True, cli_version=version, claude_wired=False
     )
     assert req.min_version is None
+
+
+@pytest.mark.unit
+def test_codex_only_repo_gets_no_skill_family_rows():
+    # The family check reads a Claude stamp; a Codex-only repo could never meet it.
+    req = seed_requirements(
+        (), default_plugins_enabled=True, cli_version="0.39.0", claude_wired=False
+    )
+    assert req.skills == ()
 
 
 @pytest.mark.unit

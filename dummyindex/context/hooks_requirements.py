@@ -49,16 +49,20 @@ _GATE_BODY = (
     'ROOT="${CLAUDE_PROJECT_DIR:-.}"\n'
     '[ -f "$ROOT/.context/config.toml" ] || exit 0\n'
     'OK="$ROOT/.context/cache/requirements.ok"\n'
-    'if [ -f "$OK" ]; then\n'
+    # The marker names the CLI version it was written under: another version re-checks.
+    'if [ -f "$OK" ] && [ "$(cat "$OK" 2>/dev/null)" = __MARKER_TEXT__ ]; then\n'
     "  stale=0\n"
     # Directories too: their mtime moves when entries are added or removed, which
     # changes the native adapter and project SKILL.md set the marker certifies.
     # Per-skill globs: deleting `skills/foo/SKILL.md` moves only `skills/foo`'s mtime.
+    # The family rows read the two stamp files; an in-place rewrite moves no directory.
     # An unmatched glob stays literal and fails the `-e` test, so it is harmless.
     '  for f in "$ROOT/.context/config.toml" "$ROOT/.context/equipment.json" '
     '"$ROOT/.claude/settings.json" "$ROOT/.claude/settings.local.json" '
     '"$ROOT/.claude/agents" "$ROOT/.claude/skills" "$ROOT"/.claude/skills/* '
     '"$ROOT/.agents/skills" "$ROOT"/.agents/skills/* '
+    '"$ROOT/.claude/skills/dummyindex/.dummyindex_version" '
+    '"$HOME/.claude/skills/dummyindex/.dummyindex_version" '
     '"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" '
     '"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/installed_plugins.json"; do\n'
     '    if [ -e "$f" ] && [ "$f" -nt "$OK" ]; then stale=1; break; fi\n'
@@ -109,8 +113,12 @@ def _upgrade_body(cli_version: str) -> str:
     )
 
 
-def _gate_entry(*, global_scope: bool) -> dict:
-    body = _HEADER + (_GLOBAL_DEFER if global_scope else "") + _GATE_BODY
+def _gate_entry(cli_version: str, *, global_scope: bool) -> dict:
+    body = (
+        _HEADER
+        + (_GLOBAL_DEFER if global_scope else "")
+        + _GATE_BODY.replace("__MARKER_TEXT__", shlex.quote(f"ok {cli_version}"))
+    )
     return {
         "hooks": [
             {
@@ -139,7 +147,7 @@ def install_requirements_hooks(
     """
     written: list[str] = []
     bodies = (
-        ("UserPromptSubmit", _gate_entry(global_scope=global_scope)),
+        ("UserPromptSubmit", _gate_entry(cli_version, global_scope=global_scope)),
         (
             "SessionStart",
             _upgrade_entry(cli_version, global_scope=global_scope),

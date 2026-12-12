@@ -1,8 +1,9 @@
 """Warn-only gate for the required-setup manifest: decides one ``UserPromptSubmit``.
 
-Never blocks. Every prompt passes. Unmet rows (missing, version-mismatch,
-unknown, invalid) and internal errors only produce a warning, shown to the
-user (``systemMessage``) and given to the model (``additionalContext``).
+Never blocks. Every prompt passes. Unmet rows (missing, version-mismatch) and
+internal errors only produce a warning, shown to the user (``systemMessage``) and
+given to the model (``additionalContext``). An ``unknown`` row proves no gap, so it
+stays silent, as in ``requirements check``.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from pathlib import Path
 
 from dummyindex.context.shared.atomic_io import write_text_atomic
 
-from .check import CLI_FIX, SYNC_FIX, check_requirements
+from .check import CLI_FIX, SYNC_FIX, UNMET_STATUSES, check_requirements
 from .constants import BYPASS_ENV, BYPASS_REL, CONFIG_TOML_REL, OK_MARKER_REL
 from .enums import RequirementStatus
 from .errors import RequirementsError
@@ -42,7 +43,7 @@ def gate_decision(
 ) -> GateDecision:
     if bypass or prompt.lstrip().startswith(_PASS_PREFIXES):
         return GateDecision(warning=None)
-    unmet = [row for row in rows if row.status is not RequirementStatus.SATISFIED]
+    unmet = [row for row in rows if row.status in UNMET_STATUSES]
     return GateDecision(warning=_unmet_warning(unmet) if unmet else None)
 
 
@@ -72,10 +73,11 @@ def write_bypass(project_root: Path, hours: int, *, now: datetime) -> Path:
     return path
 
 
-def write_ok_marker(project_root: Path) -> None:
+def write_ok_marker(project_root: Path, cli_version: str) -> None:
+    """The hook's fast path trusts this marker only for the CLI version it names."""
     path = project_root / OK_MARKER_REL
     path.parent.mkdir(parents=True, exist_ok=True)
-    write_text_atomic(path, "ok\n")
+    write_text_atomic(path, f"ok {cli_version}\n")
 
 
 def run_gate(
@@ -106,7 +108,7 @@ def run_gate(
         )
         if all(row.status is RequirementStatus.SATISFIED for row in rows):
             try:
-                write_ok_marker(project_root)
+                write_ok_marker(project_root, cli_version)
             except OSError:
                 # Read-only cache is not a setup gap; the marker is only a fast path.
                 pass
@@ -149,7 +151,9 @@ def _parse_utc(value: object) -> datetime | None:
 
 
 def _unmet_warning(rows: list[RequirementRow]) -> str:
-    lines = ["Required dummyindex setup is not met (.context/config.toml). Prompt passed:"]
+    lines = [
+        "Required dummyindex setup is not met (.context/config.toml). Prompt passed:"
+    ]
     for row in rows:
         fix = row.fix or SYNC_FIX
         detail = f": {row.reason}" if row.reason else ""

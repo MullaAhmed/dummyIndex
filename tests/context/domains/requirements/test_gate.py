@@ -161,16 +161,15 @@ def test_internal_error_passes_with_warning(project, config_dir, monkeypatch):
 
 
 @pytest.mark.unit
-def test_unknown_row_passes_with_warning(project, config_dir):
+def test_unknown_row_passes_silently(project, config_dir):
+    # `requirements check` exits 0 on unknown; a dev build must not warn every prompt.
     _config(project, (PluginRequirement(id=PLUGIN),))
     _enable = config_dir / "settings.json"
     _enable.write_text(json.dumps({"enabledPlugins": {PLUGIN: True}}), encoding="utf-8")
     registry = config_dir / "plugins" / "installed_plugins.json"
     registry.parent.mkdir(parents=True)
     registry.write_text("{broken", encoding="utf-8")
-    out = json.loads(_run(project, config_dir, _prompt("hello")))
-    assert "decision" not in out
-    assert f"plugin {PLUGIN} is unknown" in out["systemMessage"]
+    assert _run(project, config_dir, _prompt("hello")) == ""
     assert not (project / OK_MARKER_REL).exists()
 
 
@@ -211,12 +210,19 @@ def test_bypass_env_other_than_one_is_ignored(project, config_dir):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("status", [_S.MISSING, _S.VERSION_MISMATCH, _S.UNKNOWN, _S.INVALID])
+@pytest.mark.parametrize("status", [_S.MISSING, _S.VERSION_MISMATCH])
 def test_gate_decision_warns_on_every_unmet_status(status):
     rows = (_row(status, "a", fix="do-a"), _row(_S.SATISFIED, "b"))
     warning = gate_decision(rows, prompt="hi", bypass=False).warning
     assert warning and "a is " + status.value in warning and "Fix: do-a" in warning
     assert "b is" not in warning
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("status", [_S.UNKNOWN, _S.INVALID])
+def test_gate_decision_ignores_rows_that_prove_no_gap(status):
+    rows = (_row(status, "a"), _row(_S.SATISFIED, "b"))
+    assert gate_decision(rows, prompt="hi", bypass=False).warning is None
 
 
 @pytest.mark.unit
@@ -229,7 +235,9 @@ def test_gate_decision_satisfied_rows_have_no_warning():
 def test_gate_decision_bypass_or_exempt_prompt_has_no_warning_when_unmet():
     rows = (_row(_S.MISSING, "a"),)
     assert gate_decision(rows, prompt="hi", bypass=True).warning is None
-    assert gate_decision(rows, prompt="  /plugin install x", bypass=False).warning is None
+    assert (
+        gate_decision(rows, prompt="  /plugin install x", bypass=False).warning is None
+    )
 
 
 @pytest.mark.unit
@@ -269,16 +277,23 @@ def test_write_bypass_rejects_out_of_range(project, hours):
 
 
 @pytest.mark.unit
-def test_write_ok_marker_creates_file(project):
-    write_ok_marker(project)
-    assert (project / OK_MARKER_REL).is_file()
+def test_write_ok_marker_records_the_cli_version(project):
+    write_ok_marker(project, "0.39.0")
+    assert (project / OK_MARKER_REL).read_text(encoding="utf-8") == "ok 0.39.0\n"
+
+
+@pytest.mark.unit
+def test_met_gate_marks_ok_for_the_running_cli_version(project, config_dir):
+    _config(project)
+    assert _run(project, config_dir, _prompt("hello")) == ""
+    assert (project / OK_MARKER_REL).read_text(encoding="utf-8") == "ok 0.39.0\n"
 
 
 @pytest.mark.unit
 def test_ok_marker_write_failure_is_silent(project, config_dir, monkeypatch):
     _config(project)
 
-    def read_only(_project_root):
+    def read_only(_project_root, _cli_version):
         raise PermissionError("cache is read-only")
 
     monkeypatch.setattr(gate_mod, "write_ok_marker", read_only)

@@ -26,10 +26,12 @@ from .models import PluginRequirement, RequirementRow, Requirements, SkillRequir
 from .toml_io import parse_skill_from
 
 SYNC_FIX = "dummyindex context requirements sync"
-CLI_FIX = "pip install --user dummyindex  (or: uv tool install dummyindex)"
+CLI_FIX = "pip install --user --upgrade dummyindex  (or: uv tool upgrade dummyindex)"
 _DISABLED_BY_DEV = "disabled by you"
 
 _S = RequirementStatus
+# The statuses that prove a gap. `unknown` and `invalid` rows prove none.
+UNMET_STATUSES = frozenset({_S.MISSING, _S.VERSION_MISMATCH})
 
 
 def check_requirements(
@@ -59,8 +61,7 @@ def check_requirements(
 
 def exit_code(rows: tuple[RequirementRow, ...]) -> int:
     """3 when any row is missing or below its version; otherwise 0."""
-    bad = {_S.MISSING, _S.VERSION_MISMATCH}
-    return 3 if any(row.status in bad for row in rows) else 0
+    return 3 if any(row.status in UNMET_STATUSES for row in rows) else 0
 
 
 def _cli_row(min_version: str, cli_version: str) -> RequirementRow:
@@ -89,7 +90,7 @@ def _plugin_row(
     project_root: Path, config_dir: Path, plugin: PluginRequirement
 ) -> RequirementRow:
     status, reason = _plugin_state(project_root, config_dir, plugin)
-    fix = f"/plugin install {plugin.id}" if status in _BAD else ""
+    fix = f"/plugin install {plugin.id}" if status in UNMET_STATUSES else ""
     return _row(RequirementKind.PLUGIN, plugin.id, status, reason, fix)
 
 
@@ -143,7 +144,7 @@ def _skill_row(
         status, reason = _plugin_state(
             project_root, config_dir, PluginRequirement(id=plugin_id or "")
         )
-        fix = f"/plugin install {plugin_id}" if status in _BAD else ""
+        fix = f"/plugin install {plugin_id}" if status in UNMET_STATUSES else ""
         return _row(RequirementKind.SKILL, skill.name, status, reason, fix)
     if origin is SkillOrigin.PROJECT:
         present = any(
@@ -217,9 +218,6 @@ def _equipment_rows(project_root: Path) -> list[RequirementRow]:
                 )
             )
     return rows
-
-
-_BAD = frozenset({_S.MISSING, _S.VERSION_MISMATCH})
 
 
 def _split_constraint(value: str) -> tuple[str, str]:

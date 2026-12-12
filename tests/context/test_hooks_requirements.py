@@ -295,7 +295,7 @@ def test_gate_with_fresh_ok_marker_does_not_spawn_cli(
     config.write_text("schema_version = 1\n", encoding="utf-8")
     _set_mtime(config, _OLD_MTIME)
     marker = ctx / "cache" / "requirements.ok"
-    marker.write_text("ok\n", encoding="utf-8")
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
     log = tmp_path / "cli.log"
     _fake_cli(tmp_path / "bin", log)
     settings = tmp_path / "settings.json"
@@ -504,7 +504,7 @@ def test_gate_fresh_marker_respects_nested_skill_removal(
     _set_mtime(skill.parent, _OLD_MTIME + 10)
     _set_mtime(skill.parent.parent, _OLD_MTIME + 10)
     marker = ctx / "cache" / "requirements.ok"
-    marker.write_text("ok\n", encoding="utf-8")
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
     _set_mtime(marker, _OLD_MTIME + 50)
     log = tmp_path / "cli.log"
     _fake_cli(tmp_path / "bin", log)
@@ -536,7 +536,7 @@ def test_gate_fresh_marker_respects_new_agent_entry(
     agents.mkdir(parents=True)
     _set_mtime(agents, _OLD_MTIME + 10)
     marker = ctx / "cache" / "requirements.ok"
-    marker.write_text("ok\n", encoding="utf-8")
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
     _set_mtime(marker, _OLD_MTIME + 50)
     log = tmp_path / "cli.log"
     _fake_cli(tmp_path / "bin", log)
@@ -549,6 +549,75 @@ def test_gate_fresh_marker_respects_new_agent_entry(
     assert not log.exists()
 
     (agents / "x.md").write_text("# x\n", encoding="utf-8")
+    stale = _run(native_sh, command, tmp_path, path="./bin:/usr/bin:/bin")
+    assert stale.returncode == 0
+    assert log.read_text(encoding="utf-8").strip() == "context requirements gate"
+
+
+@pytest.mark.integration
+def test_gate_fresh_marker_for_another_cli_version_runs_the_cli(
+    tmp_path: Path, native_sh: str
+) -> None:
+    """A marker certifies one CLI version; a different one needs a real check."""
+    ctx = tmp_path / ".context"
+    (ctx / "cache").mkdir(parents=True)
+    config = ctx / "config.toml"
+    config.write_text("schema_version = 1\n", encoding="utf-8")
+    _set_mtime(config, _OLD_MTIME)
+    marker = ctx / "cache" / "requirements.ok"
+    marker.write_text("ok 0.1.0\n", encoding="utf-8")
+    _set_mtime(marker, _OLD_MTIME + 50)
+    log = tmp_path / "cli.log"
+    _fake_cli(tmp_path / "bin", log)
+    settings = tmp_path / "settings.json"
+    install_requirements_hooks(settings, cli_version=_CLI_VERSION)
+
+    result = _run(
+        native_sh, _gate_command(settings), tmp_path, path="./bin:/usr/bin:/bin"
+    )
+
+    assert result.returncode == 0
+    assert log.read_text(encoding="utf-8").strip() == "context requirements gate"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "stamp",
+    [
+        ".claude/skills/dummyindex/.dummyindex_version",
+        "home/.claude/skills/dummyindex/.dummyindex_version",
+    ],
+)
+def test_gate_fresh_marker_respects_a_newer_skill_family_stamp(
+    tmp_path: Path, native_sh: str, stamp: str
+) -> None:
+    """The family row reads this stamp, so a rewrite must void the marker."""
+    ctx = tmp_path / ".context"
+    (ctx / "cache").mkdir(parents=True)
+    config = ctx / "config.toml"
+    config.write_text("schema_version = 1\n", encoding="utf-8")
+    _set_mtime(config, _OLD_MTIME)
+    stamp_file = tmp_path / stamp
+    stamp_file.parent.mkdir(parents=True)
+    stamp_file.write_text("0.39.0\n", encoding="utf-8")
+    # Every directory predates the marker, so only the stamp file itself can say stale.
+    for directory in (stamp_file.parent, stamp_file.parent.parent):
+        _set_mtime(directory, _OLD_MTIME)
+    marker = ctx / "cache" / "requirements.ok"
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
+    _set_mtime(marker, _OLD_MTIME + 50)
+    log = tmp_path / "cli.log"
+    _fake_cli(tmp_path / "bin", log)
+    settings = tmp_path / "settings.json"
+    install_requirements_hooks(settings, cli_version=_CLI_VERSION)
+    command = _gate_command(settings)
+
+    _set_mtime(stamp_file, _OLD_MTIME)
+    fresh = _run(native_sh, command, tmp_path, path="./bin:/usr/bin:/bin")
+    assert fresh.returncode == 0
+    assert not log.exists()
+
+    _set_mtime(stamp_file, _OLD_MTIME + 100)
     stale = _run(native_sh, command, tmp_path, path="./bin:/usr/bin:/bin")
     assert stale.returncode == 0
     assert log.read_text(encoding="utf-8").strip() == "context requirements gate"
