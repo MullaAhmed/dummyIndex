@@ -802,7 +802,9 @@
       "path": "dummyindex/context/cli/sessions.py",
       "language": "python",
       "symbols": 2,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -2826,7 +2828,9 @@
       "path": "dummyindex/context/domains/sessions.py",
       "language": "python",
       "symbols": 23,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5144,7 +5148,9 @@
       "path": "tests/context/cli/test_sessions_cli.py",
       "language": "python",
       "symbols": 11,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6511,7 +6517,9 @@
       "path": "tests/context/domains/test_sessions.py",
       "language": "python",
       "symbols": 19,
-      "owners": [],
+      "owners": [
+        "usage-report"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7534,9 +7542,7 @@
   "source_count": 763,
   "symbol_count": 8574,
   "unassigned": [
-    "dummyindex/context/cli/sessions.py",
     "dummyindex/context/cli/toolkit.py",
-    "dummyindex/context/domains/sessions.py",
     "dummyindex/context/domains/toolkit/__init__.py",
     "dummyindex/context/domains/toolkit/bundle.py",
     "dummyindex/context/domains/toolkit/constants.py",
@@ -7583,10 +7589,8 @@
     "dummyindex/evolve/probation/sync.py",
     "tests/context/cli/test_check_index.py",
     "tests/context/cli/test_closeout_exit_codes.py",
-    "tests/context/cli/test_sessions_cli.py",
     "tests/context/cli/test_toolkit_cli.py",
     "tests/context/domains/test_proposals_deferred_closeout.py",
-    "tests/context/domains/test_sessions.py",
     "tests/context/domains/toolkit/__init__.py",
     "tests/context/domains/toolkit/conftest.py",
     "tests/context/domains/toolkit/helpers.py",

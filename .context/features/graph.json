@@ -159,7 +159,7 @@
         "id": "usage-report",
         "label": "Transcript token usage repo\u2026",
         "kind": "service",
-        "sub": "15 files",
+        "sub": "26 files",
         "detail": "The stdlib-only `usage/` package that aggregates Claude transcript token usage (incl. subagents) and renders the per-session report, with `cli/memory.py` as its report entrypoint.",
         "sourceRef": "dummyindex/__main__.py",
         "symbolRef": "models_turnusage",
@@ -1331,6 +1331,11 @@
       {
         "from": "source-docs",
         "to": "session-memory",
+        "kind": "calls"
+      },
+      {
+        "from": "usage-report",
+        "to": "build-loop",
         "kind": "calls"
       },
       {

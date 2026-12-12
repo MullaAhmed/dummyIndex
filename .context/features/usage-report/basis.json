@@ -1,0 +1,39 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "9d4819e4a5da87be5d645683121da1197931c29f",
+    "plan.md": "892c083d71eab861c9517db4d15721232ccfabbb",
+    "spec.md": "1146d648da5ece046b777350ba9c23cce8a6e8ff",
+    "supporting.md": "466588c1f25bc9a40e829e034a19739855fbd1ca"
+  },
+  "feature_id": "usage-report",
+  "files": {
+    "dummyindex/__main__.py": "c17b0a937b859571c82518a7880b36e9d678c20c",
+    "dummyindex/context/cli/memory.py": "628c9808740678c19648d602048632b82b47140d",
+    "dummyindex/context/cli/sessions.py": "8104f5ac721f2c4f91bed5bb1fdb7076b0ded55a",
+    "dummyindex/context/domains/sessions.py": "eeeb119db7241b20cc2869d343b11b08a3540598",
+    "dummyindex/context/usage/__init__.py": "198445500790dce0b01505fb744f5e50738c8932",
+    "dummyindex/context/usage/aggregate.py": "ba7ea40969268ce0f297d707cd40d4a1da12b6e4",
+    "dummyindex/context/usage/enums.py": "684cfca190d7348d97b1f473b25cf137b0710663",
+    "dummyindex/context/usage/errors.py": "f1c1defc27231c2b5785dd2f8173c57857f0a036",
+    "dummyindex/context/usage/models.py": "43ed2f0b9599020afbf1eb7c9b6cb5ec0b86db4d",
+    "dummyindex/context/usage/render.py": "b3eb62bee893142318b6846d5c3a842e97bebcff",
+    "dummyindex/context/usage/report.py": "d4365ee04196a8e9ba1646b608d57ded282a1dcc",
+    "dummyindex/context/usage/transcripts.py": "aa5421c9f704ef1b1014d82e26eff1b7245d7bcd",
+    "tests/context/cli/test_sessions_cli.py": "0430f8e56322eb72fc3e8f2ee8d134972f693d4d",
+    "tests/context/domains/test_sessions.py": "73e4e54c498c04f69486b9c0a8fdcdce3fc6ad51",
+    "tests/context/usage/test_aggregate.py": "817771b9d88f7a05a4f71756fa24461d05fc1480",
+    "tests/context/usage/test_cli.py": "534ad70b9ca7ba7415e9a4516180d0517f9d1965",
+    "tests/context/usage/test_render.py": "6eb8ad1b02f404dc1cb07c7fce1744dfa7e7dbaa",
+    "tests/context/usage/test_report.py": "7cafbb2e8e8a4d832164b66e75e5e69e5fa87104",
+    "tests/context/usage/test_transcripts.py": "5b3a33c6ee22f60d079d4312f466d3a0878741c5",
+    "tests/fixtures/contract/sessions-list.json": "51d8240f14434ae3aa391c437a1a11086ece3f1c",
+    "tests/fixtures/sessions/projects/C--Fixture-My-Projects-finished-app/22222222-2222-4222-8222-222222222222.jsonl": "63f54c158eaf197443dddfe070fb6362044869dd",
+    "tests/fixtures/sessions/projects/C--Fixture-active-app/11111111-1111-4111-8111-111111111111.jsonl": "ee9470543110ef667e2a45338242d3fa641b90fa",
+    "tests/fixtures/sessions/projects/C--Fixture-sidechain-app/33333333-3333-4333-8333-333333333333.jsonl": "bf2d591a7fb56637b2a8645b36e6740fcc7a6ca7",
+    "tests/fixtures/sessions/projects/C--Fixture-sidechain-app/33333333-3333-4333-8333-333333333333/subagents/agent-aaaa1111bbbb2222c.jsonl": "9e464c42eacc295d76d23c7c082d6c7e13ea5ed3",
+    "tests/fixtures/sessions/projects/C--Fixture-sidechain-app/33333333-3333-4333-8333-333333333333/subagents/agent-aaaa1111bbbb2222c.meta.json": "1a8917a02b13e597346b86790a1f39f8ccaee8ce",
+    "tests/fixtures/sessions/projects/D--Fixture-malformed-app/44444444-4444-4444-8444-444444444444.jsonl": "f92f6989256fbf70bf169c6e2ac8b317066d3591"
+  },
+  "verified_commit": "24d8ed8dd39a4f17b9e3a8a7e63ad62f5121fd97"
+}

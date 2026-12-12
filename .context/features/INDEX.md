@@ -37,5 +37,5 @@ _34 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Session memory & drift signal`](./session-memory/) | 422 | 45 | 29 | 0 | INFERRED |
 | [`Prose source-doc catalog`](./source-docs/) | 143 | 20 | 15 | 0 | INFERRED |
 | [`Tree abstract enrichment`](./tree-enrich/) | 665 | 36 | 24 | 0 | INFERRED |
-| [`Transcript token usage report`](./usage-report/) | 106 | 15 | 14 | 0 | INFERRED |
+| [`Transcript token usage report`](./usage-report/) | 161 | 26 | 14 | 0 | INFERRED |
 
