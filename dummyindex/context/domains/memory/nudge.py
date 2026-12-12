@@ -11,7 +11,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import context_write_lock, write_text_atomic
 
 from .detect import remember_plugin_present
 from .enums import AUTO_BREADCRUMB_TAG, MemoryTier
@@ -22,6 +22,9 @@ from .transcript import read_session_signal
 # A session is "long" once its main-thread output crosses this many tokens.
 # Starting constant — calibrated by observation, not user-configurable in v1.
 LONG_OUTPUT_TOKENS = 40_000
+
+# A Stop hook must not stall on a busy writer: stay silent after this wait.
+_LOCK_WAIT_SECONDS = 5.0
 
 
 def is_significant(output_tokens: int, subagent_file_count: int) -> bool:
@@ -58,14 +61,15 @@ def mark_nudged(context_dir: Path, session_id: str, now: datetime) -> None:
     """Record that we nudged this session. No-op for an empty session id."""
     if not session_id:
         return
-    state = _load_state(context_dir)
-    state[session_id] = {"nudged_at": now.isoformat()}
-    if len(state) > 100:
-        keep = sorted(
-            state.items(), key=lambda kv: kv[1].get("nudged_at", ""), reverse=True
-        )[:100]
-        state = dict(keep)
-    write_text_atomic(_state_path(context_dir), json.dumps(state, indent=2) + "\n")
+    with context_write_lock(context_dir, timeout=_LOCK_WAIT_SECONDS):
+        state = _load_state(context_dir)
+        state[session_id] = {"nudged_at": now.isoformat()}
+        if len(state) > 100:
+            keep = sorted(
+                state.items(), key=lambda kv: kv[1].get("nudged_at", ""), reverse=True
+            )[:100]
+            state = dict(keep)
+        write_text_atomic(_state_path(context_dir), json.dumps(state, indent=2) + "\n")
 
 
 def real_handoff_saved_today(root: Path, now: datetime) -> bool:
@@ -125,7 +129,10 @@ def decide_nudge(
     signal = read_session_signal(main_transcript)
     if not is_significant(signal.output_tokens, signal.subagent_file_count):
         return None
-    mark_nudged(context_dir, session_id, now)
+    try:
+        mark_nudged(context_dir, session_id, now)
+    except TimeoutError:
+        return None  # a Stop hook stays silent when another writer holds the lock
     return render_additional_context(
         total_output_tokens=signal.output_tokens,
         subagent_file_count=signal.subagent_file_count,

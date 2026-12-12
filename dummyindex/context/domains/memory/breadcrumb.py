@@ -11,7 +11,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import context_write_lock, write_text_atomic
 
 from .detect import remember_plugin_present
 from .enums import AUTO_BREADCRUMB_TAG, TIER_HEADINGS, MemoryTier
@@ -19,6 +19,9 @@ from .models import BreadcrumbFacts, Section
 from .parse import read_text_or_empty, render, split_sections
 from .store import ensure_memory_store, memory_dir
 from .transcript import read_session_signal
+
+# A PreCompact hook must not stall on a busy writer: fail open after this wait.
+_LOCK_WAIT_SECONDS = 5.0
 
 # How many changed-file paths to list before collapsing to "+k more".
 MAX_LISTED_FILES = 8
@@ -43,16 +46,17 @@ def render_entry(facts: BreadcrumbFacts, now: datetime) -> Section:
 
 def write_breadcrumb(context_dir: Path, facts: BreadcrumbFacts, now: datetime) -> None:
     """Prepend the breadcrumb to now.md, or update the existing breadcrumb
-    in place if the newest entry is already one."""
+    in place if the newest entry is already one. Holds ``context_write_lock``."""
     now_path = memory_dir(context_dir) / MemoryTier.NOW.value
-    preamble, sections = split_sections(read_text_or_empty(now_path))
     entry = render_entry(facts, now)
-    if sections and AUTO_BREADCRUMB_TAG in sections[0].heading:
-        new_sections = (entry, *sections[1:])
-    else:
-        new_sections = (entry, *sections)
-    text = render(preamble or TIER_HEADINGS[MemoryTier.NOW], new_sections)
-    write_text_atomic(now_path, text)
+    with context_write_lock(context_dir, timeout=_LOCK_WAIT_SECONDS):
+        preamble, sections = split_sections(read_text_or_empty(now_path))
+        if sections and AUTO_BREADCRUMB_TAG in sections[0].heading:
+            new_sections = (entry, *sections[1:])
+        else:
+            new_sections = (entry, *sections)
+        text = render(preamble or TIER_HEADINGS[MemoryTier.NOW], new_sections)
+        write_text_atomic(now_path, text)
 
 
 def _git_text(root: Path, *args: str) -> str:
@@ -124,5 +128,8 @@ def run_breadcrumb(*, root: Path, main_transcript: Path | None, now: datetime) -
     context_dir = root / ".context"
     ensure_memory_store(context_dir)
     facts = build_breadcrumb_facts(root, main_transcript)
-    write_breadcrumb(context_dir, facts, now)
+    try:
+        write_breadcrumb(context_dir, facts, now)
+    except TimeoutError:
+        return False  # a PreCompact hook fails open when another writer holds the lock
     return True
