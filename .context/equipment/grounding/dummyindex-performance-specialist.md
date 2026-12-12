@@ -12,6 +12,6 @@ Claude Code and Codex skills that index any codebase into a navigable .context/ 
 ## Recorded risks
 - The first-verify gate passes when any one core doc changed (`reconcile.py:689`). A small edit can prove a large source change. (`.context/features/index-lifecycle/concerns.md:3`)
 - A verify clears the acks of its feature (`reconcile.py:590`). Their reasons go with them unless a commit holds them. (`.context/features/index-lifecycle/concerns.md:4`)
-- A second run takes an upgrade lock older than 600 seconds (`context_upgrade.py:319`). A slow upgrade can run twice. (`.context/features/index-lifecycle/concerns.md:5`)
+- A crashed upgrade leaves its lock. A second run reclaims it after 600 seconds (`context_upgrade.py:340`). A heartbeat touches the lock of a live run, so a slow upgrade does not run twice (`context_upgrade.py:310-326`). (`.context/features/index-lifecycle/concerns.md:5`)
 - `rebuild --changed` leaves a stale stamp for `context upgrade` (`incremental.py:153`). Without the SessionStart hook the stamp stays old. (`.context/features/index-lifecycle/concerns.md:6`)
-- The `enriched_refresh.py:8` docstring says feature docs are never rewritten. The code regenerates `docs.md` and the index (`enriched_refresh.py:212`). (`.context/features/index-lifecycle/concerns.md:7`)
+- `source-stale` labels request review (`navigation_refresh.py:154`). Coverage does not prove a parser read every construct. (`.context/features/index-lifecycle/concerns.md:7`)

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "slug": "upgrade-path-open-findings",
+  "title": "Close the open upgrade-path audit findings: cache collision, legacy ownership, junctions, update flow, bloat",
+  "status": "planned",
+  "related_features": [
+    "index-lifecycle",
+    "audit-panel",
+    "preflight"
+  ],
+  "conventions": [
+    "conventions/coding-practices.md",
+    "conventions/data-access.md",
+    "conventions/folder-organization.md",
+    "conventions/naming.md",
+    "conventions/testing.md"
+  ],
+  "reused_symbols": []
+}
