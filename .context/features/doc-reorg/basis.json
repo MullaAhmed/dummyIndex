@@ -1,20 +1,20 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "39059661a898be9e456ecf66c5bc6050443b4789",
-    "plan.md": "de9855d5251e0f63ab68765fa2fe7b4b0434e1db",
-    "spec.md": "73f1dfafdf65e90f0fd2a865ed8fa792abdd6835"
+    "concerns.md": "f2c8b06073adc3353763af44a1abe2b6aacf4f07",
+    "plan.md": "59a8f498f427a214a036288c2317402a4ae1cc26",
+    "spec.md": "8f602a815a87a1fa5edadc4905ab81f5c6b3109f"
   },
   "feature_id": "doc-reorg",
   "files": {
     "dummyindex/context/cli/doc_reorg.py": "ad68b79281a2c36e1699365509a8cdb0cda552d3",
     "dummyindex/context/domains/doc_reorg/__init__.py": "43f6c71efa634b5f563b9b33e41cbca9ee35b96c",
-    "dummyindex/context/domains/doc_reorg/discovery.py": "e4bbd111d2568168e3d812adf75427f7f7d0822d",
+    "dummyindex/context/domains/doc_reorg/discovery.py": "1c61a26d9d1eca756e974eb4e582e90d4b3fba3a",
     "dummyindex/context/domains/doc_reorg/errors.py": "d2cf3a502d3ed35ee0a2df97df31142da65de49f",
     "dummyindex/context/domains/doc_reorg/models.py": "6abffe410d6d49e62a980a5613c1959632e343e2",
-    "dummyindex/context/domains/doc_reorg/safety.py": "d06b381e298e551f3e9e595dbf9057f01ac3ddc8",
+    "dummyindex/context/domains/doc_reorg/safety.py": "897be68da8877300a657b8aba2a4c48253437d44",
     "dummyindex/context/domains/equip/wiring/safety.py": "2c57abef88f10a3e8420058b8ec9cd08b162d20c",
-    "tests/context/domains/test_doc_reorg.py": "5cb135a0fac1a25f7320ecf815ca95813ef00253"
+    "tests/context/domains/test_doc_reorg.py": "4eae311771fc862d2aef3883080b1e9a7c4f9528"
   },
-  "verified_commit": "b99be9e4305951ddc50127e4e1033afd3735c3cf"
+  "verified_commit": "6f1a0a4d20cedd242a8d1c6d1bd9e199ac80fcf0"
 }

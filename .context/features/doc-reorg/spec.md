@@ -23,17 +23,17 @@ The reorg phase is always in the pipeline as Phase 5.5 (`dummyindex/skills/counc
 
 `restore` is not gated on purpose. Restore is the recovery path.
 
-**Backup.** It keeps the repo-relative layout and skips any doc that resolves outside the repo (`dummyindex/context/domains/doc_reorg/safety.py:87-98`). It appends `_doc_backups/` to `.context/.gitignore` (`dummyindex/context/domains/doc_reorg/safety.py:112,175-185`).
+**Backup.** It keeps the repo-relative layout and skips any doc that resolves outside the repo (`dummyindex/context/domains/doc_reorg/safety.py:89-100`). It appends `_doc_backups/` to `.context/.gitignore` before the first copy (`dummyindex/context/domains/doc_reorg/safety.py:84-85,176-186`). A failed copy then leaves no untracked backup file.
 
 ## Contracts
 
 The package re-exports the public surface (`dummyindex/context/domains/doc_reorg/__init__.py:10-28`):
 
-- `discover_doc_files(root: Path) -> tuple[Path, ...]` returns the absolute paths of every rewritable doc, deduplicated and sorted (`discovery.py:26-36`).
+- `discover_doc_files(root: Path) -> tuple[Path, ...]` returns the absolute paths of every rewritable doc, deduplicated and sorted. It drops a doc whose resolved path is outside the repo (`discovery.py:26-38`).
 - `git_is_clean(root: Path) -> bool | None` returns `True` for clean, `False` for dirty, and `None` when git is missing or fails (`dummyindex/context/domains/doc_reorg/safety.py:28-46`).
 - `require_clean_tree(root, *, allow_dirty=False) -> None` raises `DirtyTreeError` on a dirty or unknown tree (`dummyindex/context/domains/doc_reorg/safety.py:49-67`).
-- `backup_docs(root, files, *, timestamp=None) -> DocBackup` copies the docs, writes the manifest, and updates the gitignore. It raises `BackupError` on `OSError` (`dummyindex/context/domains/doc_reorg/safety.py:70-113`).
-- `restore_backup(root, backup_dir) -> RestoreResult` copies each doc back through a `.tmp` file and `replace`. It raises `BackupError` for a missing or invalid manifest and for an entry that escapes its directory (`dummyindex/context/domains/doc_reorg/safety.py:116-172`).
+- `backup_docs(root, files, *, timestamp=None) -> DocBackup` updates the gitignore, copies the docs, and writes the manifest. It raises `BackupError` on `OSError` (`dummyindex/context/domains/doc_reorg/safety.py:70-114`).
+- `restore_backup(root, backup_dir) -> RestoreResult` copies each doc back through a `.tmp` file and `replace`. It raises `BackupError` for a missing or invalid manifest and for an entry that escapes its directory (`dummyindex/context/domains/doc_reorg/safety.py:117-173`).
 - `DocReorgAction(str, Enum)` has `GUARD`, `LIST`, `BACKUP`, and `RESTORE` (`dummyindex/context/domains/doc_reorg/enums.py:8-14`).
 - `DocBackup` (frozen) holds `backup_dir`, `files`, and `created_at` (`models.py:9-22`).
 - `RestoreResult` (frozen) holds `backup_dir`, `restored`, `created_since`, and `skipped` (`models.py:25-46`).

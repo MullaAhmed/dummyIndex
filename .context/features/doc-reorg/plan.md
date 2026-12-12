@@ -29,10 +29,10 @@ The CLI parses the action and the scope, calls one domain function, and maps err
 
 **Upstream:**
 
-- `source_docs.discovery.discover_default_doc_paths` seeds the scope. Discovery then expands doc directories and keeps rewritable text (`discovery.py:13-15,30-36`). A change to default-doc discovery widens or narrows the reorg scope with no warning.
+- `source_docs.discovery.discover_default_doc_paths` seeds the scope. Discovery then expands doc directories and keeps rewritable text (`discovery.py:13-15,30-38`). A change to default-doc discovery widens or narrows the reorg scope with no warning.
 - The shared CLI helpers `parse_path_and_root`, `parse_kv_flags`, and `resolve_context_root` handle scope, root, and `--from` (`cli/doc_reorg.py:15,41-48`). Their flag rules live upstream.
 
-**Internal cycle, on purpose.** `restore_backup` calls `discover_doc_files` again to compute `created_since` (`dummyindex/context/domains/doc_reorg/safety.py:163-165`). So `safety` depends on `discovery` on the restore path. The same function defines the backup scope and the docs that appeared since. The price is a second discovery run.
+**Internal cycle, on purpose.** `restore_backup` calls `discover_doc_files` again to compute `created_since` (`dummyindex/context/domains/doc_reorg/safety.py:164-166`). So `safety` depends on `discovery` on the restore path. The same function defines the backup scope and the docs that appeared since. The price is a second discovery run.
 
 **Downstream:** the CLI is the only caller. Nothing imports `doc_reorg` internals.
 
@@ -44,9 +44,9 @@ The CLI parses the action and the scope, calls one domain function, and maps err
 - `files` holds the sorted, repo-relative POSIX paths that were captured.
 - `created_at` is the UTC stamp that names the folder.
 
-`backup_docs` writes it as `manifest.json` (`dummyindex/context/domains/doc_reorg/safety.py:101-108`).
+`backup_docs` writes it as `manifest.json` (`dummyindex/context/domains/doc_reorg/safety.py:103-110`).
 
-**`RestoreResult`** (frozen, `models.py:25-46`) is the outcome of a restore (`dummyindex/context/domains/doc_reorg/safety.py:167-172`):
+**`RestoreResult`** (frozen, `models.py:25-46`) is the outcome of a restore (`dummyindex/context/domains/doc_reorg/safety.py:168-173`):
 
 - `restored` lists docs that were overwritten or recreated.
 - `created_since` lists docs that exist now and are not in the backup. The reorg created them. Restore leaves them in place.
@@ -59,16 +59,16 @@ The CLI parses the action and the scope, calls one domain function, and maps err
 One pattern recurs: **refuse before you write**. Each gate aborts before the file it guards changes. The path-escape gate runs per entry, so an escape in a later entry stops the restore after the earlier entries were restored.
 
 1. **Reversibility gate.** `require_clean_tree` refuses to continue unless git can serve as the undo (`dummyindex/context/domains/doc_reorg/safety.py:49-67`). Both `guard` and `backup` call it (`cli/doc_reorg.py:55,77`).
-2. **Path-escape gate.** `restore_backup` raises `BackupError` when a manifest entry resolves outside `backup_dir` or `root`. The check runs before the write of that entry (`dummyindex/context/domains/doc_reorg/safety.py:137-149`).
-3. **Cleanup gate.** Each restore write goes to a `.tmp` file and then `replace`. A failed write removes its `.tmp` file (`dummyindex/context/domains/doc_reorg/safety.py:153-160`).
+2. **Path-escape gate.** `restore_backup` raises `BackupError` when a manifest entry resolves outside `backup_dir` or `root`. The check runs before the write of that entry (`dummyindex/context/domains/doc_reorg/safety.py:138-150`).
+3. **Cleanup gate.** Each restore write goes to a `.tmp` file and then `replace`. A failed write removes its `.tmp` file (`dummyindex/context/domains/doc_reorg/safety.py:154-161`).
 
 ## Key decisions
 
 - **Refuse on a dirty or unknown git state.** Without git there is no authoritative undo, so a promise of reversibility would be false (`dummyindex/context/domains/doc_reorg/safety.py:57-67`). `allow_dirty=True` is the one escape hatch, and it exists in the library only.
-- **Gitignore the backup.** `_ensure_backup_ignored` adds `_doc_backups/` so the snapshot does not dirty the tree that the guard certified clean (`dummyindex/context/domains/doc_reorg/safety.py:175-185`).
-- **Rewritable text only.** Discovery keeps four extensions and skips `.git`, `node_modules`, `.venv`, `venv`, `__pycache__`, `.context`, and dot directories (`discovery.py:19-23,42-44`). An in-place text edit must never corrupt a binary.
+- **Gitignore the backup.** `_ensure_backup_ignored` adds `_doc_backups/` so the snapshot does not dirty the tree that the guard certified clean (`dummyindex/context/domains/doc_reorg/safety.py:176-186`). It runs before the copy loop, so a failed copy leaves no untracked file (`dummyindex/context/domains/doc_reorg/safety.py:84-85`).
+- **Rewritable text only.** Discovery keeps four extensions and skips `.git`, `node_modules`, `.venv`, `venv`, `__pycache__`, `.context`, and dot directories (`discovery.py:19-23,52-54`). Discovery also drops a doc whose resolved path is outside the repo (`discovery.py:36-38`). An in-place text edit must never corrupt a binary.
 - **Restore reports and never deletes.** Restore recreates backed-up docs and lists `created_since`. It leaves `git clean -fd` to the user. A delete of a file that has no backup is the one irreversible act in the flow (`cli/doc_reorg.py:121-127`).
-- **Surface partial backups.** `skipped` makes a restore from a short or tampered backup report that fact (`dummyindex/context/domains/doc_reorg/safety.py:150-152`).
+- **Surface partial backups.** `skipped` makes a restore from a short or tampered backup report that fact (`dummyindex/context/domains/doc_reorg/safety.py:151-153`).
 - **Exit codes follow the cause.** Code 2 means a usage error: a bad or missing action, a missing `--from`, an unknown flag, or a restore `BackupError`. Code 1 means a refused guard, a refused backup, or a backup `BackupError` (`cli/doc_reorg.py:33-109`).
 - **Guard and backup share one gate.** Both call `require_clean_tree`, so the dirty-tree rule has one source (`cli/doc_reorg.py:50-60,72-82`).
 
