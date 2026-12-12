@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Shipped in v0.38.0 (installer/link, installer/install). The user waived the manual live-host check on 2026-12-12.",
+    "spec.md": "spec.md: Shipped in v0.38.0 (installer/link, installer/install). The user waived the manual live-host check on 2026-12-12."
+  },
+  "disposition": "superseded",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:symlink-single-source-install"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "symlink-single-source-install",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "bac27cd83aff14d681aeb4b86fbf8d39ca0e9d5b207b3ba3bd85684e7ca4c8c2",
+    "plan.md": "e7465aec1154c5a2b0045f29fb68cac304d07e4cec7d7ab192321720920ea5a3",
+    "proposal.json": "068f9c3f11b068d611dd91a967ba33c43bad6068c00b2961460ed8fe76319052",
+    "spec.md": "326494db2735ed242fedcf24f24f93b852f9883af7b3c0fd9c4896d0217cb909"
+  }
+}

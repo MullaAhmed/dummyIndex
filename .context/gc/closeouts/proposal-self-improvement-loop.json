@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Superseded by the evolve removal (a31b0148): dummyindex/evolve no longer exists.",
+    "spec.md": "spec.md: Superseded by the evolve removal (a31b0148): dummyindex/evolve no longer exists."
+  },
+  "disposition": "superseded",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:self-improvement-loop"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "self-improvement-loop",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "3dcf966fea45c86d83a48eca0bfdbf1825a38e11dd2558559f82f664570237a4",
+    "plan.md": "adda5926d478d6d9feda71ccea2a64a588d1f5dff14cdb74e79bd1ad3b180ad8",
+    "proposal.json": "20a59523b7d1b2d3aecabb2599c44c122b2323e51f051e71eff15e8b3f6ad1e8",
+    "spec.md": "6ae80ccfed508ff13e565af165cf5ad17ee64adeda7f62f80c92e0dccd591654"
+  }
+}

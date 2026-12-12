@@ -7,6 +7,13 @@
       "acked_sha": "16f89e3e82399d64fd454bfcd97a034a8ac9aedf",
       "reason": "Test-only change: the checklists move under .context/ to match the checklist_root contract (7e6e3707). No behavior change; build-loop docs already state the contract.",
       "ts": "2026-12-12T07:58:53.069903"
+    },
+    {
+      "feature_id": "behavior-gate",
+      "path": "tests/eval/behavior_gate.py",
+      "acked_sha": "90714808e40c1273664ee8d9be03e6fac3e20c9b",
+      "reason": "Docstring-only: the spec pointer moves from the deleted proposal to .context/features/behavior-gate/spec.md. No behavior change.",
+      "ts": "2026-12-12T19:18:30.943279"
     }
   ]
 }
