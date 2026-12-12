@@ -130,6 +130,7 @@ def assign_files(
     features_dir = features_dir.resolve()
     repo_root = repo_root.resolve()
 
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     feature_json = feat_dir / "feature.json"
     if not feature_json.is_file():
@@ -185,6 +186,7 @@ def unassign_files(
     features_dir = features_dir.resolve()
     repo_root = repo_root.resolve()
 
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     feature_json = feat_dir / "feature.json"
     if not feature_json.is_file():
@@ -311,6 +313,7 @@ def clear_pending_enrichment(features_dir: Path, feature_id: str) -> str | None:
     Raises ``FeatureRenameError`` only when the feature folder is missing.
     """
     features_dir = features_dir.resolve()
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     if not feat_dir.is_dir():
         raise FeatureRenameError(

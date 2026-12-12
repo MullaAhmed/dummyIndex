@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import functools
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -33,6 +34,17 @@ from .helpers import (
 from .indexes import _index_md_from_index_json, rebuild_index
 from .models import MergeResult, RenameResult
 from .scan import drop_feature, drop_nodes, rename_node
+
+_FLOW_ID_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
+
+
+def _validate_flow_id(value: str) -> str:
+    """Reject a flow id that is not one safe file name; the id is kept as written."""
+    if not _FLOW_ID_RE.fullmatch(value):
+        raise FeatureRenameError(
+            f"flow id {value!r} must be one plain name: letters, digits, '_', '-', '.'"
+        )
+    return value
 
 
 def _locked(op: Callable[..., Any]) -> Callable[..., Any]:
@@ -108,7 +120,7 @@ def rename_feature(
     """
     features_dir = features_dir.resolve()
     to_id = _validate_feature_id(to_id)
-    from_id = from_id.strip()
+    from_id = _validate_feature_id(from_id)
 
     src = features_dir / from_id
     dst = features_dir / to_id
@@ -198,7 +210,7 @@ def merge_feature(
     ``"merged-from:<from_id>"``). ``as_section`` must be in ``_VALID_MERGE_SECTIONS``.
     """
     features_dir = features_dir.resolve()
-    from_id = from_id.strip()
+    from_id = _validate_feature_id(from_id)
     into_id = _validate_feature_id(into_id)
     if from_id == into_id:
         raise FeatureRenameError(f"cannot merge feature {from_id!r} into itself")
@@ -301,6 +313,8 @@ def remove_flow(
     flow node from ``graph.json``. Re-running on a missing flow does not raise.
     """
     features_dir = features_dir.resolve()
+    feature_id = _validate_feature_id(feature_id)
+    flow_id = _validate_flow_id(flow_id)
     feat_dir = features_dir / feature_id
     if not feat_dir.is_dir():
         raise FeatureRenameError(f"feature folder {feat_dir} not found")
@@ -357,12 +371,13 @@ def write_section(
     Idempotent; written via tmp-file + rename.
     """
     features_dir = features_dir.resolve()
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     if not feat_dir.is_dir():
         raise FeatureRenameError(f"feature folder {feat_dir} not found")
 
     section = section.strip()
-    if not section or "/" in section or section.startswith("."):
+    if not section or "/" in section or "\\" in section or section.startswith("."):
         raise FeatureRenameError(f"invalid section name: {section!r}")
 
     # Allow .md extension to be either present or absent.
