@@ -2,8 +2,8 @@
   "basis_version": 2,
   "docs": {
     "concerns.md": "43cc8bf75decf999d9a92dff697b7d168b6818a4",
-    "plan.md": "75cae9032fff9136e6427fb121c53cb48f61c6c4",
-    "spec.md": "5838b61c7f06aa91fca1709ca9a11a103a76c2da",
+    "plan.md": "5768d2fe3d95f83d938f2a4a9515eb4d12a2ed76",
+    "spec.md": "3f654dc13231dd29ec56b65aca88a4ef5b745b39",
     "supporting.md": "7ef695af114760afb93562efba5c58fae01056f1"
   },
   "feature_id": "cli-dispatch",
@@ -19,7 +19,7 @@
     "dummyindex/context/cli/dev_pick.py": "70b6cc2da88e5664c99a28b0825b36a9e01c8012",
     "dummyindex/context/cli/equip/common.py": "69194481eaa10b7fd1c50bb0c40c9bdccf9974bd",
     "dummyindex/context/cli/features.py": "5d0c584ff4a7defbf71fdb5763f9e4aa6bd3a9b1",
-    "dummyindex/context/cli/help.py": "c4c548f8c8c6cddc6529da93b1ee73d9f1e44b6a",
+    "dummyindex/context/cli/help.py": "8602a43f164526b13762f3f333a3d47449ecb5de",
     "dummyindex/context/cli/hooks.py": "aac719448dc3f8c36c1a36ee40643570b4422fe4",
     "dummyindex/context/cli/init.py": "1264cc9a292608ba87f9ebafaae3d279883b6d5c",
     "dummyindex/context/cli/memory.py": "628c9808740678c19648d602048632b82b47140d",
@@ -37,7 +37,7 @@
     "dummyindex/context/domains/equip/enums.py": "6ba7d244e16454735c3e16d2822bb0d08d1f9280",
     "dummyindex/context/enums.py": "e3bc5bdae6b2ca3c1248f2b9aa2ebccf89c6d3cd",
     "tests/context/cli/test_check_index.py": "63a847b57a52a5b91c03875ed4f68fdf400a252c",
-    "tests/context/cli/test_cli_doc_sync.py": "14f8840b91e1762e66dd52ded9755bee0e4501d4",
+    "tests/context/cli/test_cli_doc_sync.py": "25fa330cadb5c68d5e915fcd222c865c17822005",
     "tests/context/cli/test_cli_doc_sync_policy_canary.py": "83a4fe6be2181fc76c0d1e52e826876619c5e3e3",
     "tests/context/cli/test_cli_output_encoding.py": "c3776ef0d8e006b150c023356526c274b1647b7d",
     "tests/context/cli/test_debt_statusline_dispatch.py": "dcb17a91d201b3ad1971a9641ba870cd5a4aabb3",
@@ -48,5 +48,5 @@
     "tests/context/cli/test_scope_vs_root.py": "7e5e8b743733421cd70d2fe83d91b18573abf159",
     "tests/context/cli/test_wire.py": "f2891bd3d4734978775131fc5f515e853634a597"
   },
-  "verified_commit": "510e46140055d8e9496ae6d3b91dfc8e1130d917"
+  "verified_commit": "dfc255fd0718c11b83b2a958efe3e910a1177411"
 }

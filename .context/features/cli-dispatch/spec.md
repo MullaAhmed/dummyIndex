@@ -45,13 +45,13 @@ Plain `check` also fails on a structurally broken `features/INDEX.json`. A dupli
 
 `graph` registers as one handler row (`dummyindex/context/cli/__init__.py:119`). Its verbs belong to the graph-query feature.
 
-The seam grew with the maintenance, fleet, restyle, requirements, upgrade, and features-list verbs. Each has one enum member (`dummyindex/context/enums.py:116`, `dummyindex/context/enums.py:149-152`, `dummyindex/context/enums.py:159`, `dummyindex/context/enums.py:161`). Each has one `_HANDLERS` row (`dummyindex/context/cli/__init__.py:102`, `dummyindex/context/cli/__init__.py:135-147`). Each has one help block (`dummyindex/context/cli/help.py:126`, `dummyindex/context/cli/help.py:525`, `dummyindex/context/cli/help.py:535`, `dummyindex/context/cli/help.py:594`, `dummyindex/context/cli/help.py:624`, `dummyindex/context/cli/help.py:647`, `dummyindex/context/cli/help.py:719`).
+The seam grew with the maintenance, fleet, restyle, requirements, upgrade, and features-list verbs. Each has one enum member (`dummyindex/context/enums.py:116`, `dummyindex/context/enums.py:149-152`, `dummyindex/context/enums.py:159`, `dummyindex/context/enums.py:161`). Each has one `_HANDLERS` row (`dummyindex/context/cli/__init__.py:102`, `dummyindex/context/cli/__init__.py:135-147`). Each has one help block (`dummyindex/context/cli/help.py:126`, `dummyindex/context/cli/help.py:525`, `dummyindex/context/cli/help.py:535`, `dummyindex/context/cli/help.py:602`, `dummyindex/context/cli/help.py:632`, `dummyindex/context/cli/help.py:655`, `dummyindex/context/cli/help.py:727`).
 
 `requirements` also has a closed verb enum, `RequirementsVerb` (`dummyindex/context/enums.py:164-170`). The guard `test_every_enum_member_has_a_handler` keeps the table total (`tests/context/cli/test_debt_statusline_dispatch.py:27`).
 
 `features-list --json` reads `features/INDEX.json` and prints it as one document. `--json` is required. Failures print an error envelope on stdout and exit `1`. Usage errors exit `2` (`dummyindex/context/cli/features.py:559-601`, `dummyindex/context/cli/help.py:126-132`). The mutating feature verbs exit `1` when another writer holds the `.context` write lock (`dummyindex/context/cli/features.py:35-39`, `dummyindex/context/cli/features.py:111-114`, `dummyindex/context/cli/features.py:314-315,546-547`). `refresh-indexes` does the same (`dummyindex/context/cli/refresh.py:35-42`).
 
-`EVOLVE` (`dummyindex/context/enums.py:160`) is a tombstone. Its `_HANDLERS` row points at `_evolve_removed` (`dummyindex/context/cli/__init__.py:87-90`, `dummyindex/context/cli/__init__.py:146`). With any argument it prints `evolve: removed; nothing to do` and returns 0. `evolve --help` says the verb is removed (`dummyindex/context/cli/help.py:690`). The next release removes the member, handler, and block (`tests/context/cli/test_evolve_tombstone.py:14-37`).
+`EVOLVE` (`dummyindex/context/enums.py:160`) is a tombstone. Its `_HANDLERS` row points at `_evolve_removed` (`dummyindex/context/cli/__init__.py:87-90`, `dummyindex/context/cli/__init__.py:146`). With any argument it prints `evolve: removed; nothing to do` and returns 0. `evolve --help` says the verb is removed (`dummyindex/context/cli/help.py:698`). The next release removes the member, handler, and block (`tests/context/cli/test_evolve_tombstone.py:14-37`).
 
 `reconcile-stamp --feature ID` verifies one feature and records its basis. It refuses to combine with `--force`, `--to`, or `--heal-orphaned` and exits 2 (`dummyindex/context/cli/reconcile.py:94-106`, `dummyindex/context/cli/reconcile.py:118-119`). An unknown feature or unreadable record exits 2. A feature that awaits enrichment, or whose docs did not change, exits 1 (`dummyindex/context/cli/reconcile.py:233-300`).
 
@@ -59,7 +59,7 @@ A bare `reconcile-stamp` refuses while any feature is drifted, any file is unass
 
 `memory session-start` prints only the memory block. A SessionStart hook never fails the session (`dummyindex/context/cli/memory.py:145-149`).
 
-Help is a read-only contract. Top-level help lists the canonical flag before the alias and labels it (`dummyindex/__main__.py:90-96`, `dummyindex/__main__.py:136-141`). `usage_for` extracts the exact subcommand block, falling back to full usage only defensively (`dummyindex/context/cli/help.py:820-840`). The `check` usage lists `--budget`, `--style`, `--refs`, and `--update-ratchet` (`dummyindex/context/cli/help.py:56-72`). Tests require `-h` and `--help` to return 0 without mutating the filesystem, for every context subcommand (`tests/context/cli/test_subcommand_help.py:26-49`).
+Help is a read-only contract. Top-level help lists the canonical flag before the alias and labels it (`dummyindex/__main__.py:90-96`, `dummyindex/__main__.py:136-141`). `usage_for` extracts the exact subcommand block, falling back to full usage only defensively (`dummyindex/context/cli/help.py:828-848`). The `check` usage lists `--budget`, `--style`, `--refs`, and `--update-ratchet` (`dummyindex/context/cli/help.py:56-72`). Tests require `-h` and `--help` to return 0 without mutating the filesystem, for every context subcommand (`tests/context/cli/test_subcommand_help.py:26-49`).
 
 `context hooks status` reports all five managed Claude events. It exits successfully only when all five are present (`dummyindex/context/cli/hooks.py:93-102`).
 
@@ -84,7 +84,7 @@ Two marker-delimited regions bound the scan: `test-anchor:policy-restatement` an
 - `_wire(out_root: Path, context_dir: Path, *, auto_yes: bool, prompt: Callable[[str], str]) -> int` classifies the ledger, prompts or reports, then prints a count summary (`dummyindex/context/cli/wire.py:47-138`).
 - `_wire_plugin(out_root: Path, entry: WiredEntry) -> bool` passes the same one-entry tuple to declaration and materialization. Declaration errors, needs-user results, or install errors return `False` (`dummyindex/context/cli/wire.py:186-206`).
 - `dispatch(argv: list[str]) -> int` prints usage for empty input, rejects unknown verbs with exit 2, and short-circuits any help token before the handler runs (`dummyindex/context/cli/__init__.py:151-167`).
-- `usage_for(sub: ContextSubcommand) -> str` returns every canonical help block whose opening line begins with the exact subcommand token, including nested verb lines (`dummyindex/context/cli/help.py:820-840`).
+- `usage_for(sub: ContextSubcommand) -> str` returns every canonical help block whose opening line begins with the exact subcommand token, including nested verb lines (`dummyindex/context/cli/help.py:828-848`).
 
 ## Examples
 

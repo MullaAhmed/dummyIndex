@@ -14,7 +14,7 @@ Default-plugin responsibility is split across two CLI surfaces. `context init` i
 - `dummyindex/context/cli/__init__.py` owns context dispatch: help interception, enum validation, and the complete handler table (`dummyindex/context/cli/__init__.py:65-167`).
 - `dummyindex/context/enums.py` owns `ContextSubcommand`, the closed command alphabet (`dummyindex/context/enums.py:101-161`). That includes `MAINTAIN`, `FLEET`, `RESTYLE`, `REQUIREMENTS`, `UPGRADE`, `FEATURES_LIST`, `DRIFT_ACK`, and the `EVOLVE` tombstone. It also holds `RequirementsVerb` and the scan wire-format enums `ScanEvidence` and `ScanViolationSeverity` that `scan-check` consumes (`dummyindex/context/enums.py:71-98`, `dummyindex/context/enums.py:164-170`).
 - `dummyindex/context/cli/common.py` owns cross-handler parsing primitives and the shared value-taking flag set (`dummyindex/context/cli/common.py:55-82`, `dummyindex/context/cli/common.py:112-158`).
-- `dummyindex/context/cli/help.py` owns the canonical context usage template and derives exact subcommand slices from it (`dummyindex/context/cli/help.py:798-840`).
+- `dummyindex/context/cli/help.py` owns the canonical context usage template and derives exact subcommand slices from it (`dummyindex/context/cli/help.py:806-848`).
 - The maintenance family follows a one-row pattern. `maintain`, `fleet`, `drift_ack`, `restyle`, `requirements`, and `upgrade` register through `_HANDLERS` rows only (`dummyindex/context/cli/__init__.py:135-147`). The `evolve` row points at `_evolve_removed` (`dummyindex/context/cli/__init__.py:87-90`, `dummyindex/context/cli/__init__.py:146`).
 - `dummyindex/context/cli/init.py` owns build and init parsing. It also owns the ordered reviewed-default post-build boundary and the closing upgrade step. `dummyindex/context/cli/wire.py` owns nonblocking interactive resolution of `config.wired` (`dummyindex/context/cli/init.py:17-238`, `dummyindex/context/cli/wire.py:27-206`).
 - `dummyindex/context/cli/check.py` owns `--budget`, `--style`, `--refs`, `--update-ratchet`, and the `features/INDEX.json` consistency check. Budget and style share `_run_ratchet_check` (`dummyindex/context/cli/check.py:77-92`, `dummyindex/context/cli/check.py:170-194`, `dummyindex/context/cli/check.py:236-332`).
@@ -31,7 +31,7 @@ Top-level aliases feed a context dispatcher. It validates one enum-backed comman
 2. `dispatch` prints full context help for empty or bare-help input. It constructs `ContextSubcommand` to reject unknown verbs. Failure returns exit 2 with canonical usage (`dummyindex/context/cli/__init__.py:151-161`).
 3. `_wants_help` scans the remaining tokens with the same value-taking flag set used by path parsing. Any help token short-circuits to `usage_for` before mandatory flags, prompts, or side effects (`dummyindex/context/cli/__init__.py:65-84`, `dummyindex/context/cli/__init__.py:162-167`).
 4. `_HANDLERS` maps every enum member to one `run(list[str]) -> int` function. The table is the only execution edge after validation (`dummyindex/context/cli/__init__.py:93-148`).
-5. `usage_for` slices one canonical template by word-bounded top-level command tokens. So `reconcile` cannot capture `reconcile-stamp` or `reconcile-gate` (`dummyindex/context/cli/help.py:807-840`).
+5. `usage_for` slices one canonical template by word-bounded top-level command tokens. So `reconcile` cannot capture `reconcile-stamp` or `reconcile-gate` (`dummyindex/context/cli/help.py:815-848`).
 
 ## Default-plugin orchestration flow
 
@@ -53,7 +53,7 @@ Top-level aliases feed a context dispatcher. It validates one enum-backed comman
 - **Selected-state continuity.** One `wired` tuple feeds declaration and materialization. Interactive wire narrows that invariant to a one-entry tuple (`dummyindex/context/cli/init.py:70-78`, `dummyindex/context/cli/wire.py:186-206`).
 - **Dual-stream result rendering.** Domain functions render `(info, warn)`. The CLI assigns stdout or stderr. Domain code does not print (`dummyindex/context/cli/init.py:79-84`).
 - **Prompt adapter with non-TTY guard.** `_PROMPT` is injectable. `--yes` bypasses it. Non-TTY input reports planned prompts without blocking (`dummyindex/context/cli/wire.py:22-24`, `dummyindex/context/cli/wire.py:90-100`).
-- **Doc-as-data slicing.** One help template serves full and per-command usage. Word-bounded extraction supports verb families without prefix collisions (`dummyindex/context/cli/help.py:798-840`).
+- **Doc-as-data slicing.** One help template serves full and per-command usage. Word-bounded extraction supports verb families without prefix collisions (`dummyindex/context/cli/help.py:806-848`).
 - **Shared parse alphabet.** `_FLAGS_TAKING_VALUE` drives both help scanning and path and root forwarding. The two token walkers cannot disagree about which token is a value (`dummyindex/context/cli/common.py:55-82`, `dummyindex/context/cli/common.py:112-158`).
 
 ## Dependencies and ownership
@@ -66,7 +66,7 @@ Top-level aliases feed a context dispatcher. It validates one enum-backed comman
 
 ## Data model
 
-The dispatcher carries `list[str]`, `ContextSubcommand`, handler callables, and integer exit codes. It persists nothing. `_HANDLERS` is the runtime routing table. `USAGE` is the canonical human contract (`dummyindex/context/cli/__init__.py:93-148`, `dummyindex/context/cli/help.py:758`).
+The dispatcher carries `list[str]`, `ContextSubcommand`, handler callables, and integer exit codes. It persists nothing. `_HANDLERS` is the runtime routing table. `USAGE` is the canonical human contract (`dummyindex/context/cli/__init__.py:93-148`, `dummyindex/context/cli/help.py:766`).
 
 `init` carries one local default-plugin state tuple: `(wired, default_plugins_enabled)`. The tuple comes from reread config, or from `default_wired()` only when config is absent. The same `wired` selection feeds both domain passes (`dummyindex/context/cli/init.py:62-78`). `wire` carries classified `(WiredEntry, WiredClass)` pairs. It also carries transient `wired_now`, `skipped`, and `remaining` buckets. It never rewrites the config ledger (`dummyindex/context/cli/wire.py:80-138`).
 
