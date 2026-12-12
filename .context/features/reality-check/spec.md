@@ -6,7 +6,7 @@
 
 Fact-check a feature's curated prose docs against the extraction backbone and the source on disk. After the council writes docs, the prose drifts from the code. The checker re-reads the docs and pulls out concrete claims. A claim is a call relation, a `path:line` citation or line range, or "class X has method Y". Each claim gets a verdict: `verified`, `contradicted`, or `ambiguous`. A contradiction can demote the feature `confidence` to `AMBIGUOUS`. A later clean run restores it.
 
-`plan.md` and `concerns.md` carry all claim kinds. `spec.md` is intent prose, so the checker reads only its `path:N` and `path:N-M` citations (`extract.py:13-16`, `verify.py:88-96`). The legacy essay docs are still read (`extract.py:19-27`).
+`plan.md` and `concerns.md` carry all claim kinds. `spec.md` is intent prose, so the checker reads only its `path:N` and `path:N-M` citations (`extract.py:13-16`, `verify.py:87-95`). The legacy essay docs are still read (`extract.py:19-27`).
 
 The cardinal rule: **absence is not proof of falsehood when the referent lives outside the repo.** A token rooted in stdlib or third-party code is `ambiguous`, never `contradicted` (`verify.py:280-302`). A basename that matches several files is `ambiguous` too (`verify.py:253-261`). The checker fact-checks grounding only. It never judges semantic or behavioral claims.
 
@@ -15,9 +15,9 @@ The cardinal rule: **absence is not proof of falsehood when the referent lives o
 Docs, their citations, `meta.json["root"]`, and the `--feature` id are untrusted input. Four guards apply:
 
 - **Path confinement.** Every concrete-path branch of `_resolve_cited_path` goes through `_confine` and `resolve_under_root` (`verify.py:238-255,264-277`). A path that resolves outside the root is `contradicted`, and the checker never opens it. The cases are an absolute path, a `../` escape, and a symlink whose real path leaves the tree. An in-root symlink stays valid.
-- **Trusted repo root.** `_trusted_repo_root` accepts the `meta.json` root only when it resolves to the parent of `.context/` or to the git toplevel. Any other value, such as a poisoned `"/"`, falls back to the git toplevel. With no toplevel, the parent of `.context/` is the root (`verify.py:483-508`).
-- **Read-target guard.** The resolved file must pass `is_safe_read_target` with a 16 MiB cap before the line count (`verify.py:35,196-202`). A symlink, a non-regular file, or an oversize file is `ambiguous`.
-- **Feature-id guard.** An id with `/`, `\`, `..`, or NUL is rejected at the CLI (`cli/reality_check.py:52-62`) and in the verifier (`verify.py:39-54`).
+- **Trusted repo root.** `_trusted_repo_root` accepts the `meta.json` root only when it resolves to the parent of `.context/` or to the git toplevel. Any other value, such as a poisoned `"/"`, falls back to the git toplevel. With no toplevel, the parent of `.context/` is the root (`verify.py:479-504`).
+- **Read-target guard.** The resolved file must pass `is_safe_read_target` with a 16 MiB cap before the line count (`verify.py:34,196-202`). A symlink, a non-regular file, or an oversize file is `ambiguous`.
+- **Feature-id guard.** An id with `/`, `\`, `..`, or NUL is rejected at the CLI (`cli/reality_check.py:52-62`) and in the verifier (`verify.py:38-53`).
 
 ## User-visible behavior
 
@@ -35,7 +35,7 @@ Docs, their citations, `meta.json["root"]`, and the `--feature` id are untrusted
 
 The package re-exports the public surface (`dummyindex/context/domains/reality_check/__init__.py:42-87`). The import path `dummyindex.context.domains.reality_check` is stable.
 
-- `reality_check_feature(context_dir, feature_id) -> RealityReport` (`verify.py:57-114`) runs extract, verify, and summarize. It raises `FileNotFoundError` for a missing folder and `ValueError` for an unsafe id.
+- `reality_check_feature(context_dir, feature_id) -> RealityReport` (`verify.py:56-114`) runs extract, verify, and summarize. It raises `FileNotFoundError` for a missing folder and `ValueError` for an unsafe id.
 - `write_report(feat_dir, report) -> tuple[Path, Path]` (`render.py:13-23`) writes both files with `write_text_atomic`. The JSON uses `sort_keys=True`.
 - `render_report_md(report) -> str` (`render.py:26-64`) returns the human summary.
 - `demote_feature_on_contradiction(features_dir, report) -> ConfidenceTransition | None` (`confidence.py:47-91`) sets `AMBIGUOUS` and stashes a valid prior value under `confidence_demoted_from`. It mirrors INDEX.json. An already-`AMBIGUOUS` feature returns `None`.

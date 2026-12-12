@@ -21,9 +21,9 @@ The package has five modules and a façade. They layer as models, extract, verif
 
 ## Architecture: extract, verify, mirror
 
-`reality_check_feature` (`verify.py:57-114`) loads four artefacts once (`verify.py:72-76`). The loaders are `_load_symbols`, `_load_call_edges`, `_load_file_paths`, and `_load_feature_files` (`verify.py:362-452`). Then three stages run:
+`reality_check_feature` (`verify.py:56-114`) loads four artefacts once (`verify.py:71-75`). The loaders are `_load_symbols`, `_load_call_edges`, `_load_file_paths`, and `_load_feature_files` (`verify.py:362-452`). Then three stages run:
 
-1. **Extract.** Four regexes turn backticked prose into typed claims (`extract.py:30-43`). The extractor drops duplicates on `(kind, subject.lower, object.lower)` (`extract.py:59`). `plan.md`, `concerns.md`, and the legacy docs give all kinds (`verify.py:79-87`). `spec.md` gives `file:line` claims only (`verify.py:88-96`).
+1. **Extract.** Four regexes turn backticked prose into typed claims (`extract.py:30-43`). The extractor drops duplicates on `(kind, subject.lower, object.lower)` (`extract.py:59`). `plan.md`, `concerns.md`, and the legacy docs give all kinds (`verify.py:78-86`). `spec.md` gives `file:line` claims only (`verify.py:87-95`).
 2. **Verify.** `_verify_claim` dispatches on `claim.kind` (`verify.py:117-219`). It returns a new claim through `_with_status` (`verify.py:321-330`). `_summarize` builds the frozen report (`verify.py:344-356`).
 3. **Mirror.** `confidence.py` reads `report.has_contradictions` and `report.feature_id` only. It is the one write-back into the index.
 
@@ -41,8 +41,8 @@ The domain reads `map/symbols.json`, `features/symbol-graph.json`, `map/files.js
 
 - `verify.py:15` imports `dev_pick.read_feature_files`. It is the one cross-domain edge.
 - `verify.py:16` imports `read_graph_payload` from `context.export.storage`.
-- `verify.py:17-22` imports four path guards from `context.pipeline.io`.
-- `verify.py:496` imports `resolve_recorded_root` from `context.build.meta`, lazily.
+- `verify.py:17-21` imports three path guards from `context.pipeline.io`.
+- `verify.py:492` imports `resolve_recorded_root` from `context.build.meta`, lazily.
 - `confidence.py:16` imports `ConfidenceLevel` from `context.pipeline.enums`.
 - `render.py:8` imports `write_text_atomic` from `context.shared.atomic_io`.
 

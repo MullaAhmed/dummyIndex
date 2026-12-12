@@ -10,19 +10,19 @@
 
 - **Deduplication ignores case.** The key lowercases subject and object (`extract.py:59`). Two citations that differ only in path case merge into one claim. On a case-sensitive checkout these are two files. The risk is low.
 
-- **Claim order is stable.** Claims append per doc in `_CANONICAL_DOCS` order, then `spec.md` last (`verify.py:79-96`). Regexes run in a fixed order (`extract.py:75-88`). The report round-trips for the same input. No concern.
+- **Claim order is stable.** Claims append per doc in `_CANONICAL_DOCS` order, then `spec.md` last (`verify.py:78-95`). Regexes run in a fixed order (`extract.py:75-88`). The report round-trips for the same input. No concern.
 
 ## Security
 
 - **Path confinement holds.** Every concrete-path branch goes through `_confine` and `resolve_under_root` (`verify.py:238-255,264-277`). The tests cover an absolute path, a `../` escape, an escaping symlink, and an in-root symlink (`test_reality_check.py:834-944`). `_FILE_LINE_RE` needs a `.ext` before the colon, so an extensionless path such as `/etc/passwd:1` never becomes a claim (`extract.py:39`, `test_reality_check.py:869-890`). No concern.
 
-- **The repo root is anchored.** A poisoned `meta.json` root of `"/"` falls back to the git toplevel (`verify.py:483-508`). The tests cover the dotted spelling and an unrelated outer repo (`test_reality_check.py:1068-1132`). No concern.
+- **The repo root is anchored.** A poisoned `meta.json` root of `"/"` falls back to the git toplevel (`verify.py:479-504`). The tests cover the dotted spelling and an unrelated outer repo (`test_reality_check.py:1068-1132`). No concern.
 
 - **MEDIUM: a symlink swap after the check is not closed.** `resolve_under_root` resolves the link (`verify.py:271`). The line count opens the path later (`verify.py:204`). A swap between the two lets the open follow a new target. The checker is a local auditor, so the team accepts the risk. The read guard still caps size and file type (`verify.py:196-202`).
 
 - **A false doc claim can force a demote.** `--demote` flips on `has_contradictions` (`cli/reality_check.py:82-87`, `models.py:43-45`). A doc author can write a false claim to lower the confidence. The CLI prints the delta (`cli/reality_check.py:91-95`), and a clean run reverses it. The risk is acceptable only when the docs are trusted input.
 
-- **The feature id has two guards.** The CLI rejects an unsafe id before any read (`cli/reality_check.py:52-62`). The verifier rejects it too (`verify.py:42-54`). Both tests exist (`test_reality_check.py:947-985`). No concern.
+- **The feature id has two guards.** The CLI rejects an unsafe id before any read (`cli/reality_check.py:52-62`). The verifier rejects it too (`verify.py:41-53`). Both tests exist (`test_reality_check.py:947-985`). No concern.
 
 ## Product surface
 
@@ -36,14 +36,12 @@
 
 - **Ambiguous verdicts never gate.** The exit code and the demote branch use `contradicted` only (`models.py:43-45`). External references, missing edges, and basename ties pass like verified claims (`verify.py:145-150,159-163,257-261`).
 
-- **The council skill text is stale.** It says `spec.md` is "not line-checked" and "skipped" (`dummyindex/skills/council/45-reality-check.md:4-5,25-26`). The code checks spec citations (`verify.py:88-96`). Fix the skill text.
+- **The council skill text is stale.** It says `spec.md` is "not line-checked" and "skipped" (`dummyindex/skills/council/45-reality-check.md:4-5,25-26`). The code checks spec citations (`verify.py:87-95`). Fix the skill text.
 
 - **Other feature docs go unread.** `supporting.md` and `flows/*.md` are not in `_CANONICAL_DOCS` or `_LINE_ONLY_DOCS` (`extract.py:13-27`). Citations in them are never checked.
 
 ## Maintainability
 
-- **The trusted root is recomputed for every claim.** `_trusted_repo_root` runs inside the claim loop (`verify.py:110`). Each call resolves paths, walks to the git toplevel, and reads `meta.json` (`verify.py:483-508`). Spec citations add many claims per feature. Fix: compute the root once above the loop.
+- **The trusted root is computed once per feature.** `repo_root = _trusted_repo_root(context_dir)` runs above the claim loop (`verify.py:97`). The loop reuses it (`verify.py:110`). The call resolves paths, walks to the git toplevel, and reads `meta.json` (`verify.py:479-504`). A test spies on the call count (`tests/context/domains/test_reality_check.py:1135-1154`). No concern.
 
-- **`_git_toplevel` has a dead branch.** Both outcomes of the `resolve_git_dir` test return `candidate` (`verify.py:466-468`). The test has no effect. Fix: drop the `resolve_git_dir` call and its import.
-
-- **The doc read loop is copied.** The `_CANONICAL_DOCS` loop and the `_LINE_ONLY_DOCS` loop differ only in the `kinds` argument (`verify.py:79-96`). Fix: share one reader.
+- **The doc read loop is copied.** The `_CANONICAL_DOCS` loop and the `_LINE_ONLY_DOCS` loop differ only in the `kinds` argument (`verify.py:78-95`). Fix: share one reader.
