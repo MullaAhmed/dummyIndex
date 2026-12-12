@@ -57,8 +57,8 @@ def build_graph(
 
     json_path = features_dir / "symbol-graph.json"
     _export_to_json(g, communities, str(json_path))
-    # The shared exporter ends without a final newline; this artifact is
-    # *committed* in consumer repos, so it must pass end-of-file-fixer.
+    # The shared exporter already ends with a newline. This artifact is
+    # *committed* in consumer repos, so the call guards end-of-file-fixer.
     normalize_eof_newline(json_path)
 
     artifacts: tuple[str, ...] = ()

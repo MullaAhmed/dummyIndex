@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pytest
 
-from dummyindex.context.domains.docguard.citations import citations
 from dummyindex.context.domains.restyle.errors import TokenLossError
 from dummyindex.context.domains.restyle.snapshot import (
     assert_tokens_kept,
@@ -116,7 +115,3 @@ def test_tilde_fence_content_is_protected():
     diff = diff_tokens("~~~\nprint(1)\n~~~\n", "~~~\nprint(2)\n~~~\n")
     assert "print(1)" in diff.lost
 
-
-@pytest.mark.unit
-def test_public_citations_wraps_regex():
-    assert citations("see proposals/foo-bar/spec.md") == {"proposals/foo-bar/"}

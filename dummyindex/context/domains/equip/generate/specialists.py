@@ -1,8 +1,9 @@
 """The GENERATED specialist family — first-class agents keyed by capability.
 
-Every templated specialist (db/security/performance/docs/search) generates on a
-bare ``equip apply``; ``add-specialist`` or a proposal capability only moves one to
-the front, keeping an applied specialist's hash-baselined identity stable. A
+Templated specialists (db/security/performance/docs/search) generate on a bare
+``equip apply`` only when the stack earns them: baseline ones on any non-generic
+stack, db and search only with evidence. ``add-specialist`` or a proposal capability
+only moves one to the front, keeping an applied specialist's hash-baselined identity stable. A
 capability with no template falls back to manifest-only adoption on purpose.
 Imports no sibling policy module, so :mod:`.adopt` stays template-agnostic.
 """

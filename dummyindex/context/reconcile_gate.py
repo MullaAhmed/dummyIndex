@@ -183,30 +183,6 @@ def render_multi_block(stale: Sequence[tuple[Path, DriftReport]], *, base: Path)
     return json.dumps({"decision": "block", "reason": " ".join(parts)})
 
 
-def render_advisory_block(
-    stale: Sequence[tuple[Path, DriftReport]], *, base: Path
-) -> str:
-    """Soft Stop block for an unreadable transcript: the gate can't confirm the
-    session edited source, so it asks to reconcile only if code changed."""
-    parts = [
-        "dummyindex reconcile gate (advisory): one or more `.context/` indexes "
-        "look stale, but this session's transcript was unreadable so the gate "
-        "could not confirm whether this session edited source. If this session "
-        "changed code, run the installed `/dummyindex` skill's reconcile "
-        "procedure. Verify each updated feature with `reconcile-stamp --feature "
-        "<id>` (if it refuses with unchanged docs and no doc update is needed, "
-        'use `drift-ack --feature <id> --path <file> --reason "<why>"` for each '
-        "file it lists); a bare `reconcile-stamp` then advances the anchor. "
-        "Then commit the refreshed index. If this session changed no code, you "
-        "can let it stop.",
-    ]
-    parts.extend(_render_section(ctx_root, report, base) for ctx_root, report in stale)
-    parts.append(
-        'To disable for a repo: set "auto_council": false in its .context/config.json.'
-    )
-    return json.dumps({"decision": "block", "reason": " ".join(parts)})
-
-
 def _gate_state_path(context_dir: Path) -> Path:
     """Per-session block-once memo (gitignored cache), like the memory nudge's."""
     return context_dir / "cache" / "reconcile-gate-state.json"

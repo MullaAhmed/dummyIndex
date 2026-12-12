@@ -119,11 +119,11 @@ def _inspect_settings(settings_path: Path) -> SettingsState:
                     if not isinstance(command, str):
                         command = ""
                     if REQUIREMENTS_SENTINEL in command:
-                        # Ours, but not the managed SessionStart hook: neither user nor ours.
+                        # Ours, but a requirements hook: neither user nor ours.
                         continue
                     if SENTINEL in command:
-                        # Only the event we actually install into (SessionStart)
-                        # counts as "our hook present"; a leftover legacy
+                        # Only a current install event counts as "our hook
+                        # present"; a leftover legacy
                         # sentinel under another event will be scrubbed, not
                         # refreshed, so it must not read as already-installed.
                         if event in CURRENT_CLAUDE_EVENTS:

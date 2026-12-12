@@ -21,7 +21,7 @@ _CONTEXT_WITHHELD = (
 )
 _MANAGED_CLAUDE_PATHS = (
     ".claude/CLAUDE.md  (managed block only — surrounding content preserved)",
-    ".claude/settings.json  (one additive SessionStart hook)",
+    ".claude/settings.json  (additive dummyindex hooks: UserPromptSubmit, SessionStart, Stop, PreCompact, PreToolUse)",
 )
 
 
@@ -141,12 +141,12 @@ def _claude_md_state(report: PreflightReport) -> str:
 def _settings_state(report: PreflightReport) -> str:
     s = report.settings
     if not s.exists:
-        return "absent — a new one with the SessionStart hook will be created"
+        return "absent — a new one with the dummyindex hooks will be created"
     if not s.parseable:
         return "present but unparseable — left untouched"
     if s.dummyindex_hook_present:
         return "present, dummyindex hook already installed (refreshed in place)"
-    return "present — the SessionStart hook will be added alongside your entries"
+    return "present — the dummyindex hooks will be added alongside your entries"
 
 
 def _git_state(report: PreflightReport) -> str:

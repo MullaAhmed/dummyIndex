@@ -4,8 +4,8 @@
 A full ``build_all`` would re-cluster a curated index and overwrite the council's
 taxonomy and docs (silent data loss). This rewrites only deterministic output: maps,
 ``conventions/naming.*``, ``source-docs/INDEX.*``, the symbol graph and its roll-ups,
-tree, meta, coverage and mechanical summary sections. ``features/INDEX.json``, feature
-docs, ``features/graph.json`` and council convention docs are never rewritten.
+tree, meta, coverage and mechanical summary sections. Curated feature docs and
+council convention docs are not rewritten; the feature index is rebuilt from ``feature.json``.
 """
 
 from __future__ import annotations
