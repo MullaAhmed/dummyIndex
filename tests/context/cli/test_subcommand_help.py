@@ -260,3 +260,14 @@ def test_ingest_help_uses_current_platform_selector(
     out = capsys.readouterr().out
     assert "--platform claude|agents|both" in out
     assert "--platform claude|codex|both" not in out
+
+
+@pytest.mark.unit
+def test_plan_update_help_names_the_stamp_step() -> None:
+    """The help text matches the drift footer: a stamp, not mtime, clears drift."""
+    from dummyindex.context.cli.help import usage_for
+
+    text = " ".join(usage_for(ContextSubcommand.PLAN_UPDATE).split())
+
+    assert "reconcile-stamp --feature <id>" in text
+    assert "clears naturally" not in text

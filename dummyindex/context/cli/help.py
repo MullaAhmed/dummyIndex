@@ -76,9 +76,10 @@ Subcommands:
                                     edited since the matching .context/
                                     feature docs were last touched. Output
                                     is empty when nothing is stale. Drift
-                                    clears naturally when the agent updates
-                                    a feature doc (its mtime advances past
-                                    the source's). --json swaps the body for
+                                    clears when a feature doc is updated and
+                                    `reconcile-stamp --feature <id>` records
+                                    it; `drift-ack` covers a file that needs
+                                    no doc change. --json swaps the body for
                                     a stable envelope: {edited, anchored:
                                     {unassigned_new_files, awaiting_enrichment,
                                     drifted_features}, suppressed, acked}.
