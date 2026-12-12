@@ -41,6 +41,8 @@ _VERSION_STAMP_NAME = "extraction-version"
 _MAX_ENTRY_AGE_DAYS = 30
 _MAX_TOTAL_BYTES = 64 * 1024 * 1024
 
+# Build state below is module-global: one build at a time per process. Two threads
+# that build together share the read cache and the prune start.
 # Cache dirs a build read or wrote; pruned once the build's own hits have refreshed.
 _BUILD_CACHE_DIRS: set[Path] = set()
 # Start of the outermost build; its prune never evicts an entry hit or written since.
@@ -63,6 +65,9 @@ def build_read_cache() -> Iterator[None]:
     Repeated :func:`read_source_bytes` calls for a path inside the block are
     served from memory after the first read. Nested entries reuse the outer
     cache; it is cleared on exit so a later build re-reads disk.
+
+    Single-threaded only: the cache and prune state are module globals, so a
+    second thread entering the block shares the first thread's cache.
     """
     global _BUILD_READ_CACHE, _BUILD_STARTED_AT
     if _BUILD_READ_CACHE is not None:
