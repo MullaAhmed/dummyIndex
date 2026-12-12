@@ -5,7 +5,7 @@
   "created_at": "2026-08-23T19:16:53+00:00",
   "dummyindex_version": "0.40.0",
   "file_count": 724,
-  "indexed_commit": "861ad5425b2daf8eea82a841e6ea7d6a44ce3aaa",
+  "indexed_commit": "a262da1c63ac7862d1473dbf5fa5dd854193e44a",
   "languages": [
     "powershell",
     "python",
@@ -15,5 +15,5 @@
   "root": ".",
   "schema_version": 2,
   "symbol_count": 8026,
-  "updated_at": "2026-12-12T14:29:45+00:00"
+  "updated_at": "2026-12-12T14:44:51+00:00"
 }
