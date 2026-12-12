@@ -21,7 +21,7 @@ CLI owns preparation and lifecycle orchestration. Domain modules own stack analy
 
 **Sourced items**: `is_sourced` marks upstream bodies, not templates (`dummyindex/context/domains/equip/lifecycle/status.py:123-125`). Refresh never rewrites them (`dummyindex/context/domains/equip/lifecycle/status.py:244-250`). Reset clears origin fields (`dummyindex/context/domains/equip/lifecycle/status.py:331-340`).
 
-**Task scope**: a proposal-only specialist is task scoped. Re-apply carries it forward only while a ref is live. Liveness comes from one GC function (`dummyindex/context/domains/equip/generate/fresh.py:33-76`).
+**Task scope**: a proposal-only specialist is task scoped. Re-apply renders it only while a ref is live, and GC retires the carried record. Liveness comes from one GC function (`dummyindex/context/domains/equip/generate/fresh.py:33-76`).
 
 `apply_patch` is the exact-once learning seam. It replaces one occurrence, updates content, baseline and version, then persists the manifest (`dummyindex/context/domains/equip/lifecycle/evolve.py:23-68`). Refresh and reset reuse `fresh_rendered`, as apply does (`dummyindex/context/domains/equip/generate/fresh.py:136-179`, `dummyindex/context/domains/equip/lifecycle/status.py:200-349`). Evolved or user-owned bodies never silently become fresh templates.
 

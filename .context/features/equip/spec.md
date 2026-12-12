@@ -25,7 +25,7 @@ Prepare identical capabilities for every host. Keep user ownership across genera
 
 `EquipmentItem` records source, capabilities, grounding, optional specialist invariants, version and `origin_hash`, plus plugin provenance (`dummyindex/context/domains/equip/models.py:77-118`). Optional `capability_id`, `package_version`, `package_source` and `package_sha256` identify the reusable template. `dimension` marks only dimensioned specialists. `project_binding` holds stack, commands, framework and convention paths. Schema stays v4 (`dummyindex/context/domains/equip/constants.py:13`).
 
-Each item also records `requested_by`, `scope` and `task_refs`. A baseline item is project scope. A proposal-only item is task scope with a `proposal:<slug>` ref. A re-apply drops a task-scoped specialist when its refs are finished (`dummyindex/context/cli/equip/dispatch.py:901-953`, `dummyindex/context/domains/equip/generate/fresh.py:33-76`). Apply carries forward unrelated plugins, adopted entries and stale-named generated entries.
+Each item also records `requested_by`, `scope` and `task_refs`. A baseline item is project scope. A proposal-only item is task scope with a `proposal:<slug>` ref. A re-apply stops re-rendering a task-scoped specialist when its refs are finished (`dummyindex/context/cli/equip/dispatch.py:901-953`, `dummyindex/context/domains/equip/generate/fresh.py:33-76`). Apply carries forward that record, unrelated plugins, adopted entries and stale-named generated entries.
 
 Specialist invariants are exact, slot-free literal substrings. Pristine renders must contain each one (`dummyindex/context/domains/equip/generate/specialists.py:173`, `tests/context/domains/equip/test_equip_specialist_invariants.py:60-70`). Manifest invariants are metadata only.
 

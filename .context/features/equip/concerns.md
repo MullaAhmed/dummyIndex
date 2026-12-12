@@ -3,7 +3,7 @@
 - `dummyindex/context/domains/equip/lifecycle/evolve.py:59-67`, `dummyindex/context/domains/equip/lifecycle/library.py:191-216`, `dummyindex/context/cli/equip/dispatch.py:624`, `dummyindex/context/cli/equip/dispatch.py:739` — the body is written before the manifest persists. A manifest-write failure leaves the body against the old baseline, and `status` reads it as user-owned. Inspect both files before retry. Exact-once patch text may be stale.
 - `dummyindex/context/cli/equip/library_verbs.py:35-56` — `store_items` silently skips agents whose body file is missing. A mid-store error returns 1 and keeps earlier entries.
 - `dummyindex/context/domains/equip/generate/adapters.py:117-120`, `dummyindex/context/domains/equip/generate/adapters.py:131-167` — a pointer counts as pristine when its skeleton matches. A hand-edited description is replaced on the next write.
-- `dummyindex/context/domains/equip/generate/fresh.py:161` — `fresh_rendered` calls `specialist_caps_from_manifest` without `context_dir`, but apply passes it (`dummyindex/context/cli/equip/dispatch.py:358`). A finished task-scoped specialist survives refresh and reset, then apply drops it.
+- `dummyindex/context/domains/equip/generate/fresh.py:161` — `fresh_rendered` calls `specialist_caps_from_manifest` without `context_dir`, but apply passes it (`dummyindex/context/cli/equip/dispatch.py:358`). Refresh and reset treat a finished task-scoped specialist as live. Apply stops rendering it.
 
 ## Sourcing
 
