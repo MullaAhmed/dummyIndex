@@ -27,6 +27,22 @@ from .retirement import (
 from .store import validate_slug
 
 _STATES = ("planned", "implemented", "evaluated", "applied", "verified")
+_MANIFEST_KEYS = frozenset(
+    {
+        "state",
+        "disposition",
+        "source_commit",
+        "reviewed_files",
+        "transfers",
+        "discarded",
+        "superseded",
+        "evidence",
+        "ownership",
+        "pending_verification",
+        "resolved_verification",
+        "resume_interrupted",
+    }
+)
 
 
 def closeout_workspace(
@@ -37,7 +53,8 @@ def closeout_workspace(
 ) -> dict:
     """Apply one reviewed transfer manifest; never delete the generated workspace.
 
-    Unknown keys, such as an old skill's ``learning_reflection``, are ignored.
+    An unknown manifest key, such as an old skill's ``learning_reflection``, is
+    an error: no key is dropped without notice.
     """
     if kind not in {"proposal", "audit"}:
         raise CloseoutError("closeout kind must be proposal or audit")
@@ -71,6 +88,11 @@ def closeout_from_file(context_dir: Path, kind: str, slug: str, path: Path) -> d
 def _close(context_dir: Path, workspace: Path, kind: str, manifest: dict) -> dict:
     if not isinstance(manifest, dict):
         raise CloseoutError("closeout manifest must be an object")
+    unknown = sorted(set(manifest) - _MANIFEST_KEYS)
+    if unknown:
+        raise CloseoutError(
+            "unknown closeout manifest key(s): " + ", ".join(map(str, unknown))
+        )
     inventory = workspace_inventory(workspace)
     path = receipt_path(context_dir, kind, workspace.name)
     committed = path.read_bytes() if path.exists() else None
