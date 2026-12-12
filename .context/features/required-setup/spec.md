@@ -12,19 +12,19 @@ A repo commits `.context/config.toml` to declare the setup that every dev needs.
 
 The file holds `schema_version` (now `1`), `[dummyindex] min_version`, `[[plugins]]` (`id`, `version`), `[[skills]]` (`name`, `from`), and `[equipment] require_native_adapters` (`dummyindex/context/domains/requirements/toml_io.py:86-147`). A version constraint is `>=X` or `==X`. The `~=` form is invalid (`dummyindex/context/domains/requirements/toml_io.py:49-54`). A skill `from` is `dummyindex`, `project`, or `plugin:<id>` (`dummyindex/context/domains/requirements/toml_io.py:57-65`). Unknown keys are kept as `extra`. A duplicate plugin id, a duplicate skill name, or a newer schema is an error.
 
-The first file is seeded from the `wired` ledger. Each plugin becomes a `>=` constraint from its pin, and an unreadable pin is dropped. All dummyindex family skills are listed. `min_version` is the CLI version when it is a release. `require_native_adapters` follows whether Claude hooks are wired (`dummyindex/context/domains/requirements/seed.py:24-64`). Onboarding, install, and `context upgrade` seed it once and never overwrite it (`dummyindex/context/build/context_upgrade.py:384-416`).
+The first file is seeded from the `wired` ledger. Each plugin becomes a `>=` constraint from its pin, and an unreadable pin is dropped. Family skills are listed only when Claude hooks are wired. `min_version` is the CLI version when it is a release. `require_native_adapters` follows whether Claude hooks are wired (`dummyindex/context/domains/requirements/seed.py:24-69`). Onboarding, install, and `context upgrade` seed it once and never overwrite it (`dummyindex/context/build/context_upgrade.py:405-437`).
 
-Writes edit only the lines that change, so hand-written comments survive. A write that would not yield the requested state is refused, and nothing is written (`dummyindex/context/domains/requirements/toml_io.py:430-448`). Unknown keys, `schema_version`, and a skill `from` cannot change in place (`dummyindex/context/domains/requirements/toml_io.py:381-427`).
+Writes edit only the lines that change, so hand-written comments survive. A write that would not yield the requested state is refused, and nothing is written (`dummyindex/context/domains/requirements/toml_io.py:430-452`). Unknown keys, `schema_version`, and a skill `from` cannot change in place (`dummyindex/context/domains/requirements/toml_io.py:381-427`).
 
 ### `requirements check [--json] [--root DIR]`
 
-It prints one row per requirement (`dummyindex/context/cli/requirements.py:125-177`). A row status is `satisfied`, `missing`, `version-mismatch`, `unknown`, or `invalid`. Exit code is `3` when any row is `missing` or `version-mismatch`, else `0` (`dummyindex/context/domains/requirements/check.py:60-63`). A missing file prints a note and exits `0`. An invalid file is one `invalid` row and exits `0`.
+It prints one row per requirement (`dummyindex/context/cli/requirements.py:125-177`). A row status is `satisfied`, `missing`, `version-mismatch`, `unknown`, or `invalid`. Exit code is `3` when any row is `missing` or `version-mismatch`, else `0`. Those two statuses form `UNMET_STATUSES` (`dummyindex/context/domains/requirements/check.py:34`, `dummyindex/context/domains/requirements/check.py:62-64`). A missing file prints a note and exits `0`. An invalid file is one `invalid` row and exits `0`.
 
-Row sources (`dummyindex/context/domains/requirements/check.py:35-57`):
-- **CLI.** `min_version` against the running version. A non-release build is `unknown`, never a gap (`dummyindex/context/domains/requirements/check.py:66-85`).
-- **Plugin.** It must be enabled in project or user settings and installed for the project. A `version` constraint is compared with the recorded version. An explicit `false` is `missing` with "disabled by you" (`dummyindex/context/domains/requirements/check.py:96-131`).
-- **Skill.** Origin `plugin` reuses the plugin row. Origin `project` needs a `SKILL.md` under `.claude/skills` or `.agents/skills`. Origin `dummyindex` compares the Claude skill-family stamp with `min_version` (`dummyindex/context/domains/requirements/check.py:134-188`).
-- **Equipment.** With `require_native_adapters`, each non-task item in `equipment.json` needs its native adapter file (`dummyindex/context/domains/requirements/check.py:191-219`).
+Row sources (`dummyindex/context/domains/requirements/check.py:37-59`):
+- **CLI.** `min_version` against the running version. A non-release build is `unknown`, never a gap (`dummyindex/context/domains/requirements/check.py:67-86`).
+- **Plugin.** It must be enabled in project or user settings and installed for the project. A `version` constraint is compared with the recorded version. An explicit `false` is `missing` with "disabled by you" (`dummyindex/context/domains/requirements/check.py:97-132`).
+- **Skill.** Origin `plugin` reuses the plugin row. Origin `project` needs a `SKILL.md` under `.claude/skills` or `.agents/skills`. Origin `dummyindex` compares the Claude skill-family stamp with `min_version` (`dummyindex/context/domains/requirements/check.py:135-189`).
+- **Equipment.** With `require_native_adapters`, each non-task item in `equipment.json` needs its native adapter file (`dummyindex/context/domains/requirements/check.py:192-220`).
 
 ### `requirements sync [--yes] [--local-only]`
 
@@ -34,26 +34,26 @@ A plugin install needs a trusted `(marketplace, repo)` pair from code, never fro
 
 ### `requirements gate` and `bypass`
 
-The `UserPromptSubmit` hook runs `gate`. It is warn-only. Unmet rows produce JSON with a `systemMessage` for the user and `additionalContext` for the model. Prompts that start with `/dummyindex`, `/plugin`, `/clear`, or `/exit` pass silently (`dummyindex/context/domains/requirements/gate.py:25`, `dummyindex/context/domains/requirements/gate.py:40-46`). An invalid file or an internal error passes the prompt with a short warning (`dummyindex/context/domains/requirements/gate.py:81-126`). A CLI error exits `0` and prints nothing (`dummyindex/context/cli/requirements.py:268-291`).
+The `UserPromptSubmit` hook runs `gate` and is warn-only. A `missing` or `version-mismatch` row gives a `systemMessage` for the user and `additionalContext` for the model. An `unknown` row stays silent. Prompts that start with `/dummyindex`, `/plugin`, `/clear`, or `/exit` pass silently (`dummyindex/context/domains/requirements/gate.py:26`, `dummyindex/context/domains/requirements/gate.py:41-47`). An invalid file or an internal error passes the prompt with a short warning (`dummyindex/context/domains/requirements/gate.py:83-128`). A CLI error exits `0` and prints nothing (`dummyindex/context/cli/requirements.py:268-291`).
 
-`DUMMYINDEX_ALLOW_UNMET_REQUIREMENTS=1` mutes the warning. So does `requirements bypass --hours N` with `N` from 1 to 24. It writes an expiring file under `.context/cache/` (`dummyindex/context/domains/requirements/gate.py:49-72`, `dummyindex/context/cli/requirements.py:294-322`). When every row is satisfied, the gate writes `.context/cache/requirements.ok` as a fast-path marker (`dummyindex/context/domains/requirements/gate.py:75-78`).
+`DUMMYINDEX_ALLOW_UNMET_REQUIREMENTS=1` mutes the warning. So does `requirements bypass --hours N` with `N` from 1 to 24. It writes an expiring file under `.context/cache/` (`dummyindex/context/domains/requirements/gate.py:50-73`, `dummyindex/context/cli/requirements.py:294-322`). When every row is satisfied, the gate writes `ok <cli_version>` to `.context/cache/requirements.ok` as a fast-path marker (`dummyindex/context/domains/requirements/gate.py:76-80`).
 
 ### Hooks
 
-`install_requirements_hooks` writes two Claude hooks marked with `DUMMYINDEX_REQUIREMENTS` (`dummyindex/context/hooks_requirements.py:132-154`). The gate hook exits when no `config.toml` exists. It skips the CLI while the marker is newer than every input file. It warns with the install command when the CLI is absent. Otherwise it runs `requirements gate || exit 0` (`dummyindex/context/hooks_requirements.py:48-82`).
+`install_requirements_hooks` writes two Claude hooks marked with `DUMMYINDEX_REQUIREMENTS` (`dummyindex/context/hooks_requirements.py:140-162`). The gate hook exits when no `config.toml` exists. It skips the CLI while the marker names the baked CLI version and is newer than every input file. The inputs include both skill-family stamp files. It warns with the install command when the CLI is absent. Otherwise it runs `requirements gate || exit 0` (`dummyindex/context/hooks_requirements.py:48-86`).
 
-The `SessionStart` hook reads the stamp in `.context/meta.json`. When it differs from the CLI version baked into the hook, it runs `context upgrade --if-stale`. It prints a banner on failure. Then it runs `requirements sync --local-only` (`dummyindex/context/hooks_requirements.py:92-109`). The global variant defers to a project that carries the sentinel (`dummyindex/context/hooks_requirements.py:42-46`). `uninstall_requirements_hooks` removes only sentinel entries.
+The `SessionStart` hook reads the stamp in `.context/meta.json`. When it differs from the CLI version baked into the hook, it runs `context upgrade --if-stale`. It prints a banner on failure. Then it runs `requirements sync --local-only` (`dummyindex/context/hooks_requirements.py:96-113`). The global variant defers to a project that carries the sentinel (`dummyindex/context/hooks_requirements.py:42-46`). `uninstall_requirements_hooks` removes only sentinel entries.
 
 ## Contracts
 
 - `read_requirements(path) -> Requirements | None` returns `None` for an absent file. It raises `RequirementsError` on bad TOML, bad values, or a newer schema (`dummyindex/context/domains/requirements/toml_io.py:161-168`).
-- `write_requirements(path, req) -> None` creates the file or edits it line by line (`dummyindex/context/domains/requirements/toml_io.py:430-448`).
-- `seed_requirements(wired, *, default_plugins_enabled, cli_version, claude_wired) -> Requirements` is pure (`dummyindex/context/domains/requirements/seed.py:39-64`).
-- `check_requirements(project_root, requirements, *, claude_config_dir, family_stamp, cli_version) -> tuple[RequirementRow, ...]` only reads (`dummyindex/context/domains/requirements/check.py:35-57`).
+- `write_requirements(path, req) -> None` creates the file or edits it line by line (`dummyindex/context/domains/requirements/toml_io.py:430-452`).
+- `seed_requirements(wired, *, default_plugins_enabled, cli_version, claude_wired) -> Requirements` is pure (`dummyindex/context/domains/requirements/seed.py:39-69`).
+- `check_requirements(project_root, requirements, *, claude_config_dir, family_stamp, cli_version) -> tuple[RequirementRow, ...]` only reads (`dummyindex/context/domains/requirements/check.py:37-59`).
 - `sync_requirements(project_root, requirements, *, approve, local_only, runner, confirm, claude_config_dir, family_stamp) -> SyncReport` (`dummyindex/context/domains/requirements/sync.py:65-133`).
-- `run_gate(project_root, stdin_text, *, claude_config_dir, family_stamp, cli_version, env, now=None) -> str` returns hook JSON or `""` (`dummyindex/context/domains/requirements/gate.py:81-126`).
+- `run_gate(project_root, stdin_text, *, claude_config_dir, family_stamp, cli_version, env, now=None) -> str` returns hook JSON or `""` (`dummyindex/context/domains/requirements/gate.py:83-128`).
 - `Requirements`, `PluginRequirement`, `SkillRequirement`, and `RequirementRow` are frozen dataclasses (`dummyindex/context/domains/requirements/models.py:19-51`). The closed alphabets are in `dummyindex/context/domains/requirements/enums.py:8-26`.
-- `config.read_config` overlays the toml plugins and non-family skills onto `wired` (`dummyindex/context/domains/config.py:501-518`).
+- `config.read_config` overlays the toml plugins and non-family skills onto `wired` (`dummyindex/context/domains/config.py:502-519`).
 
 ## Examples
 
@@ -75,4 +75,4 @@ from = "dummyindex"
 require_native_adapters = true
 ```
 
-A dev with CLI `0.38.0` sends a prompt. The gate returns a warning that lists `dummyindex is version-mismatch: CLI 0.38.0 is below min_version 0.39.0`. The prompt still runs (`dummyindex/context/domains/requirements/gate.py:151-164`).
+A dev with CLI `0.38.0` sends a prompt. The gate returns a warning that lists `dummyindex is version-mismatch: CLI 0.38.0 is below min_version 0.39.0`. The prompt still runs (`dummyindex/context/domains/requirements/gate.py:153-168`).

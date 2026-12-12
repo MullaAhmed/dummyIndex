@@ -1,33 +1,33 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "e6e91e04979fab306a40d9e892519bdea193431f",
-    "plan.md": "0a8f96234829c89470d10bfac262da32a89963d8",
-    "spec.md": "d1e7affeccff639860a35f2941357d9441126038"
+    "concerns.md": "c92520ecaaed35c32fb1669ab8541d3770716060",
+    "plan.md": "ab95f4463933fee16f7658ba16743ac317ccff3d",
+    "spec.md": "e6b95657a8927f57988e032357b8c1d6d828ac06"
   },
   "feature_id": "required-setup",
   "files": {
     "dummyindex/context/cli/requirements.py": "6eff18f871542db9202c25153c8d4f2642b1a0ad",
     "dummyindex/context/domains/requirements/__init__.py": "08237c14fe6a067f5673c0c141fdce59d810e85b",
-    "dummyindex/context/domains/requirements/check.py": "e3680733827d1c0e9a32610ffaa2e91d6e051ea4",
+    "dummyindex/context/domains/requirements/check.py": "2465bd41e2f0546bbcab4615de1b6efe39d9e136",
     "dummyindex/context/domains/requirements/constants.py": "c4fc5b40eb9f06b44e626230f99d974499156701",
     "dummyindex/context/domains/requirements/enums.py": "b23ad8aee4cdde80db615eea50d6981d44ec8fa2",
     "dummyindex/context/domains/requirements/errors.py": "dc0a9c059c64c1ec3b5933cac90587f5dceb6fd5",
-    "dummyindex/context/domains/requirements/gate.py": "0aea30b3de8f47568bb6a977289b8b952d722116",
+    "dummyindex/context/domains/requirements/gate.py": "8cb76b18ec078c01d1fd61de3c1069c0e6b45a74",
     "dummyindex/context/domains/requirements/models.py": "31ce1de0de2785a7ff06011c914bf631af14009b",
-    "dummyindex/context/domains/requirements/seed.py": "57edf00243c9cb5ebce1dfab023b76bb29028ecc",
+    "dummyindex/context/domains/requirements/seed.py": "4f91ee7598344bc95ea8f3e1c73558da1415d20e",
     "dummyindex/context/domains/requirements/sync.py": "e7d2264b4ab530bc78c8d9920de8f153cb202029",
-    "dummyindex/context/domains/requirements/toml_io.py": "6cc659eef37959b298abfc7e0c5acf25102187e4",
-    "dummyindex/context/hooks_requirements.py": "e6fced4d03292c2bf95dc6e0aa3b32e919ca5f3c",
+    "dummyindex/context/domains/requirements/toml_io.py": "f798c865e2e3c5d5d91af7d062e40eb3d7640356",
+    "dummyindex/context/hooks_requirements.py": "e84330eb1d0b501d645e39cb3ab63c2a5c4b25c4",
     "tests/context/cli/test_requirements_cli.py": "771bdff3ed9e827b7ae9f1d5201d64764d887fb8",
     "tests/context/domains/requirements/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-    "tests/context/domains/requirements/test_check.py": "e93e03342f95b5bb7ce4e0cb3ba8b62189c1055f",
-    "tests/context/domains/requirements/test_gate.py": "1ee500506241fa82553b488758ae770b75369299",
-    "tests/context/domains/requirements/test_seed.py": "8dc8804aa7d3483520ed8dd32c42fb73db08b989",
+    "tests/context/domains/requirements/test_check.py": "471c04c194a6d8bd1330ee16da3e5b2c3c7c6dc4",
+    "tests/context/domains/requirements/test_gate.py": "ef6793ffeddd49a8dea08dee0e6b40cc62b0072d",
+    "tests/context/domains/requirements/test_seed.py": "6a5178a9daef0a55363213f35d7eadb5690a8f28",
     "tests/context/domains/requirements/test_sync.py": "bc74224a3517d41481ea73c396720e147d82e770",
     "tests/context/domains/requirements/test_toml_io.py": "fd9461bb2b6d3cb9d8f2825ff13984dcbcbc6163",
-    "tests/context/test_hooks_requirements.py": "4608c904ef3622a465c2315c19bfa12651d8e459",
+    "tests/context/test_hooks_requirements.py": "6138cc930a368bea5865ec059b6cd1868f730ba6",
     "tests/context/test_update_path_hook.py": "313110f12e3e1444951f320e3f27f76bbff659b3"
   },
-  "verified_commit": "c8852938e9052d9c5d4bc9506bb84faaeb2ec754"
+  "verified_commit": "93e8da8c77ddc3b9baacfe810711cff089036805"
 }
