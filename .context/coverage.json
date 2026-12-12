@@ -6405,7 +6405,9 @@
       "path": "tests/context/domains/test_proposals_deferred_closeout.py",
       "language": "python",
       "symbols": 6,
-      "owners": [],
+      "owners": [
+        "proposals"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7546,7 +7548,6 @@
     "tests/context/domains/test_buildloop_lint_structural.py",
     "tests/context/domains/test_buildloop_liveness.py",
     "tests/context/domains/test_buildloop_receipt_check.py",
-    "tests/context/domains/test_proposals_deferred_closeout.py",
     "tests/context/domains/test_sessions.py",
     "tests/context/domains/toolkit/__init__.py",
     "tests/context/domains/toolkit/conftest.py",

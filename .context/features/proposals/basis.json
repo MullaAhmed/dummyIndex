@@ -1,0 +1,26 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "88df455a737376b7711dd87e326e40d9f0d94695",
+    "plan.md": "ab82854ed20beee7d2a313df03dcc8b06bc81a74",
+    "spec.md": "43d7512f2bfd4c9e7ed4476b70f7a96be9bf1f78"
+  },
+  "feature_id": "proposals",
+  "files": {
+    "dummyindex/context/cli/propose.py": "985011084abff6bd333b9203635adb6e22c2a010",
+    "dummyindex/context/domains/proposals/__init__.py": "3b24a1b5fc1096ae68024c855ed399e2b8d02ac6",
+    "dummyindex/context/domains/proposals/closeout.py": "786e0020f48760f4910b52d29e6c2a126c151b19",
+    "dummyindex/context/domains/proposals/draft.py": "b5a048206d88cd469245f10fc879877f9a93afea",
+    "dummyindex/context/domains/proposals/enums.py": "9e9df28be4863193c371ca7c7afc200d0d541643",
+    "dummyindex/context/domains/proposals/errors.py": "d2ba4902d9f57ee56468014bc5ac5a8532565a3e",
+    "dummyindex/context/domains/proposals/models.py": "184940a24dc35e25f1435ea10e6b3f6e44bd8a81",
+    "dummyindex/context/domains/proposals/retirement.py": "f1a2706969e3987603a54f5508283c85ea5b95c7",
+    "dummyindex/context/domains/proposals/scan.py": "b78bc95fd5746ab2c792b40e3ebcce13538608d6",
+    "dummyindex/context/domains/proposals/store.py": "a7c8e4084571cf90e0b97e124b50ffb95416d50a",
+    "tests/context/domains/test_closeout.py": "a1c9b66d033b40ee32c69afce9c87be7de6c7bd5",
+    "tests/context/domains/test_closeout_draft.py": "fc5f44755fef3ea52665f806efd522f77f143938",
+    "tests/context/domains/test_proposals_deferred_closeout.py": "a4014b4068440fb94e7e99a01eda4b0e63aa6375",
+    "tests/context/domains/test_propose.py": "d8ab0d00a3d8c963da9bcc17ba36a7643dda4408"
+  },
+  "verified_commit": "4c178914f50b0f36d84b9fdb98fe68d7734dc17c"
+}

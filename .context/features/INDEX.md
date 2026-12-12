@@ -29,7 +29,7 @@ _34 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Scoped maintenance`](./maintenance/) | 83 | 10 | 2 | 0 | EXTRACTED |
 | [`Managed doc homes`](./managed-doc-homes/) | 210 | 23 | 0 | 0 | EXTRACTED |
 | [`Preflight inventory & ownership`](./preflight/) | 81 | 9 | 1 | 0 | INFERRED |
-| [`Proposal store & scaffolding`](./proposals/) | 115 | 13 | 2 | 0 | INFERRED |
+| [`Proposal store & scaffolding`](./proposals/) | 130 | 14 | 2 | 0 | INFERRED |
 | [`Reality-check verifier`](./reality-check/) | 89 | 8 | 2 | 0 | INFERRED |
 | [`Release & test scaffolding`](./repo-tooling/) | 112 | 29 | 10 | 0 | INFERRED |
 | [`Required-setup manifest and gate`](./required-setup/) | 293 | 21 | 0 | 0 | EXTRACTED |

@@ -169,7 +169,7 @@
         "id": "proposals",
         "label": "Proposal store & scaffolding",
         "kind": "service",
-        "sub": "13 files",
+        "sub": "14 files",
         "detail": "The `context/domains/proposals/` domain + `cli/propose.py` that scan, model and persist `.context/proposals/<slug>/` planning artifacts.",
         "sourceRef": "dummyindex/context/cli/propose.py",
         "symbolRef": "errors_closeouterror",
@@ -624,6 +624,11 @@
         "kind": "calls"
       },
       {
+        "from": "proposals",
+        "to": "build-loop",
+        "kind": "calls"
+      },
+      {
         "from": "reality-check",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -739,11 +744,6 @@
         "kind": "calls"
       },
       {
-        "from": "proposals",
-        "to": "build-loop",
-        "kind": "calls"
-      },
-      {
         "from": "usage-report",
         "to": "install-surface",
         "kind": "calls"
@@ -840,6 +840,11 @@
       },
       {
         "from": "proposals",
+        "to": "extraction-pipeline",
+        "kind": "calls"
+      },
+      {
+        "from": "proposals",
         "to": "gc",
         "kind": "calls"
       },
@@ -911,11 +916,6 @@
       {
         "from": "proposals",
         "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "proposals",
-        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
