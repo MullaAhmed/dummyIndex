@@ -1478,7 +1478,9 @@
       "path": "dummyindex/context/domains/equip/generate/fresh.py",
       "language": "python",
       "symbols": 8,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -1496,7 +1498,9 @@
       "path": "dummyindex/context/domains/equip/generate/grounding.py",
       "language": "python",
       "symbols": 17,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -4664,7 +4668,9 @@
       "path": "tests/context/cli/equip/test_equip_install_writeback.py",
       "language": "python",
       "symbols": 5,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -5545,7 +5551,9 @@
       "path": "tests/context/domains/equip/test_equip_grounding.py",
       "language": "python",
       "symbols": 13,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -6695,7 +6703,9 @@
       "path": "tests/context/output/test_equip_template_style.py",
       "language": "python",
       "symbols": 2,
-      "owners": [],
+      "owners": [
+        "equip"
+      ],
       "state": "indexed",
       "reason": ""
     },
@@ -7512,8 +7522,6 @@
   "unassigned": [
     "dummyindex/context/cli/sessions.py",
     "dummyindex/context/cli/toolkit.py",
-    "dummyindex/context/domains/equip/generate/fresh.py",
-    "dummyindex/context/domains/equip/generate/grounding.py",
     "dummyindex/context/domains/gc/equipment.py",
     "dummyindex/context/domains/gc/liveness.py",
     "dummyindex/context/domains/gc/recoverable.py",
@@ -7562,12 +7570,10 @@
     "dummyindex/evolve/probation/rules.py",
     "dummyindex/evolve/probation/store.py",
     "dummyindex/evolve/probation/sync.py",
-    "tests/context/cli/equip/test_equip_install_writeback.py",
     "tests/context/cli/test_check_index.py",
     "tests/context/cli/test_closeout_exit_codes.py",
     "tests/context/cli/test_sessions_cli.py",
     "tests/context/cli/test_toolkit_cli.py",
-    "tests/context/domains/equip/test_equip_grounding.py",
     "tests/context/domains/gc/test_enumerate_families.py",
     "tests/context/domains/gc/test_equipment_candidates.py",
     "tests/context/domains/gc/test_equipment_delete.py",
@@ -7585,7 +7591,6 @@
     "tests/context/domains/toolkit/test_schemas.py",
     "tests/context/domains/toolkit/test_source.py",
     "tests/context/domains/toolkit/test_tree_snapshot.py",
-    "tests/context/output/test_equip_template_style.py",
     "tests/context/shared/test_atomic_io_lock.py",
     "tests/context/test_drift_basis_v2.py",
     "tests/context/test_reconcile_gate_wording.py",

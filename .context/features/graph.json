@@ -19,7 +19,7 @@
         "id": "equip",
         "label": "Project equipment toolkit",
         "kind": "service",
-        "sub": "113 files",
+        "sub": "118 files",
         "detail": "Renders and evolves a project-tuned Claude Code toolkit (agents, specialists, hooks) and acts as a plugin manager, spanning `context/domains/equip/` (generate/plugins/lifecycle/wiring) and `cli/equip\u2026",
         "sourceRef": "dummyindex/__init__.py",
         "symbolRef": "enums_confidencelevel",
@@ -364,12 +364,12 @@
         "kind": "calls"
       },
       {
-        "from": "audit-panel",
+        "from": "index-lifecycle",
         "to": "equip",
         "kind": "calls"
       },
       {
-        "from": "index-lifecycle",
+        "from": "audit-panel",
         "to": "equip",
         "kind": "calls"
       },
@@ -399,6 +399,11 @@
         "kind": "calls"
       },
       {
+        "from": "feature-taxonomy",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "proposals",
         "to": "equip",
         "kind": "calls"
@@ -420,11 +425,6 @@
       },
       {
         "from": "tree-enrich",
-        "to": "equip",
-        "kind": "calls"
-      },
-      {
-        "from": "feature-taxonomy",
         "to": "equip",
         "kind": "calls"
       },
@@ -456,6 +456,11 @@
       {
         "from": "extraction-pipeline",
         "to": "graph-query",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "equip",
         "kind": "calls"
       },
       {
@@ -509,11 +514,6 @@
         "kind": "calls"
       },
       {
-        "from": "gc",
-        "to": "equip",
-        "kind": "calls"
-      },
-      {
         "from": "graph-query",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -549,6 +549,11 @@
         "kind": "calls"
       },
       {
+        "from": "equip",
+        "to": "build-loop",
+        "kind": "calls"
+      },
+      {
         "from": "extraction-pipeline",
         "to": "index-lifecycle",
         "kind": "calls"
@@ -574,6 +579,11 @@
         "kind": "calls"
       },
       {
+        "from": "source-docs",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "cli-dispatch",
         "to": "install-surface",
         "kind": "calls"
@@ -589,13 +599,8 @@
         "kind": "calls"
       },
       {
-        "from": "source-docs",
-        "to": "equip",
-        "kind": "calls"
-      },
-      {
         "from": "equip",
-        "to": "build-loop",
+        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
@@ -604,13 +609,13 @@
         "kind": "calls"
       },
       {
-        "from": "equip",
-        "to": "extraction-pipeline",
+        "from": "doc-reorg",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
-        "from": "doc-reorg",
-        "to": "cli-dispatch",
+        "from": "equip",
+        "to": "audit-panel",
         "kind": "calls"
       },
       {
@@ -656,11 +661,6 @@
       {
         "from": "council",
         "to": "feature-taxonomy",
-        "kind": "calls"
-      },
-      {
-        "from": "equip",
-        "to": "audit-panel",
         "kind": "calls"
       },
       {
@@ -929,6 +929,11 @@
         "kind": "calls"
       },
       {
+        "from": "maintenance",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "preflight",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -1006,6 +1011,11 @@
       {
         "from": "equip",
         "to": "install-surface",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "preflight",
         "kind": "calls"
       },
       {
@@ -1165,12 +1175,17 @@
       },
       {
         "from": "equip",
+        "to": "context-query",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
         "to": "council",
         "kind": "calls"
       },
       {
         "from": "equip",
-        "to": "preflight",
+        "to": "doc-budget",
         "kind": "calls"
       },
       {
@@ -1241,11 +1256,6 @@
       {
         "from": "maintenance",
         "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "maintenance",
-        "to": "equip",
         "kind": "calls"
       },
       {

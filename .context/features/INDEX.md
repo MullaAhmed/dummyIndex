@@ -16,7 +16,7 @@ _34 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Technical-debt ledger`](./debt-ledger/) | 44 | 7 | 0 | 0 | INFERRED |
 | [`Doc budget ratchet`](./doc-budget/) | 252 | 28 | 0 | 0 | EXTRACTED |
 | [`Documentation reorganizer`](./doc-reorg/) | 33 | 8 | 0 | 0 | INFERRED |
-| [`Project equipment toolkit`](./equip/) | 959 | 113 | 39 | 0 | INFERRED |
+| [`Project equipment toolkit`](./equip/) | 1013 | 118 | 39 | 0 | INFERRED |
 | [`Extraction & graph backbone`](./extraction-pipeline/) | 313 | 50 | 9 | 0 | INFERRED |
 | [`Feature taxonomy engine`](./feature-taxonomy/) | 497 | 44 | 6 | 0 | INFERRED |
 | [`Fleet orchestration`](./fleet/) | 147 | 6 | 2 | 0 | EXTRACTED |

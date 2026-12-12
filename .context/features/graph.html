@@ -548,12 +548,12 @@ aside li.member .ref {
         "to": "equip"
       },
       {
-        "from": "audit-panel",
+        "from": "index-lifecycle",
         "kind": "calls",
         "to": "equip"
       },
       {
-        "from": "index-lifecycle",
+        "from": "audit-panel",
         "kind": "calls",
         "to": "equip"
       },
@@ -583,6 +583,11 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
+        "from": "feature-taxonomy",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "proposals",
         "kind": "calls",
         "to": "equip"
@@ -604,11 +609,6 @@ aside li.member .ref {
       },
       {
         "from": "tree-enrich",
-        "kind": "calls",
-        "to": "equip"
-      },
-      {
-        "from": "feature-taxonomy",
         "kind": "calls",
         "to": "equip"
       },
@@ -641,6 +641,11 @@ aside li.member .ref {
         "from": "extraction-pipeline",
         "kind": "calls",
         "to": "graph-query"
+      },
+      {
+        "from": "gc",
+        "kind": "calls",
+        "to": "equip"
       },
       {
         "from": "session-memory",
@@ -693,11 +698,6 @@ aside li.member .ref {
         "to": "index-lifecycle"
       },
       {
-        "from": "gc",
-        "kind": "calls",
-        "to": "equip"
-      },
-      {
         "from": "graph-query",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -733,6 +733,11 @@ aside li.member .ref {
         "to": "feature-taxonomy"
       },
       {
+        "from": "equip",
+        "kind": "calls",
+        "to": "build-loop"
+      },
+      {
         "from": "extraction-pipeline",
         "kind": "calls",
         "to": "index-lifecycle"
@@ -758,6 +763,11 @@ aside li.member .ref {
         "to": "equip"
       },
       {
+        "from": "source-docs",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "cli-dispatch",
         "kind": "calls",
         "to": "install-surface"
@@ -773,14 +783,9 @@ aside li.member .ref {
         "to": "cli-dispatch"
       },
       {
-        "from": "source-docs",
-        "kind": "calls",
-        "to": "equip"
-      },
-      {
         "from": "equip",
         "kind": "calls",
-        "to": "build-loop"
+        "to": "extraction-pipeline"
       },
       {
         "from": "tree-enrich",
@@ -788,14 +793,14 @@ aside li.member .ref {
         "to": "index-lifecycle"
       },
       {
-        "from": "equip",
-        "kind": "calls",
-        "to": "extraction-pipeline"
-      },
-      {
         "from": "doc-reorg",
         "kind": "calls",
         "to": "cli-dispatch"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
+        "to": "audit-panel"
       },
       {
         "from": "index-lifecycle",
@@ -841,11 +846,6 @@ aside li.member .ref {
         "from": "council",
         "kind": "calls",
         "to": "feature-taxonomy"
-      },
-      {
-        "from": "equip",
-        "kind": "calls",
-        "to": "audit-panel"
       },
       {
         "from": "equip",
@@ -1113,6 +1113,11 @@ aside li.member .ref {
         "to": "build-loop"
       },
       {
+        "from": "maintenance",
+        "kind": "calls",
+        "to": "equip"
+      },
+      {
         "from": "preflight",
         "kind": "calls",
         "to": "cli-dispatch"
@@ -1191,6 +1196,11 @@ aside li.member .ref {
         "from": "equip",
         "kind": "calls",
         "to": "install-surface"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
+        "to": "preflight"
       },
       {
         "from": "equip",
@@ -1350,12 +1360,17 @@ aside li.member .ref {
       {
         "from": "equip",
         "kind": "calls",
+        "to": "context-query"
+      },
+      {
+        "from": "equip",
+        "kind": "calls",
         "to": "council"
       },
       {
         "from": "equip",
         "kind": "calls",
-        "to": "preflight"
+        "to": "doc-budget"
       },
       {
         "from": "equip",
@@ -1426,11 +1441,6 @@ aside li.member .ref {
         "from": "maintenance",
         "kind": "calls",
         "to": "audit-panel"
-      },
-      {
-        "from": "maintenance",
-        "kind": "calls",
-        "to": "equip"
       },
       {
         "from": "preflight",
@@ -1506,7 +1516,7 @@ aside li.member .ref {
         "kind": "service",
         "label": "Project equipment toolkit",
         "sourceRef": "dummyindex/__init__.py",
-        "sub": "113 files",
+        "sub": "118 files",
         "symbolRef": "enums_confidencelevel"
       },
       {
