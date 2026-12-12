@@ -32,6 +32,7 @@ from dummyindex.context.domains.docbudget.constants import (
     STE_RULESET_VERSION,
     STYLE_RATCHET_REL,
 )
+from dummyindex.context.domains.docbudget.ratchet import CURATED_STYLE_GLOBS
 from dummyindex.context.domains.restyle.constants import RULESET_NAME, SNAPSHOT_NAME
 from dummyindex.context.domains.restyle.errors import (
     DocTokenLossError,
@@ -39,7 +40,7 @@ from dummyindex.context.domains.restyle.errors import (
 )
 from dummyindex.context.domains.restyle.snapshot import diff_tokens
 from dummyindex.context.output.bootstrap import STE_DOC_STANDARD
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import replace_bytes, write_text_atomic
 
 __all__ = [
     "PlanUnit",
@@ -56,18 +57,7 @@ __all__ = [
     "status",
 ]
 
-# Curated tier of the STYLE scope (C2). ratchet.py keeps one flat glob list, so the
-# curated split lives here. Generated naming.md stays out.
-_CURATED_GLOBS = (
-    "features/*/spec.md",
-    "features/*/plan.md",
-    "features/*/concerns.md",
-    "features/*/flows/*.md",
-    "conventions/*.md",
-    "playbooks/*.md",
-    "PROJECT.md",
-    "architecture/*.md",
-)
+# Generated naming.md stays out of the curated tier (``CURATED_STYLE_GLOBS``).
 _GENERATED_DOCS = ("conventions/naming.md",)
 _META_REL = "meta.json"
 _CONTEXT_PREFIX = ".context/"
@@ -314,12 +304,23 @@ def stamp(context_dir: Path, run: str | None = None) -> RestyleStamp:
         raise RestyleRunError(f"cannot read {meta_path}: {exc}") from exc
 
     stamped = bool(curated) and covered == len(curated)
-    if context_fresh is not None:
-        write_ratchet(context_ratchet, context_fresh)
-    if style_fresh is not None:
-        write_ratchet(style_ratchet, style_fresh, style_header)
-    if stamped:
-        write_meta(meta_path, meta.with_updates(restyled_ruleset=STE_RULESET_VERSION))
+    before = {
+        p: p.read_bytes() for p in (context_ratchet, style_ratchet) if p.is_file()
+    }
+    try:
+        if context_fresh is not None:
+            write_ratchet(context_ratchet, context_fresh)
+        if style_fresh is not None:
+            write_ratchet(style_ratchet, style_fresh, style_header)
+        if stamped:
+            write_meta(
+                meta_path, meta.with_updates(restyled_ruleset=STE_RULESET_VERSION)
+            )
+    except OSError as exc:
+        # A re-seeded ratchet without the ruleset stamp would hide the next run.
+        for path, data in before.items():
+            replace_bytes(path, data)
+        raise RestyleRunError(f"cannot write the restyle stamp: {exc}") from exc
     return RestyleStamp(
         ruleset=STE_RULESET_VERSION if stamped else None,
         docs=rels,
@@ -341,7 +342,7 @@ def _curated_units(context_dir: Path) -> dict[str, tuple[str, ...]]:
             continue
         inner = rel[len(_CONTEXT_PREFIX) :]
         if inner in _GENERATED_DOCS or not any(
-            fnmatch.fnmatchcase(inner, pat) for pat in _CURATED_GLOBS
+            fnmatch.fnmatchcase(rel, pat) for pat in CURATED_STYLE_GLOBS
         ):
             continue
         unit_id = inner.split("/")[1] if inner.startswith("features/") else inner

@@ -21,6 +21,7 @@ from .models import BudgetViolation, UpdateResult
 from .style import count_violations
 
 __all__ = [
+    "CURATED_STYLE_GLOBS",
     "check",
     "drop_entries",
     "format_ratchet",
@@ -46,8 +47,8 @@ _CONTEXT_GLOBS = (
     ".context/architecture/overview.md",
     ".context/conventions/*.md",
 )
-# Style scope: curated docs plus workspace proposals and audits. session-memory is not linted.
-_STYLE_GLOBS = (
+# Curated tier of the style scope. ``restyle`` rewrites exactly these docs.
+CURATED_STYLE_GLOBS = (
     ".context/features/*/spec.md",
     ".context/features/*/plan.md",
     ".context/features/*/concerns.md",
@@ -56,6 +57,10 @@ _STYLE_GLOBS = (
     ".context/playbooks/*.md",
     ".context/PROJECT.md",
     ".context/architecture/*.md",
+)
+# Style scope: curated docs plus workspace proposals and audits. session-memory is not linted.
+_STYLE_GLOBS = (
+    *CURATED_STYLE_GLOBS,
     ".context/proposals/*/*.md",
     ".context/audits/**/*.md",
 )
