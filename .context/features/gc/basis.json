@@ -1,17 +1,17 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "6aa19f5d400afef2f867bd1736fd612ebc319f75",
-    "plan.md": "e0f2b3eb8510a11f008850a032686611a800fd8a",
-    "spec.md": "462932c37382285acb8624f8a06296d5e422fca9"
+    "concerns.md": "f80ce6e14414dfb96d795e537a6b7c804d9bb9a4",
+    "plan.md": "508351152f92893f7509efa2a963aab9872bdd2a",
+    "spec.md": "3aae9f3ac2bffd61b30ffb9cf1d4146d888e749a"
   },
   "feature_id": "gc",
   "files": {
-    "dummyindex/context/cli/gc.py": "30cf1217f61bbd6f4a5950f394f85e9a105a2de8",
+    "dummyindex/context/cli/gc.py": "bab6cd1e950f395a2dfb04204841d8d61e5b9d04",
     "dummyindex/context/domains/gc/__init__.py": "6b2f9031f7d3bcd8495fdb749a4e060912a00b60",
     "dummyindex/context/domains/gc/anchor.py": "8926e00aa513aef00059c4bcba4a510003f5878e",
     "dummyindex/context/domains/gc/constants.py": "2d482581e46e6c539acff55993585dd12f36067c",
-    "dummyindex/context/domains/gc/delete.py": "94d14aa115f3a5d3bcb0b44ea6b367db0c12990f",
+    "dummyindex/context/domains/gc/delete.py": "c539db4570063902708f66c4659f604be16dbb26",
     "dummyindex/context/domains/gc/enumerate.py": "fb9435c67490e2d6e67e13d699625d3dfff83452",
     "dummyindex/context/domains/gc/enums.py": "ceed11577d423b0d24fe5b395478a480218a2749",
     "dummyindex/context/domains/gc/equipment.py": "5a544affc093cfcdab5be74cc3a6d01af2dd9732",
@@ -19,21 +19,21 @@
     "dummyindex/context/domains/gc/liveness.py": "c136c2b15d4465cd5a4b48a8d4f39136b71521a4",
     "dummyindex/context/domains/gc/models.py": "4476f59c7b35c2c3cba8de65e96b2444ae46b5ec",
     "dummyindex/context/domains/gc/recommend.py": "87fffddde6432f4437052a96033e57cd2795736a",
-    "dummyindex/context/domains/gc/recoverable.py": "71356f20d3fceae67143f161b9c9023899c2dec9",
+    "dummyindex/context/domains/gc/recoverable.py": "8e1773084bd079af2aaad3b331a47715a66acf03",
     "dummyindex/context/domains/gc/scan.py": "9bec6174e7e94bc48ed561cafa7f12e5597abf61",
     "dummyindex/context/domains/gc/signals.py": "93331dca348a0c6cf4cff00f21933c9e04a4fa32",
-    "dummyindex/skills/gc/SKILL.md": "803fa56649d3f53c4b51f758414b3ba062e03f3d",
-    "tests/context/cli/test_gc_cli.py": "f97bbb3c1948f098e7bbfa86f799f92a3e195975",
+    "dummyindex/skills/gc/SKILL.md": "a864b4cb434c66f0a25e106cf460318aaef6d761",
+    "tests/context/cli/test_gc_cli.py": "57663064fdb3dda772edbf78ce9536db95929cb9",
     "tests/context/domains/gc/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
     "tests/context/domains/gc/test_anchor.py": "8a73a432d3e5e6eaf92c15fadc091b9c832acd8c",
     "tests/context/domains/gc/test_delete.py": "73f05df62eab046329b9445fb6eede14a9225fcf",
     "tests/context/domains/gc/test_enumerate.py": "ba44eb90d70d698378f2aa9f0f231eea1798408b",
-    "tests/context/domains/gc/test_enumerate_families.py": "f9eeddef6d623e513a2aff57f0cb5cfceec04a65",
+    "tests/context/domains/gc/test_enumerate_families.py": "ec7f904132bcafe2c96ed76ca1291f1a96cd0892",
     "tests/context/domains/gc/test_equipment_candidates.py": "deb0e171238e18a7b0e38a2025f0c3d77410f5da",
     "tests/context/domains/gc/test_equipment_delete.py": "0dde20825eb07db04b3ce11897fa0fc6fac38e40",
     "tests/context/domains/gc/test_recommend.py": "f4b4f22acc56bb36d272153fe952c315d626b63a",
     "tests/context/domains/gc/test_signals.py": "fbbf3a0839ccfe85f6cdcb41cc2b58fcb9342d66",
     "tests/context/domains/test_buildloop_liveness.py": "1286004d6029e00d33ec9a5d330a0472b98efbd5"
   },
-  "verified_commit": "9917a758c20d9a5d08bfcc3adc0ced73704bf78f"
+  "verified_commit": "476e9563473ca07792676f9a0773ed788d56ef5f"
 }
