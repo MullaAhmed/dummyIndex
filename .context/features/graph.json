@@ -89,7 +89,7 @@
         "id": "build-loop",
         "label": "Build-loop checklist & waves",
         "kind": "service",
-        "sub": "27 files",
+        "sub": "29 files",
         "detail": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
         "sourceRef": "dummyindex/context/cli/build_loop/waves.py",
         "symbolRef": "errors_buildlooperror",

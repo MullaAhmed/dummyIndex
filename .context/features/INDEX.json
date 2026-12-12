@@ -55,7 +55,7 @@
       "name": "Build-loop checklist & waves",
       "summary": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
       "member_count": 373,
-      "file_count": 27,
+      "file_count": 29,
       "entry_point_count": 14,
       "flow_count": 0,
       "confidence": "INFERRED",

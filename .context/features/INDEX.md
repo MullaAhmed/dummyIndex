@@ -8,7 +8,7 @@ _35 feature(s), 0 flow(s). The `/dummyindex` skill on Claude or `$dummyindex` on
 | [`Audit panel & onboarding`](./audit-panel/) | 343 | 18 | 12 | 0 | INFERRED |
 | [`Behavior gate`](./behavior-gate/) | 65 | 6 | 0 | 0 | EXTRACTED |
 | [`Bootstrap renderer`](./bootstrap/) | 161 | 10 | 3 | 0 | INFERRED |
-| [`Build-loop checklist & waves`](./build-loop/) | 373 | 27 | 14 | 0 | INFERRED |
+| [`Build-loop checklist & waves`](./build-loop/) | 373 | 29 | 14 | 0 | INFERRED |
 | [`CLI command dispatch`](./cli-dispatch/) | 248 | 39 | 14 | 0 | INFERRED |
 | [`Codex Guidance`](./codex-guidance/) | 79 | 3 | 0 | 0 | EXTRACTED |
 | [`Context retrieval query`](./context-query/) | 65 | 4 | 10 | 0 | INFERRED |

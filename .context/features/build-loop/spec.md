@@ -16,11 +16,13 @@ An item may carry `<!-- task:ID -->`, `<!-- check: CMD -->` or `<!-- deferred: W
 
 Envelopes stay below 8,192 bytes. A verified envelope needs evidence (`dummyindex/context/domains/buildloop/envelopes.py:10-46`).
 
-`build --check ID` runs the declared command in the repo root. It records exit code and output hash in `checks.json`, then ticks the box. A failure exits 1 and leaves the box open. A timeout kills the process tree after 600 seconds by default. A passing check also ticks a deferred item. A plain tick of an item with a check is refused (`dummyindex/context/domains/buildloop/receipts.py:52-86`, `dummyindex/context/domains/buildloop/check_runner.py:59-91`, `dummyindex/context/domains/buildloop/checklist.py:254-269`).
+`build --check ID` runs the declared command in the repo root. It records exit code and output hash in `checks.json`, then ticks the box. A failure exits 1 and leaves the box open. A timeout kills the process tree after 600 seconds by default. A passing check also ticks a deferred item, but a plain tick of an item with a check is refused. A checklist outside `.context` fails with `BuildLoopError` (`dummyindex/context/domains/buildloop/receipts.py:53-87`, `dummyindex/context/domains/buildloop/check_runner.py:59-91`, `dummyindex/context/domains/buildloop/checklist.py:254-269`).
 
-A receipt never speaks for a declared check. The measured run replaces any claim in it (`dummyindex/context/domains/buildloop/receipts.py:89-115`). On Windows a plain command runs directly. Shell syntax goes to Git Bash, never to `cmd.exe` (`dummyindex/context/domains/buildloop/check_runner.py:94-147`).
+A GATE item needs `--reason`. The CLI keeps it in `checks.json` under the checklist lock.
 
-`build --defer ID --reason WHY` parks an item. `build --skip` closes it as `- [~]`. Both need a reason. `--defer` also refuses a reason that cites a proposal or audit path. Closeout moves each deferred item into `pending_verification` (`dummyindex/context/domains/buildloop/checklist.py:289-355`, `dummyindex/context/domains/proposals/closeout.py:319-337`).
+A receipt never speaks for a declared check. The measured run replaces any claim in it (`dummyindex/context/domains/buildloop/receipts.py:114-140`). On Windows a plain command runs directly. Shell syntax goes to Git Bash, never to `cmd.exe` (`dummyindex/context/domains/buildloop/check_runner.py:94-147`).
+
+`build --defer ID --reason WHY` parks an item. `build --skip` closes it as `- [~]`. Both need a reason. `--defer` also refuses a reason that cites a proposal or audit path. Closeout moves each deferred item into `pending_verification` (`dummyindex/context/domains/buildloop/checklist.py:289-355`, `dummyindex/context/domains/proposals/closeout.py:341-359`).
 
 `build --lint` exits 2 for each unticked item without a check. It also flags every GATE item and every live step, unless the item is deferred (`dummyindex/context/domains/buildloop/checklist_lint.py:44-79`). An unticked live step without `<!-- live-ok: reason -->` also makes `--next` and `--next-wave` exit 2 (`dummyindex/context/cli/build_loop/waves.py:393-407`).
 
@@ -29,10 +31,8 @@ Selectors resolve a task ID first. They accept `index:N`. They reject a number t
 ## Contracts
 
 - `parse_checklist(path) -> tuple[ChecklistItem, ...]` parses state, groups, tags, IDs, checks and deferrals (`dummyindex/context/domains/buildloop/checklist.py:65-119`).
-- `next_wave(items)` returns the open items of the first open group (`dummyindex/context/domains/buildloop/checklist.py:137-150`).
-- `flip_item`, `defer_item` and `skip_item` change one item under the project lock (`dummyindex/context/domains/buildloop/checklist.py:358-383`).
-- `check_by_running` and `check_with_receipt` run, record, then tick (`dummyindex/context/domains/buildloop/receipts.py:25-49`).
+- `flip_item`, `defer_item` and `skip_item` change one item under the project lock (`dummyindex/context/domains/buildloop/checklist.py:366-386`).
 
 ## Example
 
-Given `Build parser <!-- task:a --> <!-- check: CMD -->`, `build --check a` runs `CMD`. A pass stores exit code 0 and an output hash under `a`. Pinned by `tests/context/domains/test_buildloop_check_runner.py:89-102`.
+Given `Build parser <!-- task:a --> <!-- check: CMD -->`, `build --check a` runs `CMD` and stores exit code 0 and an output hash under `a` (`tests/context/domains/test_buildloop_check_runner.py:89-102`).

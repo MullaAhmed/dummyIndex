@@ -5,14 +5,13 @@
 ## Data integrity
 
 - `dummyindex/context/domains/buildloop/checklist.py:52-62` — Fallback task IDs hash the wording. Editing the text changes the ID, and a stale receipt is refused. Positional selectors shift after reordering. Use explicit `task:` markers for durable references.
-- `dummyindex/context/domains/buildloop/receipts.py:80-86` — `_store` writes `checks.json` before the tick. A failed tick leaves a record beside an open box. A record alone is not completion.
-- `dummyindex/context/cli/build_loop/dispatch.py:242-243` — `_record_ruling` rewrites `checks.json` after the lock is released (`dummyindex/context/cli/build_loop/dispatch.py:277-285`). A parallel tick can lose one record.
-- `dummyindex/context/domains/buildloop/receipts.py:62` — The code assumes `.context/proposals/<slug>/checklist.md` for the repo root. `_mutation_lock` falls back to the parent folder (`dummyindex/context/domains/buildloop/checklist.py:364-369`). A checklist elsewhere runs checks in the wrong folder or fails with `IndexError`.
+- `dummyindex/context/domains/buildloop/receipts.py:81-87` — `_store` writes `checks.json` before the tick. A failed tick leaves a record beside an open box. A record alone is not completion.
+- `dummyindex/context/cli/build_loop/dispatch.py:243` — The ruling is a second write after the tick. A failed record exits 2 although the box is ticked. Rerun `--check` to record it (`dummyindex/context/domains/buildloop/receipts.py:90-111`).
 
 ## Security
 
 - `dummyindex/context/domains/buildloop/check_runner.py:94-127` — A `<!-- check: -->` marker is a command that runs with the user rights. POSIX uses a shell. A substituted checklist runs arbitrary code. No sandbox exists. Review the checklist before `--check`.
-- `dummyindex/context/domains/buildloop/receipts.py:134-177` — Receipt checks bind task ID, text, commit and artifact bytes. They do not authenticate the executor or prove that its tests ran.
+- `dummyindex/context/domains/buildloop/receipts.py:159-202` — Receipt checks bind task ID, text, commit and artifact bytes. They do not authenticate the executor or prove that its tests ran.
 - `dummyindex/context/domains/buildloop/envelopes.py:62-75` — Policy paths may be absolute. Their bytes are read before the 8,192-byte limit. A substituted proposal can read an unintended file.
 
 ## Product surface
