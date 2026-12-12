@@ -1,7 +1,7 @@
 {
   "basis_version": 2,
   "docs": {
-    "concerns.md": "abc9f500f3477274b74e651a4f62115938d4bf9e",
+    "concerns.md": "433cddbb5da3dab5c721686a293f1e022cd38332",
     "plan.md": "81f5dd3f2d54a49f74e287c96fab6862f18c999d",
     "spec.md": "7110ebea2b80662c11dc2be0a46c26e9df5bb939"
   },
@@ -9,13 +9,13 @@
   "files": {
     "dummyindex/context/build/__init__.py": "e11018e1312cd5a093ce8a8fa57270092a78ed81",
     "dummyindex/context/build/common.py": "5c3a9681de25848502a7bbc912589a4f50e568b0",
-    "dummyindex/context/build/context_upgrade.py": "bad9717f430b9dd8552cba7b0412ca5e54a2cad8",
+    "dummyindex/context/build/context_upgrade.py": "35816394038cc3fdaf92e05b293da808b2941eee",
     "dummyindex/context/build/conventions.py": "84afa114de6989d976df5ad3aae370e443a0cb69",
     "dummyindex/context/build/coverage.py": "36e7e3fef1ab8bb03ee49f85c186406cb9542c94",
     "dummyindex/context/build/doc_basis.py": "f36a925ce739adaaf6bba9be76fe65d31313a97d",
-    "dummyindex/context/build/enriched_refresh.py": "dc134d712ca7bdebbf8ed026bae61b32b5f3a11b",
+    "dummyindex/context/build/enriched_refresh.py": "238e8d36d6d72daaf9ea29752f8bec09576d0695",
     "dummyindex/context/build/git_delta.py": "3098ba88fbd747988ec0a168b59831990cabaac2",
-    "dummyindex/context/build/graph.py": "137e14014b7f548a26fcdeffdeab30e04bb2ea93",
+    "dummyindex/context/build/graph.py": "1fd8e5f6a9ba73199b6b8a547282c39b2b88bd0e",
     "dummyindex/context/build/incremental.py": "b1fc06ab02704a9271bb44cde5f603e664b1bcb1",
     "dummyindex/context/build/manifest.py": "55bd54c77e0aab79768d38811092551ed5de29cf",
     "dummyindex/context/build/maps.py": "d372fc04e3bcaf0d3df44d341cfa7b8da3d63407",
@@ -34,7 +34,7 @@
     "dummyindex/context/pipeline/build/structure.py": "309a74b469dfc0d08d22ccce6baa157f33b01001",
     "dummyindex/context/pipeline/build/validate.py": "bf7f4b752333874c7ae3b75d1f1b8bc317ba7014",
     "tests/context/build/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-    "tests/context/build/test_context_upgrade.py": "97e11a74972f125689e20669de00d6b8e12521b1",
+    "tests/context/build/test_context_upgrade.py": "f556d068a2cb90feaee3b4dae3c2cfaa45018451",
     "tests/context/build/test_conventions.py": "a65de777396f43f38f6673fefb60187994ccc2bc",
     "tests/context/build/test_doc_basis.py": "ef4ff8bc4c4aa2f924d9c90a7cb0a4ad64fbbe97",
     "tests/context/build/test_enriched_refresh_stamp.py": "efa34e7daf066e9c206ff869ef4a9ed749fc599c",
@@ -44,7 +44,7 @@
     "tests/context/build/test_git_delta.py": "fe3854ddf7f722365ce23c62ae017bd5f65e4855",
     "tests/context/build/test_graph.py": "b3344af86a67ea0dbd4ee7cd1ec74ada06a6ee13",
     "tests/context/build/test_incremental.py": "bf68591b695d178558bbbfbb9b6c3080ed985d97",
-    "tests/context/build/test_index_repair.py": "e4fe921bb1a74c403108ea9840e2b79413f43642",
+    "tests/context/build/test_index_repair.py": "51bc0985c61dc8ac05ce2ab9883d4e5f0c2b810a",
     "tests/context/build/test_manifest.py": "0d2b3332e408a0afcd5bf3df61a2f30486c4f261",
     "tests/context/build/test_maps.py": "aeb67fec36f4dbf6a30755448040e8bfee3524b7",
     "tests/context/build/test_meta.py": "24059534f72237d5d814b1399ccf27ec451bbc4f",
@@ -85,5 +85,5 @@
     "tests/fixtures/retired_equipment_evals/python-implementer.suite.json": "0d0d44a678e4903fa894e0fdd00b2bf8c23778d5",
     "tests/fixtures/retired_equipment_evals/python-tester.suite.json": "fba3fcd305d739e3d189d387bd4d5d60df790a58"
   },
-  "verified_commit": "9c6de22b54f10742510ef7c801f9568a8fe46f94"
+  "verified_commit": "0a1d50cd0e66fcbda15d8946fef8bd581f72cd6c"
 }
