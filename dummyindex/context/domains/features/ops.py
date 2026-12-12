@@ -9,6 +9,7 @@ patching) under the `.context` write lock.
 
 from __future__ import annotations
 
+import dataclasses
 import functools
 import json
 import re
@@ -192,7 +193,6 @@ def rename_feature(
 # --- merge_feature
 
 
-@_locked
 def merge_feature(
     features_dir: Path,
     *,
@@ -208,7 +208,40 @@ def merge_feature(
     target (now ``INFERRED``), deletes the source, drops it from INDEX and
     ``graph.json``, and logs a stage-0 architect entry (``note`` or
     ``"merged-from:<from_id>"``). ``as_section`` must be in ``_VALID_MERGE_SECTIONS``.
+    The log entry is written after the merge releases the write lock, because
+    ``append_log`` takes that lock itself and the lock is not re-entrant.
     """
+    result = _merge_locked(
+        features_dir, from_id=from_id, into_id=into_id, as_section=as_section
+    )
+
+    # Imported lazily so the features package stays loadable in environments
+    # where the council module's deps drift; the side-effect is the audit
+    # trail required by 18-filter-trivial.md.
+    from dummyindex.context.domains.council import append_log
+
+    append_log(
+        features_dir.resolve(),
+        feature_id=result.to_id,
+        stage=0,
+        agent="architect",
+        status="complete",
+        note=note if note is not None else f"merged-from:{result.from_id}",
+    )
+    return dataclasses.replace(
+        result,
+        files_touched=(
+            *result.files_touched,
+            f"features/{result.to_id}/council/_council-log.json",
+        ),
+    )
+
+
+@_locked
+def _merge_locked(
+    features_dir: Path, *, from_id: str, into_id: str, as_section: str
+) -> MergeResult:
+    """The lock-held part of :func:`merge_feature`: everything but the log entry."""
     features_dir = features_dir.resolve()
     from_id = _validate_feature_id(from_id)
     into_id = _validate_feature_id(into_id)
@@ -273,23 +306,6 @@ def merge_feature(
     touched.extend(
         _rewrite_scan(features_dir, lambda scan: drop_feature(scan, from_id))
     )
-
-    # --- 6. Auto-log the architect decision on the target.
-    # Imported lazily so the features package stays loadable in environments
-    # where the council module's deps drift; the side-effect is the audit
-    # trail required by 18-filter-trivial.md.
-    from dummyindex.context.domains.council import append_log
-
-    log_note = note if note is not None else f"merged-from:{from_id}"
-    append_log(
-        features_dir,
-        feature_id=into_id,
-        stage=0,
-        agent="architect",
-        status="complete",
-        note=log_note,
-    )
-    touched.append(f"features/{into_id}/council/_council-log.json")
 
     return MergeResult(
         from_id=from_id,
