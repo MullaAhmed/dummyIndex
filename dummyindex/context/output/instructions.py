@@ -711,6 +711,10 @@ def _read_ownership(path: Path) -> tuple[dict[str, dict[str, str]], bool]:
 def write_template_docs(context_dir: Path) -> TemplateDocsResult:
     """Write the template-owned docs; keep any playbook a person edited.
 
+    `HOW_TO_USE.md` and `features/HOW_TO_NAVIGATE.md` are pure templates. They have no
+    ownership record and each run replaces them. The feature builder also rewrites
+    `HOW_TO_NAVIGATE.md` on every build, so a record here would not protect it.
+
     A playbook is unedited when its disk hash equals the hash recorded at write time,
     or when it already equals the current template. Missing or unrecorded playbooks are
     written. An unreadable ledger keeps every existing playbook, because the ownership
