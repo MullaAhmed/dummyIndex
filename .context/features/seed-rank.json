@@ -3,2003 +3,2003 @@
   "ranked": [
     {
       "id": "str",
-      "score": 0.00904435
+      "score": 0.00924473
     },
     {
       "id": "enums_confidencelevel",
-      "score": 0.00681841
-    },
-    {
-      "id": "errors_evolveerror",
-      "score": 0.00585651
+      "score": 0.0073549
     },
     {
       "id": "enums_equipmentkind",
-      "score": 0.00353094
+      "score": 0.00379681
     },
     {
       "id": "models_equipmentitem",
-      "score": 0.00346877
+      "score": 0.00365974
     },
     {
       "id": "claude_settings_malformedsettingserror",
-      "score": 0.00345404
+      "score": 0.00362824
     },
     {
       "id": "config_configerror",
-      "score": 0.00295276
-    },
-    {
-      "id": "models_equipmentmanifest",
-      "score": 0.00260224
+      "score": 0.00337882
     },
     {
       "id": "enums_equipmentsource",
-      "score": 0.00237148
+      "score": 0.00254437
+    },
+    {
+      "id": "models_equipmentmanifest",
+      "score": 0.00251477
     },
     {
       "id": "errors_toolkiterror",
-      "score": 0.00218309
+      "score": 0.0022767
     },
     {
       "id": "default_plugins_wiredentry",
-      "score": 0.00217826
+      "score": 0.00226367
     },
     {
       "id": "default_plugins_wiredkind",
-      "score": 0.00202623
-    },
-    {
-      "id": "config_councilmode",
-      "score": 0.00194358
-    },
-    {
-      "id": "enum",
-      "score": 0.00178109
-    },
-    {
-      "id": "init_dispatch",
-      "score": 0.00164623
-    },
-    {
-      "id": "common_linkmode",
-      "score": 0.00160441
-    },
-    {
-      "id": "errors_equiperror",
-      "score": 0.00153069
+      "score": 0.00209957
     },
     {
       "id": "errors_featurerenameerror",
-      "score": 0.00149135
+      "score": 0.00203846
     },
     {
-      "id": "enums_candidatekind",
-      "score": 0.00147746
-    },
-    {
-      "id": "enums_requestedby",
-      "score": 0.0014085
-    },
-    {
-      "id": "enums_equipmentscope",
-      "score": 0.00140421
+      "id": "config_councilmode",
+      "score": 0.00199057
     },
     {
       "id": "models_feature",
-      "score": 0.00139248
+      "score": 0.00196083
+    },
+    {
+      "id": "init_dispatch",
+      "score": 0.00171437
+    },
+    {
+      "id": "enums_candidatekind",
+      "score": 0.0017048
+    },
+    {
+      "id": "common_linkmode",
+      "score": 0.00169144
+    },
+    {
+      "id": "enum",
+      "score": 0.00165919
+    },
+    {
+      "id": "errors_equiperror",
+      "score": 0.0016318
+    },
+    {
+      "id": "enums_requestedby",
+      "score": 0.00153575
+    },
+    {
+      "id": "enums_equipmentscope",
+      "score": 0.00151275
+    },
+    {
+      "id": "errors_evolveerror",
+      "score": 0.00150411
     },
     {
       "id": "models_stackprofile",
-      "score": 0.0013508
-    },
-    {
-      "id": "config_modelchoice",
-      "score": 0.00129549
+      "score": 0.00142208
     },
     {
       "id": "models_requirements",
-      "score": 0.00128185
-    },
-    {
-      "id": "enums_capability",
-      "score": 0.00120831
-    },
-    {
-      "id": "common_make_id",
-      "score": 0.00117638
-    },
-    {
-      "id": "council_batch_councilmode",
-      "score": 0.00117266
-    },
-    {
-      "id": "enriched_refresh_refreshresult",
-      "score": 0.00116681
-    },
-    {
-      "id": "errors_closeouterror",
-      "score": 0.00114794
-    },
-    {
-      "id": "models_item",
-      "score": 0.0011416
-    },
-    {
-      "id": "atomic_io_write_text_atomic",
-      "score": 0.00113418
-    },
-    {
-      "id": "drift_driftreport",
-      "score": 0.00110093
-    },
-    {
-      "id": "enums_state",
-      "score": 0.001089
-    },
-    {
-      "id": "dev_pick_subagenttype",
-      "score": 0.00108795
-    },
-    {
-      "id": "enums_correctionstatus",
-      "score": 0.00106983
-    },
-    {
-      "id": "errors_requirementserror",
-      "score": 0.0010698
-    },
-    {
-      "id": "common_usage_error",
-      "score": 0.00106119
-    },
-    {
-      "id": "models_realityreport",
-      "score": 0.00106083
-    },
-    {
-      "id": "dummyindex_context_cli_init_py__981a4bef7253793b",
-      "score": 0.00103234
-    },
-    {
-      "id": "models_pluginrequirement",
-      "score": 0.00100645
-    },
-    {
-      "id": "errors_doctokenlosserror",
-      "score": 0.00098826
-    },
-    {
-      "id": "dummyindex_context_cli_common_py",
-      "score": 0.00098743
-    },
-    {
-      "id": "models_correction",
-      "score": 0.00097072
-    },
-    {
-      "id": "marketplace_pluginentry",
-      "score": 0.00096924
-    },
-    {
-      "id": "common_resolve_context_root",
-      "score": 0.00095728
-    },
-    {
-      "id": "enums_memorytier",
-      "score": 0.0009559
+      "score": 0.001387
     },
     {
       "id": "errors_buildlooperror",
-      "score": 0.00094582
+      "score": 0.00138325
     },
     {
-      "id": "dummyindex_context_domains_dev_pick_py",
-      "score": 0.00094321
+      "id": "config_modelchoice",
+      "score": 0.0013601
     },
     {
-      "id": "enums_dockind",
-      "score": 0.00092253
+      "id": "enriched_refresh_refreshresult",
+      "score": 0.00131933
     },
     {
-      "id": "runner_build_all",
-      "score": 0.0009196
+      "id": "enums_capability",
+      "score": 0.00126882
     },
     {
-      "id": "models_candidate",
-      "score": 0.00091827
+      "id": "common_make_id",
+      "score": 0.00123625
     },
     {
-      "id": "dummyindex_context_domains_fleetrun_py",
-      "score": 0.00089609
+      "id": "council_batch_councilmode",
+      "score": 0.00123458
     },
     {
-      "id": "config_depthcommand",
-      "score": 0.00088724
+      "id": "errors_requirementserror",
+      "score": 0.00120893
     },
     {
-      "id": "errors_sourceerror",
-      "score": 0.00088418
+      "id": "atomic_io_write_text_atomic",
+      "score": 0.00120326
     },
     {
-      "id": "enums_verdict",
-      "score": 0.00087572
+      "id": "dev_pick_subagenttype",
+      "score": 0.00114241
     },
     {
-      "id": "evolve_gate_gatestage",
-      "score": 0.00087266
+      "id": "doc_basis_featurebasis",
+      "score": 0.00113232
     },
     {
-      "id": "evolve_gate_gateresult",
-      "score": 0.00085962
-    },
-    {
-      "id": "models_claim",
-      "score": 0.0008593
-    },
-    {
-      "id": "models_preflightreport",
-      "score": 0.00085924
-    },
-    {
-      "id": "errors_proposalslugerror",
-      "score": 0.00084401
-    },
-    {
-      "id": "models_familylinkstate",
-      "score": 0.00083283
-    },
-    {
-      "id": "dummyindex_evolve_evolve_py",
-      "score": 0.00082854
+      "id": "models_realityreport",
+      "score": 0.0011175
     },
     {
       "id": "models_flow",
-      "score": 0.00081172
+      "score": 0.00107559
     },
     {
-      "id": "tests_test_install_py",
-      "score": 0.00080241
+      "id": "drift_driftreport",
+      "score": 0.00105833
     },
     {
-      "id": "dummyindex_context_pipeline_extract_languages_wrappers_py",
-      "score": 0.00078385
+      "id": "models_candidate",
+      "score": 0.00105308
     },
     {
-      "id": "common_parse_path_and_root",
-      "score": 0.0007791
+      "id": "models_pluginrequirement",
+      "score": 0.00104934
     },
     {
-      "id": "models_turnusage",
-      "score": 0.00076441
+      "id": "errors_doctokenlosserror",
+      "score": 0.00104032
     },
     {
-      "id": "enums_scannodekind",
-      "score": 0.00076431
+      "id": "marketplace_pluginentry",
+      "score": 0.00101966
+    },
+    {
+      "id": "dummyindex_context_cli_common_py",
+      "score": 0.00101896
+    },
+    {
+      "id": "runner_build_all",
+      "score": 0.00101523
+    },
+    {
+      "id": "dummyindex_context_cli_init_py__981a4bef7253793b",
+      "score": 0.00100621
+    },
+    {
+      "id": "dummyindex_context_domains_dev_pick_py",
+      "score": 0.00099398
+    },
+    {
+      "id": "enums_memorytier",
+      "score": 0.0009932
+    },
+    {
+      "id": "enums_dockind",
+      "score": 0.00096278
+    },
+    {
+      "id": "common_resolve_context_root",
+      "score": 0.00095823
+    },
+    {
+      "id": "dummyindex_context_domains_fleetrun_py",
+      "score": 0.00093609
+    },
+    {
+      "id": "errors_sourceerror",
+      "score": 0.00092964
+    },
+    {
+      "id": "errors_proposalslugerror",
+      "score": 0.00092275
+    },
+    {
+      "id": "config_depthcommand",
+      "score": 0.00091504
+    },
+    {
+      "id": "models_claim",
+      "score": 0.00090345
+    },
+    {
+      "id": "models_preflightreport",
+      "score": 0.00090296
+    },
+    {
+      "id": "models_familylinkstate",
+      "score": 0.00087663
     },
     {
       "id": "maps_filesmap",
-      "score": 0.00075156
+      "score": 0.00087612
     },
     {
       "id": "maps_symbolsmap",
-      "score": 0.00075027
+      "score": 0.00087496
     },
     {
-      "id": "enums_docrole",
-      "score": 0.00074835
+      "id": "errors_closeouterror",
+      "score": 0.00087274
     },
     {
-      "id": "rank_seedrank",
-      "score": 0.00074576
-    },
-    {
-      "id": "enums_contextsubcommand",
-      "score": 0.00073894
-    },
-    {
-      "id": "enums_proposalstatus",
-      "score": 0.00073875
-    },
-    {
-      "id": "generic_extract_generic",
-      "score": 0.00073412
-    },
-    {
-      "id": "errors_restylerunerror",
-      "score": 0.00072683
-    },
-    {
-      "id": "valueerror",
-      "score": 0.0007238
-    },
-    {
-      "id": "dummyindex_context_domains_fleet_py",
-      "score": 0.00072356
-    },
-    {
-      "id": "enums_skilldirectivekind",
-      "score": 0.00071904
-    },
-    {
-      "id": "living_rules_sha256",
-      "score": 0.00071867
-    },
-    {
-      "id": "fleetrun_fleetstatecorrupterror",
-      "score": 0.00071692
-    },
-    {
-      "id": "enums_docconfidence",
-      "score": 0.00071475
-    },
-    {
-      "id": "dummyindex_context_output_viewer_extras_py",
-      "score": 0.00070931
-    },
-    {
-      "id": "dummyindex_context_pipeline_extract_common_py",
-      "score": 0.00070579
-    },
-    {
-      "id": "config_config",
-      "score": 0.00070464
-    },
-    {
-      "id": "fleetrun_fleeterror",
-      "score": 0.00069832
-    },
-    {
-      "id": "models_toolcallrecord",
-      "score": 0.00069261
-    },
-    {
-      "id": "guard_safe_file",
-      "score": 0.00067815
-    },
-    {
-      "id": "models_skilldirectiveevent",
-      "score": 0.00066414
-    },
-    {
-      "id": "errors_usageerror",
-      "score": 0.00066233
-    },
-    {
-      "id": "drift_driftrow",
-      "score": 0.00065994
-    },
-    {
-      "id": "context_upgrade_upgradereport",
-      "score": 0.00065794
-    },
-    {
-      "id": "dummyindex_context_default_plugins_py",
-      "score": 0.00065746
-    },
-    {
-      "id": "enums_exposurevia",
-      "score": 0.00065368
-    },
-    {
-      "id": "sources_repometa",
-      "score": 0.00065295
-    },
-    {
-      "id": "models_section",
-      "score": 0.00065132
-    },
-    {
-      "id": "enums_dimension",
-      "score": 0.00065017
-    },
-    {
-      "id": "features_list_featureslisterror",
-      "score": 0.00064789
-    },
-    {
-      "id": "fleet_fleetrunerror",
-      "score": 0.00064117
-    },
-    {
-      "id": "default_plugins_runresult",
-      "score": 0.00063278
-    },
-    {
-      "id": "config_scopekind",
-      "score": 0.0006315
-    },
-    {
-      "id": "host_layout",
-      "score": 0.00062713
-    },
-    {
-      "id": "verify_reality_check_feature",
-      "score": 0.00062435
-    },
-    {
-      "id": "reconcile_reconcilereport",
-      "score": 0.00062416
-    },
-    {
-      "id": "models_recurringskillcorrection",
-      "score": 0.00061734
-    },
-    {
-      "id": "enums_itemstate",
-      "score": 0.00059399
-    },
-    {
-      "id": "models_totals",
-      "score": 0.00058684
-    },
-    {
-      "id": "tests_context_domains_test_config_py",
-      "score": 0.00058015
-    },
-    {
-      "id": "dummyindex_context_pipeline_extract_imports_py",
-      "score": 0.00057861
-    },
-    {
-      "id": "bootstrap_unbalancedmarkerserror",
-      "score": 0.00057817
-    },
-    {
-      "id": "dummyindex_context_domains_requirements_toml_io_py",
-      "score": 0.00057789
-    },
-    {
-      "id": "models_doccatalog",
-      "score": 0.00057424
-    },
-    {
-      "id": "tests_context_domains_test_reality_check_py",
-      "score": 0.00056761
-    },
-    {
-      "id": "dummyindex_evolve_observe_attribution_py",
-      "score": 0.00056567
-    },
-    {
-      "id": "enums_followed",
-      "score": 0.00056523
-    },
-    {
-      "id": "enums_route",
-      "score": 0.00056523
-    },
-    {
-      "id": "models_chatreport",
-      "score": 0.00056145
-    },
-    {
-      "id": "default_plugins_wiredclass",
-      "score": 0.00056099
-    },
-    {
-      "id": "meta_meta",
-      "score": 0.00056068
-    },
-    {
-      "id": "models_placementresult",
-      "score": 0.0005599
-    },
-    {
-      "id": "dummyindex_context_domains_config_py",
-      "score": 0.00055948
-    },
-    {
-      "id": "models_symbolgraph",
-      "score": 0.00055916
-    },
-    {
-      "id": "models_skillrequirement",
-      "score": 0.00055853
-    },
-    {
-      "id": "models_flowstep",
-      "score": 0.00055159
-    },
-    {
-      "id": "incremental_enrichedindexstatus",
-      "score": 0.00054799
-    },
-    {
-      "id": "errors_restyleerror",
-      "score": 0.00054356
-    },
-    {
-      "id": "dummyindex_context_domains_gc_delete_py",
-      "score": 0.00054115
-    },
-    {
-      "id": "models_removeresult",
-      "score": 0.00054013
-    },
-    {
-      "id": "errors_unknownsymbolerror",
-      "score": 0.00054009
-    },
-    {
-      "id": "dummyindex_context_domains_reality_check_verify_py",
-      "score": 0.00053963
-    },
-    {
-      "id": "enums_learningstatus",
-      "score": 0.00053781
-    },
-    {
-      "id": "models_sessionbucket",
-      "score": 0.00053608
-    },
-    {
-      "id": "rank_rankentry",
-      "score": 0.00053434
-    },
-    {
-      "id": "enums_scanedgekind",
-      "score": 0.00053327
-    },
-    {
-      "id": "enums_scanevidence",
-      "score": 0.00053327
-    },
-    {
-      "id": "evolve_experiments_run_experiment",
-      "score": 0.00053016
-    },
-    {
-      "id": "fleet_unitstatus",
-      "score": 0.0005293
-    },
-    {
-      "id": "models_generatespec",
-      "score": 0.00052742
-    },
-    {
-      "id": "models_attribution",
-      "score": 0.00052722
-    },
-    {
-      "id": "items_toolkititem",
-      "score": 0.00052693
+      "id": "tests_test_install_py",
+      "score": 0.00084119
     },
     {
       "id": "errors_auditslugerror",
-      "score": 0.00052684
+      "score": 0.00084096
     },
     {
-      "id": "models_straygroup",
-      "score": 0.0005253
+      "id": "dummyindex_context_pipeline_extract_languages_wrappers_py",
+      "score": 0.00082551
     },
     {
-      "id": "dummyindex_context_domains_toolkit_install_py",
-      "score": 0.00052485
+      "id": "enums_scannodekind",
+      "score": 0.00080996
     },
     {
-      "id": "models_docentry",
-      "score": 0.00052339
+      "id": "models_turnusage",
+      "score": 0.00080939
     },
     {
-      "id": "models_periodbucket",
-      "score": 0.00052312
+      "id": "common_usage_error",
+      "score": 0.00080857
     },
     {
-      "id": "enums_loopkind",
-      "score": 0.00052274
+      "id": "models_flowstep",
+      "score": 0.00080033
     },
     {
-      "id": "errors_auditerror",
-      "score": 0.00052144
+      "id": "common_parse_path_and_root",
+      "score": 0.00079034
     },
     {
-      "id": "models_moveplan",
-      "score": 0.0005178
+      "id": "rank_seedrank",
+      "score": 0.00078874
     },
     {
-      "id": "models_moveresult",
-      "score": 0.00051775
+      "id": "enums_docrole",
+      "score": 0.00078236
     },
     {
-      "id": "models_budgetviolation",
-      "score": 0.00051581
+      "id": "enums_contextsubcommand",
+      "score": 0.00077816
     },
     {
-      "id": "models_personacard",
-      "score": 0.00051551
+      "id": "generic_extract_generic",
+      "score": 0.00077228
     },
     {
-      "id": "enriched_refresh_refresh_deterministic_artifacts",
-      "score": 0.00051349
+      "id": "enums_proposalstatus",
+      "score": 0.00077037
     },
     {
-      "id": "dummyindex_context_domains_toolkit_mutate_py",
-      "score": 0.00051096
+      "id": "errors_restylerunerror",
+      "score": 0.00076411
     },
     {
-      "id": "dummyindex_context_pipeline_extract_python_dispatch_py",
-      "score": 0.0005085
+      "id": "dummyindex_context_domains_fleet_py",
+      "score": 0.00076115
     },
     {
-      "id": "models_block",
-      "score": 0.00050672
+      "id": "enums_skilldirectivekind",
+      "score": 0.0007581
     },
     {
-      "id": "dummyindex_context_installer_common_py",
-      "score": 0.0005036
+      "id": "fleetrun_fleetstatecorrupterror",
+      "score": 0.00075384
     },
     {
-      "id": "dummyindex_context_domains_equip_models_py",
-      "score": 0.00050325
+      "id": "dummyindex_context_output_viewer_extras_py",
+      "score": 0.00074881
     },
     {
-      "id": "dummyindex_context_domains_query_py",
-      "score": 0.00049821
+      "id": "enums_docconfidence",
+      "score": 0.0007441
     },
     {
-      "id": "dummyindex_context_domains_equip_enums_py",
-      "score": 0.00049805
+      "id": "reconcile_verifystatus",
+      "score": 0.00074151
+    },
+    {
+      "id": "dummyindex_context_pipeline_extract_common_py",
+      "score": 0.00074129
+    },
+    {
+      "id": "fleetrun_fleeterror",
+      "score": 0.0007333
+    },
+    {
+      "id": "models_toolcallrecord",
+      "score": 0.00073087
+    },
+    {
+      "id": "config_config",
+      "score": 0.00072555
+    },
+    {
+      "id": "features_list_featureslisterror",
+      "score": 0.00071746
+    },
+    {
+      "id": "models_skilldirectiveevent",
+      "score": 0.0007026
+    },
+    {
+      "id": "errors_usageerror",
+      "score": 0.00070196
+    },
+    {
+      "id": "models_itemkind",
+      "score": 0.00069552
+    },
+    {
+      "id": "valueerror",
+      "score": 0.00069265
+    },
+    {
+      "id": "dummyindex_context_default_plugins_py",
+      "score": 0.0006902
+    },
+    {
+      "id": "sources_repometa",
+      "score": 0.00068655
+    },
+    {
+      "id": "dummyindex_context_domains_gc_delete_py",
+      "score": 0.00068323
+    },
+    {
+      "id": "context_upgrade_upgradereport",
+      "score": 0.00067815
+    },
+    {
+      "id": "meta_meta",
+      "score": 0.0006776
+    },
+    {
+      "id": "models_section",
+      "score": 0.00067731
+    },
+    {
+      "id": "enums_dimension",
+      "score": 0.00067697
+    },
+    {
+      "id": "drift_driftrow",
+      "score": 0.00067375
+    },
+    {
+      "id": "fleet_fleetrunerror",
+      "score": 0.000673
+    },
+    {
+      "id": "verify_reality_check_feature",
+      "score": 0.00066456
+    },
+    {
+      "id": "host_layout",
+      "score": 0.00065586
+    },
+    {
+      "id": "default_plugins_runresult",
+      "score": 0.00065493
+    },
+    {
+      "id": "models_recurringskillcorrection",
+      "score": 0.00065059
+    },
+    {
+      "id": "config_scopekind",
+      "score": 0.0006494
+    },
+    {
+      "id": "reconcile_reconcilereport",
+      "score": 0.00063355
     },
     {
       "id": "models_checklistitem",
-      "score": 0.000489
+      "score": 0.0006332
     },
     {
-      "id": "dummyindex_context_output_bootstrap_py",
-      "score": 0.00048785
+      "id": "models_skillrequirement",
+      "score": 0.00063308
     },
     {
-      "id": "dummyindex_evolve_evidence_py",
-      "score": 0.00048696
+      "id": "models_totals",
+      "score": 0.0006202
     },
     {
-      "id": "dummyindex_evolve_observe_importer_py",
-      "score": 0.00048688
+      "id": "enriched_refresh_refresh_deterministic_artifacts",
+      "score": 0.00061933
     },
     {
-      "id": "models_linkresult",
-      "score": 0.00048538
+      "id": "enums_itemstate",
+      "score": 0.00061646
     },
     {
-      "id": "dummyindex_context_domains_restyle_run_py",
-      "score": 0.00048459
+      "id": "dummyindex_context_pipeline_extract_imports_py",
+      "score": 0.00060888
     },
     {
-      "id": "errors_gctargeterror",
-      "score": 0.00048316
+      "id": "tests_context_domains_test_config_py",
+      "score": 0.00060619
     },
     {
-      "id": "config_read_config",
-      "score": 0.00047854
+      "id": "models_doccatalog",
+      "score": 0.0006028
     },
     {
-      "id": "dummyindex_context_domains_features_helpers_py",
-      "score": 0.00047741
-    },
-    {
-      "id": "models_skilldirective",
-      "score": 0.0004757
-    },
-    {
-      "id": "dummyindex_evolve_probation_sync_py",
-      "score": 0.00047436
-    },
-    {
-      "id": "enums_budgetgroup",
-      "score": 0.00047064
-    },
-    {
-      "id": "models_updateresult",
-      "score": 0.00046995
-    },
-    {
-      "id": "errors_templateerror",
-      "score": 0.00046657
-    },
-    {
-      "id": "models_graphqueryresult",
-      "score": 0.00046528
-    },
-    {
-      "id": "models_choice",
-      "score": 0.00046351
-    },
-    {
-      "id": "tests_context_domains_features_test_scan_py",
-      "score": 0.00046286
-    },
-    {
-      "id": "checklist_parse_checklist",
-      "score": 0.00046205
-    },
-    {
-      "id": "reconcile_compute_reconcile_report",
-      "score": 0.00046045
-    },
-    {
-      "id": "enums_skillorigin",
-      "score": 0.00045901
-    },
-    {
-      "id": "config_default_config",
-      "score": 0.00045456
-    },
-    {
-      "id": "config_buildpolicy",
-      "score": 0.00045264
-    },
-    {
-      "id": "tests_context_domains_equip_test_equip_py",
-      "score": 0.00045091
-    },
-    {
-      "id": "errors_gcpatherror",
-      "score": 0.00045083
+      "id": "dummyindex_context_domains_requirements_toml_io_py",
+      "score": 0.00060168
     },
     {
       "id": "versioning_versionorder",
-      "score": 0.00045067
+      "score": 0.00059623
     },
     {
-      "id": "models_familylinkclassification",
-      "score": 0.00045043
+      "id": "checklist_parse_checklist",
+      "score": 0.00059597
+    },
+    {
+      "id": "errors_gctargeterror",
+      "score": 0.00059583
+    },
+    {
+      "id": "models_chatreport",
+      "score": 0.00059343
+    },
+    {
+      "id": "dummyindex_context_domains_config_py",
+      "score": 0.00059139
+    },
+    {
+      "id": "models_symbolgraph",
+      "score": 0.00058947
+    },
+    {
+      "id": "bootstrap_unbalancedmarkerserror",
+      "score": 0.00058776
+    },
+    {
+      "id": "default_plugins_wiredclass",
+      "score": 0.00058672
+    },
+    {
+      "id": "tests_context_domains_test_reality_check_py",
+      "score": 0.0005859
+    },
+    {
+      "id": "errors_checkfailederror",
+      "score": 0.00058184
+    },
+    {
+      "id": "errors_restyleerror",
+      "score": 0.00057194
+    },
+    {
+      "id": "dummyindex_context_build_reconcile_py",
+      "score": 0.00057101
+    },
+    {
+      "id": "errors_unknownsymbolerror",
+      "score": 0.00056935
+    },
+    {
+      "id": "dummyindex_context_domains_reality_check_verify_py",
+      "score": 0.00056853
+    },
+    {
+      "id": "models_sessionbucket",
+      "score": 0.00056653
+    },
+    {
+      "id": "enums_scanedgekind",
+      "score": 0.00056561
+    },
+    {
+      "id": "enums_scanevidence",
+      "score": 0.00056561
+    },
+    {
+      "id": "incremental_enrichedindexstatus",
+      "score": 0.00056486
+    },
+    {
+      "id": "rank_rankentry",
+      "score": 0.00056419
+    },
+    {
+      "id": "models_budgetviolation",
+      "score": 0.00055965
+    },
+    {
+      "id": "fleet_unitstatus",
+      "score": 0.00055439
+    },
+    {
+      "id": "items_toolkititem",
+      "score": 0.00055327
+    },
+    {
+      "id": "errors_gcpatherror",
+      "score": 0.00055306
+    },
+    {
+      "id": "models_periodbucket",
+      "score": 0.00055283
+    },
+    {
+      "id": "models_generatespec",
+      "score": 0.00055208
+    },
+    {
+      "id": "enums_loopkind",
+      "score": 0.00055043
+    },
+    {
+      "id": "models_docentry",
+      "score": 0.00055001
+    },
+    {
+      "id": "models_straygroup",
+      "score": 0.00054787
+    },
+    {
+      "id": "dummyindex_context_domains_toolkit_install_py",
+      "score": 0.00054437
+    },
+    {
+      "id": "models_moveplan",
+      "score": 0.00054239
+    },
+    {
+      "id": "models_moveresult",
+      "score": 0.00054235
+    },
+    {
+      "id": "reconcile_compute_reconcile_report",
+      "score": 0.00054082
+    },
+    {
+      "id": "models_personacard",
+      "score": 0.0005396
+    },
+    {
+      "id": "models_block",
+      "score": 0.0005355
+    },
+    {
+      "id": "dummyindex_context_domains_toolkit_mutate_py",
+      "score": 0.00053368
+    },
+    {
+      "id": "dummyindex_context_pipeline_extract_python_dispatch_py",
+      "score": 0.00053088
+    },
+    {
+      "id": "enums_skillorigin",
+      "score": 0.00052917
+    },
+    {
+      "id": "errors_auditerror",
+      "score": 0.0005276
+    },
+    {
+      "id": "dummyindex_context_installer_common_py",
+      "score": 0.0005275
+    },
+    {
+      "id": "dummyindex_context_domains_equip_models_py",
+      "score": 0.00052587
+    },
+    {
+      "id": "dummyindex_context_domains_query_py",
+      "score": 0.00052449
+    },
+    {
+      "id": "dummyindex_context_output_bootstrap_py",
+      "score": 0.00052437
+    },
+    {
+      "id": "dummyindex_context_domains_equip_enums_py",
+      "score": 0.00051971
+    },
+    {
+      "id": "enums_budgetgroup",
+      "score": 0.00051798
+    },
+    {
+      "id": "models_updateresult",
+      "score": 0.00051408
+    },
+    {
+      "id": "models_linkresult",
+      "score": 0.0005116
     },
     {
       "id": "dummyindex_context_domains_sessions_py",
-      "score": 0.00044992
+      "score": 0.00051039
     },
     {
-      "id": "storage_decode",
-      "score": 0.00044733
+      "id": "dummyindex_context_domains_restyle_run_py",
+      "score": 0.00050848
     },
     {
-      "id": "dummyindex_evolve_cli_evolve_py",
-      "score": 0.00044471
+      "id": "models_skilldirective",
+      "score": 0.00050189
     },
     {
-      "id": "enums_pluginsurface",
-      "score": 0.00044402
-    },
-    {
-      "id": "builder_scaffold_features",
-      "score": 0.00044218
-    },
-    {
-      "id": "dummyindex_context_installer_repair_py",
-      "score": 0.00044205
-    },
-    {
-      "id": "dummyindex_context_domains_features_placement_py",
-      "score": 0.00043976
-    },
-    {
-      "id": "models_hookspec",
-      "score": 0.00043767
-    },
-    {
-      "id": "models_proposal",
-      "score": 0.00043697
-    },
-    {
-      "id": "models_debtrow",
-      "score": 0.00043573
-    },
-    {
-      "id": "tests_context_domains_audit_test_audit_domain_py",
-      "score": 0.00043506
-    },
-    {
-      "id": "dummyindex_context_domains_equip_plugins_sources_py",
-      "score": 0.00043439
+      "id": "config_read_config",
+      "score": 0.00049386
     },
     {
       "id": "drift_compute_drift",
-      "score": 0.00043436
+      "score": 0.00049328
     },
     {
-      "id": "models_consistencyhits",
-      "score": 0.00043432
+      "id": "tests_context_domains_features_test_scan_py",
+      "score": 0.00049179
     },
     {
-      "id": "inventory_build_preflight_report",
-      "score": 0.00043389
+      "id": "errors_templateerror",
+      "score": 0.00049132
     },
     {
-      "id": "conftest_home",
-      "score": 0.00043365
+      "id": "models_graphqueryresult",
+      "score": 0.00049038
     },
     {
-      "id": "dummyindex_context_domains_graph_query_verbs_py",
-      "score": 0.00043057
+      "id": "dummyindex_context_domains_features_helpers_py",
+      "score": 0.0004811
     },
     {
-      "id": "exception",
-      "score": 0.00043045
-    },
-    {
-      "id": "dummyindex_context_cli_equip_dispatch_py",
-      "score": 0.00043022
-    },
-    {
-      "id": "claude_plugins_pluginregistryerror",
-      "score": 0.00042976
-    },
-    {
-      "id": "claude_settings_load_settings",
-      "score": 0.00042942
-    },
-    {
-      "id": "fleet_create_run",
-      "score": 0.00042889
-    },
-    {
-      "id": "models_docclassification",
-      "score": 0.00042873
-    },
-    {
-      "id": "enums_graphrelation",
-      "score": 0.00042861
-    },
-    {
-      "id": "dummyindex_context_hooks_py",
-      "score": 0.0004271
-    },
-    {
-      "id": "dummyindex_context_domains_proposals_store_py",
-      "score": 0.00042594
-    },
-    {
-      "id": "dummyindex_evolve_evolve_gate_py",
-      "score": 0.00042338
-    },
-    {
-      "id": "query_query",
-      "score": 0.00042144
-    },
-    {
-      "id": "placement_scaffold_feature",
-      "score": 0.00042101
-    },
-    {
-      "id": "init_extract",
-      "score": 0.00042082
-    },
-    {
-      "id": "upgrade_layoutmigration",
-      "score": 0.00042051
-    },
-    {
-      "id": "models_scannode",
-      "score": 0.00041856
-    },
-    {
-      "id": "dummyindex_context_output_agents_md_py",
-      "score": 0.00041838
-    },
-    {
-      "id": "tests_test_install_link_primitives_py",
-      "score": 0.0004174
-    },
-    {
-      "id": "dummyindex_context_cli_build_loop_waves_py",
-      "score": 0.00041725
-    },
-    {
-      "id": "dummyindex_context_domains_toolkit_host_py",
-      "score": 0.00041633
-    },
-    {
-      "id": "models_scanedge",
-      "score": 0.0004104
+      "id": "models_choice",
+      "score": 0.00047983
     },
     {
       "id": "dummyindex_context_build_upgrade_py",
-      "score": 0.00041034
+      "score": 0.00047874
+    },
+    {
+      "id": "placement_scaffold_feature",
+      "score": 0.0004785
+    },
+    {
+      "id": "config_default_config",
+      "score": 0.00047681
+    },
+    {
+      "id": "models_placementresult",
+      "score": 0.00047545
+    },
+    {
+      "id": "models_familylinkclassification",
+      "score": 0.0004746
+    },
+    {
+      "id": "dummyindex_context_domains_features_indexes_py",
+      "score": 0.00046871
+    },
+    {
+      "id": "tests_context_domains_equip_test_equip_py",
+      "score": 0.0004682
+    },
+    {
+      "id": "enums_pluginsurface",
+      "score": 0.00046515
+    },
+    {
+      "id": "dummyindex_context_installer_repair_py",
+      "score": 0.00046432
+    },
+    {
+      "id": "config_buildpolicy",
+      "score": 0.00046405
+    },
+    {
+      "id": "tests_context_domains_audit_test_audit_domain_py",
+      "score": 0.00046326
+    },
+    {
+      "id": "upgrade_layoutmigration",
+      "score": 0.00045983
+    },
+    {
+      "id": "models_hookspec",
+      "score": 0.00045777
+    },
+    {
+      "id": "meta_read_meta",
+      "score": 0.00045752
+    },
+    {
+      "id": "dummyindex_context_domains_equip_plugins_sources_py",
+      "score": 0.00045741
+    },
+    {
+      "id": "models_debtrow",
+      "score": 0.00045712
+    },
+    {
+      "id": "models_removeresult",
+      "score": 0.00045692
+    },
+    {
+      "id": "models_proposal",
+      "score": 0.00045661
+    },
+    {
+      "id": "models_consistencyhits",
+      "score": 0.00045522
+    },
+    {
+      "id": "inventory_build_preflight_report",
+      "score": 0.00045499
+    },
+    {
+      "id": "dummyindex_context_domains_graph_query_verbs_py",
+      "score": 0.00045309
+    },
+    {
+      "id": "dummyindex_context_cli_equip_dispatch_py",
+      "score": 0.00045275
+    },
+    {
+      "id": "claude_plugins_pluginregistryerror",
+      "score": 0.00045099
+    },
+    {
+      "id": "enums_graphrelation",
+      "score": 0.00045076
+    },
+    {
+      "id": "claude_settings_load_settings",
+      "score": 0.00045049
+    },
+    {
+      "id": "fleet_create_run",
+      "score": 0.00045019
+    },
+    {
+      "id": "builder_scaffold_features",
+      "score": 0.00044836
+    },
+    {
+      "id": "models_docclassification",
+      "score": 0.00044786
     },
     {
       "id": "mutate_mutate",
-      "score": 0.00040982
+      "score": 0.00044716
     },
     {
-      "id": "runner_buildresult",
-      "score": 0.0004089
+      "id": "dummyindex_context_hooks_py",
+      "score": 0.00044701
     },
     {
-      "id": "dummyindex_evolve_probation_actions_py",
-      "score": 0.00040867
+      "id": "dummyindex_context_domains_proposals_store_py",
+      "score": 0.00044321
+    },
+    {
+      "id": "models_scannode",
+      "score": 0.0004426
+    },
+    {
+      "id": "query_query",
+      "score": 0.00044203
     },
     {
       "id": "dummyindex_context_domains_equip_lifecycle_status_py",
-      "score": 0.00040771
+      "score": 0.00044001
+    },
+    {
+      "id": "exception",
+      "score": 0.00043922
+    },
+    {
+      "id": "tests_test_install_link_primitives_py",
+      "score": 0.00043659
+    },
+    {
+      "id": "runner_buildresult",
+      "score": 0.00043607
+    },
+    {
+      "id": "dummyindex_context_domains_toolkit_host_py",
+      "score": 0.00043562
+    },
+    {
+      "id": "models_scanedge",
+      "score": 0.00043422
+    },
+    {
+      "id": "orchestrate_install",
+      "score": 0.00043048
+    },
+    {
+      "id": "models_settingsstate",
+      "score": 0.0004254
+    },
+    {
+      "id": "seed_seed_scan",
+      "score": 0.00042437
+    },
+    {
+      "id": "marketplace_marketplacecatalog",
+      "score": 0.00042396
+    },
+    {
+      "id": "dummyindex_context_cli_build_loop_waves_py",
+      "score": 0.0004236
+    },
+    {
+      "id": "init_extract",
+      "score": 0.00042189
+    },
+    {
+      "id": "storage_decode",
+      "score": 0.00042173
+    },
+    {
+      "id": "dummyindex_context_domains_toolkit_paths_py",
+      "score": 0.00042168
+    },
+    {
+      "id": "dummyindex_context_domains_gc_enumerate_py",
+      "score": 0.00042148
+    },
+    {
+      "id": "dummyindex_context_domains_equip_init_py",
+      "score": 0.00042144
     },
     {
       "id": "dummyindex_context_drift_py",
+      "score": 0.00042137
+    },
+    {
+      "id": "models_mergeresult",
+      "score": 0.00042038
+    },
+    {
+      "id": "run_begin",
+      "score": 0.00041885
+    },
+    {
+      "id": "dummyindex_context_output_agents_md_py",
+      "score": 0.00041871
+    },
+    {
+      "id": "reconcile_anchorstatus",
+      "score": 0.00041855
+    },
+    {
+      "id": "enums_edgedirection",
+      "score": 0.00041827
+    },
+    {
+      "id": "indexes_rebuild_index",
+      "score": 0.00041804
+    },
+    {
+      "id": "models_graphrow",
+      "score": 0.00041642
+    },
+    {
+      "id": "enums_scanviolationseverity",
+      "score": 0.00041517
+    },
+    {
+      "id": "manifest_count",
+      "score": 0.00041396
+    },
+    {
+      "id": "dummyindex_context_pipeline_extract_languages_init_py",
+      "score": 0.00041347
+    },
+    {
+      "id": "errors_docpatherror",
+      "score": 0.0004088
+    },
+    {
+      "id": "structure_build_structure",
+      "score": 0.00040799
+    },
+    {
+      "id": "dummyindex_context_pipeline_build_references_py",
+      "score": 0.0004078
+    },
+    {
+      "id": "dummyindex_context_pipeline_extract_helpers_py",
+      "score": 0.00040727
+    },
+    {
+      "id": "dummyindex_context_pipeline_io_cache_py",
+      "score": 0.00040589
+    },
+    {
+      "id": "enums_requirementstatus",
       "score": 0.00040568
     },
     {
       "id": "reconcile_gate_decide_block",
-      "score": 0.00040538
-    },
-    {
-      "id": "dummyindex_context_domains_toolkit_paths_py",
-      "score": 0.00040484
-    },
-    {
-      "id": "models_settingsstate",
-      "score": 0.00040425
-    },
-    {
-      "id": "dummyindex_evolve_probation_render_py",
-      "score": 0.00040315
-    },
-    {
-      "id": "marketplace_marketplacecatalog",
-      "score": 0.00040254
-    },
-    {
-      "id": "dummyindex_evolve_evolve_learning_py",
-      "score": 0.00040193
-    },
-    {
-      "id": "dummyindex_context_domains_equip_init_py",
-      "score": 0.00040178
-    },
-    {
-      "id": "seed_seed_scan",
-      "score": 0.00040063
-    },
-    {
-      "id": "dummyindex_context_pipeline_io_cache_py",
-      "score": 0.0004002
-    },
-    {
-      "id": "dummyindex_context_domains_docbudget_ratchet_py",
-      "score": 0.00039892
-    },
-    {
-      "id": "orchestrate_install",
-      "score": 0.00039794
-    },
-    {
-      "id": "enums_edgedirection",
-      "score": 0.00039777
-    },
-    {
-      "id": "reconcile_anchorstatus",
-      "score": 0.00039721
-    },
-    {
-      "id": "meta_read_meta",
-      "score": 0.0003968
-    },
-    {
-      "id": "enums_confidence",
-      "score": 0.00039563
-    },
-    {
-      "id": "models_graphrow",
-      "score": 0.00039519
-    },
-    {
-      "id": "run_begin",
-      "score": 0.00039326
-    },
-    {
-      "id": "dummyindex_context_pipeline_extract_languages_init_py",
-      "score": 0.00039294
-    },
-    {
-      "id": "structure_build_structure",
-      "score": 0.00039256
-    },
-    {
-      "id": "enums_scanviolationseverity",
-      "score": 0.00039234
-    },
-    {
-      "id": "errors_docpatherror",
-      "score": 0.00039138
-    },
-    {
-      "id": "dummyindex_context_pipeline_build_references_py",
-      "score": 0.00038981
-    },
-    {
-      "id": "dummyindex_context_build_reconcile_py",
-      "score": 0.00038958
-    },
-    {
-      "id": "paths_safe_target",
-      "score": 0.00038777
-    },
-    {
-      "id": "dummyindex_context_pipeline_extract_helpers_py",
-      "score": 0.00038668
+      "score": 0.00040543
     },
     {
       "id": "models_minerreport",
-      "score": 0.00038444
-    },
-    {
-      "id": "common_parse_kv_flags",
-      "score": 0.00038381
-    },
-    {
-      "id": "dummyindex_context_domains_audit_workspace_py",
-      "score": 0.0003836
-    },
-    {
-      "id": "dummyindex_context_cli_maintain_py",
-      "score": 0.00038345
+      "score": 0.00040528
     },
     {
       "id": "models_scanproject",
-      "score": 0.00038298
-    },
-    {
-      "id": "dispatch_run_apply",
-      "score": 0.00038269
-    },
-    {
-      "id": "repair_plan_repairs",
-      "score": 0.00038111
-    },
-    {
-      "id": "dummyindex_context_domains_enrich_py",
-      "score": 0.00038037
-    },
-    {
-      "id": "dummyindex_context_build_tree_py",
-      "score": 0.00037953
-    },
-    {
-      "id": "models_debtledger",
-      "score": 0.00037846
-    },
-    {
-      "id": "dummyindex_context_domains_equip_generate_grounding_py",
-      "score": 0.00037604
-    },
-    {
-      "id": "dummyindex_context_reconcile_gate_py",
-      "score": 0.00037543
-    },
-    {
-      "id": "validate_validate_scan",
-      "score": 0.00037469
-    },
-    {
-      "id": "errors_proposalexistserror",
-      "score": 0.00037383
-    },
-    {
-      "id": "models_scanstats",
-      "score": 0.00037377
-    },
-    {
-      "id": "manifest_count",
-      "score": 0.00037288
-    },
-    {
-      "id": "style_lint_text",
-      "score": 0.00037232
-    },
-    {
-      "id": "dummyindex_context_cli_restyle_py",
-      "score": 0.00037165
-    },
-    {
-      "id": "errors_tokenlosserror",
-      "score": 0.00037077
-    },
-    {
-      "id": "enums_deltaop",
-      "score": 0.00036991
-    },
-    {
-      "id": "ops_merge_feature",
-      "score": 0.00036801
-    },
-    {
-      "id": "errors_auditlogerror",
-      "score": 0.00036592
-    },
-    {
-      "id": "dummyindex_context_usage_transcripts_py",
-      "score": 0.00036524
-    },
-    {
-      "id": "dummyindex_context_domains_gc_enumerate_py",
-      "score": 0.00036295
-    },
-    {
-      "id": "dummyindex_context_cli_check_py",
-      "score": 0.00036141
-    },
-    {
-      "id": "evolve_validate_candidate",
-      "score": 0.00036098
-    },
-    {
-      "id": "errors_migrationcontainmenterror",
-      "score": 0.00036026
-    },
-    {
-      "id": "dummyindex_context_installer_link_create_py",
-      "score": 0.00036022
+      "score": 0.00040501
     },
     {
       "id": "bootstrap_bootstrap_claude_md",
-      "score": 0.00035892
+      "score": 0.00040496
     },
     {
-      "id": "mapping_map_task_to_equipment",
-      "score": 0.00035776
+      "id": "conftest_home",
+      "score": 0.00040403
     },
     {
-      "id": "dummyindex_evolve_observe_ledger_py",
-      "score": 0.0003576
+      "id": "dummyindex_context_domains_docbudget_ratchet_py",
+      "score": 0.00040393
     },
     {
-      "id": "tests_context_domains_test_council_batch_py",
-      "score": 0.00035577
+      "id": "dispatch_run_apply",
+      "score": 0.00040209
     },
     {
-      "id": "test_config_context_dir",
-      "score": 0.00035518
+      "id": "dummyindex_context_domains_equip_generate_grounding_py",
+      "score": 0.00040171
     },
     {
-      "id": "dummyindex_context_build_maps_py",
-      "score": 0.00035387
+      "id": "common_parse_kv_flags",
+      "score": 0.00040092
     },
     {
-      "id": "dummyindex_context_cli_fleet_py",
-      "score": 0.00035338
+      "id": "repair_plan_repairs",
+      "score": 0.00039978
     },
     {
-      "id": "dummyindex_context_domains_toolkit_bundle_py",
-      "score": 0.00035326
+      "id": "dummyindex_context_domains_enrich_py",
+      "score": 0.00039935
     },
     {
-      "id": "errors_reseterror",
-      "score": 0.00035219
+      "id": "dummyindex_context_domains_features_docs_py",
+      "score": 0.00039882
     },
     {
-      "id": "tests_context_test_reconcile_gate_py",
-      "score": 0.00035108
+      "id": "dummyindex_context_cli_maintain_py",
+      "score": 0.00039789
     },
     {
-      "id": "models_modelusage",
-      "score": 0.00035078
+      "id": "dummyindex_context_build_tree_py",
+      "score": 0.00039728
     },
     {
-      "id": "tests_context_domains_equip_test_equip_discover_cli_py",
-      "score": 0.00035029
+      "id": "dummyindex_context_cli_check_py",
+      "score": 0.00039645
     },
     {
-      "id": "evolve_learning_finish_learning",
-      "score": 0.00034911
-    },
-    {
-      "id": "evolve_harvest",
-      "score": 0.00034859
-    },
-    {
-      "id": "dummyindex_context_domains_features_scan_seed_py",
-      "score": 0.00034781
-    },
-    {
-      "id": "tests_context_domains_test_build_loop_py",
-      "score": 0.00034745
-    },
-    {
-      "id": "detect_detect_stack",
-      "score": 0.0003472
-    },
-    {
-      "id": "config_languageconfig",
-      "score": 0.00034645
-    },
-    {
-      "id": "importer_walk",
-      "score": 0.00034614
-    },
-    {
-      "id": "dummyindex_context_domains_equip_lifecycle_library_py",
-      "score": 0.00034612
-    },
-    {
-      "id": "config_write_config",
-      "score": 0.00034554
-    },
-    {
-      "id": "enums_requirementstatus",
-      "score": 0.00034491
-    },
-    {
-      "id": "council_batch_next_batch",
-      "score": 0.00034482
-    },
-    {
-      "id": "upgrade_retirer",
-      "score": 0.00034474
-    },
-    {
-      "id": "tests_context_domains_features_test_placement_py",
-      "score": 0.00034371
-    },
-    {
-      "id": "communities_rollup_communities",
-      "score": 0.0003436
-    },
-    {
-      "id": "storage_write_graph_payload",
-      "score": 0.00034319
-    },
-    {
-      "id": "detect_detect",
-      "score": 0.00034285
-    },
-    {
-      "id": "dummyindex_context_domains_features_models_py",
-      "score": 0.00034257
-    },
-    {
-      "id": "catalog_build_doc_catalog",
-      "score": 0.00034217
-    },
-    {
-      "id": "dummyindex_context_pipeline_build_structure_py",
-      "score": 0.00034197
-    },
-    {
-      "id": "enums_graphverb",
-      "score": 0.00034085
-    },
-    {
-      "id": "dummyindex_context_installer_ownership_py",
-      "score": 0.00034022
-    },
-    {
-      "id": "default_plugins_wire_default_plugins",
-      "score": 0.00034018
-    },
-    {
-      "id": "dummyindex_context_domains_equip_errors_py",
-      "score": 0.00033998
-    },
-    {
-      "id": "run_done",
-      "score": 0.00033983
-    },
-    {
-      "id": "dummyindex_context_domains_docguard_migrate_py",
-      "score": 0.00033944
-    },
-    {
-      "id": "models_scan",
-      "score": 0.00033923
-    },
-    {
-      "id": "dummyindex_context_domains_council_py",
-      "score": 0.00033919
-    },
-    {
-      "id": "enums_logstatus",
-      "score": 0.00033807
-    },
-    {
-      "id": "run_stamp",
-      "score": 0.00033703
-    },
-    {
-      "id": "council_councillogerror",
-      "score": 0.00033698
-    },
-    {
-      "id": "dummyindex_context_codex_guidance_py",
-      "score": 0.00033682
-    },
-    {
-      "id": "tests_test_release_script_py",
-      "score": 0.00033673
-    },
-    {
-      "id": "dummyindex_context_cli_gc_py",
-      "score": 0.00033635
-    },
-    {
-      "id": "errors_catalogerror",
-      "score": 0.00033463
-    },
-    {
-      "id": "tests_context_domains_test_graph_query_py",
-      "score": 0.00033426
-    },
-    {
-      "id": "dummyindex_context_domains_proposals_closeout_py",
-      "score": 0.00033332
+      "id": "models_debtledger",
+      "score": 0.00039603
     },
     {
       "id": "incremental_rebuild_changed",
-      "score": 0.00032973
+      "score": 0.00039591
     },
     {
-      "id": "scripts_release_py",
-      "score": 0.00032959
+      "id": "models_scanstats",
+      "score": 0.00039537
     },
     {
-      "id": "dummyindex_evolve_probation_rules_py",
-      "score": 0.00032929
-    },
-    {
-      "id": "agents_md_bootstrap_project_agents_md",
-      "score": 0.00032926
-    },
-    {
-      "id": "common_skills_root_rel",
-      "score": 0.00032898
-    },
-    {
-      "id": "enums_requirementsverb",
-      "score": 0.00032898
-    },
-    {
-      "id": "classify_classify_family_link",
-      "score": 0.00032703
-    },
-    {
-      "id": "dummyindex_context_domains_toolkit_facade_py",
-      "score": 0.00032702
-    },
-    {
-      "id": "default_plugins_defaultplugin",
-      "score": 0.00032696
-    },
-    {
-      "id": "catalog_rosteragent",
-      "score": 0.000326
-    },
-    {
-      "id": "indexes_rebuild_features_graph",
-      "score": 0.00032558
-    },
-    {
-      "id": "fleetrun_init_run",
-      "score": 0.00032484
-    },
-    {
-      "id": "dummyindex_context_domains_docguard_classify_py",
-      "score": 0.00032388
-    },
-    {
-      "id": "catalog_build_catalog",
-      "score": 0.00032347
-    },
-    {
-      "id": "errors_migrationerror",
-      "score": 0.00032103
-    },
-    {
-      "id": "reconcile_stamp_reconciled",
-      "score": 0.00032083
-    },
-    {
-      "id": "install_build_plan",
-      "score": 0.00032061
-    },
-    {
-      "id": "ownership_sync_family",
-      "score": 0.00032051
-    },
-    {
-      "id": "dev_pick_pick_dev",
-      "score": 0.0003192
+      "id": "validate_validate_scan",
+      "score": 0.00039534
     },
     {
       "id": "models_deleteresult",
-      "score": 0.00031918
+      "score": 0.00039397
     },
     {
-      "id": "evolve_evolve_promote",
-      "score": 0.00031914
+      "id": "paths_safe_target",
+      "score": 0.00039202
     },
     {
-      "id": "store_memory_dir",
-      "score": 0.00031877
+      "id": "errors_tokenlosserror",
+      "score": 0.00039163
     },
     {
-      "id": "sourcing_skillcandidate",
-      "score": 0.00031805
+      "id": "dummyindex_context_usage_transcripts_py",
+      "score": 0.00039161
     },
     {
-      "id": "evolve_learning_prepare_learning",
-      "score": 0.00031799
+      "id": "dummyindex_context_domains_audit_workspace_py",
+      "score": 0.00039122
     },
     {
-      "id": "workspace_ensure_audit",
-      "score": 0.00031766
+      "id": "errors_proposalexistserror",
+      "score": 0.00039085
     },
     {
-      "id": "models_breadcrumbfacts",
-      "score": 0.00031738
+      "id": "style_lint_text",
+      "score": 0.00038948
     },
     {
-      "id": "dummyindex_context_domains_memory_miner_scan_py",
-      "score": 0.00031717
+      "id": "dummyindex_context_cli_restyle_py",
+      "score": 0.00038921
     },
     {
-      "id": "manifest_write_manifest",
-      "score": 0.000317
+      "id": "errors_proposalerror",
+      "score": 0.00038642
     },
     {
-      "id": "dummyindex_context_domains_equip_generate_catalog_py",
-      "score": 0.00031649
+      "id": "errors_reseterror",
+      "score": 0.00038341
     },
     {
-      "id": "tests_context_domains_test_source_docs_py",
-      "score": 0.00031608
+      "id": "models_renameresult",
+      "score": 0.00038289
     },
     {
-      "id": "tests_test_install_link_py",
-      "score": 0.00031599
+      "id": "dummyindex_context_installer_link_create_py",
+      "score": 0.00037929
     },
     {
-      "id": "dummyindex_context_domains_council_batch_py",
-      "score": 0.00031582
+      "id": "config_write_config",
+      "score": 0.00037823
     },
     {
-      "id": "host_writesession",
-      "score": 0.00031554
+      "id": "test_config_context_dir",
+      "score": 0.00037653
     },
     {
-      "id": "tests_context_test_default_plugins_py",
-      "score": 0.00031452
+      "id": "council_councillogerror",
+      "score": 0.00037635
     },
     {
-      "id": "tests_context_test_drift_py",
-      "score": 0.00031424
+      "id": "errors_migrationcontainmenterror",
+      "score": 0.00037595
     },
     {
-      "id": "models_catalogdecision",
-      "score": 0.00031331
+      "id": "errors_auditlogerror",
+      "score": 0.0003751
     },
     {
-      "id": "dummyindex_context_domains_memory_transcript_py",
-      "score": 0.00031238
+      "id": "run_stamp",
+      "score": 0.00037495
     },
     {
-      "id": "guard_project_lock",
-      "score": 0.00031206
+      "id": "storage_write_graph_payload",
+      "score": 0.0003736
     },
     {
-      "id": "tests_context_domains_equip_test_equip_sources_py",
-      "score": 0.0003112
+      "id": "models_modelusage",
+      "score": 0.00037076
     },
     {
-      "id": "models_moveskip",
-      "score": 0.00031109
+      "id": "mapping_map_task_to_equipment",
+      "score": 0.00036965
     },
     {
-      "id": "dummyindex_context_domains_memory_nudge_py",
-      "score": 0.00031104
+      "id": "dummyindex_context_cli_fleet_py",
+      "score": 0.00036941
     },
     {
-      "id": "dummyindex_context_build_communities_py",
-      "score": 0.00031042
+      "id": "tests_context_domains_test_council_batch_py",
+      "score": 0.00036906
     },
     {
-      "id": "errors_ambiguoussymbolerror",
-      "score": 0.00031022
+      "id": "atomic_io_context_write_lock",
+      "score": 0.00036841
     },
     {
-      "id": "waves_do_next_wave",
-      "score": 0.00030964
+      "id": "dummyindex_context_domains_features_scan_seed_py",
+      "score": 0.00036613
     },
     {
-      "id": "dispatch_apply_write",
-      "score": 0.00030958
+      "id": "dummyindex_context_build_maps_py",
+      "score": 0.00036493
     },
     {
-      "id": "tests_context_domains_features_test_features_py",
-      "score": 0.0003092
+      "id": "config_languageconfig",
+      "score": 0.00036488
     },
     {
-      "id": "render_render_preflight_md",
-      "score": 0.00030776
-    },
-    {
-      "id": "dummyindex_context_usage_render_py",
-      "score": 0.00030618
-    },
-    {
-      "id": "create_create_family_links",
-      "score": 0.0003038
-    },
-    {
-      "id": "dummyindex_context_domains_memory_breadcrumb_py",
-      "score": 0.00030358
-    },
-    {
-      "id": "evolve_parse_flags",
-      "score": 0.00030357
-    },
-    {
-      "id": "dummyindex_evolve_evolve_native_py",
-      "score": 0.00030349
-    },
-    {
-      "id": "models_docbackup",
-      "score": 0.00030302
-    },
-    {
-      "id": "models_restoreresult",
-      "score": 0.00030291
-    },
-    {
-      "id": "roll_roll_tiers",
-      "score": 0.00030275
-    },
-    {
-      "id": "tests_context_domains_equip_test_equip_specialists_py",
-      "score": 0.00030265
-    },
-    {
-      "id": "errors_backuperror",
-      "score": 0.00030227
-    },
-    {
-      "id": "dummyindex_context_pipeline_io_detect_py",
-      "score": 0.00030174
-    },
-    {
-      "id": "tests_evolve_test_probation_py",
-      "score": 0.00030162
-    },
-    {
-      "id": "claude_plugins_declaredmarketplace",
-      "score": 0.00029965
-    },
-    {
-      "id": "models_moveitem",
-      "score": 0.00029956
-    },
-    {
-      "id": "models_plannedgroup",
-      "score": 0.00029956
-    },
-    {
-      "id": "tests_test_install_repair_py",
-      "score": 0.00029892
-    },
-    {
-      "id": "dummyindex_evolve_evolve_experiments_py",
-      "score": 0.0002987
-    },
-    {
-      "id": "waves_do_next",
-      "score": 0.00029835
-    },
-    {
-      "id": "enrich_build_plan",
-      "score": 0.00029826
-    },
-    {
-      "id": "evolve_evolvewarning",
-      "score": 0.00029825
-    },
-    {
-      "id": "release_main",
-      "score": 0.00029788
-    },
-    {
-      "id": "resolve_resolve_symbol",
-      "score": 0.00029743
-    },
-    {
-      "id": "dummyindex_context_domains_requirements_gate_py",
-      "score": 0.00029692
-    },
-    {
-      "id": "dummyindex_context_installer_link_models_py",
-      "score": 0.00029665
-    },
-    {
-      "id": "ops_rename_feature",
-      "score": 0.00029652
-    },
-    {
-      "id": "evolve_record_event",
-      "score": 0.00029627
-    },
-    {
-      "id": "dummyindex_context_cli_status_py",
-      "score": 0.00029575
-    },
-    {
-      "id": "dummyindex_context_domains_equip_generate_detect_py",
-      "score": 0.00029546
-    },
-    {
-      "id": "dummyindex_context_domains_memory_miner_models_py",
-      "score": 0.00029397
-    },
-    {
-      "id": "models_adoptspec",
-      "score": 0.00029396
-    },
-    {
-      "id": "snapshot_diff_tokens",
-      "score": 0.00029256
-    },
-    {
-      "id": "dummyindex_context_export_storage_py",
-      "score": 0.00029224
-    },
-    {
-      "id": "memory_run",
-      "score": 0.0002917
-    },
-    {
-      "id": "errors_dirtytreeerror",
-      "score": 0.00029108
-    },
-    {
-      "id": "dev_pick_any_path_endswith",
-      "score": 0.00029029
-    },
-    {
-      "id": "harvest_harvest_debt",
-      "score": 0.00029012
-    },
-    {
-      "id": "dummyindex_context_domains_preflight_render_py",
-      "score": 0.00029003
-    },
-    {
-      "id": "dispatch_run__30327857c2a26e25",
-      "score": 0.00028939
-    },
-    {
-      "id": "dummyindex_context_domains_audit_log_py",
-      "score": 0.00028912
-    },
-    {
-      "id": "dummyindex_context_cli_equip_common_py",
-      "score": 0.00028897
-    },
-    {
-      "id": "facade_toolkit_mutate",
-      "score": 0.00028742
-    },
-    {
-      "id": "ownership_contextownership",
-      "score": 0.00028736
-    },
-    {
-      "id": "dummyindex_context_domains_gc_equipment_py",
-      "score": 0.00028662
-    },
-    {
-      "id": "dummyindex_context_usage_aggregate_py",
-      "score": 0.00028654
-    },
-    {
-      "id": "tests_context_test_hooks_py",
-      "score": 0.00028578
-    },
-    {
-      "id": "dummyindex_context_build_manifest_py",
-      "score": 0.00028524
-    },
-    {
-      "id": "install_run_install",
-      "score": 0.00028519
-    },
-    {
-      "id": "dummyindex_context_domains_reality_check_models_py",
-      "score": 0.00028515
-    },
-    {
-      "id": "models_auditconfig",
-      "score": 0.00028486
-    },
-    {
-      "id": "python_dispatch_resolve_python_dispatch",
-      "score": 0.00028476
-    },
-    {
-      "id": "dummyindex_context_domains_buildloop_checklist_py",
-      "score": 0.00028414
-    },
-    {
-      "id": "dummyindex_context_installer_link_classify_py",
-      "score": 0.0002841
-    },
-    {
-      "id": "claude_md_reconcile_claude_md",
-      "score": 0.00028374
-    },
-    {
-      "id": "transcript_sessionsignal",
-      "score": 0.00028358
-    },
-    {
-      "id": "hooks_hookstatus",
-      "score": 0.00028331
-    },
-    {
-      "id": "dummyindex_context_domains_docbudget_style_py",
-      "score": 0.00028326
-    },
-    {
-      "id": "actions_gate_and_promote",
-      "score": 0.00028318
-    },
-    {
-      "id": "storage_read_graph_payload",
-      "score": 0.00028149
-    },
-    {
-      "id": "evidence_scan_hosts",
-      "score": 0.00028141
-    },
-    {
-      "id": "tests_context_domains_test_fleetrun_py",
-      "score": 0.0002809
-    },
-    {
-      "id": "dummyindex_context_cli_requirements_py",
-      "score": 0.00028084
-    },
-    {
-      "id": "maps_build_maps",
-      "score": 0.00028017
-    },
-    {
-      "id": "dummyindex_context_domains_equip_generate_render_py",
-      "score": 0.00028
-    },
-    {
-      "id": "dummyindex_context_cli_features_py",
-      "score": 0.00027984
-    },
-    {
-      "id": "evolve_evolve_apply",
-      "score": 0.00027969
-    },
-    {
-      "id": "report_build_report",
-      "score": 0.0002796
-    },
-    {
-      "id": "fleet_fleet_init",
-      "score": 0.00027879
-    },
-    {
-      "id": "evolve_context_dir",
-      "score": 0.00027835
-    },
-    {
-      "id": "extras_build_viewer_extras",
-      "score": 0.00027736
-    },
-    {
-      "id": "default_plugins_default_wired",
-      "score": 0.00027692
-    },
-    {
-      "id": "dummyindex_context_claude_plugins_py",
-      "score": 0.00027577
-    },
-    {
-      "id": "errors_auditexistserror",
-      "score": 0.00027563
-    },
-    {
-      "id": "errors_auditnotfounderror",
-      "score": 0.00027558
-    },
-    {
-      "id": "models_auditstart",
-      "score": 0.0002754
-    },
-    {
-      "id": "models_tokendiff",
-      "score": 0.00027506
-    },
-    {
-      "id": "models_mergeresult",
-      "score": 0.00027343
-    },
-    {
-      "id": "restyle_load",
-      "score": 0.00027288
-    },
-    {
-      "id": "models_put",
-      "score": 0.0002727
-    },
-    {
-      "id": "dummyindex_context_domains_features_communities_py",
-      "score": 0.00026815
-    },
-    {
-      "id": "dummyindex_context_cli_equip_discover_py",
-      "score": 0.00026745
-    },
-    {
-      "id": "dummyindex_context_domains_buildloop_mapping_py",
-      "score": 0.00026719
-    },
-    {
-      "id": "tests_context_domains_equip_test_equip_sourcing_py",
-      "score": 0.00026648
-    },
-    {
-      "id": "errors_modelrequirederror",
-      "score": 0.0002663
-    },
-    {
-      "id": "status_collect",
-      "score": 0.00026596
-    },
-    {
-      "id": "dummyindex_context_cli_equip_verbs_py",
-      "score": 0.00026578
-    },
-    {
-      "id": "portable_graph_normalize_extraction_paths",
-      "score": 0.0002653
-    },
-    {
-      "id": "errors_graphartifactinvaliderror",
-      "score": 0.00026501
-    },
-    {
-      "id": "errors_graphartifactmissingerror",
-      "score": 0.00026501
+      "id": "detect_detect_stack",
+      "score": 0.00036454
     },
     {
       "id": "dummyindex_context_build_context_upgrade_py",
-      "score": 0.00026483
+      "score": 0.00036221
     },
     {
-      "id": "store_save_item",
-      "score": 0.0002648
+      "id": "upgrade_retirer",
+      "score": 0.0003619
     },
     {
-      "id": "evolve_missing_context",
-      "score": 0.00026476
+      "id": "communities_rollup_communities",
+      "score": 0.00036142
     },
     {
-      "id": "evolve_native_run_native",
-      "score": 0.00026434
+      "id": "council_batch_next_batch",
+      "score": 0.00035982
     },
     {
-      "id": "hooks_install",
-      "score": 0.00026319
+      "id": "common_skills_root_rel",
+      "score": 0.00035941
     },
     {
-      "id": "default_plugins_install_default_plugins",
-      "score": 0.00026303
+      "id": "dummyindex_context_domains_equip_lifecycle_library_py",
+      "score": 0.00035884
     },
     {
-      "id": "dummyindex_context_domains_proposals_retirement_py",
-      "score": 0.00026289
+      "id": "models_scan",
+      "score": 0.00035879
     },
     {
-      "id": "tests_context_domains_restyle_test_run_py",
-      "score": 0.00026261
+      "id": "dummyindex_context_installer_ownership_py",
+      "score": 0.00035861
     },
     {
-      "id": "tests_context_build_test_upgrade_py",
-      "score": 0.0002622
+      "id": "dummyindex_context_pipeline_build_structure_py",
+      "score": 0.00035859
     },
     {
-      "id": "tests_context_output_test_agents_md_py",
-      "score": 0.00026125
+      "id": "detect_detect",
+      "score": 0.00035812
     },
     {
-      "id": "dispatch_run__a8d5897e8f419f98",
-      "score": 0.0002612
+      "id": "enums_graphverb",
+      "score": 0.00035797
     },
     {
-      "id": "repair_dedupe",
-      "score": 0.00026114
+      "id": "default_plugins_wire_default_plugins",
+      "score": 0.00035688
     },
     {
-      "id": "project_init_auto_init_project",
-      "score": 0.00026109
+      "id": "classify_classify_family_link",
+      "score": 0.00035648
     },
     {
-      "id": "dummyindex_context_cli_guard_doc_write_py",
-      "score": 0.00026108
+      "id": "run_done",
+      "score": 0.00035595
     },
     {
-      "id": "importer_import_claude",
-      "score": 0.00026074
+      "id": "dummyindex_context_domains_buildloop_checklist_py",
+      "score": 0.00035561
     },
     {
-      "id": "sessions_child_item",
-      "score": 0.00026001
+      "id": "tests_test_release_script_py",
+      "score": 0.0003556
     },
     {
-      "id": "status_classify_item",
-      "score": 0.00025989
+      "id": "dummyindex_context_domains_equip_errors_py",
+      "score": 0.00035497
     },
     {
-      "id": "dummyindex_context_domains_equip_plugins_marketplace_py",
-      "score": 0.00025972
+      "id": "dummyindex_context_domains_council_py",
+      "score": 0.00035454
     },
     {
-      "id": "drift_render_drift_summary",
-      "score": 0.00025963
+      "id": "tests_context_domains_equip_test_equip_discover_cli_py",
+      "score": 0.00035386
     },
     {
-      "id": "check_run",
-      "score": 0.00025929
+      "id": "dummyindex_context_domains_docguard_migrate_py",
+      "score": 0.00035369
     },
     {
-      "id": "enums_memoryverb",
-      "score": 0.00025915
+      "id": "dummyindex_context_domains_toolkit_bundle_py",
+      "score": 0.00035307
     },
     {
-      "id": "evolve_evidenceitem",
-      "score": 0.00025893
+      "id": "catalog_build_doc_catalog",
+      "score": 0.00035265
     },
     {
-      "id": "evolve_evolve_learning",
-      "score": 0.00025871
+      "id": "enums_confidence",
+      "score": 0.00035237
+    },
+    {
+      "id": "models_breadcrumbfacts",
+      "score": 0.00035194
+    },
+    {
+      "id": "dummyindex_context_domains_features_models_py",
+      "score": 0.00035184
+    },
+    {
+      "id": "dummyindex_context_domains_features_placement_py",
+      "score": 0.00035178
+    },
+    {
+      "id": "errors_catalogerror",
+      "score": 0.00035167
+    },
+    {
+      "id": "tests_context_domains_test_graph_query_py",
+      "score": 0.00035047
+    },
+    {
+      "id": "scripts_release_py",
+      "score": 0.00034808
+    },
+    {
+      "id": "tests_context_test_reconcile_gate_py",
+      "score": 0.00034711
+    },
+    {
+      "id": "agents_md_bootstrap_project_agents_md",
+      "score": 0.00034611
+    },
+    {
+      "id": "default_plugins_defaultplugin",
+      "score": 0.00034286
+    },
+    {
+      "id": "enums_requirementsverb",
+      "score": 0.00034259
+    },
+    {
+      "id": "dummyindex_context_codex_guidance_py",
+      "score": 0.00034246
+    },
+    {
+      "id": "ownership_sync_family",
+      "score": 0.00034148
+    },
+    {
+      "id": "manifest_write_manifest",
+      "score": 0.00034147
+    },
+    {
+      "id": "dummyindex_context_domains_toolkit_facade_py",
+      "score": 0.00034144
+    },
+    {
+      "id": "dummyindex_context_cli_build_loop_dispatch_py",
+      "score": 0.00033989
+    },
+    {
+      "id": "catalog_build_catalog",
+      "score": 0.00033934
+    },
+    {
+      "id": "fleetrun_init_run",
+      "score": 0.00033804
+    },
+    {
+      "id": "dummyindex_context_domains_memory_miner_scan_py",
+      "score": 0.00033752
+    },
+    {
+      "id": "errors_migrationerror",
+      "score": 0.00033745
+    },
+    {
+      "id": "dummyindex_context_domains_docguard_classify_py",
+      "score": 0.00033699
+    },
+    {
+      "id": "waves_do_next",
+      "score": 0.00033626
+    },
+    {
+      "id": "dummyindex_context_reconcile_gate_py",
+      "score": 0.00033569
+    },
+    {
+      "id": "catalog_rosteragent",
+      "score": 0.00033563
+    },
+    {
+      "id": "dev_pick_pick_dev",
+      "score": 0.00033543
+    },
+    {
+      "id": "enums_logstatus",
+      "score": 0.00033539
+    },
+    {
+      "id": "indexes_rebuild_features_graph",
+      "score": 0.00033538
+    },
+    {
+      "id": "dummyindex_context_cli_gc_py",
+      "score": 0.00033512
+    },
+    {
+      "id": "sourcing_skillcandidate",
+      "score": 0.00033352
+    },
+    {
+      "id": "install_build_plan",
+      "score": 0.00033315
+    },
+    {
+      "id": "dummyindex_context_domains_equip_generate_catalog_py",
+      "score": 0.00033225
+    },
+    {
+      "id": "tests_context_domains_test_source_docs_py",
+      "score": 0.00033215
+    },
+    {
+      "id": "tests_context_domains_test_build_loop_py",
+      "score": 0.0003319
+    },
+    {
+      "id": "ops_rename_feature",
+      "score": 0.00033144
+    },
+    {
+      "id": "tests_test_install_link_py",
+      "score": 0.00033123
+    },
+    {
+      "id": "host_writesession",
+      "score": 0.00033101
+    },
+    {
+      "id": "waves_do_next_wave",
+      "score": 0.00033093
+    },
+    {
+      "id": "dummyindex_context_domains_council_batch_py",
+      "score": 0.00033049
+    },
+    {
+      "id": "tests_context_domains_equip_test_equip_sources_py",
+      "score": 0.00033028
+    },
+    {
+      "id": "tests_context_test_default_plugins_py",
+      "score": 0.00033007
+    },
+    {
+      "id": "dummyindex_context_export_storage_py",
+      "score": 0.00032939
+    },
+    {
+      "id": "models_catalogdecision",
+      "score": 0.00032742
+    },
+    {
+      "id": "errors_ambiguoussymbolerror",
+      "score": 0.00032715
+    },
+    {
+      "id": "enums_verdict",
+      "score": 0.00032704
+    },
+    {
+      "id": "dummyindex_context_build_communities_py",
+      "score": 0.000327
+    },
+    {
+      "id": "dummyindex_context_domains_memory_transcript_py",
+      "score": 0.00032672
+    },
+    {
+      "id": "dispatch_run__30327857c2a26e25",
+      "score": 0.00032671
+    },
+    {
+      "id": "workspace_ensure_audit",
+      "score": 0.00032616
+    },
+    {
+      "id": "models_moveskip",
+      "score": 0.00032491
+    },
+    {
+      "id": "dispatch_apply_write",
+      "score": 0.0003247
+    },
+    {
+      "id": "render_render_preflight_md",
+      "score": 0.00032412
+    },
+    {
+      "id": "harvest_harvest_debt",
+      "score": 0.00032376
+    },
+    {
+      "id": "dummyindex_context_usage_render_py",
+      "score": 0.00032368
+    },
+    {
+      "id": "store_memory_dir",
+      "score": 0.00032158
+    },
+    {
+      "id": "dummyindex_context_domains_memory_nudge_py",
+      "score": 0.00032116
+    },
+    {
+      "id": "create_create_family_links",
+      "score": 0.00031858
+    },
+    {
+      "id": "tests_context_domains_equip_test_equip_specialists_py",
+      "score": 0.00031841
+    },
+    {
+      "id": "tests_context_domains_features_test_placement_py",
+      "score": 0.0003183
+    },
+    {
+      "id": "dummyindex_context_pipeline_io_detect_py",
+      "score": 0.00031673
+    },
+    {
+      "id": "models_restoreresult",
+      "score": 0.00031619
+    },
+    {
+      "id": "claude_plugins_declaredmarketplace",
+      "score": 0.0003158
     },
     {
       "id": "placement_assign_files",
-      "score": 0.00025856
+      "score": 0.00031569
     },
     {
-      "id": "git_resolve_git_dir",
-      "score": 0.00025788
+      "id": "models_docbackup",
+      "score": 0.00031565
     },
     {
-      "id": "cache_read_source_bytes",
-      "score": 0.00025765
+      "id": "release_main",
+      "score": 0.00031459
+    },
+    {
+      "id": "errors_backuperror",
+      "score": 0.00031432
+    },
+    {
+      "id": "enrich_build_plan",
+      "score": 0.00031312
+    },
+    {
+      "id": "models_moveitem",
+      "score": 0.00031286
+    },
+    {
+      "id": "models_plannedgroup",
+      "score": 0.00031286
+    },
+    {
+      "id": "resolve_resolve_symbol",
+      "score": 0.00031263
+    },
+    {
+      "id": "dummyindex_context_installer_link_models_py",
+      "score": 0.0003115
+    },
+    {
+      "id": "dummyindex_context_domains_memory_breadcrumb_py",
+      "score": 0.00031122
+    },
+    {
+      "id": "tests_test_install_repair_py",
+      "score": 0.00031112
+    },
+    {
+      "id": "dummyindex_context_domains_features_ops_py",
+      "score": 0.00031103
+    },
+    {
+      "id": "dummyindex_context_domains_equip_generate_detect_py",
+      "score": 0.000311
+    },
+    {
+      "id": "snapshot_diff_tokens",
+      "score": 0.00031053
+    },
+    {
+      "id": "dummyindex_context_domains_memory_miner_models_py",
+      "score": 0.0003102
+    },
+    {
+      "id": "dummyindex_context_cli_status_py",
+      "score": 0.00030771
+    },
+    {
+      "id": "models_adoptspec",
+      "score": 0.00030764
+    },
+    {
+      "id": "tests_context_domains_test_fleetrun_py",
+      "score": 0.00030643
+    },
+    {
+      "id": "dev_pick_any_path_endswith",
+      "score": 0.00030632
+    },
+    {
+      "id": "dummyindex_context_domains_preflight_render_py",
+      "score": 0.00030588
+    },
+    {
+      "id": "dummyindex_context_cli_equip_common_py",
+      "score": 0.0003042
+    },
+    {
+      "id": "dummyindex_context_domains_proposals_retirement_py",
+      "score": 0.00030418
+    },
+    {
+      "id": "dummyindex_context_usage_aggregate_py",
+      "score": 0.00030285
+    },
+    {
+      "id": "errors_dirtytreeerror",
+      "score": 0.00030246
+    },
+    {
+      "id": "hooks_hookstatus",
+      "score": 0.00030226
+    },
+    {
+      "id": "ownership_contextownership",
+      "score": 0.00030179
+    },
+    {
+      "id": "dummyindex_context_domains_audit_log_py",
+      "score": 0.00030167
+    },
+    {
+      "id": "docs_regenerate_feature_docs",
+      "score": 0.0003013
+    },
+    {
+      "id": "facade_toolkit_mutate",
+      "score": 0.00030109
+    },
+    {
+      "id": "dummyindex_context_cli_features_py",
+      "score": 0.00030089
+    },
+    {
+      "id": "drift_render_drift_summary",
+      "score": 0.00029991
+    },
+    {
+      "id": "dummyindex_context_domains_reality_check_models_py",
+      "score": 0.00029905
+    },
+    {
+      "id": "dummyindex_context_installer_link_classify_py",
+      "score": 0.00029894
+    },
+    {
+      "id": "dummyindex_context_domains_gc_equipment_py",
+      "score": 0.00029785
+    },
+    {
+      "id": "tests_context_test_drift_py",
+      "score": 0.00029716
+    },
+    {
+      "id": "python_dispatch_resolve_python_dispatch",
+      "score": 0.00029702
+    },
+    {
+      "id": "install_run_install",
+      "score": 0.00029608
+    },
+    {
+      "id": "report_build_report",
+      "score": 0.00029557
+    },
+    {
+      "id": "dummyindex_context_domains_docbudget_style_py",
+      "score": 0.00029538
+    },
+    {
+      "id": "placement_unassign_files",
+      "score": 0.00029517
+    },
+    {
+      "id": "dummyindex_context_domains_equip_generate_render_py",
+      "score": 0.00029406
+    },
+    {
+      "id": "extras_build_viewer_extras",
+      "score": 0.0002927
+    },
+    {
+      "id": "dummyindex_context_cli_requirements_py",
+      "score": 0.00029166
+    },
+    {
+      "id": "claude_md_reconcile_claude_md",
+      "score": 0.00029159
+    },
+    {
+      "id": "windows_job_processjob",
+      "score": 0.00029135
+    },
+    {
+      "id": "fleet_fleet_init",
+      "score": 0.00029097
+    },
+    {
+      "id": "models_auditconfig",
+      "score": 0.00029095
+    },
+    {
+      "id": "models_tokendiff",
+      "score": 0.00029063
+    },
+    {
+      "id": "maps_build_maps",
+      "score": 0.00029027
+    },
+    {
+      "id": "dummyindex_context_claude_plugins_py",
+      "score": 0.00028993
+    },
+    {
+      "id": "storage_read_graph_payload",
+      "score": 0.00028981
+    },
+    {
+      "id": "default_plugins_default_wired",
+      "score": 0.00028874
+    },
+    {
+      "id": "dummyindex_context_domains_proposals_closeout_py",
+      "score": 0.00028815
+    },
+    {
+      "id": "models_put",
+      "score": 0.00028775
+    },
+    {
+      "id": "check_run",
+      "score": 0.00028604
+    },
+    {
+      "id": "transcript_sessionsignal",
+      "score": 0.00028589
+    },
+    {
+      "id": "tests_context_domains_features_test_features_py",
+      "score": 0.00028556
+    },
+    {
+      "id": "restyle_load",
+      "score": 0.00028527
+    },
+    {
+      "id": "delete_delete_workspace_locked",
+      "score": 0.0002848
+    },
+    {
+      "id": "tests_context_test_hooks_py",
+      "score": 0.00028471
+    },
+    {
+      "id": "status_refresh",
+      "score": 0.00028408
+    },
+    {
+      "id": "dummyindex_context_cli_equip_discover_py",
+      "score": 0.00028289
+    },
+    {
+      "id": "tests_context_domains_restyle_test_run_py",
+      "score": 0.0002814
+    },
+    {
+      "id": "tests_context_domains_equip_test_equip_sourcing_py",
+      "score": 0.00028136
+    },
+    {
+      "id": "dummyindex_context_domains_features_communities_py",
+      "score": 0.00028134
+    },
+    {
+      "id": "models_auditstart",
+      "score": 0.00028127
+    },
+    {
+      "id": "errors_auditexistserror",
+      "score": 0.00028122
+    },
+    {
+      "id": "errors_auditnotfounderror",
+      "score": 0.00028112
+    },
+    {
+      "id": "dummyindex_context_cli_equip_verbs_py",
+      "score": 0.00028003
+    },
+    {
+      "id": "ops_remove_flow",
+      "score": 0.00027985
+    },
+    {
+      "id": "check_runner_checkrun",
+      "score": 0.00027955
+    },
+    {
+      "id": "errors_graphartifactinvaliderror",
+      "score": 0.00027938
+    },
+    {
+      "id": "errors_graphartifactmissingerror",
+      "score": 0.00027938
+    },
+    {
+      "id": "dummyindex_context_build_manifest_py",
+      "score": 0.00027876
+    },
+    {
+      "id": "portable_graph_normalize_extraction_paths",
+      "score": 0.0002787
+    },
+    {
+      "id": "sessions_child_item",
+      "score": 0.00027801
+    },
+    {
+      "id": "tests_context_output_test_agents_md_py",
+      "score": 0.00027715
+    },
+    {
+      "id": "instructions_write_template_docs",
+      "score": 0.00027674
+    },
+    {
+      "id": "placement_remove_feature",
+      "score": 0.0002766
+    },
+    {
+      "id": "status_collect",
+      "score": 0.00027652
+    },
+    {
+      "id": "dummyindex_context_build_incremental_py",
+      "score": 0.00027622
+    },
+    {
+      "id": "default_plugins_install_default_plugins",
+      "score": 0.00027603
+    },
+    {
+      "id": "dummyindex_context_domains_buildloop_mapping_py",
+      "score": 0.00027585
+    },
+    {
+      "id": "dispatch_run__a8d5897e8f419f98",
+      "score": 0.00027556
+    },
+    {
+      "id": "dummyindex_context_domains_requirements_gate_py",
+      "score": 0.00027539
+    },
+    {
+      "id": "repair_dedupe",
+      "score": 0.00027409
+    },
+    {
+      "id": "hooks_install",
+      "score": 0.00027353
+    },
+    {
+      "id": "dummyindex_context_cli_guard_doc_write_py",
+      "score": 0.00027314
+    },
+    {
+      "id": "dummyindex_context_domains_equip_plugins_marketplace_py",
+      "score": 0.00027278
+    },
+    {
+      "id": "tests_context_build_test_upgrade_py",
+      "score": 0.00027218
+    },
+    {
+      "id": "models_requirementrow",
+      "score": 0.00027167
+    },
+    {
+      "id": "errors_modelrequirederror",
+      "score": 0.0002703
+    },
+    {
+      "id": "project_init_auto_init_project",
+      "score": 0.00027017
     },
     {
       "id": "tests_test_skills_doc_hygiene_py",
-      "score": 0.00025714
+      "score": 0.0002698
     },
     {
-      "id": "evolve_learning_enqueue_learning",
-      "score": 0.00025699
+      "id": "enumerate_enumerate_candidates",
+      "score": 0.00026923
+    },
+    {
+      "id": "ops_merge_locked",
+      "score": 0.00026808
     },
     {
       "id": "test_install_link_primitives_require_real_symlinks",
-      "score": 0.00025678
+      "score": 0.00026805
     },
     {
-      "id": "tests_evolve_test_observe_units_py",
-      "score": 0.00025536
+      "id": "dummyindex_context_domains_features_scan_refs_py",
+      "score": 0.00026789
+    },
+    {
+      "id": "dummyindex_context_usage_models_py",
+      "score": 0.00026787
     },
     {
       "id": "dummyindex_context_cli_toolkit_py",
-      "score": 0.00025431
+      "score": 0.00026782
     },
     {
-      "id": "load_load_symbol_graph",
-      "score": 0.00025417
+      "id": "status_classify_item",
+      "score": 0.00026707
+    },
+    {
+      "id": "dummyindex_context_domains_debt_models_py",
+      "score": 0.00026674
     },
     {
       "id": "python_dispatch_walk_file",
-      "score": 0.00025409
+      "score": 0.00026656
     },
     {
-      "id": "mutate_host_mcp",
-      "score": 0.00025401
+      "id": "load_load_symbol_graph",
+      "score": 0.00026621
+    },
+    {
+      "id": "enums_memoryverb",
+      "score": 0.00026616
     },
     {
       "id": "discover_candidate",
-      "score": 0.00025398
+      "score": 0.00026613
+    },
+    {
+      "id": "create_plan_and_execute_one_family",
+      "score": 0.00026582
+    },
+    {
+      "id": "dummyindex_context_domains_features_scan_validate_py",
+      "score": 0.00026582
+    },
+    {
+      "id": "sessions_session_items",
+      "score": 0.00026573
+    },
+    {
+      "id": "repair_installedcopy",
+      "score": 0.00026568
+    },
+    {
+      "id": "mutate_host_mcp",
+      "score": 0.00026548
+    },
+    {
+      "id": "dummyindex_context_domains_restyle_snapshot_py",
+      "score": 0.00026524
+    },
+    {
+      "id": "dummyindex_context_domains_memory_miner_corrections_py",
+      "score": 0.00026503
+    },
+    {
+      "id": "dummyindex_context_analysis_cluster_py",
+      "score": 0.00026474
+    },
+    {
+      "id": "dummyindex_context_domains_memory_miner_pipeline_py",
+      "score": 0.00026448
+    },
+    {
+      "id": "transcripts_iter_all_turns",
+      "score": 0.0002638
+    },
+    {
+      "id": "dummyindex_context_pipeline_extract_generic_py",
+      "score": 0.0002637
+    },
+    {
+      "id": "dummyindex_context_domains_equip_plugins_sourcing_py",
+      "score": 0.00026342
+    },
+    {
+      "id": "dummyindex_context_domains_equip_plugins_discover_py",
+      "score": 0.00026307
+    },
+    {
+      "id": "validate_scanviolation",
+      "score": 0.00026201
+    },
+    {
+      "id": "dummyindex_context_output_docs_py",
+      "score": 0.00026178
+    },
+    {
+      "id": "cache_read_source_bytes",
+      "score": 0.00025902
+    },
+    {
+      "id": "waves_entry_for",
+      "score": 0.00025812
+    },
+    {
+      "id": "fleet_parse_state",
+      "score": 0.00025763
+    },
+    {
+      "id": "scope_buildscopeerror",
+      "score": 0.00025741
+    },
+    {
+      "id": "dummyindex_context_output_instructions_py",
+      "score": 0.00025736
+    },
+    {
+      "id": "dummyindex_context_domains_memory_roll_py",
+      "score": 0.00025717
+    },
+    {
+      "id": "memory_run",
+      "score": 0.0002568
+    },
+    {
+      "id": "dummyindex_context_build_portable_graph_py",
+      "score": 0.00025669
+    },
+    {
+      "id": "dummyindex_context_domains_audit_catalog_py",
+      "score": 0.0002566
+    },
+    {
+      "id": "tests_context_domains_gc_test_delete_py",
+      "score": 0.00025628
+    },
+    {
+      "id": "dummyindex_context_domains_source_docs_catalog_py",
+      "score": 0.00025624
+    },
+    {
+      "id": "repair_repaircandidate",
+      "score": 0.00025603
+    },
+    {
+      "id": "repair_repairplan",
+      "score": 0.00025603
+    },
+    {
+      "id": "references_derive_textual_references",
+      "score": 0.00025586
+    },
+    {
+      "id": "dummyindex_context_domains_features_scan_models_py",
+      "score": 0.0002558
+    },
+    {
+      "id": "graph_run",
+      "score": 0.00025578
     }
   ]
 }

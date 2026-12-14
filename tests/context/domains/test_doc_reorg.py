@@ -217,3 +217,80 @@ def test_cli_backup_refuses_non_git_tree(tmp_path: Path) -> None:
 def test_cli_unknown_action_and_missing_from(tmp_path: Path) -> None:
     assert dispatch(["doc-reorg", "nope", str(tmp_path)]) == 2
     assert dispatch(["doc-reorg", "restore", str(tmp_path)]) == 2  # no --from
+
+
+# --- review fixes: messages, symlinks, backup ordering
+
+
+@pytest.mark.unit
+def test_dirty_tree_messages_do_not_cite_missing_flag(tmp_path: Path) -> None:
+    """`doc-reorg` has no `--allow-dirty` flag; the messages must not name one."""
+    (tmp_path / "README.md").write_text("x\n", encoding="utf-8")  # not a git repo
+    with pytest.raises(DirtyTreeError) as non_git:
+        require_clean_tree(tmp_path)
+    assert "--allow-dirty" not in str(non_git.value)
+
+    _init_clean_repo(tmp_path)
+    (tmp_path / "README.md").write_text("changed\n", encoding="utf-8")
+    with pytest.raises(DirtyTreeError) as dirty:
+        require_clean_tree(tmp_path)
+    assert "--allow-dirty" not in str(dirty.value)
+
+
+@pytest.mark.integration
+def test_doc_resolving_outside_repo_is_skipped(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    """A symlink that resolves outside the repo must be skipped, not crash.
+
+    Simulated by discovery returning an outside path, so the test runs on hosts
+    without symlink privilege.
+    """
+    from dummyindex.context.domains.doc_reorg import discovery
+
+    outside = tmp_path / "outside.md"
+    outside.write_text("# outside\n", encoding="utf-8")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_clean_repo(repo)
+    monkeypatch.setattr(discovery, "discover_default_doc_paths", lambda root: [outside])
+
+    assert discover_doc_files(repo) == ()
+    assert dispatch(["doc-reorg", "list", str(repo)]) == 0
+    assert "0 doc(s) in scope" in capsys.readouterr().out
+
+
+@pytest.mark.integration
+def test_backup_gitignores_before_copying(tmp_path: Path, monkeypatch) -> None:
+    """A copy that fails midway must not leave untracked backup files behind."""
+    import shutil
+
+    from dummyindex.context.domains.doc_reorg import safety
+
+    _init_clean_repo(tmp_path)
+    (tmp_path / ".context").mkdir()
+    (tmp_path / ".context" / ".gitignore").write_text("*.log\n", encoding="utf-8")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-qm", "ctx")
+
+    real_copy = shutil.copy2
+    calls = {"n": 0}
+
+    def flaky_copy(src, dest, *a, **kw):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise OSError("disk full")
+        return real_copy(src, dest, *a, **kw)
+
+    monkeypatch.setattr(safety.shutil, "copy2", flaky_copy)
+    with pytest.raises(BackupError):
+        backup_docs(tmp_path, discover_doc_files(tmp_path), timestamp="snap4")
+
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all"],
+        cwd=str(tmp_path),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "_doc_backups" not in status

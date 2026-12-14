@@ -1,0 +1,15 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "304c4327f6428dcadbd459a80a3ceb3cbaa4d20c",
+    "plan.md": "fe7130eba2b83fb61e018470a96b21354137e813",
+    "spec.md": "bfa9b06efd42b351ac021f42dc7513d823e99ab3"
+  },
+  "feature_id": "codex-guidance",
+  "files": {
+    "dummyindex/context/codex_guidance.py": "3aa8f82b4bf8131c9e5aad8c4f4ab6849841c3f8",
+    "dummyindex/context/output/agents_md.py": "2bcdbb6532f681672a4877a85bf037b60954615c",
+    "tests/context/output/test_agents_md.py": "d2deec684bd953af8a076a3789010d9d4f22f626"
+  },
+  "verified_commit": "849a6024e4415f04da7979492d4694352a0e253d"
+}

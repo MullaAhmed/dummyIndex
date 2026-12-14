@@ -25,7 +25,7 @@ Emits `.context/cache/_enrich_plan.json`:
 
 | Mode | What you enrich (by node `kind`) | Dispatch |
 |---|---|---|
-| `light` | nothing — skip this phase | — |
+| `light` | the skeleton, as in `standard` (the CLI does not vary by mode) | one architect subagent |
 | `standard` (default) | the navigable skeleton — kinds `project` / `dir` / `file` (the `structure` batch + the head node of each `file_subtree`) | **one** architect subagent |
 | `deep` | the skeleton **+** every in-file symbol (`class` / `function` / `method`) | architect for the skeleton; one dev (resolve via `dev-pick` for the file's feature) per `file_subtree` |
 

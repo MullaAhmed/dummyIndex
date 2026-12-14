@@ -1,0 +1,30 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "154aa98d5d20139f335ed13943be128e3d979b72",
+    "plan.md": "7eb6bf8b5877079627bd43da52e6a2ecfef049ff",
+    "spec.md": "e04135d5b9d77d5635fda963d4af0721fa06fa9d"
+  },
+  "feature_id": "audit-panel",
+  "files": {
+    "dummyindex/context/cli/onboard.py": "e1294c963749282dcd853d650165c363a5063a78",
+    "dummyindex/context/domains/audit/__init__.py": "3d557b2446f451f63027190f7c7dfa02ff1e69c0",
+    "dummyindex/context/domains/audit/catalog.py": "2b3e4a6369f7db42de2eca38729df7c1a4d2be08",
+    "dummyindex/context/domains/audit/enums.py": "f8bedd70537c125ce7645aeea869b4ee142b5e7c",
+    "dummyindex/context/domains/audit/errors.py": "4dde367f1b7c334635a03415616ff2ca0addca5d",
+    "dummyindex/context/domains/audit/models.py": "a6f09810812896f800ab164bb1fd867c8208bc08",
+    "dummyindex/context/domains/audit/workspace.py": "84a15098b1a65d15c14b29a15cd042c00875d02a",
+    "dummyindex/context/domains/config.py": "4ceb0fed2e45a31f823e16280293c76d86e795d0",
+    "dummyindex/context/domains/source_docs/models.py": "b5d6b3ab54ad4062df90846115e68641aa1dced3",
+    "dummyindex/context/pipeline/extract/config.py": "bb002e2f0778d7685b578ebf8c47d216c310a13e",
+    "dummyindex/context/usage/models.py": "43ed2f0b9599020afbf1eb7c9b6cb5ec0b86db4d",
+    "dummyindex/skills/audit/closeout.md": "1e0a0ab283469c5312f9f9109006e6e0c1a02a57",
+    "tests/context/domains/audit/test_audit_domain.py": "74b51924624e8495e1648b9a90fb0dd1e0ad6d30",
+    "tests/context/domains/audit/test_resolve_model_config.py": "b0913e618a0697f85f158bf5654c80621a9e4009",
+    "tests/context/domains/equip/test_equip.py": "c4f61c2d4c394f52a61b8f60ad35b11123e74313",
+    "tests/context/domains/equip/test_equip_manifest_v3.py": "e6a2e09aaf7ba325ae77a20a47f8cbf44ea1e230",
+    "tests/context/domains/test_config.py": "2cbd548b0124941196c8bcfbbd9a5dfbc5236e63",
+    "tests/test_skills_audit_model.py": "f7a68b5361c28455698c414639002c17c3c972c2"
+  },
+  "verified_commit": "34bb432aeebc35127d31c4b87c9cf6930ad15604"
+}

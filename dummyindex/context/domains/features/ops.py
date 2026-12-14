@@ -9,8 +9,10 @@ patching) under the `.context` write lock.
 
 from __future__ import annotations
 
+import dataclasses
 import functools
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -30,17 +32,32 @@ from .helpers import (
     _write_json,
     _write_text,
 )
-from .indexes import _index_md_from_index_json, rebuild_index
+from .indexes import _index_md_from_index_json, ensure_records_readable, rebuild_index
 from .models import MergeResult, RenameResult
 from .scan import drop_feature, drop_nodes, rename_node
 
+_FLOW_ID_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
+
+
+def _validate_flow_id(value: str) -> str:
+    """Reject a flow id that is not one safe file name; the id is kept as written."""
+    if not _FLOW_ID_RE.fullmatch(value):
+        raise FeatureRenameError(
+            f"flow id {value!r} must be one plain name: letters, digits, '_', '-', '.'"
+        )
+    return value
+
 
 def _locked(op: Callable[..., Any]) -> Callable[..., Any]:
-    """Run ``op(features_dir, ...)`` under the ``.context`` write lock."""
+    """Run ``op(features_dir, ...)`` under the ``.context`` write lock.
+
+    An unreadable ``feature.json`` refuses the op before its first write.
+    """
 
     @functools.wraps(op)
     def wrapper(features_dir: Path, *args: Any, **kwargs: Any) -> Any:
         with context_write_lock(features_dir.resolve().parent):
+            ensure_records_readable(features_dir.resolve())
             return op(features_dir, *args, **kwargs)
 
     return wrapper
@@ -108,7 +125,7 @@ def rename_feature(
     """
     features_dir = features_dir.resolve()
     to_id = _validate_feature_id(to_id)
-    from_id = from_id.strip()
+    from_id = _validate_feature_id(from_id)
 
     src = features_dir / from_id
     dst = features_dir / to_id
@@ -180,7 +197,6 @@ def rename_feature(
 # --- merge_feature
 
 
-@_locked
 def merge_feature(
     features_dir: Path,
     *,
@@ -196,9 +212,42 @@ def merge_feature(
     target (now ``INFERRED``), deletes the source, drops it from INDEX and
     ``graph.json``, and logs a stage-0 architect entry (``note`` or
     ``"merged-from:<from_id>"``). ``as_section`` must be in ``_VALID_MERGE_SECTIONS``.
+    The log entry is written after the merge releases the write lock, because
+    ``append_log`` takes that lock itself and the lock is not re-entrant.
     """
+    result = _merge_locked(
+        features_dir, from_id=from_id, into_id=into_id, as_section=as_section
+    )
+
+    # Imported lazily so the features package stays loadable in environments
+    # where the council module's deps drift; the side-effect is the audit
+    # trail required by 18-filter-trivial.md.
+    from dummyindex.context.domains.council import append_log
+
+    append_log(
+        features_dir.resolve(),
+        feature_id=result.to_id,
+        stage=0,
+        agent="architect",
+        status="complete",
+        note=note if note is not None else f"merged-from:{result.from_id}",
+    )
+    return dataclasses.replace(
+        result,
+        files_touched=(
+            *result.files_touched,
+            f"features/{result.to_id}/council/_council-log.json",
+        ),
+    )
+
+
+@_locked
+def _merge_locked(
+    features_dir: Path, *, from_id: str, into_id: str, as_section: str
+) -> MergeResult:
+    """The lock-held part of :func:`merge_feature`: everything but the log entry."""
     features_dir = features_dir.resolve()
-    from_id = from_id.strip()
+    from_id = _validate_feature_id(from_id)
     into_id = _validate_feature_id(into_id)
     if from_id == into_id:
         raise FeatureRenameError(f"cannot merge feature {from_id!r} into itself")
@@ -262,23 +311,6 @@ def merge_feature(
         _rewrite_scan(features_dir, lambda scan: drop_feature(scan, from_id))
     )
 
-    # --- 6. Auto-log the architect decision on the target.
-    # Imported lazily so the features package stays loadable in environments
-    # where the council module's deps drift; the side-effect is the audit
-    # trail required by 18-filter-trivial.md.
-    from dummyindex.context.domains.council import append_log
-
-    log_note = note if note is not None else f"merged-from:{from_id}"
-    append_log(
-        features_dir,
-        feature_id=into_id,
-        stage=0,
-        agent="architect",
-        status="complete",
-        note=log_note,
-    )
-    touched.append(f"features/{into_id}/council/_council-log.json")
-
     return MergeResult(
         from_id=from_id,
         to_id=into_id,
@@ -301,6 +333,8 @@ def remove_flow(
     flow node from ``graph.json``. Re-running on a missing flow does not raise.
     """
     features_dir = features_dir.resolve()
+    feature_id = _validate_feature_id(feature_id)
+    flow_id = _validate_flow_id(flow_id)
     feat_dir = features_dir / feature_id
     if not feat_dir.is_dir():
         raise FeatureRenameError(f"feature folder {feat_dir} not found")
@@ -357,12 +391,13 @@ def write_section(
     Idempotent; written via tmp-file + rename.
     """
     features_dir = features_dir.resolve()
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     if not feat_dir.is_dir():
         raise FeatureRenameError(f"feature folder {feat_dir} not found")
 
     section = section.strip()
-    if not section or "/" in section or section.startswith("."):
+    if not section or "/" in section or "\\" in section or section.startswith("."):
         raise FeatureRenameError(f"invalid section name: {section!r}")
 
     # Allow .md extension to be either present or absent.
@@ -373,5 +408,6 @@ def write_section(
         raise FeatureRenameError(f"source file not found: {source_file}")
 
     content = source_file.read_text(encoding="utf-8")
-    _write_text(target, content)
+    with context_write_lock(features_dir.parent):
+        _write_text(target, content)
     return target

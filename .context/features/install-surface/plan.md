@@ -4,7 +4,7 @@
 
 - `dummyindex/context/installer/args.py` parses scope, platform, link/copy, downgrade,
   dedupe, and initialization flags. `dummyindex/context/installer/common.py` provides
-  shared host paths, rendering, command preparation, and version comparison.
+  shared host paths, rendering, and command preparation. `dummyindex/context/versioning.py` compares versions.
 - `dummyindex/context/installer/install/orchestrate.py` validates destination chains
   and plans scoped repairs. It prepares the canonical family, dispatches link
   machinery or native references, and handles requested dedupe. Initialization
@@ -25,7 +25,6 @@
   and the same verification contract for host-driven updates.
 
 Runtime coverage is in `tests/test_install_ownership.py`, `tests/test_install.py`,
-`tests/test_install_repair.py`, `tests/test_install_link.py`, and
-`tests/test_install_link_primitives.py`; CLI version/source checks are covered by
-`tests/context/cli/test_check_versions.py`. Tests use isolated HOME/USERPROFILE and never
-prepare the user's actual installed families.
+`tests/test_install_repair.py`, `tests/test_install_link.py`,
+`tests/test_install_link_primitives.py`, `tests/test_install_retired_skills.py`, and `tests/test_versioning.py`; CLI version/source checks are covered by
+`tests/context/cli/test_check_versions.py`. Tests use isolated HOME and USERPROFILE.

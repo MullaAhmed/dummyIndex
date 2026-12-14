@@ -1,8 +1,8 @@
 """GC candidates beyond proposals/audits/equipment: ``features/<id>/council/``.
 
 Council drafts and critiques pile up with no owner. They surface as ``COUNCIL``
-candidates; this stage only enumerates and judges. Deleting stays a user-confirmed
-step that no verb performs yet, so ``delete_workspace`` must refuse the kind.
+candidates. ``delete_workspace`` removes them; its CLI cases are in
+``tests/context/cli/test_gc_cli.py``.
 """
 
 from __future__ import annotations
@@ -14,7 +14,6 @@ import pytest
 from dummyindex.context.domains.gc import Recommendation, recommend
 from dummyindex.context.domains.gc.enumerate import enumerate_candidates
 from dummyindex.context.domains.gc.enums import CandidateKind
-from dummyindex.context.domains.gc.errors import GcTargetError
 from dummyindex.context.domains.gc.models import Candidate
 from dummyindex.context.domains.gc.scan import scan
 from dummyindex.context.domains.gc.signals import classify
@@ -125,7 +124,7 @@ def test_recommend_never_deletes_council_even_with_audit_receipt(
     assert rec is not Recommendation.DELETE
 
 
-def test_delete_workspace_refuses_council_and_removes_nothing(
+def test_delete_workspace_council_never_reaches_a_same_slug_audit(
     context_dir: Path,
 ) -> None:
     from dummyindex.context.domains.gc import delete_workspace
@@ -134,10 +133,12 @@ def test_delete_workspace_refuses_council_and_removes_nothing(
     audit = context_dir / "audits" / "f"  # same slug must never be reached
     audit.mkdir(parents=True)
     (audit / "audit.json").write_text("{}\n", encoding="utf-8")
-    for dry_run in (True, False):
-        with pytest.raises(GcTargetError):
-            delete_workspace(context_dir, kind=COUNCIL, slug="f", dry_run=dry_run)
-    assert directory.is_dir() and audit.is_dir()
+    assert delete_workspace(
+        context_dir, kind=COUNCIL, slug="f", dry_run=True
+    ).would_delete
+    assert directory.is_dir()
+    assert delete_workspace(context_dir, kind=COUNCIL, slug="f").deleted
+    assert not directory.exists() and audit.is_dir()
 
 
 def test_scan_reports_council_with_recommendation(context_dir: Path) -> None:

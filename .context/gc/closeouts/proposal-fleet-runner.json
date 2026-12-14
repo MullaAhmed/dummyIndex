@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/fleet).",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/fleet)."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:fleet-runner"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "fleet-runner",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "0d77ce2293f52c2482e38fa669b4504d3e20eb24964889f0e1677e3d6ca801a9",
+    "plan.md": "8072b19abd05e3e5245097b54acd281ad0d3b4a428e031e9b208108f0e4f248f",
+    "proposal.json": "5bbb3f5e6d064ba10d803137b1fc54a2948129cfdeea1e9e1a734f2f3697ef0f",
+    "spec.md": "34ed979a23a744b29e2e13010b229ed7d461c81b3ea365d4c456806be08245ea"
+  }
+}

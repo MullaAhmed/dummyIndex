@@ -1335,6 +1335,24 @@ def test_dummyindex_version_read_tolerates_any_value(tmp_path: Path) -> None:
 
 
 @pytest.mark.unit
+def test_write_config_uses_a_unique_temp_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A fixed `config.json.tmp` lets two concurrent writers interleave their bytes.
+    sources: list[str] = []
+    real_replace = Path.replace
+
+    def spy(self: Path, target):
+        sources.append(self.name)
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", spy)
+    write_config(_context_dir(tmp_path), default_config())
+    assert sources
+    assert "config.json.tmp" not in sources
+
+
+@pytest.mark.unit
 def test_write_config_stamps_current_version(tmp_path: Path) -> None:
     ctx = _context_dir(tmp_path)
     stale = default_config_with(dummyindex_version="0.0.1-stale")
@@ -1785,6 +1803,39 @@ def test_reconcile_wired_writes_toml_and_leaves_json_wired(tmp_path: Path) -> No
     assert "impeccable@impeccable" in _toml_path(ctx).read_text(encoding="utf-8")
     assert (ctx / "config.json").read_text(encoding="utf-8") == json_before
     assert reconcile_wired_with_equipment(ctx) is False
+
+
+@pytest.mark.unit
+def test_upsert_toml_wired_holds_the_write_lock_for_its_read_and_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from dummyindex.context.domains import config as config_mod
+    from dummyindex.context.domains.requirements import toml_io
+
+    ctx = _context_dir(tmp_path)
+    _toml_path(ctx).write_text(_TOML_WIRED, encoding="utf-8")
+    lock = ctx / "cache" / ".write.lock"
+    held: list[bool] = []
+    real_load = config_mod._load_toml
+    real_write = toml_io.write_requirements
+
+    def load(context_dir: Path):
+        held.append(lock.exists())
+        return real_load(context_dir)
+
+    def write(path: Path, req):
+        held.append(lock.exists())
+        return real_write(path, req)
+
+    monkeypatch.setattr(config_mod, "_load_toml", load)
+    monkeypatch.setattr(toml_io, "write_requirements", write)
+
+    config_mod.upsert_toml_wired(
+        ctx, (WiredEntry(kind=WiredKind.PLUGIN, target="new@one"),)
+    )
+
+    assert held == [True, True]
+    assert not lock.exists()
 
 
 @pytest.mark.unit

@@ -1,0 +1,34 @@
+{
+  "discarded": {
+    "decisions.md": "decisions.md: Superseded: release 23f41132 (0.37.0) removed equip eval, the subject of this proposal.",
+    "plan.md": "plan.md: Superseded: release 23f41132 (0.37.0) removed equip eval, the subject of this proposal.",
+    "r3-repo-reanalysis.md": "r3-repo-reanalysis.md: Superseded: release 23f41132 (0.37.0) removed equip eval, the subject of this proposal.",
+    "spec.md": "spec.md: Superseded: release 23f41132 (0.37.0) removed equip eval, the subject of this proposal."
+  },
+  "disposition": "superseded",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:meta-harness-alignment"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "meta-harness-alignment",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "planned",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "eb2e50584798b86950e62adad801f0ade90a813588100b9ae019bb587709d78d",
+    "decisions.md": "cb7c66d0df64a3fea58218d835b947f9b9329c2567661b6005437e71af259efb",
+    "plan.md": "bd4c4d7319167df3bd99d6693672aee43e14c9ef5df945a8e1e24d5a4d5a4cb1",
+    "proposal.json": "c3b97dd7872fef3f17fc0011d67bb8dbfe311f8c1903f4a028ff748488d41658",
+    "r3-repo-reanalysis.md": "84df65262497ced062804b57f432622df22034a45b667de95ff72b706abe626a",
+    "spec.md": "343c7eb2acef5e1ab38842935c0af17674714a26f136c45269c315bcde521f12"
+  }
+}

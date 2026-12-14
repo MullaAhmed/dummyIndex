@@ -38,7 +38,7 @@ The grader and its selftest landed **before** the arms, deliberately. This appli
 ## Design decisions
 
 1. **Score output shape, never vocabulary.** A grader that greps for the policy's words would score a present-but-inert rule identically to a working one. That reproduces the exact defect the feature exists to catch. Trap fixtures (plain and backticked) enforce this from the test side.
-2. **All four checks run on every response**, unlike ponytail's single-check-per-probe dispatch (`behavior.js:48-53`). The caller selects which check a probe targets via `Probe.targets`. The divergence is in where selection happens, not in what is measured.
+2. **All four checks run on every response**, unlike ponytail's single-check-per-probe dispatch (`benchmarks/behavior.js`). The caller selects which check a probe targets via `Probe.targets`. The divergence is in where selection happens, not in what is measured.
 3. **Both arms share the host default system prompt.** Only the guidance arm appends. See the spec's note on why `--system-prompt` was wrong.
 4. **Thresholds are pre-registered.** `_CONTROL_GATE_CEILING = 0.5`, `_GUIDANCE_GATE_FLOOR = 0.6`. They are fixed before the first paid run and not adjusted afterward.
 5. **Assert the delta rather than eyeball it.** ponytail leaves arm comparison to `promptfoo view`. This port asserts instead. It matches `BASELINE.md`'s record-a-number-then-gate-below-it idiom.

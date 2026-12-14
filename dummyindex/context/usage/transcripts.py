@@ -70,7 +70,7 @@ def find_main_transcript(
     return candidates[0] if candidates else None
 
 
-def _parse_timestamp(raw: object) -> datetime | None:
+def parse_timestamp(raw: object) -> datetime | None:
     """ISO-8601 string → timezone-aware UTC datetime. None when unparseable.
 
     `datetime.fromisoformat` on Python 3.10 rejects the trailing `Z`, so we
@@ -117,7 +117,7 @@ def _turn_from_line(
     model = message.get("model") or ""
     if model == SYNTHETIC_MODEL:
         return None
-    timestamp = _parse_timestamp(obj.get("timestamp"))
+    timestamp = parse_timestamp(obj.get("timestamp"))
     if timestamp is None:
         return None
     return TurnUsage(
@@ -169,7 +169,7 @@ def _read_file(
             yield turn
 
 
-def _subagent_files(main_transcript: Path) -> tuple[Path, ...]:
+def subagent_files(main_transcript: Path) -> tuple[Path, ...]:
     """The `agent-*.jsonl` files for a main transcript, if any."""
     subagents_dir = main_transcript.with_suffix("") / "subagents"
     if not subagents_dir.is_dir():
@@ -197,7 +197,7 @@ def load_session(
             seen=main_seen,
         )
     )
-    agent_files = _subagent_files(main_transcript)
+    agent_files = subagent_files(main_transcript)
     sub_seen: set[str] = set()
     sub: list[TurnUsage] = []
     for agent_file in agent_files:
@@ -238,7 +238,7 @@ def iter_all_turns(
             seen=seen,
         )
         if include_subagents:
-            for agent_file in _subagent_files(main_transcript):
+            for agent_file in subagent_files(main_transcript):
                 yield from _read_file(
                     agent_file,
                     session_id=session_id,

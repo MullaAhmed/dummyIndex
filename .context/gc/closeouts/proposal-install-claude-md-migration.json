@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/bootstrap).",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/bootstrap)."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:install-claude-md-migration"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "install-claude-md-migration",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "6550d35d778f15fdf90d284c99335c36487efaba07a3332ce23d28b5237e9829",
+    "plan.md": "3b301f8e557aed97cf537bbdb35933b339239e2471073c3863bbd5469df9ba99",
+    "proposal.json": "2717eb9abe05e359dbc3e356ca80e50c50a8f622d43d2a0b174a719226924dce",
+    "spec.md": "d1d36e9b58ac7328b5485e4cbe1cda3e5668b8e8abc2b9a50f22361363761d76"
+  }
+}

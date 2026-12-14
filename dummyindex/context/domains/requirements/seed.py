@@ -54,7 +54,12 @@ def seed_requirements(
         plugins.append(
             PluginRequirement(id=entry.target, version=_constraint(entry.version))
         )
-    skills = tuple(SkillRequirement(name=name) for name in _family_names())
+    # The family row reads a Claude stamp; a repo without Claude could never meet it.
+    skills = (
+        tuple(SkillRequirement(name=name) for name in _family_names())
+        if claude_wired
+        else ()
+    )
     return Requirements(
         schema_version=SCHEMA_VERSION,
         min_version=_min_version(cli_version),

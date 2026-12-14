@@ -9,7 +9,6 @@ import pytest
 
 from dummyindex.context.drift import DriftReport
 from dummyindex.context.reconcile_gate import (
-    render_advisory_block,
     render_block,
     render_multi_block,
 )
@@ -35,10 +34,4 @@ def test_render_block_routes_to_per_feature_verify(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_render_multi_block_routes_to_per_feature_verify(tmp_path: Path) -> None:
     out = render_multi_block(((tmp_path, _report()),), base=tmp_path)
-    _assert_wording(json.loads(out)["reason"])
-
-
-@pytest.mark.unit
-def test_render_advisory_block_routes_to_per_feature_verify(tmp_path: Path) -> None:
-    out = render_advisory_block(((tmp_path, _report()),), base=tmp_path)
     _assert_wording(json.loads(out)["reason"])

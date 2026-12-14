@@ -9,7 +9,10 @@ from pathlib import Path
 
 from dummyindex.context.domains.source_docs import DocCatalog
 from dummyindex.context.output.docs import generate_project_md
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import (
+    write_text_atomic,
+    write_text_unless_stamp_only,
+)
 
 from .maps import FilesMap, SymbolsMap
 from .meta import Meta, read_meta
@@ -157,6 +160,9 @@ def refresh_tree(
     )
 
 
+_LAST_INDEXED_LINE = re.compile(r"(?m)^- \*\*Last indexed:\*\* .*$")
+
+
 def _sections(text: str) -> tuple[str, list[tuple[str, str]]]:
     parts = re.split(r"(?m)(?=^## )", text)
     return parts[0], [(part.splitlines()[0][3:].strip(), part) for part in parts[1:]]
@@ -192,7 +198,8 @@ def _refresh_sections(path: Path, generated: str, names: tuple[str, ...]) -> Non
         )
         seen.add(name)
     output.extend(fresh[name] for name in names if name not in seen and name in fresh)
-    write_text_atomic(path, (prefix + "".join(output)).rstrip() + "\n")
+    text = (prefix + "".join(output)).rstrip() + "\n"
+    write_text_unless_stamp_only(path, text, _LAST_INDEXED_LINE)
 
 
 def refresh_summaries(

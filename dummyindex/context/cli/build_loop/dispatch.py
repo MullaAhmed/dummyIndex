@@ -240,7 +240,7 @@ def run(args: list[str]) -> int:
             proposal,
         )
         if rc == 0 and target.gate:
-            _record_ruling(checklist_path.parent / "checks.json", target.item_id, ruling)
+            return _record_ruling(checklist_path, target.item_id, ruling)
         return rc
     if skip_value is not None:
         return _mutated(
@@ -274,15 +274,17 @@ def run(args: list[str]) -> int:
     )
 
 
-def _record_ruling(path: Path, item_id: str, ruling: str) -> None:
-    """Keep the GATE decision beside the tick record (checks.json, keyed by task ID)."""
-    from dummyindex.context.shared.atomic_io import write_text_atomic
+def _record_ruling(checklist_path: Path, item_id: str, ruling: str) -> int:
+    """Keep the GATE decision beside the tick record (checks.json, under the lock)."""
+    from dummyindex.context.domains.buildloop import BuildLoopError
+    from dummyindex.context.domains.buildloop.receipts import record_ruling
 
-    stored = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    record = stored.get(item_id, {"task_id": item_id})
-    record["gate_ruling"] = ruling
-    stored[item_id] = record
-    write_text_atomic(path, json.dumps(stored, indent=2, sort_keys=True) + "\n")
+    try:
+        record_ruling(checklist_path, item_id, ruling)
+    except BuildLoopError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
 
 
 def _mutated(rc: int, context_dir: Path, proposal: str) -> int:

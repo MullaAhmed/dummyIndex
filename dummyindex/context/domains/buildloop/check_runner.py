@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import IO
 
 from .errors import BuildLoopError, CheckFailedError
+from .windows_job import ProcessJob
 
 DEFAULT_CHECK_TIMEOUT = 600
 _TAIL_LINES = 40
@@ -76,13 +77,16 @@ def run_check(command: str, root: Path, timeout: float) -> CheckRun:
             )
         except (OSError, ValueError) as exc:
             raise BuildLoopError(f"cannot start check {command!r}: {exc}") from exc
+        job = ProcessJob.around(proc) if os.name == "nt" else None
+        exit_code = None
         try:
-            exit_code = proc.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            exit_code = None
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                exit_code = proc.wait(timeout=timeout)
         finally:
-            if proc.poll() is None:
-                _kill_tree(proc)
+            if exit_code is None:
+                _kill_tree(proc, job)
+            if job:
+                job.close()
         digest, tail = _read_output(output)
     return CheckRun(command, exit_code, digest, tail)
 
@@ -162,8 +166,10 @@ def _chars(command: str) -> Iterator[tuple[str, str | None]]:
             yield char, quote
 
 
-def _kill_tree(proc: subprocess.Popen) -> None:
+def _kill_tree(proc: subprocess.Popen, job: ProcessJob | None) -> None:
     if os.name == "nt":
+        if job:
+            job.terminate()
         subprocess.run(
             ["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True
         )

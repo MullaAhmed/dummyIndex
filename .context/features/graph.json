@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "project": {
-    "name": "dummyindex-cut-evolve",
-    "slug": "dummyindex-cut-evolve"
+    "name": "wt2-3",
+    "slug": "wt2-3"
   },
   "stats": {
     "agents": 0,
@@ -19,9 +19,19 @@
         "id": "equip",
         "label": "Project equipment toolkit",
         "kind": "service",
-        "sub": "113 files",
+        "sub": "118 files",
         "detail": "Renders and evolves a project-tuned Claude Code toolkit (agents, specialists, hooks) and acts as a plugin manager, spanning `context/domains/equip/` (generate/plugins/lifecycle/wiring) and `cli/equip\u2026",
         "sourceRef": "dummyindex/__init__.py",
+        "symbolRef": "enums_confidencelevel",
+        "evidence": "EXTRACTED"
+      },
+      {
+        "id": "feature-taxonomy",
+        "label": "Feature taxonomy engine",
+        "kind": "service",
+        "sub": "44 files",
+        "detail": "The `context/domains/features/` domain that builds, validates, places and renders per-feature `.context/features/<id>/` docs and indexes, plus the bundled HTML graph viewer shipped beside `features/g\u2026",
+        "sourceRef": "dummyindex/context/domains/features/__init__.py",
         "symbolRef": "enums_confidencelevel",
         "evidence": "EXTRACTED"
       },
@@ -29,7 +39,7 @@
         "id": "cli-dispatch",
         "label": "CLI command dispatch",
         "kind": "service",
-        "sub": "38 files",
+        "sub": "39 files",
         "detail": "The wire-only `cli/<sub>.py` dispatcher layer (parse argv, lazy-import a domain function, print/exit) plus shared CLI helpers, help, and doc-sync/statusline-dispatch wiring.",
         "sourceRef": "dummyindex/context/cli/__init__.py",
         "symbolRef": "enums_equipmentkind",
@@ -39,27 +49,17 @@
         "id": "audit-panel",
         "label": "Audit panel & onboarding",
         "kind": "service",
-        "sub": "16 files",
+        "sub": "18 files",
         "detail": "The `context/domains/audit/` adversarial audit-panel domain (catalog, workspace, personas, log) together with the `cli/onboard.py` onboarding flow and config domain it shares.",
         "sourceRef": "dummyindex/context/cli/onboard.py",
         "symbolRef": "config_configerror",
         "evidence": "EXTRACTED"
       },
       {
-        "id": "feature-taxonomy",
-        "label": "Feature taxonomy engine",
-        "kind": "service",
-        "sub": "34 files",
-        "detail": "The `context/domains/features/` domain that builds, validates, places and renders per-feature `.context/features/<id>/` docs and indexes, plus the bundled HTML graph viewer shipped beside `features/g\u2026",
-        "sourceRef": "dummyindex/context/domains/features/__init__.py",
-        "symbolRef": "enums_confidencelevel",
-        "evidence": "EXTRACTED"
-      },
-      {
         "id": "session-memory",
         "label": "Session memory & drift sign\u2026",
         "kind": "service",
-        "sub": "45 files",
+        "sub": "49 files",
         "detail": "The `context/domains/memory/` handoff store (now/recent/archive roll, breadcrumb, nudge, transcript parsing) together with the drift + reconcile-gate SessionStart signal it feeds.",
         "sourceRef": "dummyindex/context/cli/memory.py",
         "symbolRef": "enums_confidencelevel",
@@ -79,10 +79,20 @@
         "id": "index-lifecycle",
         "label": "Index lifecycle and coverage",
         "kind": "service",
-        "sub": "50 files",
+        "sub": "77 files",
         "detail": "Build and refresh portable, scoped navigation while preserving authored context and explicit reconciliation.",
         "sourceRef": "dummyindex/context/build/__init__.py",
         "symbolRef": "enriched_refresh_refreshresult",
+        "evidence": "EXTRACTED"
+      },
+      {
+        "id": "build-loop",
+        "label": "Build-loop checklist & waves",
+        "kind": "service",
+        "sub": "29 files",
+        "detail": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
+        "sourceRef": "dummyindex/context/cli/build_loop/waves.py",
+        "symbolRef": "errors_buildlooperror",
         "evidence": "EXTRACTED"
       },
       {
@@ -96,16 +106,6 @@
         "evidence": "EXTRACTED"
       },
       {
-        "id": "repo-tooling",
-        "label": "Release & test scaffolding",
-        "kind": "service",
-        "sub": "29 files",
-        "detail": "Cross-cutting repo plumbing with no single product domain: the release script, shared pytest fixtures/conftest, path helpers, the TS web fixture, the PowerShell statusline script, and the skill-doc/s\u2026",
-        "sourceRef": ".gitattributes",
-        "symbolRef": "errors_evolveerror",
-        "evidence": "EXTRACTED"
-      },
-      {
         "id": "council",
         "label": "Multi-agent council",
         "kind": "service",
@@ -113,6 +113,16 @@
         "detail": "The per-feature council pipeline: stage batching/dispatch (`council_batch.py`), audit log + resumption (`council.py`), the dev-stage feature picker (`dev_pick.py`), and the audit log-entry model.",
         "sourceRef": "dummyindex/context/cli/council_batch.py",
         "symbolRef": "council_batch_councilmode",
+        "evidence": "EXTRACTED"
+      },
+      {
+        "id": "doc-budget",
+        "label": "Doc budget ratchet",
+        "kind": "service",
+        "sub": "28 files",
+        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
+        "sourceRef": "dummyindex/context/cli/restyle.py",
+        "symbolRef": "errors_doctokenlosserror",
         "evidence": "EXTRACTED"
       },
       {
@@ -126,13 +136,23 @@
         "evidence": "EXTRACTED"
       },
       {
-        "id": "build-loop",
-        "label": "Build-loop checklist & waves",
+        "id": "usage-report",
+        "label": "Transcript token usage repo\u2026",
         "kind": "service",
-        "sub": "18 files",
-        "detail": "The `buildloop/` domain plus `cli/build_loop/` that derive a wave-grouped checklist from a proposal and dispatch mutually-independent items per wave.",
-        "sourceRef": "dummyindex/context/cli/build_loop/waves.py",
-        "symbolRef": "errors_closeouterror",
+        "sub": "26 files",
+        "detail": "The stdlib-only `usage/` package that aggregates Claude transcript token usage (incl. subagents) and renders the per-session report, with `cli/memory.py` as its report entrypoint.",
+        "sourceRef": "dummyindex/__main__.py",
+        "symbolRef": "models_turnusage",
+        "evidence": "EXTRACTED"
+      },
+      {
+        "id": "toolkit-facade",
+        "label": "GUI toolkit facade",
+        "kind": "service",
+        "sub": "25 files",
+        "detail": "GUI-facing facade that lists, installs and edits MCP servers, skills and plugins per scope, behind the toolkit CLI verbs.",
+        "sourceRef": "dummyindex/context/cli/toolkit.py",
+        "symbolRef": "errors_toolkiterror",
         "evidence": "EXTRACTED"
       },
       {
@@ -146,23 +166,13 @@
         "evidence": "EXTRACTED"
       },
       {
-        "id": "usage-report",
-        "label": "Transcript token usage repo\u2026",
+        "id": "required-setup",
+        "label": "Required-setup manifest and\u2026",
         "kind": "service",
-        "sub": "15 files",
-        "detail": "The stdlib-only `usage/` package that aggregates Claude transcript token usage (incl. subagents) and renders the per-session report, with `cli/memory.py` as its report entrypoint.",
-        "sourceRef": "dummyindex/__main__.py",
-        "symbolRef": "models_turnusage",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "extraction-pipeline",
-        "label": "Extraction & graph backbone",
-        "kind": "service",
-        "sub": "48 files",
-        "detail": "The deterministic backbone: tree-sitter `pipeline/extract/` (per-language configs + resolver + io cache/git detection), `analysis/` Leiden clustering, and `export/` graph-to-JSON rendering.",
-        "sourceRef": "dummyindex/context/analysis/cluster.py",
-        "symbolRef": "common_make_id",
+        "sub": "21 files",
+        "detail": "Required-setup manifest in .context/config.toml: model, TOML I/O, seeding, check and sync verbs, the prompt gate and the SessionStart upgrade hook.",
+        "sourceRef": "dummyindex/context/cli/requirements.py",
+        "symbolRef": "models_requirements",
         "evidence": "EXTRACTED"
       },
       {
@@ -176,20 +186,20 @@
         "evidence": "EXTRACTED"
       },
       {
-        "id": "proposals",
-        "label": "Proposal store & scaffolding",
+        "id": "extraction-pipeline",
+        "label": "Extraction & graph backbone",
         "kind": "service",
-        "sub": "13 files",
-        "detail": "The `context/domains/proposals/` domain + `cli/propose.py` that scan, model and persist `.context/proposals/<slug>/` planning artifacts.",
-        "sourceRef": "dummyindex/context/cli/propose.py",
-        "symbolRef": "errors_closeouterror",
+        "sub": "50 files",
+        "detail": "The deterministic backbone: tree-sitter `pipeline/extract/` (per-language configs + resolver + io cache/git detection), `analysis/` Leiden clustering, and `export/` graph-to-JSON rendering.",
+        "sourceRef": "dummyindex/context/analysis/cluster.py",
+        "symbolRef": "common_make_id",
         "evidence": "EXTRACTED"
       },
       {
         "id": "gc",
         "label": "Context-hygiene GC",
         "kind": "service",
-        "sub": "20 files",
+        "sub": "27 files",
         "detail": "Deterministic plumbing for the commit-throttled hygiene sweep: enumerate generated-doc candidates (proposals/audits/orphans), gather objective signals, throttle a SessionStart nudge against a committ\u2026",
         "sourceRef": "dummyindex/context/cli/gc.py",
         "symbolRef": "enums_candidatekind",
@@ -206,10 +216,20 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "proposals",
+        "label": "Proposal store & scaffolding",
+        "kind": "service",
+        "sub": "14 files",
+        "detail": "The `context/domains/proposals/` domain + `cli/propose.py` that scan, model and persist `.context/proposals/<slug>/` planning artifacts.",
+        "sourceRef": "dummyindex/context/cli/propose.py",
+        "symbolRef": "errors_proposalslugerror",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "reality-check",
         "label": "Reality-check verifier",
         "kind": "service",
-        "sub": "8 files",
+        "sub": "10 files",
         "detail": "The `context/domains/reality_check.py` domain + CLI that checks feature-doc claims against the real on-disk source tree and reports divergences.",
         "sourceRef": "dummyindex/context/cli/reality_check.py",
         "symbolRef": "models_realityreport",
@@ -226,30 +246,20 @@
         "evidence": "EXTRACTED"
       },
       {
-        "id": "doc-budget",
-        "label": "Doc budget ratchet",
+        "id": "repo-tooling",
+        "label": "Release & test scaffolding",
         "kind": "service",
-        "sub": "12 files",
-        "detail": "Word-count ratchet for authored .context docs and packaged skills, enforced by context check --budget.",
-        "sourceRef": "dummyindex/context/domains/docbudget/__init__.py",
-        "symbolRef": "models_budgetviolation",
-        "evidence": "EXTRACTED"
-      },
-      {
-        "id": "lesson",
-        "label": "Lesson records",
-        "kind": "service",
-        "sub": "4 files",
-        "detail": "Canonical cue/lesson/evidence/confidence record: validation, learning-status enum, and conversion to evolve deltas.",
-        "sourceRef": "dummyindex/context/shared/lesson/__init__.py",
-        "symbolRef": "enums_learningstatus",
+        "sub": "29 files",
+        "detail": "Cross-cutting repo plumbing with no single product domain: the release script, shared pytest fixtures/conftest, path helpers, the TS web fixture, the PowerShell statusline script, and the skill-doc/s\u2026",
+        "sourceRef": ".gitattributes",
+        "symbolRef": "errors_evolveerror",
         "evidence": "EXTRACTED"
       },
       {
         "id": "bootstrap",
         "label": "Bootstrap renderer",
         "kind": "service",
-        "sub": "9 files",
+        "sub": "10 files",
         "detail": "The `context/output/bootstrap.py` + `cli/bootstrap.py` surface that renders the initial bootstrap scaffolding for a freshly-indexed repo.",
         "sourceRef": ".caveman.json",
         "symbolRef": "bootstrap_unbalancedmarkerserror",
@@ -286,6 +296,16 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "lesson",
+        "label": "Lesson records",
+        "kind": "service",
+        "sub": "4 files",
+        "detail": "Canonical cue/lesson/evidence/confidence record and its validation, used by the equip lesson library.",
+        "sourceRef": "dummyindex/context/shared/lesson/__init__.py",
+        "symbolRef": "enums_confidence",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "codex-guidance",
         "label": "Codex Guidance",
         "kind": "service",
@@ -296,12 +316,23 @@
         "evidence": "EXTRACTED"
       },
       {
+        "id": "agent-instructions",
+        "label": "Agent-facing instruction do\u2026",
+        "kind": "service",
+        "sub": "7 files",
+        "detail": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
+        "sourceRef": "dummyindex/context/output/instructions.py",
+        "symbolRef": "instructions_write_template_docs",
+        "evidence": "EXTRACTED"
+      },
+      {
         "id": "maintenance",
         "label": "Scoped maintenance",
         "kind": "service",
-        "sub": "7 files",
+        "sub": "10 files",
         "detail": "Report maintenance and drift acknowledgements without taking ownership of unrelated session work.",
         "sourceRef": "dummyindex/context/cli/drift_ack.py",
+        "symbolRef": "maintain_maintain_begin",
         "evidence": "EXTRACTED"
       },
       {
@@ -330,15 +361,6 @@
         "detail": "Deterministic benchmark over the SAMPLE_REPO index gating context-query retrieval on hit-rate@3 + MRR against a committed baseline, with a negative control proving the gate is non-vacuous.",
         "sourceRef": "tests/eval/BASELINE.md",
         "evidence": "EXTRACTED"
-      },
-      {
-        "id": "agent-instructions",
-        "label": "Agent-facing instruction do\u2026",
-        "kind": "service",
-        "sub": "3 files",
-        "detail": "The `context/output/instructions.py` generators that emit HOW_TO_USE.md, the architecture overview and task playbooks for Claude navigation.",
-        "sourceRef": "dummyindex/context/output/instructions.py",
-        "evidence": "EXTRACTED"
       }
     ],
     "edges": [
@@ -353,6 +375,11 @@
         "kind": "calls"
       },
       {
+        "from": "index-lifecycle",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "audit-panel",
         "to": "equip",
         "kind": "calls"
@@ -360,6 +387,11 @@
       {
         "from": "gc",
         "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "equip",
         "kind": "calls"
       },
       {
@@ -373,13 +405,8 @@
         "kind": "calls"
       },
       {
-        "from": "proposals",
-        "to": "equip",
-        "kind": "calls"
-      },
-      {
-        "from": "tree-enrich",
-        "to": "equip",
+        "from": "session-memory",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -388,13 +415,48 @@
         "kind": "calls"
       },
       {
-        "from": "index-lifecycle",
+        "from": "gc",
         "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "proposals",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
         "from": "session-memory",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "audit-panel",
+        "to": "required-setup",
+        "kind": "calls"
+      },
+      {
+        "from": "tree-enrich",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "cli-dispatch",
         "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
@@ -403,8 +465,8 @@
         "kind": "calls"
       },
       {
-        "from": "cli-dispatch",
-        "to": "index-lifecycle",
+        "from": "maintenance",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
@@ -418,11 +480,6 @@
         "kind": "calls"
       },
       {
-        "from": "session-memory",
-        "to": "equip",
-        "kind": "calls"
-      },
-      {
         "from": "cli-dispatch",
         "to": "audit-panel",
         "kind": "calls"
@@ -433,13 +490,23 @@
         "kind": "calls"
       },
       {
+        "from": "doc-budget",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
         "from": "index-lifecycle",
         "to": "source-docs",
         "kind": "calls"
       },
       {
-        "from": "feature-taxonomy",
-        "to": "equip",
+        "from": "agent-instructions",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "index-lifecycle",
+        "to": "audit-panel",
         "kind": "calls"
       },
       {
@@ -453,13 +520,8 @@
         "kind": "calls"
       },
       {
-        "from": "feature-taxonomy",
-        "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "gc",
-        "to": "equip",
+        "from": "bootstrap",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -468,13 +530,23 @@
         "kind": "calls"
       },
       {
+        "from": "index-lifecycle",
+        "to": "extraction-pipeline",
+        "kind": "calls"
+      },
+      {
+        "from": "toolkit-facade",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "tree-enrich",
         "to": "audit-panel",
         "kind": "calls"
       },
       {
-        "from": "index-lifecycle",
-        "to": "extraction-pipeline",
+        "from": "cli-dispatch",
+        "to": "feature-taxonomy",
         "kind": "calls"
       },
       {
@@ -493,13 +565,8 @@
         "kind": "calls"
       },
       {
-        "from": "maintenance",
-        "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "bootstrap",
-        "to": "index-lifecycle",
+        "from": "equip",
+        "to": "build-loop",
         "kind": "calls"
       },
       {
@@ -508,12 +575,12 @@
         "kind": "calls"
       },
       {
-        "from": "source-docs",
-        "to": "index-lifecycle",
+        "from": "index-lifecycle",
+        "to": "install-surface",
         "kind": "calls"
       },
       {
-        "from": "agent-instructions",
+        "from": "source-docs",
         "to": "index-lifecycle",
         "kind": "calls"
       },
@@ -528,8 +595,8 @@
         "kind": "calls"
       },
       {
-        "from": "cli-dispatch",
-        "to": "feature-taxonomy",
+        "from": "source-docs",
+        "to": "equip",
         "kind": "calls"
       },
       {
@@ -548,13 +615,13 @@
         "kind": "calls"
       },
       {
-        "from": "source-docs",
-        "to": "equip",
+        "from": "equip",
+        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
-        "from": "equip",
-        "to": "extraction-pipeline",
+        "from": "proposals",
+        "to": "build-loop",
         "kind": "calls"
       },
       {
@@ -565,6 +632,21 @@
       {
         "from": "doc-reorg",
         "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "index-lifecycle",
+        "to": "agent-instructions",
         "kind": "calls"
       },
       {
@@ -588,8 +670,18 @@
         "kind": "calls"
       },
       {
-        "from": "equip",
-        "to": "build-loop",
+        "from": "index-lifecycle",
+        "to": "codex-guidance",
+        "kind": "calls"
+      },
+      {
+        "from": "index-lifecycle",
+        "to": "maintenance",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "install-surface",
         "kind": "calls"
       },
       {
@@ -599,17 +691,17 @@
       },
       {
         "from": "equip",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "equip",
         "to": "cli-dispatch",
         "kind": "calls"
       },
       {
-        "from": "maintenance",
-        "to": "session-memory",
+        "from": "index-lifecycle",
+        "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
+        "from": "install-surface",
+        "to": "toolkit-facade",
         "kind": "calls"
       },
       {
@@ -618,13 +710,8 @@
         "kind": "calls"
       },
       {
-        "from": "proposals",
-        "to": "build-loop",
-        "kind": "calls"
-      },
-      {
-        "from": "repo-tooling",
-        "to": "cli-dispatch",
+        "from": "session-memory",
+        "to": "maintenance",
         "kind": "calls"
       },
       {
@@ -638,18 +725,18 @@
         "kind": "calls"
       },
       {
+        "from": "feature-taxonomy",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
         "from": "fleet",
         "to": "council",
         "kind": "calls"
       },
       {
-        "from": "index-lifecycle",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "index-lifecycle",
-        "to": "codex-guidance",
+        "from": "gc",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -658,13 +745,18 @@
         "kind": "calls"
       },
       {
-        "from": "managed-doc-homes",
-        "to": "audit-panel",
+        "from": "maintenance",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
-        "from": "session-memory",
-        "to": "maintenance",
+        "from": "maintenance",
+        "to": "session-memory",
+        "kind": "calls"
+      },
+      {
+        "from": "managed-doc-homes",
+        "to": "audit-panel",
         "kind": "calls"
       },
       {
@@ -683,8 +775,23 @@
         "kind": "calls"
       },
       {
+        "from": "build-loop",
+        "to": "proposals",
+        "kind": "calls"
+      },
+      {
         "from": "cli-dispatch",
         "to": "council",
+        "kind": "calls"
+      },
+      {
+        "from": "codex-guidance",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "fleet",
         "kind": "calls"
       },
       {
@@ -693,8 +800,8 @@
         "kind": "calls"
       },
       {
-        "from": "feature-taxonomy",
-        "to": "index-lifecycle",
+        "from": "gc",
+        "to": "audit-panel",
         "kind": "calls"
       },
       {
@@ -703,8 +810,8 @@
         "kind": "calls"
       },
       {
-        "from": "maintenance",
-        "to": "index-lifecycle",
+        "from": "lesson",
+        "to": "repo-tooling",
         "kind": "calls"
       },
       {
@@ -723,8 +830,8 @@
         "kind": "calls"
       },
       {
-        "from": "codex-guidance",
-        "to": "index-lifecycle",
+        "from": "build-loop",
+        "to": "gc",
         "kind": "calls"
       },
       {
@@ -733,12 +840,22 @@
         "kind": "calls"
       },
       {
-        "from": "equip",
-        "to": "proposals",
+        "from": "doc-budget",
+        "to": "cli-dispatch",
         "kind": "calls"
       },
       {
         "from": "equip",
+        "to": "source-docs",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
         "to": "source-docs",
         "kind": "calls"
       },
@@ -749,17 +866,17 @@
       },
       {
         "from": "index-lifecycle",
-        "to": "agent-instructions",
+        "to": "bootstrap",
         "kind": "calls"
       },
       {
         "from": "index-lifecycle",
-        "to": "feature-taxonomy",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
-        "from": "lesson",
-        "to": "repo-tooling",
+        "from": "index-lifecycle",
+        "to": "session-memory",
         "kind": "calls"
       },
       {
@@ -778,6 +895,16 @@
         "kind": "calls"
       },
       {
+        "from": "required-setup",
+        "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "session-memory",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
         "from": "source-docs",
         "to": "cli-dispatch",
         "kind": "calls"
@@ -794,12 +921,12 @@
       },
       {
         "from": "bootstrap",
-        "to": "install-surface",
+        "to": "codex-guidance",
         "kind": "calls"
       },
       {
-        "from": "build-loop",
-        "to": "proposals",
+        "from": "bootstrap",
+        "to": "install-surface",
         "kind": "calls"
       },
       {
@@ -808,32 +935,37 @@
         "kind": "calls"
       },
       {
+        "from": "doc-budget",
+        "to": "agent-instructions",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
         "from": "extraction-pipeline",
         "to": "equip",
         "kind": "calls"
       },
       {
-        "from": "feature-taxonomy",
-        "to": "source-docs",
-        "kind": "calls"
-      },
-      {
         "from": "gc",
-        "to": "audit-panel",
+        "to": "build-loop",
         "kind": "calls"
       },
       {
         "from": "index-lifecycle",
-        "to": "install-surface",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "maintenance",
+        "to": "equip",
         "kind": "calls"
       },
       {
         "from": "preflight",
-        "to": "cli-dispatch",
-        "kind": "calls"
-      },
-      {
-        "from": "proposals",
         "to": "cli-dispatch",
         "kind": "calls"
       },
@@ -848,13 +980,23 @@
         "kind": "calls"
       },
       {
-        "from": "bootstrap",
-        "to": "codex-guidance",
+        "from": "agent-instructions",
+        "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
+        "from": "audit-panel",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
         "from": "bootstrap",
         "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "build-loop",
+        "to": "managed-doc-homes",
         "kind": "calls"
       },
       {
@@ -874,6 +1016,11 @@
       },
       {
         "from": "cli-dispatch",
+        "to": "required-setup",
+        "kind": "calls"
+      },
+      {
+        "from": "cli-dispatch",
         "to": "source-docs",
         "kind": "calls"
       },
@@ -884,7 +1031,27 @@
       },
       {
         "from": "equip",
+        "to": "gc",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
         "to": "install-surface",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "preflight",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "proposals",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -894,17 +1061,7 @@
       },
       {
         "from": "feature-taxonomy",
-        "to": "audit-panel",
-        "kind": "calls"
-      },
-      {
-        "from": "feature-taxonomy",
         "to": "extraction-pipeline",
-        "kind": "calls"
-      },
-      {
-        "from": "gc",
-        "to": "build-loop",
         "kind": "calls"
       },
       {
@@ -929,12 +1086,32 @@
       },
       {
         "from": "proposals",
+        "to": "cli-dispatch",
+        "kind": "calls"
+      },
+      {
+        "from": "proposals",
         "to": "index-lifecycle",
         "kind": "calls"
       },
       {
         "from": "reality-check",
         "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "repo-tooling",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "session-memory",
+        "kind": "calls"
+      },
+      {
+        "from": "toolkit-facade",
+        "to": "index-lifecycle",
         "kind": "calls"
       },
       {
@@ -948,13 +1125,33 @@
         "kind": "calls"
       },
       {
-        "from": "audit-panel",
-        "to": "codex-guidance",
+        "from": "usage-report",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "bootstrap",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "doc-budget",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "equip",
+        "kind": "calls"
+      },
+      {
+        "from": "agent-instructions",
+        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
         "from": "audit-panel",
-        "to": "index-lifecycle",
+        "to": "codex-guidance",
         "kind": "calls"
       },
       {
@@ -965,6 +1162,11 @@
       {
         "from": "behavior-gate",
         "to": "index-lifecycle",
+        "kind": "calls"
+      },
+      {
+        "from": "build-loop",
+        "to": "extraction-pipeline",
         "kind": "calls"
       },
       {
@@ -993,13 +1195,33 @@
         "kind": "calls"
       },
       {
+        "from": "cli-dispatch",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "codex-guidance",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
         "from": "context-query",
         "to": "index-lifecycle",
         "kind": "calls"
       },
       {
         "from": "doc-budget",
-        "to": "equip",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "proposals",
+        "kind": "calls"
+      },
+      {
+        "from": "doc-budget",
+        "to": "source-docs",
         "kind": "calls"
       },
       {
@@ -1014,12 +1236,17 @@
       },
       {
         "from": "equip",
+        "to": "context-query",
+        "kind": "calls"
+      },
+      {
+        "from": "equip",
         "to": "council",
         "kind": "calls"
       },
       {
         "from": "equip",
-        "to": "preflight",
+        "to": "doc-budget",
         "kind": "calls"
       },
       {
@@ -1033,8 +1260,38 @@
         "kind": "calls"
       },
       {
+        "from": "extraction-pipeline",
+        "to": "proposals",
+        "kind": "calls"
+      },
+      {
         "from": "feature-taxonomy",
         "to": "lesson",
+        "kind": "calls"
+      },
+      {
+        "from": "feature-taxonomy",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "fleet",
+        "to": "build-loop",
+        "kind": "calls"
+      },
+      {
+        "from": "fleet",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "doc-budget",
+        "kind": "calls"
+      },
+      {
+        "from": "gc",
+        "to": "preflight",
         "kind": "calls"
       },
       {
@@ -1044,7 +1301,7 @@
       },
       {
         "from": "index-lifecycle",
-        "to": "bootstrap",
+        "to": "build-loop",
         "kind": "calls"
       },
       {
@@ -1058,11 +1315,6 @@
         "kind": "calls"
       },
       {
-        "from": "index-lifecycle",
-        "to": "session-memory",
-        "kind": "calls"
-      },
-      {
         "from": "install-surface",
         "to": "bootstrap",
         "kind": "calls"
@@ -1070,6 +1322,16 @@
       {
         "from": "install-surface",
         "to": "feature-taxonomy",
+        "kind": "calls"
+      },
+      {
+        "from": "install-surface",
+        "to": "proposals",
+        "kind": "calls"
+      },
+      {
+        "from": "install-surface",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -1088,13 +1350,13 @@
         "kind": "calls"
       },
       {
-        "from": "maintenance",
-        "to": "equip",
+        "from": "preflight",
+        "to": "bootstrap",
         "kind": "calls"
       },
       {
         "from": "preflight",
-        "to": "bootstrap",
+        "to": "required-setup",
         "kind": "calls"
       },
       {
@@ -1123,6 +1385,16 @@
         "kind": "calls"
       },
       {
+        "from": "required-setup",
+        "to": "audit-panel",
+        "kind": "calls"
+      },
+      {
+        "from": "required-setup",
+        "to": "extraction-pipeline",
+        "kind": "calls"
+      },
+      {
         "from": "session-memory",
         "to": "extraction-pipeline",
         "kind": "calls"
@@ -1135,6 +1407,21 @@
       {
         "from": "source-docs",
         "to": "session-memory",
+        "kind": "calls"
+      },
+      {
+        "from": "source-docs",
+        "to": "toolkit-facade",
+        "kind": "calls"
+      },
+      {
+        "from": "toolkit-facade",
+        "to": "extraction-pipeline",
+        "kind": "calls"
+      },
+      {
+        "from": "usage-report",
+        "to": "build-loop",
         "kind": "calls"
       },
       {

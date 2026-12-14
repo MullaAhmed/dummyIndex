@@ -3315,3 +3315,19 @@ def test_agents_install_refreshes_shared_capabilities_without_native_setup(tmp_p
     assert current.origin_hash == content_hash(target.read_text(encoding="utf-8"))
     assert current.project_binding["stack"] == "python"
     assert not (repo / ".claude").exists()
+
+
+def test_finish_full_build_runs_upgrade_step_with_built_refresh(tmp_path):
+    from dummyindex.context.installer.install import project_init
+
+    seen = []
+    original = project_init._upgrade_step
+    project_init._upgrade_step = lambda root, refresh: seen.append((root, refresh))
+    try:
+        project_init.finish_full_build(tmp_path)
+    finally:
+        project_init._upgrade_step = original
+    assert len(seen) == 1
+    root, refresh = seen[0]
+    assert root == tmp_path
+    assert refresh.context_dir == tmp_path / ".context"

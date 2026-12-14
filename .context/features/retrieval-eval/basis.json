@@ -1,0 +1,16 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "3cf86fdb3d5bc076c819d62552ce75cd1403226d",
+    "plan.md": "cff119f90132de572a5a21747957c9d4f1efc6d8",
+    "spec.md": "0e50a2863fe73a29163abf7e31b403b78057e561"
+  },
+  "feature_id": "retrieval-eval",
+  "files": {
+    "tests/eval/BASELINE.md": "f3c61b3d6c56756c3312280d6b90f2b565a342cf",
+    "tests/eval/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tests/eval/retrieval_fixtures.json": "c936bdc032ce62ea7cd47c0a32587d9054bcf2ac",
+    "tests/eval/test_retrieval_eval.py": "ec5f45ea2b204de4c81291b04c8a09c2db613b48"
+  },
+  "verified_commit": "190a4f8f09f4bf112290905dc08370d0b984ca4c"
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -500,3 +501,80 @@ def test_bash_passes_slash_arguments_to_programs_unchanged(tmp_path, monkeypatch
     echo = _fwd('-c "import sys; print(sys.argv[1])"')
     run = run_check(f"{echo} /api && {_fwd('-c pass')} > /dev/null", tmp_path, 30)
     assert (run.exit_code, run.tail) == (0, "/api")
+
+
+_SLEEP = '-c "import time; time.sleep(60)"'
+
+
+def _alive(pid: int) -> bool:
+    if os.name == "nt":  # os.kill(pid, 0) terminates the process on Windows
+        listing = subprocess.run(
+            ["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True
+        ).stdout
+        return str(pid) in listing.split()
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+def _gone(pid: int) -> bool:
+    deadline = time.monotonic() + 5  # termination is asynchronous
+    while _alive(pid):
+        if time.monotonic() > deadline:
+            return False
+        time.sleep(0.1)
+    return True
+
+
+@pytest.fixture
+def orphaner(tmp_path):
+    """``middle.py`` starts a sleeper, records its pid and exits."""
+    (tmp_path / "middle.py").write_text(
+        "import subprocess, sys\n"
+        "code = 'import time; time.sleep(60)'\n"
+        "child = subprocess.Popen([sys.executable, '-c', code])\n"
+        "open('pid', 'w').write(str(child.pid))\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "top.py").write_text(
+        "import subprocess, sys, time\n"
+        "subprocess.run([sys.executable, 'middle.py'])\n"
+        "time.sleep(60)\n",
+        encoding="utf-8",
+    )
+    yield lambda: int((tmp_path / "pid").read_text(encoding="utf-8"))
+    if (tmp_path / "pid").exists():
+        pid = int((tmp_path / "pid").read_text(encoding="utf-8"))
+        if _alive(pid):
+            os.kill(pid, signal.SIGTERM)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "command",
+    [_fwd("top.py"), f"{_fwd('middle.py')} && {_fwd(_SLEEP)}"],
+    ids=["direct", "shell-chain"],
+)
+def test_timeout_kills_an_orphaned_grandchild(tmp_path, orphaner, command):
+    assert run_check(command, tmp_path, 3).exit_code is None
+    assert _gone(orphaner())
+
+
+@pytest.mark.unit
+def test_finished_check_leaves_its_background_process_alone(tmp_path, orphaner):
+    assert run_check(_fwd("middle.py"), tmp_path, 30).exit_code == 0
+    assert _alive(orphaner())
+
+
+@pytest.mark.unit
+@_windows_only
+def test_timeout_without_a_job_object_still_kills_the_tree(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_runner.ProcessJob, "around", lambda _proc: None)
+    (tmp_path / "child.py").write_text(
+        "import os, time\nopen('pid', 'w').write(str(os.getpid()))\ntime.sleep(60)\n",
+        encoding="utf-8",
+    )
+    assert run_check(f"{_fwd('child.py')} && echo done", tmp_path, 5).exit_code is None
+    assert _gone(int((tmp_path / "pid").read_text(encoding="utf-8")))

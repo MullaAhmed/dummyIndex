@@ -387,8 +387,8 @@ The required-setup manifest lives in `.context/config.toml`. These verbs read it
 
 - `check` prints one row per requirement with its status and fix. It exits 0 when all rows are met and 3 when one is missing. An invalid config prints one `invalid` row and exits 0. A missing config prints a note and exits 0.
 - `sync` restores local files first. It then installs trusted plugins. `--yes` approves untrusted plugins. `--local-only` installs no plugins. It prints a restart hint when it writes agents. It exits 1 on any error.
-- `gate` is the UserPromptSubmit hook. It reads the prompt on stdin and blocks it while requirements are unmet. It fails open and always exits 0.
-- `bypass --hours N` allows prompts for N hours. N must be 1 to 24, else it exits 2.
+- `gate` is the UserPromptSubmit hook. It reads the prompt on stdin and warns while requirements are unmet. It never blocks the prompt and always exits 0.
+- `bypass --hours N` mutes the warning for N hours. N must be 1 to 24, else it exits 2.
 
 ### `dummyindex context requirements check [--json] [--root DIR]`
 
@@ -400,11 +400,11 @@ Restores local files and installs trusted plugins. Exits 1 on any error.
 
 ### `dummyindex context requirements gate [--root DIR]`
 
-Reads the prompt on stdin. Prints a block decision while requirements are unmet. Always exits 0.
+Reads the prompt on stdin. Prints a warning while requirements are unmet. The warning names each unmet item and its fix command. It never blocks the prompt. Always exits 0.
 
 ### `dummyindex context requirements bypass --hours N [--root DIR]`
 
-Allows prompts for N hours. N must be 1 to 24.
+Mutes the warning for N hours. N must be 1 to 24.
 
 ## Upgrade (`upgrade`)
 
@@ -835,7 +835,7 @@ This is deterministic plumbing for the commit-throttled hygiene sweep. The GC de
 
 ### `dummyindex context gc status [--json] [--root DIR]`
 
-- It is a read-only sweep. It lists every candidate generated-doc workspace under `proposals/` and `audits/`. Each one shows its deterministic signals: `status:<v>`, `orphan-empty`, `checklist-complete` or `checklist-partial`, `report-written`, `untracked`, and `age-<n>d`. It also shows the commit-throttle state: `commits_since`, `anchor`, `threshold`, `should_signal`, and `anchor_orphaned`. `--json` emits the same payload.
+- It is a read-only sweep. It lists every candidate under `proposals/`, `audits/` and `features/<id>/council/`. It also lists generated equipment. Each one shows its deterministic signals: `status:<v>`, `orphan-empty`, `checklist-complete` or `checklist-partial`, `report-written`, `files-<n>`, `size-<n>kb`, `untracked`, and `age-<n>d`. It also shows the commit-throttle state: `commits_since`, `anchor`, `threshold`, `should_signal`, and `anchor_orphaned`. `--json` emits the same payload.
 
   It surfaces a re-baseline hint when a history rewrite orphans the recorded anchor.
 
@@ -856,6 +856,13 @@ A delete takes one whole workspace directory. It refuses a kind root, `_archive`
 A delete also removes the workspace rows from `.context/style-budget.txt` and `.context/doc-budget.txt`.
 
 The command never deletes source code.
+
+### `dummyindex context gc delete --kind council --slug FEATURE-ID [--yes | --auto] [--allow-untracked] [--root DIR]`
+
+- It removes the drafts and critiques in `features/<id>/council/`. It takes `--slug` only. Use the feature id that `gc status` prints.
+- `_council-log.json` stays, because `council-batch` reads it. Without it, every council stage opens again.
+- Without `--yes` or `--auto`, the command is a dry run. Untracked files need `--allow-untracked`. `--auto` removes only committed, clean files, and prints the `git restore` command.
+- A link in the path below `.context/` exits 2. Council files need no closeout receipt.
 
 ### `dummyindex context gc delete --kind equipment --slug S [--yes] [--force] [--root DIR]`
 
@@ -979,7 +986,7 @@ The host produces intake JSON.
 
 ### `dummyindex context drift-ack [path] [--root DIR] (--feature ID [--path REL] [--reason TEXT] | --list | --clear)`
 
-- It acknowledges drift rows as false positives for this machine or workflow. It appends `{feature_id, path, acked_sha, reason?, ts}` entries to the gitignored `.context/cache/drift-acks.json`. A suppressed row returns the moment the file's bytes change. This is ack auto-expiry.
+- It acknowledges drift rows as false positives for this repo. It appends `{feature_id, path, acked_sha, reason?, ts}` entries to the committed `.context/drift-acks.json`. A fresh clone gets the same entries. A suppressed row returns the moment the file's bytes change. This is ack auto-expiry.
 - With `--feature` alone, every currently drifting file of that feature is acked. `--path` scopes the ack to one file. `--reason` annotates the entry.
 - `--path` accepts `/` and `\`. A path that matches no drift gives exit 1 and records nothing.
 - `--list` prints recorded acks. You can filter them by `--feature`. `--clear` drops them all. The modes are mutually exclusive.

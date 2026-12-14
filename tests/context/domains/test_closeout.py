@@ -555,7 +555,7 @@ def test_closeout_cli_uses_the_same_reviewed_receipt(tmp_path: Path, kind: str) 
 @pytest.mark.unit
 @pytest.mark.parametrize("kind", ["proposal", "audit"])
 @pytest.mark.parametrize("reflection", [{"bogus": 1}, "not a lesson"])
-def test_invalid_lesson_reflection_is_ignored_by_closeout(
+def test_unknown_manifest_key_is_rejected_by_closeout(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: str, reflection
 ) -> None:
     context, workspace = _workspace(tmp_path, kind=kind)
@@ -571,13 +571,10 @@ def test_invalid_lesson_reflection_is_ignored_by_closeout(
         + ["--manifest", str(manifest)]
     )
 
-    assert dispatch([*args, "--root", str(tmp_path)]) == 0
+    assert dispatch([*args, "--root", str(tmp_path)]) == 2
 
-    assert "learning" not in capsys.readouterr().out
-    receipt = json.loads(
-        (context / f"gc/closeouts/{kind}-work.json").read_text(encoding="utf-8")
-    )
-    assert not {"learning", "learning_reflection"} & receipt.keys()
+    assert "learning_reflection" in capsys.readouterr().err
+    assert not (context / f"gc/closeouts/{kind}-work.json").exists()
     assert not (context / "gc/learning").exists()
 
 

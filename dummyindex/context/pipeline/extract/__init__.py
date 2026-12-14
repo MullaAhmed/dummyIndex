@@ -334,32 +334,7 @@ def collect_files(
 ) -> list[Path]:
     if target.is_file():
         return [target]
-    _EXTENSIONS = {
-        ".py",
-        ".js",
-        ".ts",
-        ".tsx",
-        ".go",
-        ".rs",
-        ".java",
-        ".c",
-        ".h",
-        ".cpp",
-        ".cc",
-        ".cxx",
-        ".hpp",
-        ".rb",
-        ".cs",
-        ".kt",
-        ".kts",
-        ".scala",
-        ".php",
-        ".swift",
-        ".lua",
-        ".toc",
-        ".zig",
-        ".ps1",
-    }
+    _EXTENSIONS = set(_DISPATCH)
     from dummyindex.context.pipeline.io.detect import (
         _is_ignored,
         _load_dummyindexignore,

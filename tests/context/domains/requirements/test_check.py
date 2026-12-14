@@ -258,6 +258,15 @@ def test_dev_cli_version_is_unknown_and_exit_zero(dirs):
 
 
 @pytest.mark.unit
+def test_cli_fix_upgrades_an_installed_cli():
+    # `pip install` / `uv tool install` leave an installed CLI where it is.
+    from dummyindex.context.domains.requirements.check import CLI_FIX
+
+    assert "--upgrade" in CLI_FIX
+    assert "uv tool upgrade dummyindex" in CLI_FIX
+
+
+@pytest.mark.unit
 def test_cli_below_min_version_is_mismatch(dirs):
     project, config_dir = dirs
     req = Requirements(min_version="0.39.0")

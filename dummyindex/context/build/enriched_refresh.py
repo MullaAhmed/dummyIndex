@@ -4,8 +4,8 @@
 A full ``build_all`` would re-cluster a curated index and overwrite the council's
 taxonomy and docs (silent data loss). This rewrites only deterministic output: maps,
 ``conventions/naming.*``, ``source-docs/INDEX.*``, the symbol graph and its roll-ups,
-tree, meta, coverage and mechanical summary sections. ``features/INDEX.json``, feature
-docs, ``features/graph.json`` and council convention docs are never rewritten.
+tree, meta, coverage and mechanical summary sections. Curated feature docs and
+council convention docs are not rewritten; the feature index is rebuilt from ``feature.json``.
 """
 
 from __future__ import annotations
@@ -234,6 +234,11 @@ def refresh_deterministic_artifacts(
         except (OSError, ValueError):
             summary_meta = None
         if summary_meta is not None:
+            # An unchanged meta.json keeps its old stamp; a summary whose own text
+            # changed still needs this run's.
+            summary_meta = replace(
+                summary_meta, updated_at=max(summary_meta.updated_at, updated_at)
+            )
             refresh_summaries(
                 context_dir,
                 root,
@@ -374,7 +379,7 @@ def advance_version_stamp(
     meta is missing/unreadable. The schema
     becomes :data:`SCHEMA_VERSION` even at an equal version. The version moves when the
     stored one is older or unparseable, or on ``allow_downgrade``; an unparseable
-    ``version`` never moves it. ``replace`` keeps ``updated_at``. True if the version moved.
+    ``version`` never moves it. A write moves ``updated_at``. True if the version moved.
     """
     if version is None:
         return False
@@ -397,7 +402,7 @@ def advance_version_stamp(
         return False
     write_meta(
         meta_path,
-        replace(meta, dummyindex_version=target, schema_version=SCHEMA_VERSION),
+        meta.with_updates(dummyindex_version=target, schema_version=SCHEMA_VERSION),
     )
     return advance
 

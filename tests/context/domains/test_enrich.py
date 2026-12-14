@@ -294,3 +294,18 @@ def test_enrich_apply_cli_rejects_non_string_payload(
     rc = dispatch(["enrich-apply", str(target), "--from-json", str(updates_file)])
     assert rc == 2
     assert "string" in capsys.readouterr().err
+
+
+@pytest.mark.integration
+def test_enrich_apply_cli_rejects_invalid_json(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    target = _ingested(tmp_path, "cli_apply_bad_json")
+    capsys.readouterr()
+
+    updates_file = tmp_path / "updates.json"
+    updates_file.write_text("{not json", encoding="utf-8")
+
+    rc = dispatch(["enrich-apply", str(target), "--from-json", str(updates_file)])
+    assert rc == 2
+    assert "not valid JSON" in capsys.readouterr().err

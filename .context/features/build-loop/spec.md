@@ -4,27 +4,35 @@
 
 ## Intent
 
-Expose the earliest incomplete wave. Preserve each task's identity. Distinguish a checked box from evidence the selected work was executed.
+Expose the earliest open wave. Keep each task identity. Separate a ticked box from proof that the work ran.
 
-The active host executes and judges tasks. The CLI supplies bounded dispatch records and validates explicit completion evidence.
+The host executes and judges tasks. The CLI supplies bounded dispatch records and runs each declared check.
 
 ## User-visible behavior
 
-Wave dispatch returns at most eight items and 65,536 serialized bytes. It reports full group size and marks omitted items as `truncated`. A single oversized item fails instead of emitting an incomplete record (`dummyindex/context/cli/build_loop/waves.py:484-542`). Task/result envelopes are limited to 8,192 bytes. A verified envelope requires evidence references (`dummyindex/context/domains/buildloop/envelopes.py:10-46`). Capability routing and hashes describe native delegation inputs, not proof that a tool ran. Unticked live or production-testing items lacking `<!-- live-ok: reason -->` make `build --next` and `--next-wave` exit 2 (`dummyindex/context/cli/build_loop/waves.py:446`, `dummyindex/context/domains/buildloop/checklist_lint.py:27`).
+An item may carry `<!-- task:ID -->`, `<!-- check: CMD -->` or `<!-- deferred: WHY -->`. Without a task marker, the ID hashes the original text. A deferral keeps that ID. An empty deferred marker leaves the item open (`dummyindex/context/domains/buildloop/checklist.py:52-62`, `dummyindex/context/domains/buildloop/checklist.py:101-104`).
 
-Checklist items use an explicit `<!-- task:ID -->` marker or a text-derived identity. Reordering, checking, and the normal skip annotation preserve that identity (`dummyindex/context/domains/buildloop/checklist.py:72-129`). Selectors resolve stable IDs first. They support `index:N` for an explicit zero-based position. They reject conflicting numeric labels. They prefer a unique exact text match over substring matches. Empty or ambiguous selectors fail before mutation. An ambiguous substring error lists up to five `index: text` candidates. It names any remaining count and says `retry with an index`. Stable-ID and numeric ambiguity keep separate errors (`dummyindex/context/domains/buildloop/checklist.py:152-208`).
+`build --next` and `--next-wave` skip deferred items. Wave dispatch returns at most eight items and 65,536 bytes. It reports `group_total` and `truncated`. A single oversized item fails. When only deferred items remain, the payload is `complete` and lists them (`dummyindex/context/cli/build_loop/waves.py:517`, `dummyindex/context/cli/build_loop/waves.py:536-546`, `dummyindex/context/cli/build_loop/waves.py:339-375`).
 
-`build --check ID --receipt FILE` records validated task text, source commit, artifact identities and outcome evidence in `checks.json`. It runs before checking the box. External records use `task_id`. Legacy `item_id` remains accepted only when it does not conflict. A checkbox without a receipt is unverified (`dummyindex/context/domains/buildloop/receipts.py:21-96`).
+Envelopes stay below 8,192 bytes. A verified envelope needs evidence (`dummyindex/context/domains/buildloop/envelopes.py:10-46`).
 
-Build guidance forwards remaining budgets and preserves the working deliverable. It runs acceptance and affected checks first. Baseline comparisons run in a separate copy. This is host guidance, not a measured claim of agent-quality improvement. Closeout keeps pending verification distinct. Reconciliation attributes only session-owned edits (`dummyindex/context/reconcile_scope.py:13-55`, `dummyindex/context/domains/proposals/closeout.py:333-362`).
+`build --check ID` runs the declared command in the repo root. It records exit code and output hash in `checks.json`, then ticks the box. A failure exits 1 and leaves the box open. A timeout kills the process tree after 600 seconds by default. A passing check also ticks a deferred item, but a plain tick of an item with a check is refused. A checklist outside `.context` fails with `BuildLoopError` (`dummyindex/context/domains/buildloop/receipts.py:53-87`, `dummyindex/context/domains/buildloop/check_runner.py:59-91`, `dummyindex/context/domains/buildloop/checklist.py:254-269`).
+
+A GATE item needs `--reason`. The CLI keeps it in `checks.json` under the checklist lock.
+
+A receipt never speaks for a declared check. The measured run replaces any claim in it (`dummyindex/context/domains/buildloop/receipts.py:114-140`). On Windows a plain command runs directly. Shell syntax goes to Git Bash, never to `cmd.exe` (`dummyindex/context/domains/buildloop/check_runner.py:94-147`).
+
+`build --defer ID --reason WHY` parks an item. `build --skip` closes it as `- [~]`. Both need a reason. `--defer` also refuses a reason that cites a proposal or audit path. Closeout moves each deferred item into `pending_verification` (`dummyindex/context/domains/buildloop/checklist.py:289-355`, `dummyindex/context/domains/proposals/closeout.py:341-359`).
+
+`build --lint` exits 2 for each unticked item without a check. It also flags every GATE item and every live step, unless the item is deferred (`dummyindex/context/domains/buildloop/checklist_lint.py:44-79`). An unticked live step without `<!-- live-ok: reason -->` also makes `--next` and `--next-wave` exit 2 (`dummyindex/context/cli/build_loop/waves.py:393-407`).
+
+Selectors resolve a task ID first. They accept `index:N`. They reject a number that another item label claims. A unique exact text match beats a substring match. An empty or ambiguous selector fails before any write. An ambiguous error lists five candidates (`dummyindex/context/domains/buildloop/checklist.py:159-215`).
 
 ## Contracts
 
-- `parse_checklist(path: Path) -> tuple[ChecklistItem, ...]` parses checkbox state, dependency groups, gate/via tags and stable IDs (`dummyindex/context/domains/buildloop/checklist.py:84-129`).
-- `next_wave(items: tuple[ChecklistItem, ...]) -> tuple[ChecklistItem, ...]` returns unchecked items in the first unfinished group. All done returns `()` (`dummyindex/context/domains/buildloop/checklist.py:132-143`).
-- `flip_item(path: Path, key: int | str) -> ChecklistItem` checks one item idempotently. `skip_item(path: Path, key: int | str, reason: str) -> ChecklistItem` requires a nonempty reason. It refuses an already closed item. Both serialize cooperating writers through the project lock (`dummyindex/context/domains/buildloop/checklist.py:245-320`).
-- `check_with_receipt(path: Path, key: str, receipt_path: Path) -> ChecklistItem` validates and records evidence under the same lock (`dummyindex/context/domains/buildloop/receipts.py:21-51`).
+- `parse_checklist(path) -> tuple[ChecklistItem, ...]` parses state, groups, tags, IDs, checks and deferrals (`dummyindex/context/domains/buildloop/checklist.py:65-119`).
+- `flip_item`, `defer_item` and `skip_item` change one item under the project lock (`dummyindex/context/domains/buildloop/checklist.py:366-386`).
 
 ## Example
 
-Given `Build parser <!-- task:parser -->` and `Build renderer <!-- task:renderer -->`, selecting `Build` fails. It lists both indices and leaves the checklist unchanged. `parser` selects the stable task ID. `index:1` selects the second position. Pinned by `tests/context/domains/test_build_loop.py:894-927`.
+Given `Build parser <!-- task:a --> <!-- check: CMD -->`, `build --check a` runs `CMD` and stores exit code 0 and an output hash under `a` (`tests/context/domains/test_buildloop_check_runner.py:89-102`).

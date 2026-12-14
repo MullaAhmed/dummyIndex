@@ -497,6 +497,13 @@ def _acquire_lock(run_dir: Path) -> Path:
     for attempt in range(_LOCK_ATTEMPTS):
         try:
             handle = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except PermissionError:
+            # Windows only: O_EXCL can race a concurrent unlink of `.lock` and raise
+            # this instead of FileExistsError. Treat as busy; the budget still applies.
+            if os.name != "nt":
+                raise
+            time.sleep(_LOCK_RETRY_SECONDS * (attempt % 10 + 1))
+            continue
         except FileExistsError:
             try:
                 stale = time.time() - lock.stat().st_mtime > _LOCK_STALE_SECONDS

@@ -20,6 +20,7 @@ from dummyindex.context.output.viewer import render_viewer_html
 from dummyindex.context.pipeline.enums import ConfidenceLevel
 
 from .constants import SCHEMA_VERSION
+from .errors import FeatureRenameError
 from .helpers import _project_name, _write_json, _write_text
 from .models import Feature, Flow, FlowStep
 from .render import _graph_view
@@ -49,29 +50,37 @@ def load_features(features_dir: Path) -> tuple[tuple[Feature, ...], tuple[str, .
     (``symbol-graph.parts/``). An unreadable record is skipped with a warning,
     never silently. Raises ``FileNotFoundError`` if ``features_dir`` is absent.
     """
-    records, warnings = _read_records(features_dir)
+    records, warnings, _ = _read_records(features_dir)
     return tuple(_feature_from(d, fp) for d, fp in records), warnings
 
 
 def _read_records(
     features_dir: Path,
-) -> tuple[list[tuple[Path, dict[str, Any]]], tuple[str, ...]]:
-    """``(folder, feature.json payload)`` per readable record, sorted by folder."""
+) -> tuple[list[tuple[Path, dict[str, Any]]], tuple[str, ...], tuple[str, ...]]:
+    """``(records, warnings, dropped)``; records are ``(folder, feature.json payload)``.
+
+    Sorted by folder. ``dropped`` names each ``feature.json`` left out because it
+    is unreadable or not an object.
+    """
     if not features_dir.is_dir():
         raise FileNotFoundError(features_dir)
     records: list[tuple[Path, dict[str, Any]]] = []
     warnings: list[str] = []
+    dropped: list[str] = []
     for feat_dir in sorted(p for p in features_dir.iterdir() if p.is_dir()):
         feature_json = feat_dir / "feature.json"
         if not feature_json.is_file():
             continue
+        rel = f"features/{feat_dir.name}/feature.json"
         try:
             fp = json.loads(feature_json.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
-            warnings.append(f"features/{feat_dir.name}/feature.json unreadable: {exc}")
+            warnings.append(f"{rel} unreadable: {exc}")
+            dropped.append(rel)
             continue
         if not isinstance(fp, dict):
-            warnings.append(f"features/{feat_dir.name}/feature.json is not an object")
+            warnings.append(f"{rel} is not an object")
+            dropped.append(rel)
             continue
         declared = fp.get("feature_id")
         if declared != feat_dir.name:
@@ -80,7 +89,7 @@ def _read_records(
                 "using the folder name"
             )
         records.append((feat_dir, fp))
-    return records, tuple(warnings)
+    return records, tuple(warnings), tuple(dropped)
 
 
 def _feature_from(feat_dir: Path, fp: dict[str, Any]) -> Feature:
@@ -107,13 +116,41 @@ def rebuild_index(context_dir: Path, *, write: bool = True) -> IndexRebuild:
     entry first (never overwriting a key it has), so the derivation loses
     nothing. Writes only on change; ``write=False`` is a dry run. Lock-free:
     callers wrap multi-step writes in ``context_write_lock``. Raises
-    ``FileNotFoundError`` if ``features/`` is absent.
+    ``FileNotFoundError`` if ``features/`` is absent, and ``FeatureRenameError``
+    before any write when a ``feature.json`` is unreadable (the index would drop it).
     """
     return _rebuild_index(context_dir / "features", write=write)
 
 
+def ensure_records_readable(features_dir: Path, *, exempt: str | None = None) -> None:
+    """Raise ``FeatureRenameError`` when a ``feature.json`` is unreadable.
+
+    The pre-write guard for every op that ends in a rebuild: an index rebuild
+    refuses to run over such a record, and by then the op has already moved or
+    rewritten files. ``exempt`` names a feature the op deletes, so
+    ``remove --force`` can still clear a corrupt folder. A missing ``features/``
+    passes.
+    """
+    if not features_dir.is_dir():
+        return
+    _, _, dropped = _read_records(features_dir)
+    blocked = [d for d in dropped if d.split("/")[1] != exempt]
+    if blocked:
+        raise FeatureRenameError(_refusal(blocked))
+
+
+def _refusal(dropped: list[str] | tuple[str, ...]) -> str:
+    return (
+        f"refusing to rewrite features/INDEX.json: {', '.join(dropped)} "
+        "unreadable or not an object, so the index would drop it. Fix or "
+        "restore it, then run `dummyindex context refresh-indexes`"
+    )
+
+
 def _rebuild_index(features_dir: Path, *, write: bool) -> IndexRebuild:
-    records, read_warnings = _read_records(features_dir)
+    records, read_warnings, dropped = _read_records(features_dir)
+    if dropped and write:
+        raise FeatureRenameError(_refusal(dropped))
     index_path = features_dir / "INDEX.json"
     old = _load_index_payload(index_path)
     backfilled, backfill_warnings = _backfill_legacy_metadata(records, old, write=write)

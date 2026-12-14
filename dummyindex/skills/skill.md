@@ -354,7 +354,7 @@ dummyindex context enrich-plan <root>          # → .context/cache/_enrich_plan
 dummyindex context enrich-apply <root> --from-json <tmp.json>
 ```
 
-Scope by mode: **light** skips. In **standard** mode, one architect enriches the `structure` batch
+Scope by mode: the CLI runs this phase in every mode, so **light** does not skip. In **standard** mode, one architect enriches the `structure` batch
 (project + dirs + files). In **deep** mode, the phase also fans a dev out per
 `file_subtree` batch for symbol-level abstracts. Subagents author. You dispatch
 and apply. Full procedure + cost rationale in `council/52-tree-enrich.md`.

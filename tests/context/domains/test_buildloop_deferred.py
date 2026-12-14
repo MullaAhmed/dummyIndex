@@ -17,7 +17,8 @@ from dummyindex.context.domains.buildloop.models import ItemKind
 
 
 def _write(tmp_path, body: str):
-    path = tmp_path / "checklist.md"
+    path = tmp_path / ".context" / "proposals" / "work" / "checklist.md"
+    path.parent.mkdir(parents=True)
     path.write_text(body, encoding="utf-8")
     return path
 

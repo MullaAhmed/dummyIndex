@@ -1,0 +1,24 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "bd266e7f5835d99fc3c2c8c350c083535a2bea19",
+    "plan.md": "4842e1633bb5052a5e03ccb7378a7f1218dbc24c",
+    "spec.md": "5a602aa75168050af9c061e29ef6be8e2e846548"
+  },
+  "feature_id": "graph-query",
+  "files": {
+    "dummyindex/context/cli/graph.py": "8b729e197c0606fca848971131ec5b61247bdcb6",
+    "dummyindex/context/domains/graph_query/__init__.py": "7a95624bd600b52024c25246734143cbc7fea6a5",
+    "dummyindex/context/domains/graph_query/constants.py": "a7087682b9368dfb3d1c8c126741d03df43f7852",
+    "dummyindex/context/domains/graph_query/enums.py": "cdbf67e1b54942bf969fc736358872cf73d82cac",
+    "dummyindex/context/domains/graph_query/errors.py": "446c0d5ee628cb508b4109b998bccc5a602a690e",
+    "dummyindex/context/domains/graph_query/load.py": "974ffec708cdda8feda459e8bc3d6d3732c79ce4",
+    "dummyindex/context/domains/graph_query/models.py": "b67d56ef997a773d5d970fa4a4f3262dba0bde0b",
+    "dummyindex/context/domains/graph_query/render.py": "fe015b13715c3e697e5bdf26e1de6ecd81e7c1d6",
+    "dummyindex/context/domains/graph_query/resolve.py": "2f44ac344cc248c0e5dcc124accf1a4cb0319329",
+    "dummyindex/context/domains/graph_query/verbs.py": "ea736a353cd5953fb640502aae9708210e333fa5",
+    "tests/context/cli/test_graph_command.py": "131d08a0f9dad8484ac6b455d42dfb99a170a767",
+    "tests/context/domains/test_graph_query.py": "d0703a6df2df2fad712a8e7b6ae901af7f321fe5"
+  },
+  "verified_commit": "b00905596d290767d50c4d47fe21d1fe59af9f50"
+}

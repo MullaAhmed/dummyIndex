@@ -1,0 +1,22 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "777158551866a956fa9ef5e82530a65746b3ab3d",
+    "plan.md": "5845ca79a09622db9977d4c94b9fe51c6cebab41",
+    "spec.md": "a10a8f10c6317b0bae1eeeb6dd0cc9c7b7ab5311"
+  },
+  "feature_id": "reality-check",
+  "files": {
+    "dummyindex/context/cli/reality_check.py": "b953d5e2269258174e0270a6e542b2eaaa790f4d",
+    "dummyindex/context/domains/reality_check/__init__.py": "022dab7e9bd998bdc94f5836c19ff44f8eaa127b",
+    "dummyindex/context/domains/reality_check/confidence.py": "5b4dfd48842adc77be3751b033896e4aff12ae95",
+    "dummyindex/context/domains/reality_check/extract.py": "5ee9c36c13fb311846665d0919dbaef17f10b5ef",
+    "dummyindex/context/domains/reality_check/models.py": "23e4d1f51ec35864765bf389b107c56a6d6d50fd",
+    "dummyindex/context/domains/reality_check/render.py": "80d6bb67782ecd77fa36bece6b466d43470886fc",
+    "dummyindex/context/domains/reality_check/verify.py": "8318389e23f9c010d03d09c57e74d630c402591d",
+    "tests/context/domains/reality_check/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tests/context/domains/reality_check/test_line_citations.py": "14cd9abad95afb12b2698925d7afa4e352fe7baf",
+    "tests/context/domains/test_reality_check.py": "30d745db5b9d4c41feaf1f07038d2d14208bcf10"
+  },
+  "verified_commit": "9b5a2fec364e5d961df73bffddd7b5e2ecc32d37"
+}

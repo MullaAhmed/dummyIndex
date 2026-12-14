@@ -58,12 +58,12 @@ def require_clean_tree(root: Path, *, allow_dirty: bool = False) -> None:
     if clean is None:
         raise DirtyTreeError(
             "could not determine git status (not a git repo, or git unavailable);"
-            " refusing to edit docs in place. Pass --allow-dirty to override."
+            " refusing to edit docs in place. Run inside a git repository."
         )
     if not clean:
         raise DirtyTreeError(
             "working tree has uncommitted changes; commit or stash first so the"
-            " reorg is reversible (or pass --allow-dirty to override)."
+            " reorg is reversible."
         )
 
 
@@ -81,6 +81,8 @@ def backup_docs(
     root = root.resolve()
     stamp = timestamp or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup_dir = root / _BACKUP_REL / stamp
+    # Ignore the backup root first, so a partial copy never dirties the tree.
+    _ensure_backup_ignored(root / ".context")
 
     try:
         captured: list[str] = []
@@ -109,7 +111,6 @@ def backup_docs(
     except OSError as exc:
         raise BackupError(f"could not write backup under {backup_dir}: {exc}") from exc
 
-    _ensure_backup_ignored(root / ".context")
     return backup
 
 

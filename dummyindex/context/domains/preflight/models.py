@@ -19,7 +19,7 @@ class SettingsState:
     exists: bool
     parseable: bool  # valid JSON *object* (False ⇒ won't touch)
     user_hook_events: tuple[str, ...]  # events carrying non-dummyindex hooks
-    dummyindex_hook_present: bool  # our SessionStart sentinel already there
+    dummyindex_hook_present: bool  # our dummyindex sentinel hook already there
 
     def to_dict(self) -> dict[str, Any]:
         return {

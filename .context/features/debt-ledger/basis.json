@@ -1,0 +1,19 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "0ea0a3a245ecf9c6f931bbc5d560e124e0b5a5ab",
+    "plan.md": "4fc6968a6f03b99266f7708e15241448936d5cd2",
+    "spec.md": "51eb2e7669873e37a804abb0ce24f89bcefb2708"
+  },
+  "feature_id": "debt-ledger",
+  "files": {
+    "dummyindex/context/cli/debt.py": "3c71f9fe8c6c4927f623092dfd4c5fe269fe2cc0",
+    "dummyindex/context/domains/debt/__init__.py": "fb16393ef0bc2824fd3346630759c90166ba46e5",
+    "dummyindex/context/domains/debt/harvest.py": "9db30e51c0b6792fbd9bcbdf42456341012c999d",
+    "dummyindex/context/domains/debt/models.py": "0f1749e211ae874a90cd451ef06de15909bdae98",
+    "tests/context/cli/test_debt_cli.py": "e3f14a6a76d0feee21ccbc17fec5580fc8612453",
+    "tests/context/domains/debt/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tests/context/domains/debt/test_harvest.py": "e5bd554d572b624024437d1035776245c6d92398"
+  },
+  "verified_commit": "34bb432aeebc35127d31c4b87c9cf6930ad15604"
+}

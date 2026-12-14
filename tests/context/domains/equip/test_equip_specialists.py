@@ -841,6 +841,30 @@ def test_task_item_carries_conservatively_without_context_dir() -> None:
     assert specialist_caps_from_manifest(manifest) == (Capability.PERFORMANCE,)
 
 
+@pytest.mark.unit
+def test_fresh_renders_drop_a_finished_task_specialist(tmp_path: Path) -> None:
+    from dummyindex.context.domains.equip.generate.fresh import fresh_renders
+    from dummyindex.context.domains.equip.lifecycle.manifest import write_manifest
+
+    context_dir = tmp_path / ".context"
+    context_dir.mkdir()
+    baseline = fresh_renders(tmp_path, context_dir)
+    _write_proposal(context_dir, "finished", "done")
+    write_manifest(
+        context_dir,
+        _manifest(
+            _applied(
+                "p-db",
+                capability=Capability.DATABASE,
+                scope=EquipmentScope.TASK,
+                task_refs=("proposal:finished",),
+            )
+        ),
+    )
+
+    assert set(fresh_renders(tmp_path, context_dir)) == set(baseline)
+
+
 # --- one liveness definition: status done + open checklist stays live everywhere
 
 

@@ -18,7 +18,9 @@ from .bootstrap import (
     ALWAYS_ON_OUTPUT_POLICY,
     ALWAYS_ON_SKILL_POLICY,
     _managed_block_span,
+    _read_text_exact,
     bootstrap_claude_md,
+    refresh_managed_block,
     remove_managed_block,
 )
 
@@ -132,6 +134,33 @@ def bootstrap_project_agents_md(
         place_first=True,
     )
     return path
+
+
+def refresh_project_agents_md(project_root: Path) -> bool:
+    """Bring an existing project block up to date; True when it was rewritten.
+
+    Never creates a block and never moves it: an upgrade must not opt a repo in
+    or touch user bytes. The owner line decides what uninstall may remove.
+    """
+    path = _active_project_agents_path(
+        project_root,
+        fallback_filenames=configured_project_doc_fallback_filenames(project_root),
+    )
+    _ensure_guidance_target_in_scope(project_root, path)
+    if not path.is_file():
+        return False
+    has_block, owner = _project_guidance_owner(path)
+    if not has_block:
+        return False
+    block_body = _render_project_block(owner)
+    _validate_project_block_budget(project_root, path, block_body, in_place=True)
+    return refresh_managed_block(
+        project_root,
+        path,
+        block_body=block_body,
+        begin_marker=AGENTS_BEGIN_MARKER,
+        end_marker=AGENTS_END_MARKER,
+    )
 
 
 def preflight_project_agents_md(
@@ -389,17 +418,34 @@ def _validate_project_block_budget(
     project_root: Path,
     path: Path,
     block_body: str,
+    *,
+    in_place: bool = False,
 ) -> None:
-    """Refuse to claim success when Codex cannot read the complete block."""
+    """Refuse to claim success when Codex cannot read the complete block.
+
+    Codex reads the file from its start. Install moves the block first. Refresh
+    keeps it in place (``in_place``), so the user bytes before it count too.
+    """
     managed = f"{AGENTS_BEGIN_MARKER}\n{block_body.rstrip()}\n{AGENTS_END_MARKER}\n"
-    prefix_bytes = 0
     try:
-        with path.open("rb") as handle:
-            if handle.read(3) == b"\xef\xbb\xbf":
-                prefix_bytes = 3
+        existing = _read_text_exact(path)
     except FileNotFoundError:
-        pass
-    required = prefix_bytes + len(managed.encode("utf-8"))
+        existing = ""
+    span = (
+        _managed_block_span(
+            existing,
+            path=path,
+            begin_marker=AGENTS_BEGIN_MARKER,
+            end_marker=AGENTS_END_MARKER,
+        )
+        if in_place
+        else None
+    )
+    if span is not None:
+        before = len(existing[: span.start].encode("utf-8"))
+    else:
+        before = 3 if existing.startswith("\ufeff") else 0
+    required = before + len(managed.encode("utf-8"))
     configured = configured_project_doc_max_bytes(project_root)
     if required > configured:
         raise ValueError(

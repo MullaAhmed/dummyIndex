@@ -8,6 +8,8 @@ ignore/sensitive exclusions) for ``# TODO:`` / ``# FIXME:`` / ``# HACK:`` /
 
 from __future__ import annotations
 
+import io
+import tokenize
 from pathlib import Path
 
 from dummyindex.context.drift import _rel_or_none
@@ -21,9 +23,16 @@ from .models import DebtLedger, DebtRow
 _UPGRADE_SEP = "; upgrade:"
 
 
-def harvest_debt(project_root: Path) -> DebtLedger:
-    """Return the debt ledger for ``project_root`` (Python ``.py`` files only)."""
+def harvest_debt(project_root: Path, *, scan_root: Path | None = None) -> DebtLedger:
+    """Return the debt ledger for ``project_root`` (Python ``.py`` files only).
+
+    ``scan_root`` (under ``project_root``) limits the walk to one subtree; rows
+    keep paths relative to ``project_root``.
+    """
     project_root = project_root.resolve()
+    walk_root = (scan_root or project_root).resolve()
+    # Walk from the project root so its ignore files still apply, then keep
+    # only the files under ``walk_root``.
     detection = detect(project_root)
     code_paths = (detection.get("files", {}) or {}).get("code", []) or []
 
@@ -33,7 +42,7 @@ def harvest_debt(project_root: Path) -> DebtLedger:
             continue
         path = Path(raw)
         rel = _rel_or_none(path, project_root)
-        if rel is None:
+        if rel is None or _rel_or_none(path, walk_root) is None:
             continue
         try:
             text = path.read_text(encoding="utf-8")
@@ -48,10 +57,25 @@ def harvest_debt(project_root: Path) -> DebtLedger:
 
 
 def _rows_for_file(rel_path: str, text: str) -> list[DebtRow]:
-    """Parse every true-comment debt marker in one file's raw text."""
+    """Parse every true-comment debt marker in one file's raw text.
+
+    Only real comment tokens count, so a marker-looking line inside a string
+    literal is ignored. A file that does not tokenize is skipped.
+    """
     found: list[DebtRow] = []
-    for lineno, line in enumerate(text.splitlines(), start=1):
-        stripped = line.strip()
+    lines = text.splitlines()
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, SyntaxError):
+        return found
+    for tok in tokens:
+        if tok.type != tokenize.COMMENT:
+            continue
+        lineno, col = tok.start
+        # Count only a comment that starts its own line, as before.
+        if lines[lineno - 1][:col].strip():
+            continue
+        stripped = tok.string.strip()
         prefix = _matching_prefix(stripped)
         if prefix is None:
             continue

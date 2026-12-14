@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from dummyindex.context.domains.source_docs import DocCatalog, DocEntry
 from dummyindex.context.enums import DOC_CONFIDENCE_ORDER
+from dummyindex.context.shared.atomic_io import write_text_atomic
 
 if TYPE_CHECKING:
     # Runtime import would cycle: build/__init__ imports runner, which imports this module.
@@ -122,7 +123,7 @@ The committed layout, top-down:
 
 ## Context-hygiene GC (lifecycle of generated docs)
 
-dummyindex generates per-task workspaces: `.context/proposals/<slug>/` (plan artifacts) and `.context/audits/<slug>/` (argue-and-audit panels). Workspaces are **disposable**. Superseded plans, abandoned scaffolds and long-fixed audits mislead the next agent. The **context-hygiene GC** retires them.
+dummyindex generates per-task workspaces: `.context/proposals/<slug>/` (plan artifacts) and `.context/audits/<slug>/` (argue-and-audit panels). Workspaces are **disposable**. Council drafts in `.context/features/<id>/council/` are disposable too. Superseded plans, abandoned scaffolds and long-fixed audits mislead the next agent. The **context-hygiene GC** retires them.
 
 **Generated docs are garbage-collected: deleted, not archived.** There is no `_archive/` tier from now on. The old `proposals/_archive/` convention is itself a delete candidate.
 
@@ -146,6 +147,7 @@ The nudge reads `N commits since last hygiene sweep — run /dummyindex-gc`. Cod
 |---|---|
 | `gc status [--json]` | read-only sweep report — every candidate doc with its signals, plus the throttle state (`commits_since` / `anchor` / `threshold` / `should_signal`). The skill and Claude's SessionStart hook consume this. |
 | `gc delete --kind proposal\\|audit (--slug S \\| --path P)` | delete **one** workspace dir. A dry-run without `--yes` or `--auto` (deletes nothing). `--auto` takes only a committed, clean workspace and prints the restore command. `--yes` is the user-confirmed delete. Refuses a sentinel/escaping target and an untracked workspace (needs `--allow-untracked`). Never touches source code. |
+| `gc delete --kind council --slug <feature-id>` | delete the council drafts and critiques of one feature. `_council-log.json` stays. A dry-run without `--yes` or `--auto`. |
 | `gc stamp [--to SHA]` | advance the committed GC anchor in `gc/state.json` to HEAD (off-git no-op). |
 | `gc signal` | Claude's SessionStart throttle probe. Prints the nudge iff over threshold and not already signalled this session. |
 
@@ -155,7 +157,7 @@ The nudge reads `N commits since last hygiene sweep — run /dummyindex-gc`. Cod
 - `install` and `context init` run the upgrade in-process. The Claude SessionStart hook runs `dummyindex context upgrade --if-stale`.
 - `.context/config.toml` declares the required setup. Its gate applies only when the file exists.
 - `dummyindex context requirements check|sync` reports and fixes gaps. Run `sync` in another terminal.
-- Unmet requirements block the prompt. `requirements bypass --hours N` allows a temporary exception.
+- Unmet requirements only warn. `requirements bypass --hours N` mutes the warning.
 - `.context/equipment/grounding/<name>.md` is generated. Never edit it. Read it before `dummyindex context query "<focus>"`.
 
 ## CI, linting & secret scanners
@@ -588,7 +590,7 @@ Use this when the user asks for a new capability not present yet (page, endpoint
     "gc-context": """\
 # Playbook — context-hygiene GC
 
-Use this when the user asks to retire stale proposals, audits or equipment.
+Use this when the user asks to retire stale proposals, audits, council scratch or equipment.
 Run `/dummyindex-gc` on Claude or `$dummyindex-gc` on Codex.
 
 ## 1. Read the candidates
@@ -599,17 +601,21 @@ Run `/dummyindex-gc` on Claude or `$dummyindex-gc` on Codex.
 ## 2. Close out and dry-run docs
 - For a finished workspace, run `dummyindex context gc closeout --draft`. Fill the draft.
 - Then run `dummyindex context gc closeout --manifest <file>`.
+- Council scratch takes no closeout. Its slug is the feature id.
 - Run `dummyindex context gc delete --kind proposal|audit --slug <slug>` without `--yes`. It removes nothing.
 
 ## 3. Delete dead docs, then confirm the rest
 - Run `dummyindex context gc delete --kind proposal|audit --slug <slug> --auto` on each dead doc. No confirmation is necessary.
 - It removes only a committed, clean workspace. Report each restore command it prints.
+- Never delete the scratch of a council that still runs.
+- Run `dummyindex context gc delete --kind council --slug <feature-id> --auto` on each dead council folder.
 - Docs that `--auto` refuses: show one batch table. Ask for one explicit confirmation.
 - Equipment: ask about one item at a time. Never delete a group on one "yes".
 - Add `--allow-untracked` or `--force-partial` only for a row the user confirmed alone.
 
 ## 4. Delete the confirmed rows
 - Docs: run `dummyindex context gc delete --kind proposal|audit --slug <slug> --yes`. One failure does not stop the others.
+- Council: run `dummyindex context gc delete --kind council --slug <feature-id> --yes`. `_council-log.json` stays.
 - Equipment: run `dummyindex context gc delete --kind equipment --slug <slug> --yes`. Add `--force` only after that item's confirm.
 - Library entries stay. Restore one with `dummyindex context equip reuse <capability_id>`.
 
@@ -634,7 +640,7 @@ def generate_playbook_md(playbook_id: str) -> str:
 
 
 def write_how_to_use_md(path: Path) -> None:
-    _atomic_write(path, generate_how_to_use_md())
+    write_text_atomic(path, generate_how_to_use_md())
 
 
 def write_architecture_overview_md(
@@ -646,7 +652,7 @@ def write_architecture_overview_md(
     *,
     doc_catalog: DocCatalog | None = None,
 ) -> None:
-    _atomic_write(
+    write_text_atomic(
         path,
         generate_architecture_overview_md(
             repo_root, files_map, symbols_map, meta, doc_catalog=doc_catalog
@@ -655,7 +661,7 @@ def write_architecture_overview_md(
 
 
 def write_playbook_md(path: Path, playbook_id: str) -> None:
-    _atomic_write(path, generate_playbook_md(playbook_id))
+    write_text_atomic(path, generate_playbook_md(playbook_id))
 
 
 PLAYBOOK_OWNERSHIP_REL = "playbooks/ownership.json"
@@ -710,6 +716,10 @@ def _read_ownership(path: Path) -> tuple[dict[str, dict[str, str]], bool]:
 def write_template_docs(context_dir: Path) -> TemplateDocsResult:
     """Write the template-owned docs; keep any playbook a person edited.
 
+    `HOW_TO_USE.md` and `features/HOW_TO_NAVIGATE.md` are pure templates. They have no
+    ownership record and each run replaces them. The feature builder also rewrites
+    `HOW_TO_NAVIGATE.md` on every build, so a record here would not protect it.
+
     A playbook is unedited when its disk hash equals the hash recorded at write time,
     or when it already equals the current template. Missing or unrecorded playbooks are
     written. An unreadable ledger keeps every existing playbook, because the ownership
@@ -717,16 +727,15 @@ def write_template_docs(context_dir: Path) -> TemplateDocsResult:
     its own playbook.
     """
     from dummyindex.context.domains.features.render import _how_to_navigate_md
-    from dummyindex.context.shared.atomic_io import write_text_atomic
 
     written: list[str] = []
     needs: list[str] = []
     replaced: list[str] = []
 
-    _atomic_write(context_dir / "HOW_TO_USE.md", generate_how_to_use_md())
+    write_text_atomic(context_dir / "HOW_TO_USE.md", generate_how_to_use_md())
     written.append("HOW_TO_USE.md")
     if (context_dir / "features").is_dir():
-        _atomic_write(
+        write_text_atomic(
             context_dir / "features/HOW_TO_NAVIGATE.md", _how_to_navigate_md()
         )
         written.append("features/HOW_TO_NAVIGATE.md")
@@ -803,7 +812,7 @@ def write_template_docs(context_dir: Path) -> TemplateDocsResult:
                 f"replaced {rel} with the template (no ownership record); "
                 "old text is in git"
             )
-        _atomic_write(path, template)
+        write_text_atomic(path, template)
         written.append(rel)
         entries[playbook_id] = {"file": template_hash, "template": template_hash}
         ledger_dirty = True
@@ -816,10 +825,3 @@ def write_template_docs(context_dir: Path) -> TemplateDocsResult:
     else:
         needs.append(f"{PLAYBOOK_OWNERSHIP_REL}: unreadable; repair or delete it")
     return TemplateDocsResult(tuple(written), tuple(needs), tuple(replaced))
-
-
-def _atomic_write(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(content, encoding="utf-8")
-    tmp.replace(path)

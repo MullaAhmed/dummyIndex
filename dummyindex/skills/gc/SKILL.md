@@ -7,7 +7,7 @@ description: "Run context-hygiene garbage collection for stale, superseded, or d
 
 > **Installed from dummyindex `__VERSION__`.** Run `dummyindex --version` to confirm the CLI matches. If they diverge, diagnose with `dummyindex context check --versions` (it reports which layer is stale). Then run `/dummyindex-update` on Claude or `$dummyindex-update` on Codex to sync the CLI, skills, and this repo's wiring. The update skill is non-destructive on a curated `.context/`. Do not reach for a blunt `dummyindex install` to "fix" a version skew.
 
-You are the **GC conductor**. Retire disposable proposals/audits. Keep their accepted knowledge in durable homes. Delete obsolete workspaces behind the step 4 gate. Never archive transcripts or whole proposals.
+You are the **GC conductor**. Retire disposable proposals, audits and council scratch. Keep their accepted knowledge in durable homes. Delete obsolete workspaces behind the step 4 gate. Never archive transcripts or whole proposals.
 
 ## The deterministic / LLM split (read this first)
 
@@ -30,6 +30,7 @@ Per candidate: `{kind, slug, rel_path, status, signals, tracked, age_days, recom
 
 - `recommendation`: `delete` / `close` / `review` / `keep`. A pre-council hint, not a verdict.
 - `reason`: why the hint was given.
+- `kind: council`: the drafts and critiques in `features/<id>/council/`. The slug is the feature id.
 - `signals`: objective tags only (`orphan-empty`, `status:done`, `checklist-partial`, `report-written`, `untracked`, `age-<n>d`, `ARCHIVED`). Not verdicts.
 - `anchor_orphaned` true: anchor unknown after history rewrite. Note it. Re-baseline in step 6.
 
@@ -37,7 +38,7 @@ Per candidate: `{kind, slug, rel_path, status, signals, tracked, age_days, recom
 
 Walk only `close`, `review`, `delete` candidates. `keep` candidates get no walk. Dispatch **one host-native subagent per candidate (or small cluster), all in one message**, so they run concurrently. Claude: `Task`. Portable host path (for example Codex): `explorer`, with `default` as fallback. Each subagent:
 
-- Grounds in `.context/HOW_TO_USE.md`, then reads the candidate's files (`spec.md`/`plan.md`/`checklist.md` for a proposal, `report.md`/`findings/` for an audit).
+- Grounds in `.context/HOW_TO_USE.md`, then reads the candidate's files (`spec.md`/`plan.md`/`checklist.md` for a proposal, `report.md`/`findings/` for an audit, `council/*.md` for scratch).
 - Walks PageIndex-style to find what supersedes or depends on the candidate:
   ```bash
   dummyindex context query "<the candidate's topic / feature area>" --top-k 8 --json
@@ -51,7 +52,7 @@ Walk only `close`, `review`, `delete` candidates. `keep` candidates get no walk.
 
 Consolidate verdicts into three dispositions. Each takes a different path in step 5:
 
-- **Dead docs.** Council verdict `stale` / `superseded` / `dead`: orphan scaffold, superseded `plan.md`, done audit with fixed findings, `_archive/*` child. Deleted through the CLI.
+- **Dead docs.** Council verdict `stale` / `superseded` / `dead`: orphan scaffold, superseded `plan.md`, done audit with fixed findings, `_archive/*` child, stale council scratch. Deleted through the CLI.
 - **Trivially-dead code.** A 0-caller leading-`_` PRIVATE symbol that passes EVERY guard below. Cite the 0-caller claim from `.context/features/symbol-graph.json` (`calls` edges). Route to a proposal instead if it is any of:
   1. a CLI verb handler / `run(args)` reachable from the `cli/__init__.py` dispatch table.
   2. a hook entry point in the `hooks.py` / `claude_settings.py` command set (e.g. `signal`, `decide_nudge`).
@@ -64,7 +65,7 @@ Consolidate verdicts into three dispositions. Each takes a different path in ste
 
 **Closeout and dry-run.**
 
-- **`close` candidates and accepted `review` candidates:** run closeout.
+- **`close` candidates and accepted `review` candidates:** run closeout. Council scratch takes none.
   1. Draft: `dummyindex context gc closeout --draft --kind proposal --slug <slug>`. Existing draft is never overwritten. Delete it to redraft.
   2. Fill transfers or discard reasons from council evidence. Empty discard reason is refused.
   3. Close: `dummyindex context gc closeout --kind proposal --slug <slug> --manifest .context/cache/gc/closeout-proposal-<slug>.json`
@@ -84,11 +85,12 @@ Consolidate verdicts into three dispositions. Each takes a different path in ste
 
 > **This step is NOT dispatchable to a subagent.** A subagent never decides, confirms or runs a deletion.
 
-**First, auto-delete dead docs.** Commit closeouts first. Run this for each one. No confirmation is necessary:
+**First, auto-delete dead docs.** Commit closeouts first. Never delete the scratch of a council that still runs. Run this for each one. No confirmation is necessary:
 
 ```bash
 dummyindex context gc delete --kind proposal --slug <slug> --auto
 dummyindex context gc delete --kind audit    --slug <slug> --auto
+dummyindex context gc delete --kind council  --slug <feature-id> --auto
 ```
 
 `--auto` removes only a committed, clean workspace, so git can restore it. It prints the restore command. Exit 2 means a guard refused. That row needs the user.
@@ -116,6 +118,7 @@ An `in_progress` / `checklist-partial` proposal is delete-blocked unless the use
   ```bash
   dummyindex context gc delete --kind proposal --slug <slug> --yes
   dummyindex context gc delete --kind audit    --slug <slug> --yes
+  dummyindex context gc delete --kind council  --slug <feature-id> --yes
   ```
   One failure does not stop the others. A row refused at `--yes` is reported `blocked at delete`, with its reason. Add `--allow-untracked` only when the user explicitly okayed permanent deletion of that workspace. Add `--force-partial` only when the user explicitly okayed deleting that `in_progress` / `checklist-partial` proposal. Never add either speculatively. Re-deleting a gone target is an idempotent no-op (exit 0).
 - **Equipment → CLI delete, one confirmed item at a time.**
@@ -195,6 +198,8 @@ dummyindex context gc delete --kind proposal|audit (--slug S | --path P) --auto 
 dummyindex context gc delete --kind proposal|audit (--slug S | --path P) [--root DIR]   # dry-run: no --yes
     → same guards, prints verdict, removes NOTHING. Guard error exit 2;
       untracked refusal exit 0 (`refused`). Advisory: --yes re-runs every guard.
+dummyindex context gc delete --kind council --slug <feature-id> [--yes | --auto] [--allow-untracked]
+    → council drafts and critiques. Keeps _council-log.json.
 dummyindex context gc closeout --kind proposal|audit --slug S (--manifest FILE | --draft) [--root DIR]
     → --draft writes .context/cache/gc/closeout-<kind>-<slug>.json. Never
       overwrites (exit 2 if it exists). A draft with an empty discard reason

@@ -10,12 +10,15 @@ from pathlib import Path
 from ...shared.atomic_io import is_link
 
 
-def restore_command(repo_root: Path, target: Path) -> str | None:
+def restore_command(
+    repo_root: Path, target: Path, *, kept: str | None = None
+) -> str | None:
     """The command that brings ``target`` back, or ``None`` when git cannot.
 
     ``target`` is resolved. It qualifies only when it is inside ``repo_root`` and
     every file under it is committed at HEAD and unchanged. A git failure, or a
     linked ``proposals/``/``audits/`` that leads outside the repo, is ``None``.
+    ``kept`` names a file in ``target`` that the caller does not delete.
     """
     try:
         rel = target.relative_to(repo_root.resolve()).as_posix()
@@ -27,6 +30,7 @@ def restore_command(repo_root: Path, target: Path) -> str | None:
         repo_root,
         "status",
         "--porcelain",
+        "-z",
         "--untracked-files=all",
         "--ignored",
         "--",
@@ -34,7 +38,14 @@ def restore_command(repo_root: Path, target: Path) -> str | None:
     )
     # A tag other than "H" (assume-unchanged, skip-worktree) can hide an edit.
     index = _git(repo_root, "ls-files", "-v", "-z", "--", rel)
-    if sha is None or status != "" or not index:
+    if sha is None or status is None or not index:
+        return None
+    # Only an untracked or ignored ``kept`` file is safe from the restore.
+    spared = (f"{rel}/{kept}",) if kept else ()
+    if any(
+        row and not (row[:2] in ("??", "!!") and row[3:].endswith(spared))
+        for row in status.split("\0")
+    ):
         return None
     if not all(row.startswith("H ") for row in index.split("\0") if row):
         return None
@@ -44,10 +55,15 @@ def restore_command(repo_root: Path, target: Path) -> str | None:
 def unrecoverable_files(repo_root: Path, target: Path) -> tuple[str, ...]:
     """Repo-relative files under ``target`` that no commit can bring back.
 
-    ``target`` is resolved and inside ``repo_root``. Off-git, that is every file.
+    ``target`` is resolved. Off-git, that is every file. A target that cannot be
+    listed is named whole, since nothing under it is proven restorable.
     """
     root = repo_root.resolve()
-    rel = target.relative_to(root).as_posix()
+    try:
+        rel = target.relative_to(root).as_posix()
+        entries = list(_walk(target))
+    except (OSError, ValueError):
+        return (str(target),)
     index = _git(repo_root, "ls-files", "-v", "-z", "--", rel)
     # --relative: match ls-files, which names paths from repo_root, not the top.
     changed = _git(
@@ -67,7 +83,7 @@ def unrecoverable_files(repo_root: Path, target: Path) -> tuple[str, ...]:
         clean = tracked - set(changed.split("\0"))
     files = (
         path.relative_to(root).as_posix()
-        for path in _walk(target)
+        for path in entries
         if path.name.lower() == ".git" or is_link(path) or not path.is_dir()
     )
     return tuple(name for name in files if name not in clean)

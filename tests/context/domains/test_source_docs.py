@@ -388,6 +388,33 @@ def test_catalog_round_trip(tmp_path: Path) -> None:
     assert loaded.docs[0].path == "README.md"
 
 
+def test_catalog_index_md_uses_a_unique_temp_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A fixed `INDEX.md.tmp` lets two concurrent builds clobber each other.
+    sources: list[str] = []
+    real_replace = Path.replace
+
+    def spy(self: Path, target):
+        sources.append(self.name)
+        return real_replace(self, target)
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _write_doc(repo / "README.md", "# Hi\n")
+    catalog = build_doc_catalog(
+        [repo / "README.md"],
+        repo_root=repo,
+        symbol_names=frozenset(),
+        file_paths=frozenset(),
+        newest_code_mtime=None,
+    )
+    monkeypatch.setattr(Path, "replace", spy)
+    write_catalog(tmp_path / ".context", catalog)
+    assert "INDEX.md.tmp" not in sources
+    assert any(name.startswith(".INDEX.md.") for name in sources)
+
+
 def test_external_doc_root_marked_external(tmp_path: Path) -> None:
     """A doc that lives outside repo_root must be `is_external=True`."""
     repo = tmp_path / "repo"

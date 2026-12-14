@@ -11,12 +11,18 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from dummyindex.context.build.context_upgrade import _refresh_hooks
 from dummyindex.context.claude_settings import load_settings
+from dummyindex.context.domains.requirements import (
+    PluginRequirement,
+    Requirements,
+    write_requirements,
+)
 from dummyindex.context.hooks import install, uninstall
 from dummyindex.context.hooks_requirements import (
     REQUIREMENTS_SENTINEL,
@@ -178,7 +184,7 @@ def test_gate_without_config_toml_exits_silently(
 
 
 @pytest.mark.integration
-def test_gate_without_cli_blocks_with_install_command(
+def test_gate_without_cli_warns_with_install_command_never_blocks(
     tmp_path: Path, native_sh: str
 ) -> None:
     (tmp_path / ".context").mkdir()
@@ -190,9 +196,57 @@ def test_gate_without_cli_blocks_with_install_command(
     result = _run(native_sh, _gate_command(settings), tmp_path, path="/usr/bin:/bin")
     assert result.returncode == 0
     payload = json.loads(result.stdout)
-    assert payload["decision"] == "block"
-    assert "pip install --user dummyindex" in payload["reason"]
-    assert "uv tool install dummyindex" in payload["reason"]
+    assert "decision" not in payload
+    text = payload["hookSpecificOutput"]["additionalContext"]
+    assert payload["hookSpecificOutput"]["hookEventName"] == "UserPromptSubmit"
+    assert payload["systemMessage"] == text
+    assert "pip install --user dummyindex" in text
+    assert "uv tool install dummyindex" in text
+
+
+@pytest.mark.integration
+def test_gate_with_unmet_requirement_exits_zero_warns_never_blocks(
+    tmp_path: Path, native_sh: str
+) -> None:
+    """The real CLI behind the hook: unmet plugin warns, names it, gives the fix."""
+    plugin = "superpowers@claude-plugins-official"
+    (tmp_path / ".context").mkdir()
+    write_requirements(
+        tmp_path / ".context" / "config.toml",
+        Requirements(plugins=(PluginRequirement(id=plugin),)),
+    )
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    exe = bin_dir / "dummyindex"
+    exe.write_text(
+        f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" -m dummyindex "$@"\n',
+        encoding="utf-8",
+        newline="",
+    )
+    exe.chmod(0o755)
+    settings = tmp_path / "settings.json"
+    install_requirements_hooks(settings, cli_version=_CLI_VERSION)
+    extra = {
+        k: os.environ[k]
+        for k in ("SYSTEMROOT", "USERPROFILE", "VIRTUAL_ENV")
+        if k in os.environ
+    }
+
+    result = _run(
+        native_sh,
+        _gate_command(settings),
+        tmp_path,
+        path="./bin:/usr/bin:/bin",
+        stdin=json.dumps({"prompt": "implement it"}),
+        extra_env={"PYTHONPATH": str(Path(__file__).parents[2]), **extra},
+    )
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert "decision" not in payload
+    text = payload["systemMessage"]
+    assert plugin in text
+    assert f"/plugin install {plugin}" in text
+    assert "dummyindex context requirements sync" in text
 
 
 @pytest.mark.integration
@@ -241,7 +295,7 @@ def test_gate_with_fresh_ok_marker_does_not_spawn_cli(
     config.write_text("schema_version = 1\n", encoding="utf-8")
     _set_mtime(config, _OLD_MTIME)
     marker = ctx / "cache" / "requirements.ok"
-    marker.write_text("ok\n", encoding="utf-8")
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
     log = tmp_path / "cli.log"
     _fake_cli(tmp_path / "bin", log)
     settings = tmp_path / "settings.json"
@@ -405,7 +459,7 @@ def test_gate_bypass_env_passes_without_cli(tmp_path: Path, native_sh: str) -> N
 def test_gate_bypass_env_with_cli_defers_to_gate(
     tmp_path: Path, native_sh: str
 ) -> None:
-    """With the CLI present the bypass is the CLI's job (it adds the warning)."""
+    """With the CLI present the mute is the CLI's job (it stays silent)."""
     (tmp_path / ".context").mkdir()
     (tmp_path / ".context" / "config.toml").write_text(
         "schema_version = 1\n", encoding="utf-8"
@@ -450,7 +504,7 @@ def test_gate_fresh_marker_respects_nested_skill_removal(
     _set_mtime(skill.parent, _OLD_MTIME + 10)
     _set_mtime(skill.parent.parent, _OLD_MTIME + 10)
     marker = ctx / "cache" / "requirements.ok"
-    marker.write_text("ok\n", encoding="utf-8")
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
     _set_mtime(marker, _OLD_MTIME + 50)
     log = tmp_path / "cli.log"
     _fake_cli(tmp_path / "bin", log)
@@ -482,7 +536,7 @@ def test_gate_fresh_marker_respects_new_agent_entry(
     agents.mkdir(parents=True)
     _set_mtime(agents, _OLD_MTIME + 10)
     marker = ctx / "cache" / "requirements.ok"
-    marker.write_text("ok\n", encoding="utf-8")
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
     _set_mtime(marker, _OLD_MTIME + 50)
     log = tmp_path / "cli.log"
     _fake_cli(tmp_path / "bin", log)
@@ -495,6 +549,75 @@ def test_gate_fresh_marker_respects_new_agent_entry(
     assert not log.exists()
 
     (agents / "x.md").write_text("# x\n", encoding="utf-8")
+    stale = _run(native_sh, command, tmp_path, path="./bin:/usr/bin:/bin")
+    assert stale.returncode == 0
+    assert log.read_text(encoding="utf-8").strip() == "context requirements gate"
+
+
+@pytest.mark.integration
+def test_gate_fresh_marker_for_another_cli_version_runs_the_cli(
+    tmp_path: Path, native_sh: str
+) -> None:
+    """A marker certifies one CLI version; a different one needs a real check."""
+    ctx = tmp_path / ".context"
+    (ctx / "cache").mkdir(parents=True)
+    config = ctx / "config.toml"
+    config.write_text("schema_version = 1\n", encoding="utf-8")
+    _set_mtime(config, _OLD_MTIME)
+    marker = ctx / "cache" / "requirements.ok"
+    marker.write_text("ok 0.1.0\n", encoding="utf-8")
+    _set_mtime(marker, _OLD_MTIME + 50)
+    log = tmp_path / "cli.log"
+    _fake_cli(tmp_path / "bin", log)
+    settings = tmp_path / "settings.json"
+    install_requirements_hooks(settings, cli_version=_CLI_VERSION)
+
+    result = _run(
+        native_sh, _gate_command(settings), tmp_path, path="./bin:/usr/bin:/bin"
+    )
+
+    assert result.returncode == 0
+    assert log.read_text(encoding="utf-8").strip() == "context requirements gate"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "stamp",
+    [
+        ".claude/skills/dummyindex/.dummyindex_version",
+        "home/.claude/skills/dummyindex/.dummyindex_version",
+    ],
+)
+def test_gate_fresh_marker_respects_a_newer_skill_family_stamp(
+    tmp_path: Path, native_sh: str, stamp: str
+) -> None:
+    """The family row reads this stamp, so a rewrite must void the marker."""
+    ctx = tmp_path / ".context"
+    (ctx / "cache").mkdir(parents=True)
+    config = ctx / "config.toml"
+    config.write_text("schema_version = 1\n", encoding="utf-8")
+    _set_mtime(config, _OLD_MTIME)
+    stamp_file = tmp_path / stamp
+    stamp_file.parent.mkdir(parents=True)
+    stamp_file.write_text("0.39.0\n", encoding="utf-8")
+    # Every directory predates the marker, so only the stamp file itself can say stale.
+    for directory in (stamp_file.parent, stamp_file.parent.parent):
+        _set_mtime(directory, _OLD_MTIME)
+    marker = ctx / "cache" / "requirements.ok"
+    marker.write_text(f"ok {_CLI_VERSION}\n", encoding="utf-8")
+    _set_mtime(marker, _OLD_MTIME + 50)
+    log = tmp_path / "cli.log"
+    _fake_cli(tmp_path / "bin", log)
+    settings = tmp_path / "settings.json"
+    install_requirements_hooks(settings, cli_version=_CLI_VERSION)
+    command = _gate_command(settings)
+
+    _set_mtime(stamp_file, _OLD_MTIME)
+    fresh = _run(native_sh, command, tmp_path, path="./bin:/usr/bin:/bin")
+    assert fresh.returncode == 0
+    assert not log.exists()
+
+    _set_mtime(stamp_file, _OLD_MTIME + 100)
     stale = _run(native_sh, command, tmp_path, path="./bin:/usr/bin:/bin")
     assert stale.returncode == 0
     assert log.read_text(encoding="utf-8").strip() == "context requirements gate"

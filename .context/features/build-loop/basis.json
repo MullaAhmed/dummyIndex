@@ -1,0 +1,41 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "a2fcc0376e198018779737dd3fc17f0b874c10b1",
+    "plan.md": "1a01a9daf358855b64a2b12e9bc1b2280272d175",
+    "spec.md": "a2df241578b67cfc194ccef6f85ae8f020f73ad7"
+  },
+  "feature_id": "build-loop",
+  "files": {
+    "dummyindex/context/cli/build_loop/waves.py": "50bb9f62fcf512f8dfce99a556e16989d9e0eb9a",
+    "dummyindex/context/domains/buildloop/__init__.py": "0f6a0784785591205baa46eea10829bbadba49b7",
+    "dummyindex/context/domains/buildloop/check_runner.py": "b4976012b2192d9a158e065ee6d0c00efc8ee4de",
+    "dummyindex/context/domains/buildloop/checklist.py": "2dbcead4f674286a8fae260744a319f385a8a7a6",
+    "dummyindex/context/domains/buildloop/checklist_lint.py": "3ac66480ebb2f6c45aa9a18461697797044f7cdd",
+    "dummyindex/context/domains/buildloop/envelopes.py": "721938de61aaf9518f48667f1c21f506a9a64bf1",
+    "dummyindex/context/domains/buildloop/errors.py": "1cfc53b6853b5a06b5d8e02751dff9f8cdc54b7b",
+    "dummyindex/context/domains/buildloop/mapping.py": "73be8332f103d112837e629e1af28512b89f5019",
+    "dummyindex/context/domains/buildloop/models.py": "666c1a44f03ea06e026104ec832f8e3f2a079c1a",
+    "dummyindex/context/domains/buildloop/receipts.py": "6ef9a308ced5710c6681e45237252a18f607c5f6",
+    "dummyindex/context/domains/buildloop/routing.py": "aabfcc7b94ab2da81c7b9e861f54bcf93b4e5bfe",
+    "dummyindex/context/domains/buildloop/windows_job.py": "7f1d7ac1a0c1adb861e86fbd3cfd58d1c9909a37",
+    "dummyindex/context/domains/proposals/errors.py": "d2ba4902d9f57ee56468014bc5ac5a8532565a3e",
+    "tests/context/cli/test_build_cli_deferred.py": "8399af08ed709e2e3e75f4fdddc994fcb3820a7d",
+    "tests/context/cli/test_waves_upgrade.py": "ed5abdfc52b3a2e261812ba0009e12a9b04199c9",
+    "tests/context/domains/test_build_loop.py": "cfbf62cbfbcf769f125404203031a2782ff63015",
+    "tests/context/domains/test_build_loop_routing.py": "1f727f3d0488eebc66d21430f620289265d56966",
+    "tests/context/domains/test_build_stable_ids.py": "1c56cbfe81b552b0c8d14891ac8992a6e5b70d3b",
+    "tests/context/domains/test_buildloop_check_runner.py": "31bc4f520df50d4bc5c7ee4ca5dd2635e9e1a537",
+    "tests/context/domains/test_buildloop_checklist_root.py": "6d6e0ac9612352a01a5442ad4fcfb3f60ab8ae59",
+    "tests/context/domains/test_buildloop_deferred.py": "03e778f5c399423d9865210bd4023ba0e8dc689d",
+    "tests/context/domains/test_buildloop_fix_round.py": "49d5dc20a863944a9dfcb58c76c1063ce64fda2c",
+    "tests/context/domains/test_buildloop_lint_structural.py": "57b4a11ca7afff8ca1ea028a9018d8c3d745aa68",
+    "tests/context/domains/test_buildloop_receipt_check.py": "98acaefd95bd2c0f0a596c8a4574cf94a40ea81a",
+    "tests/context/domains/test_buildloop_ruling.py": "f9c70246563a3f747f46d3b14922a961e8c66d90",
+    "tests/context/domains/test_checklist_lint.py": "014c15251580a1dcf3354cd29de24832757a6366",
+    "tests/context/domains/test_handoff_envelopes.py": "d3a50b17b048d059b7419bde26b5b712c9928f41",
+    "tests/context/domains/test_model_routing.py": "c0c77e5bcb30b9dd53e06c60aaac1831f1a10016",
+    "tests/test_skills_build_autonomy.py": "4eaa6da97d05c6245e73baaa9238de4038d88336"
+  },
+  "verified_commit": "87a6a37e9e792be6c07d5c5ab6bf458c51a1e3c9"
+}

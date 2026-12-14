@@ -63,6 +63,27 @@ def test_features_dir_gets_navigate_doc(tmp_path: Path) -> None:
     ) == _how_to_navigate_md()
 
 
+def test_navigation_templates_are_replaced_without_an_ownership_record(
+    tmp_path: Path,
+) -> None:
+    # Pure templates by contract: no ledger entry, an edit is replaced.
+    ctx = tmp_path / ".context"
+    (ctx / "features").mkdir(parents=True)
+    (ctx / "HOW_TO_USE.md").write_text("edited\n", encoding="utf-8")
+    (ctx / "features/HOW_TO_NAVIGATE.md").write_text("edited\n", encoding="utf-8")
+
+    result = write_template_docs(ctx)
+
+    assert (ctx / "HOW_TO_USE.md").read_text(
+        encoding="utf-8"
+    ) == generate_how_to_use_md()
+    assert (ctx / "features/HOW_TO_NAVIGATE.md").read_text(
+        encoding="utf-8"
+    ) == _how_to_navigate_md()
+    assert result.needs_rewrite == ()
+    assert set(_ledger(ctx)) == set(PLAYBOOK_IDS)
+
+
 def test_legacy_playbook_without_ledger_is_overwritten(tmp_path: Path) -> None:
     ctx = tmp_path / ".context"
     (ctx / "playbooks").mkdir(parents=True)

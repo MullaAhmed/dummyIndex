@@ -97,7 +97,11 @@ def run_apply(args: list[str]) -> int:
         )
         return 2
 
-    payload = json.loads(from_json.read_text(encoding="utf-8"))
+    try:
+        payload = json.loads(from_json.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print(f"error: {from_json} is not valid JSON ({exc})", file=sys.stderr)
+        return 2
     if not isinstance(payload, dict) or not all(
         isinstance(k, str) and isinstance(v, str) for k, v in payload.items()
     ):

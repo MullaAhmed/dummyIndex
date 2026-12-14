@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it; the equipment-eval code is retired (build/upgrade.py RetiredPath).",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it; the equipment-eval code is retired (build/upgrade.py RetiredPath)."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:simplify-harness-setup"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "simplify-harness-setup",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "5426de3540818a1570e32e65e34e8f69e2fd43c22949199e5fd6eebebccb5f94",
+    "plan.md": "44ce001f96cff7b197a29d207c9c0bfc3d0d4f31afb97226d218ebd7f06ca4da",
+    "proposal.json": "1c8ed59deff388739fe45b0644b2381136ab7170d6df087a625a19966f4d62e3",
+    "spec.md": "8188c3ae4979b2b93844bc015dd3428c316f39a045e10167d0672dff48aedf0d"
+  }
+}

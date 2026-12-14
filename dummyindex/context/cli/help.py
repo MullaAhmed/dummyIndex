@@ -76,9 +76,10 @@ Subcommands:
                                     edited since the matching .context/
                                     feature docs were last touched. Output
                                     is empty when nothing is stale. Drift
-                                    clears naturally when the agent updates
-                                    a feature doc (its mtime advances past
-                                    the source's). --json swaps the body for
+                                    clears when a feature doc is updated and
+                                    `reconcile-stamp --feature <id>` records
+                                    it; `drift-ack` covers a file that needs
+                                    no doc change. --json swaps the body for
                                     a stable envelope: {edited, anchored:
                                     {unassigned_new_files, awaiting_enrichment,
                                     drifted_features}, suppressed, acked}.
@@ -528,14 +529,15 @@ Subcommands:
                                       sync   - restore local files, then install trusted
                                                plugins. --yes approves untrusted plugins.
                                                --local-only installs no plugins.
-                                      gate   - UserPromptSubmit hook. Blocks a prompt while
-                                               requirements are unmet. Always exit 0.
-                                      bypass - allow prompts for --hours N (1-24).
+                                      gate   - UserPromptSubmit hook. Warns while requirements
+                                               are unmet. Never blocks. Always exit 0.
+                                      bypass - mute the warning for --hours N (1-24).
   upgrade [--if-stale] [--root DIR]
                                     Bring .context/ forward to the installed CLI: refresh
                                     deterministic maps, backfill config, sync equipment
                                     and adapters, then move the version stamp. Rewrites
-                                    an existing CLAUDE.md managed block. --if-stale
+                                    existing CLAUDE.md and AGENTS.md managed
+                                    blocks. --if-stale
                                     does nothing unless the stamp is older (SessionStart).
                                     Exit 1 only when a step fails.
   gc status|delete|closeout|stamp|signal [--json] [--root DIR]
@@ -543,8 +545,10 @@ Subcommands:
                                     `/dummyindex-gc` on Claude or `$dummyindex-gc`
                                     on Codex drives the council + confirmation).
                                     Generated docs are GC'd (DELETED), never archived:
-                                      status  - read-only sweep: every candidate doc
-                                                under proposals/ + audits/ with its
+                                      status  - read-only sweep: every candidate
+                                                (docs under proposals/ and audits/,
+                                                features/<id>/council/ scratch and
+                                                generated equipment) with its
                                                 signals, plus the commit-throttle state
                                                 (commits_since / anchor / threshold /
                                                 should_signal / anchor_orphaned). Each
@@ -573,6 +577,12 @@ Subcommands:
                                                 adapter and manifest entry. A user-modified
                                                 body needs --force. The library entry stays
                                                 for `equip reuse`.
+                                                --kind council --slug FEATURE-ID
+                                                [--yes | --auto] [--allow-untracked]
+                                                — remove the drafts and critiques in
+                                                features/<id>/council/. _council-log.json
+                                                stays. Dry-run, --yes and --auto work
+                                                as for a doc workspace.
                                       closeout --kind proposal|audit --slug S
                                                 (--manifest F | --draft) — --draft writes
                                                 a closeout manifest draft to

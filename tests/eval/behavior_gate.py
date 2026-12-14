@@ -1,10 +1,13 @@
 """Deterministic behavior-gate grader over ``ALWAYS_ON_OUTPUT_POLICY``.
 
-`.context/proposals/repo-adoptions-ponytail-headroom/spec.md`. Ported from
+`.context/features/behavior-gate/spec.md`. Ported from
 ``DietrichGebert/ponytail`` (MIT, © 2026 DietrichGebert), following the credit
 idiom of ``tests/eval/test_retrieval_eval.py``. Pure, no LLM judge: every response
 gets all four regex/structure checks on its observable shape, and a reply that only
 talks about the rules (the ``trap`` fixtures) must fail every one.
+
+The grader reliably detects a dropped rule. It detects a contradicted rule only
+for a named set of inversions, so do not claim wider coverage.
 """
 
 from __future__ import annotations

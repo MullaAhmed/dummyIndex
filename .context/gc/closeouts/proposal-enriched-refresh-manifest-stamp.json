@@ -1,0 +1,32 @@
+{
+  "discarded": {
+    "panel-findings.md": "panel-findings.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/session-memory).",
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/session-memory).",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/session-memory)."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:enriched-refresh-manifest-stamp"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "enriched-refresh-manifest-stamp",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "fc3cd2a819dc38a6f4b31d1458e1bcb85380f76a355def4cfeb8384b4c8f8782",
+    "panel-findings.md": "b1786b0f4346f705cfb269a0d82ab42a0d009531c2b8fb8ec845b23abb973b4f",
+    "plan.md": "74c7d925a162a1f414481bf36763bd31f039fd2d16503a4e464b16594e36e4a0",
+    "proposal.json": "13142c7a72e7506f535fc4d8559367548a3a657b48937ad9b4736fd9b2a969e6",
+    "spec.md": "a7e68e8e19c94b6380f9128194dc9ac86801427e04ab0610bc41818676f5825a"
+  }
+}

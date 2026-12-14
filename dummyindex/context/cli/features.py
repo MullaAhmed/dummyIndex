@@ -311,6 +311,8 @@ def run_section_write(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     print(f"context section-write: {target}")
     return 0
@@ -541,6 +543,8 @@ def run_mark_enriched(args: list[str]) -> int:
     except FeatureRenameError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except TimeoutError as exc:
+        return _lock_busy(exc)
 
     if cleared:
         print(f"context mark-enriched: cleared pending-enrichment for {feature_id}")

@@ -1,7 +1,6 @@
 """Read `.context/features/INDEX.json` for `dummyindex context features-list --json`.
 
-Contract: docs/schemas/features-list.json and docs/engine-contract.md section
-7. The consumer checks ``schema_version`` first, so this module refuses any
+Contract: tests/fixtures/contract/features-list.json. The consumer checks ``schema_version`` first, so this module refuses any
 index whose ``schema_version`` is not exactly the integer 1 (a bool ``True``
 is rejected too). Features that break the minimum item shape are dropped and
 counted in ``skipped``; they never fail the whole listing.

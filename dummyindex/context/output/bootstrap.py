@@ -164,7 +164,8 @@ def bootstrap_claude_md(
 ) -> str:
     """Write or update the managed block at `path`.
 
-    Idempotent. Preserves surrounding content. Returns the final file content.
+    Idempotent. Preserves surrounding content and the file's main line ending.
+    Returns the final file content.
     ``place_first`` moves the block ahead of user content; Codex guidance uses it
     so the block stays inside the instruction byte budget. Otherwise a new block
     is appended and an existing one replaced in place.
@@ -185,6 +186,8 @@ def bootstrap_claude_md(
         begin_marker=begin_marker,
         end_marker=end_marker,
     )
+    eol = _main_line_ending(existing)
+    managed = managed.replace("\r\n", "\n").replace("\n", eol)
 
     if place_first:
         if span is None:
@@ -193,9 +196,9 @@ def bootstrap_claude_md(
             remaining = existing[: span.start] + existing[span.remove_end :]
             if span.start == _content_prefix_len(existing):
                 remaining = _strip_one_line_break_after_prefix(remaining)
-        new_content = _prepend_block(remaining, managed)
+        new_content = _prepend_block(remaining, managed, eol)
     elif span is None:
-        new_content = _append_block(existing, managed)
+        new_content = _append_block(existing, managed, eol)
     else:
         new_content = _replace_block(
             existing,
@@ -207,7 +210,14 @@ def bootstrap_claude_md(
     return new_content
 
 
-def refresh_managed_block(project_root: Path, path: Path) -> bool:
+def refresh_managed_block(
+    project_root: Path,
+    path: Path,
+    *,
+    block_body: str | None = None,
+    begin_marker: str = BEGIN_MARKER,
+    end_marker: str = END_MARKER,
+) -> bool:
     """Bring an existing managed block up to date; True when ``path`` was rewritten.
 
     Never creates a file or a block: an upgrade must not opt a repo in.
@@ -217,16 +227,18 @@ def refresh_managed_block(project_root: Path, path: Path) -> bool:
         return False
     existing = _read_text_exact(path)
     span = _managed_block_span(
-        existing, path=path, begin_marker=BEGIN_MARKER, end_marker=END_MARKER
+        existing, path=path, begin_marker=begin_marker, end_marker=end_marker
     )
     if span is None:
         return False
     # A CRLF checkout of the current block is not stale.
     current = existing[span.start : span.content_end].replace("\r\n", "\n")
-    body = generate_managed_block().rstrip()
-    if current == f"{BEGIN_MARKER}\n{body}\n{END_MARKER}":
+    body = (block_body if block_body is not None else generate_managed_block()).rstrip()
+    if current == f"{begin_marker}\n{body}\n{end_marker}":
         return False
-    bootstrap_claude_md(path)
+    bootstrap_claude_md(
+        path, block_body=body, begin_marker=begin_marker, end_marker=end_marker
+    )
     return True
 
 
@@ -272,22 +284,28 @@ def remove_managed_block(
     return True
 
 
-def _append_block(existing: str, managed: str) -> str:
+def _main_line_ending(text: str) -> str:
+    """CRLF when most line breaks are CRLF, else LF."""
+    crlf = text.count("\r\n")
+    return "\r\n" if crlf > text.count("\n") - crlf else "\n"
+
+
+def _append_block(existing: str, managed: str, eol: str) -> str:
     if not existing:
-        return managed + "\n"
-    if existing.endswith("\n\n"):
-        return existing + managed + "\n"
+        return managed + eol
+    if existing.endswith(eol * 2):
+        return existing + managed + eol
     if existing.endswith("\n"):
-        return existing + "\n" + managed + "\n"
-    return existing + "\n\n" + managed + "\n"
+        return existing + eol + managed + eol
+    return existing + eol * 2 + managed + eol
 
 
-def _prepend_block(existing: str, managed: str) -> str:
+def _prepend_block(existing: str, managed: str, eol: str) -> str:
     """Place ``managed`` first while preserving every byte of user content."""
     prefix, content = _split_content_prefix(existing)
     if not content:
-        return prefix + managed + "\n"
-    return prefix + managed + "\n\n" + content
+        return prefix + managed + eol
+    return prefix + managed + eol * 2 + content
 
 
 def _strip_one_line_break(text: str) -> str:

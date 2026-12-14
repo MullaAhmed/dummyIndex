@@ -18,6 +18,8 @@ The five verbs:
 - ``delete --kind proposal|audit (--slug S|--path P) --auto [--root DIR]`` — no
   user confirmation needed: deletes only a committed, clean workspace and prints
   the ``git restore`` command.
+- ``delete --kind council --slug FEATURE-ID [--yes|--auto] [--allow-untracked]``
+  — the same split for ``features/<id>/council/``; the stage log stays.
 - ``delete --kind equipment --slug S [--yes] [--force] [--root DIR]`` — the same
   dry-run/``--yes`` split for one generated agent or skill; ``--force`` confirms
   deleting a body the user edited.
@@ -174,13 +176,14 @@ def _gc_delete(args: list[str]) -> int:
     kind_raw = values.get("kind")
     if not kind_raw:
         return usage_error(
-            "gc", "--kind proposal|audit|equipment is required (for `gc delete`)"
+            "gc",
+            "--kind proposal|audit|equipment|council is required (for `gc delete`)",
         )
     kind = _resolve_kind(kind_raw, CandidateKind)
     if kind is None:
         return usage_error(
             "gc",
-            f"--kind must be proposal|audit|equipment, got {kind_raw!r} "
+            f"--kind must be proposal|audit|equipment|council, got {kind_raw!r} "
             "(for `gc delete`)",
         )
     auto = "auto" in flags
@@ -396,7 +399,7 @@ def _recommendation_counts(candidates: Iterable[Any]) -> dict[str, int]:
 
 
 def _resolve_kind(kind_raw: str, candidate_kind: type) -> object | None:
-    """Map a ``--kind`` value (``proposal``/``audit``/``equipment``) to a ``CandidateKind``.
+    """Map a ``--kind`` value to a ``CandidateKind``.
 
     Only the user-facing kinds are accepted; the enum's internal members
     (``orphan_scaffold`` / ``archived``) are never selectable on the CLI.
@@ -409,6 +412,7 @@ def _resolve_kind(kind_raw: str, candidate_kind: type) -> object | None:
         candidate_kind.PROPOSAL,
         candidate_kind.AUDIT,
         candidate_kind.EQUIPMENT,
+        candidate_kind.COUNCIL,
     ):
         return None
     return kind

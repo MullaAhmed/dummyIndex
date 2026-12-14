@@ -2,8 +2,7 @@
 
 After the per-feature pipeline produces `plan.md` + `concerns.md`, run a
 fact-check on their concrete claims. Do this before flow narration in Phase 4. `spec.md`
-is intent-level and is **not** line-checked — it carries no `path:range` claims
-worth verifying.
+is intent-level prose. Its `path:N` citations are line-checked. Its other claims are not.
 
 ## Why this exists
 
@@ -23,7 +22,7 @@ dummyindex context reality-check --feature <feature_id> --demote
 The CLI:
 
 1. Reads the line-checkable docs in `features/<feature_id>/` (`plan.md`,
-   `concerns.md`). `spec.md` is intent-level and is skipped.
+   `concerns.md`) and the `path:N` citations in `spec.md`.
 2. Pulls every concrete claim of the form:
    - `` `X` calls `Y` `` / `` `X` uses `Y` ``
    - `` `X` has method `Y` ``

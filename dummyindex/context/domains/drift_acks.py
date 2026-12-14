@@ -70,8 +70,8 @@ def append_ack(
 ) -> dict:
     """Append one ack entry atomically and return it.
 
-    Append-only by contract: existing entries are never rewritten or pruned,
-    so a suppressed row keeps its provenance. ``now`` is injectable for
+    Append-only: an existing entry is never rewritten, so a suppressed row keeps
+    its provenance. Stale entries leave only through ``drop_feature_acks``. ``now`` is injectable for
     testability (defaults to wall-clock).
     """
     entry: dict = {

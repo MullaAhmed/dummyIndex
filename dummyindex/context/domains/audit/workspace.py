@@ -99,7 +99,8 @@ def resolve_model(context_dir: Path, model_flag: str | None) -> ModelChoice:
     """Resolve the model to run the audit on — never silently defaulted.
 
     Precedence: explicit ``--model`` flag → persisted ``.context/config.json``
-    → ``ModelRequiredError``. An invalid ``--model`` value raises ``AuditError``.
+    → ``ModelRequiredError``. An invalid ``--model`` value or a malformed
+    ``config.json`` raises ``AuditError``.
     """
     if model_flag:
         try:
@@ -111,8 +112,8 @@ def resolve_model(context_dir: Path, model_flag: str | None) -> ModelChoice:
             ) from exc
     try:
         cfg = read_config(context_dir)
-    except ConfigError:
-        cfg = None
+    except ConfigError as exc:
+        raise AuditError(str(exc)) from exc
     if cfg is not None:
         return cfg.model
     raise ModelRequiredError()

@@ -14,6 +14,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from dummyindex.context.shared.atomic_io import context_write_lock, write_text_atomic
+
 from .log_scan import last_matching
 
 SCHEMA_VERSION = 1
@@ -88,7 +90,9 @@ def append_log(
     """Append a single entry to ``features/<feature_id>/council/_council-log.json``.
 
     Creates the file (and the ``council/`` folder) if missing.
-    Validates ``status`` against the four allowed values.
+    Validates ``status`` against the four allowed values. Runs under
+    ``context_write_lock``. An unreadable log raises ``CouncilLogError`` and
+    stays on disk untouched.
     """
     features_dir = features_dir.resolve()
     feat_dir = features_dir / feature_id
@@ -108,18 +112,6 @@ def append_log(
     council_dir.mkdir(parents=True, exist_ok=True)
     log_path = council_dir / "_council-log.json"
 
-    if log_path.exists():
-        try:
-            payload = json.loads(log_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            payload = {}
-    else:
-        payload = {}
-
-    payload.setdefault("schema_version", SCHEMA_VERSION)
-    payload.setdefault("feature_id", feature_id)
-    entries = payload.setdefault("entries", [])
-
     entry = LogEntry(
         timestamp=(now or _dt.datetime.now(_dt.timezone.utc)).isoformat(
             timespec="seconds"
@@ -129,12 +121,28 @@ def append_log(
         status=status,
         note=note,
     )
-    entries.append(entry.to_dict())
-
-    tmp = log_path.with_suffix(log_path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(log_path)
+    try:
+        with context_write_lock(features_dir.parent):
+            payload = _load_for_append(log_path)
+            payload.setdefault("schema_version", SCHEMA_VERSION)
+            payload.setdefault("feature_id", feature_id)
+            payload.setdefault("entries", []).append(entry.to_dict())
+            write_text_atomic(log_path, json.dumps(payload, indent=2) + "\n")
+    except TimeoutError as exc:
+        raise CouncilLogError(str(exc)) from exc
     return entry
+
+
+def _load_for_append(log_path: Path) -> dict[str, Any]:
+    if not log_path.exists():
+        return {}
+    try:
+        payload = json.loads(log_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise CouncilLogError(f"unreadable council log {log_path}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise CouncilLogError(f"council log {log_path} is not a JSON object")
+    return payload
 
 
 def read_log(features_dir: Path, feature_id: str) -> list[LogEntry]:

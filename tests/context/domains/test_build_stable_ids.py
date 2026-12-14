@@ -18,9 +18,16 @@ from dummyindex.context.domains.buildloop import (
 from dummyindex.context.domains.buildloop.receipts import check_with_receipt
 
 
+def _checklist(tmp_path: Path) -> Path:
+    """A checklist where the build loop expects one: under ``.context/``."""
+    path = tmp_path / ".context" / "proposals" / "work" / "checklist.md"
+    path.parent.mkdir(parents=True)
+    return path
+
+
 @pytest.mark.unit
 def test_stable_id_selects_same_task_after_reordering_and_skip(tmp_path: Path) -> None:
-    path = tmp_path / "checklist.md"
+    path = _checklist(tmp_path)
     path.write_text("- [ ] Build parser\n- [ ] Test parser\n", encoding="utf-8")
     task = parse_checklist(path)[0]
     path.write_text("- [ ] Test parser\n- [ ] Build parser\n", encoding="utf-8")
@@ -32,7 +39,7 @@ def test_stable_id_selects_same_task_after_reordering_and_skip(tmp_path: Path) -
 
 @pytest.mark.unit
 def test_explicit_id_survives_text_changes_and_preserves_via(tmp_path: Path) -> None:
-    path = tmp_path / "checklist.md"
+    path = _checklist(tmp_path)
     path.write_text(
         "- [ ] Build parser — via ponytail <!-- task:parser -->\n", encoding="utf-8"
     )
@@ -46,7 +53,7 @@ def test_explicit_id_survives_text_changes_and_preserves_via(tmp_path: Path) -> 
 
 @pytest.mark.unit
 def test_numeric_label_and_position_conflict_is_an_error(tmp_path: Path) -> None:
-    path = tmp_path / "checklist.md"
+    path = _checklist(tmp_path)
     path.write_text("- [ ] 1. Build parser\n- [ ] 2. Test parser\n", encoding="utf-8")
     with pytest.raises(BuildLoopError, match="ambiguous numeric"):
         flip_item(path, "1")
@@ -56,7 +63,7 @@ def test_numeric_label_and_position_conflict_is_an_error(tmp_path: Path) -> None
 
 @pytest.mark.unit
 def test_duplicate_ids_and_empty_selectors_are_refused(tmp_path: Path) -> None:
-    path = tmp_path / "checklist.md"
+    path = _checklist(tmp_path)
     path.write_text("- [ ] Repeat\n- [ ] Repeat\n", encoding="utf-8")
     key = parse_checklist(path)[0].item_id
     with pytest.raises(BuildLoopError, match="ambiguous task ID"):

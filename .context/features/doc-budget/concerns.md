@@ -2,13 +2,11 @@
 
 `confidence: EXTRACTED`
 
-- Seeding bypasses the ceiling. `--update-ratchet` records any size (`ratchet.py:138-139`). Run `check` first.
-- Deletion resets growth. Update drops entries for missing docs (`ratchet.py:121-147`). A recreated doc gets the ceiling again.
-- A missing ratchet file means no growth guard. `read_ratchet` returns `{}` silently (`ratchet.py:74-75`). Without a style ratchet, `check` exits 0 unguarded (`dummyindex/context/cli/check.py:225-233`).
-- Word count ignores meaning. Tables and links count per token, so authors may write terse prose.
-- Style splits sentences only before uppercase letters (`style.py:21`). Filler matches ignore meaning.
-- Non-UTF-8 files score zero style violations (`style.py:123-130`).
-- Scope gaps: only `features/*/` direct children are measured. `council/`, `docs.md` and `feature.json` are excluded (`ratchet.py:23-30`).
-- Generated `conventions/naming.md` is measured (`ratchet.py:29`) but skips style (`ratchet.py:33-34`). A regeneration that grows it fails `check` until the ratchet is updated.
-- All three groups share one exit code. Output names the failing path, not the group.
-- Malformed ratchet lines are fatal. Stale well-formed entries are silent until `--update-ratchet`.
+- `reseed` raises any entry (`dummyindex/context/domains/docbudget/ratchet.py:236-254`). `restyle stamp` calls it, so a grown rewrite lifts its own ceiling (`dummyindex/context/domains/restyle/run.py:290-298`).
+- Deletion resets growth. Update drops entries for missing docs (`dummyindex/context/domains/docbudget/ratchet.py:202-233`).
+- A missing ratchet gives no growth guard (`dummyindex/context/domains/docbudget/ratchet.py:133-136`).
+- The token guard counts tokens per doc, not position. Swapped numerals pass, and added tokens only warn (`dummyindex/context/domains/restyle/snapshot.py:57-62`).
+- `done` restores the snapshot mtime. Mtime drift then hides the rewrite (`dummyindex/context/domains/restyle/run.py:255-257`).
+- A malformed ratchet line is fatal. Stale well-formed entries stay silent until `--update-ratchet` (`dummyindex/context/domains/docbudget/ratchet.py:133-150`).
+- Non-UTF-8 files score zero style violations (`dummyindex/context/domains/docbudget/style.py:234-240`).
+- Style splits sentences only before uppercase letters (`dummyindex/context/domains/docbudget/style.py:39`).

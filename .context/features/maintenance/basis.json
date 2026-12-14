@@ -1,0 +1,21 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "24be623ed14b23250ed65b6e3da001b5ef661745",
+    "spec.md": "541179ea607c9e532065880e15d029372393e131"
+  },
+  "feature_id": "maintenance",
+  "files": {
+    "dummyindex/context/cli/drift_ack.py": "2f4cc814ca67e9ff8578f392037cef5a9f734631",
+    "dummyindex/context/cli/maintain.py": "fafa815df6feea4dac55a48a09488f4b6e1d0848",
+    "dummyindex/context/domains/drift_acks.py": "6b57641798fd2c8a2ea70b69f16e2fec4d5df1e8",
+    "dummyindex/context/reconcile_scope.py": "90b665a5bb881d60291bacf2a3380285f66498de",
+    "tests/context/cli/test_drift_ack_clear_cli.py": "e64cae1d7c026a2e4bcc4f212e401ad16a20f305",
+    "tests/context/cli/test_first_verify_ack_exit.py": "09e9951d6e8973bc8f53a8e09a4a747db12b87c4",
+    "tests/context/cli/test_maintain.py": "664137656d66d8de86e539c55581269beffc25c3",
+    "tests/context/domains/test_drift_acks.py": "f9be9980bdf1be214856e915b25b0adaa4fa3669",
+    "tests/context/domains/test_drift_acks_committed.py": "1f328069cd198d3a79d5e50ff05bfcaf2956844f",
+    "tests/context/test_reconcile_scope.py": "02ce89ac6222f6177fe439f5096a8c51fe98c005"
+  },
+  "verified_commit": "01362dad41f08997ecf31f229d6864ead513284e"
+}

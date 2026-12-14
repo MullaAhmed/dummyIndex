@@ -2,7 +2,8 @@
 
 Removes exactly one ``.context/proposals/<slug>/`` or ``.context/audits/<slug>/``
 dir; the ``/dummyindex-gc`` skill picks it. The user confirms it, or ``auto``
-proves git can restore it. In order:
+proves git can restore it. ``features/<id>/council/`` scratch is the third
+target (:func:`_delete_council_locked`). For proposals and audits, in order:
 
 1. Slug validation: the kind's ``validate_slug`` rejects traversal before path work.
 2. Sentinel reject: ``_archive``, leading ``_``, ``.``/``..``, empty. ``_archive``
@@ -57,7 +58,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from ...shared.atomic_io import is_link
+from ...shared.atomic_io import context_write_lock, is_link
+from ..audit.errors import AuditSlugError
 from ..audit.workspace import audits_root
 from ..audit.workspace import validate_slug as validate_audit_slug
 from ..docbudget import drop_entries
@@ -110,9 +112,6 @@ def delete_workspace(
     from dummyindex.context.shared.errors import EvolveError
     from dummyindex.context.shared.guard import project_lock
 
-    if kind is CandidateKind.COUNCIL:
-        # No verb deletes council scratch yet; never fall through to ``audits/``.
-        raise GcTargetError(slug or path or "", "council scratch is not deletable yet")
     if auto and (force or force_partial or allow_untracked or dry_run):
         raise GcTargetError(slug or path or "", "--auto takes no override flag")
     if auto and kind is CandidateKind.EQUIPMENT:
@@ -167,6 +166,15 @@ def _delete_workspace_locked(
     (guard 1), ``GcPathError`` (guard 3) or ``GcTargetError`` (guards 2, 4, 6);
     the caller maps every one to exit 2.
     """
+    if kind is CandidateKind.COUNCIL:
+        return _delete_council_locked(
+            context_dir,
+            slug=slug,
+            path=path,
+            allow_untracked=allow_untracked,
+            dry_run=dry_run,
+            auto=auto,
+        )
     root = _kind_root(context_dir, kind)
 
     # --- guard 1: slug validation (out-of-charset traversal)
@@ -265,6 +273,99 @@ def _delete_workspace_locked(
     )
 
 
+# council-batch reads this file. Without it, every council stage opens again.
+_COUNCIL_LOG = "_council-log.json"
+
+
+def _delete_council_locked(
+    context_dir: Path,
+    *,
+    slug: str | None,
+    path: str | None,
+    allow_untracked: bool,
+    dry_run: bool,
+    auto: bool,
+) -> DeleteResult:
+    """Delete one feature's council drafts and critiques. The stage log stays.
+
+    Council scratch has no closeout receipt, so guards 4 and 6 do not apply.
+    """
+    if slug is None or path is not None:
+        raise GcTargetError(path or "", "council scratch is deleted by --slug only")
+    _reject_sentinel(slug)
+    try:
+        safe_slug = validate_audit_slug(slug)
+    except AuditSlugError:
+        safe_slug = None
+    # A normalized slug must not select a different folder.
+    if safe_slug != slug:
+        raise GcTargetError(slug, "give the feature id as `gc status` prints it")
+    target = context_dir / "features" / slug / "council"
+    resolved = target.resolve()
+    # No part of the chain below .context/ can be a link.
+    if resolved != context_dir.resolve() / "features" / slug / "council":
+        raise GcPathError(str(target), str(context_dir / "features"))
+    if target.exists() and not target.is_dir():
+        raise GcTargetError(slug, f"{target} is not a directory")
+    entries = sorted(resolved.iterdir()) if target.is_dir() else []
+    doomed = [entry for entry in entries if entry.name != _COUNCIL_LOG]
+    if not doomed:
+        return DeleteResult(deleted=False, refused=False, reason="nothing to delete")
+    kept = _COUNCIL_LOG if len(doomed) < len(entries) else None
+    note = f"keeps {kept} (council stage state)" if kept else None
+
+    repo_root = context_dir.parent
+    tracked = any(_is_tracked(repo_root, entry) for entry in doomed)
+    restore = None
+    if auto:
+        if holds_git(resolved):
+            raise GcTargetError(
+                slug,
+                "holds a .git that git cannot restore; ask the user to move it out first",
+            )
+        restore = restore_command(repo_root, resolved, kept=kept)
+        if restore is None:
+            flags = "--yes" if tracked else "--yes --allow-untracked"
+            raise GcTargetError(
+                slug,
+                f"not committed and clean in git; ask the user to confirm, then use {flags}",
+            )
+    elif not tracked and not allow_untracked:
+        return DeleteResult(
+            deleted=False,
+            refused=True,
+            reason="unrecoverable: not tracked by git; pass allow_untracked",
+            untracked=True,
+        )
+
+    if dry_run:
+        log = (resolved / _COUNCIL_LOG).relative_to(repo_root.resolve()).as_posix()
+        return DeleteResult(
+            would_delete=True,
+            reason=note,
+            untracked=not tracked,
+            unrecoverable=tuple(
+                name for name in unrecoverable_files(repo_root, resolved) if name != log
+            ),
+        )
+
+    for entry in doomed:
+        if entry.is_dir() and not is_link(entry):
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
+    if kept is None:
+        resolved.rmdir()
+    warning = _drop_ledger_rows(repo_root, resolved)
+    return DeleteResult(
+        deleted=True,
+        refused=False,
+        reason="; ".join(n for n in (note, warning) if n) or None,
+        untracked=not tracked,
+        restore_command=restore,
+    )
+
+
 def _knowledge_block(
     context_dir: Path, kind: CandidateKind, target: Path
 ) -> str | None:
@@ -276,7 +377,7 @@ def _knowledge_block(
             kind="proposal" if kind in PROPOSAL_KINDS else "audit",
         )
     except (CloseoutError, OSError, ValueError) as exc:
-        return str(exc)
+        return str(exc) or type(exc).__name__
 
 
 def _confirm_hint(
@@ -386,14 +487,15 @@ def delete_equipment_item(
             )
         return DeleteResult(would_delete=True, reason=_describe(plan))
     try:
-        with project_lock(root):
+        # The write lock spans the config.toml read in the plan and the write in apply.
+        with project_lock(root), context_write_lock(root / ".context"):
             plan = _equipment_plan(root, name, force=force)
             if plan is None:
                 return DeleteResult(
                     deleted=False, refused=False, reason="nothing to delete"
                 )
             apply_warning = _equipment_apply(root, plan)
-    except EvolveError as exc:
+    except (EvolveError, TimeoutError) as exc:
         raise GcTargetError(name, str(exc)) from exc
     notes = [w for w in (plan.warning, apply_warning) if w]
     return DeleteResult(deleted=True, refused=False, reason="; ".join(notes) or None)

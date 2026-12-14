@@ -448,8 +448,8 @@ def wire_default_plugins(
     """Reconcile the declared ``wired`` list against the project ``settings.json``.
 
     Non-interactive and never-blocking — it runs inside best-effort, never-raise,
-    headless ``install``/``ingest`` init, so it **only classifies and reports**;
-    it never calls ``input()``. Each :class:`WiredEntry` is classified against
+    headless ``install``/``ingest`` init, so it **never prompts**: it classifies
+    each entry and writes ``enabledPlugins`` for absent plugins; it never calls ``input()``. Each :class:`WiredEntry` is classified against
     the actual settings *presence* (:func:`_already_decided`) into the
     :class:`PluginWireResult` buckets:
 

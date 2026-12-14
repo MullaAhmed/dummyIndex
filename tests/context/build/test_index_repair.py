@@ -125,7 +125,8 @@ def test_advancing_refresh_renders_new_stamp_and_schema(tmp_path):
     project = (root / ".context/PROJECT.md").read_text(encoding="utf-8")
     assert f"- **dummyIndex version:** {meta['dummyindex_version']}\n" in project
     naming = (root / ".context/conventions/naming.md").read_text(encoding="utf-8")
-    assert meta["updated_at"] in naming
+    # A stamp-only rewrite is skipped, so naming.md may keep an older second.
+    assert "_Generated " in naming
 
 
 def test_refresh_migrates_retired_layout_and_reports_it(tmp_path):

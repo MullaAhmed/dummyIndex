@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/fleet).",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/fleet)."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:reconcile-guardrails-maintain"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "reconcile-guardrails-maintain",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "4bc4846cde2e7b3823d87b67d59de568354dd69de6104c70f72847af7e5c7be3",
+    "plan.md": "4f526cee5e4a3e701dd60b8b41eca2c31f9bb16b6f0f7af182b0160d64c3e242",
+    "proposal.json": "edcbc65ba70b61cc02d3aa21fd59c86b8a2673e0fcc5e18dbaa87b3d8485b249",
+    "spec.md": "aaa711db33d4e5b68da46b9b6b14298f39fc944c1f5fd370d860a39b7e323ed1"
+  }
+}

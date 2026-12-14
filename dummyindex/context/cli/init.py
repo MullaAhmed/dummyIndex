@@ -232,12 +232,7 @@ def run(args: list[str]) -> int:
             no_default_plugins=no_default_plugins,
         )
 
-    from dummyindex.context.installer.install.project_init import (
-        _built_refresh,
-        _upgrade_step,
-    )
+    from dummyindex.context.installer.install.project_init import finish_full_build
 
-    # Full build: build_all stamped the index at write time, and a fresh
-    # deterministic index has no retryable step, so no stamp hold here.
-    _upgrade_step(out_root, _built_refresh(out_root))
+    finish_full_build(out_root)
     return 0

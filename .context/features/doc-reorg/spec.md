@@ -4,64 +4,58 @@ confidence: INFERRED
 
 ## Intent
 
-Reorganise a repo's prose docs in place, safely. The domain `context/domains/doc_reorg/` and `cli/doc_reorg.py` discover the rewritable in-repo docs. They refuse to touch docs unless git can serve as a complete undo. They snapshot docs before editing and restore honestly.
+Reorganise the prose docs of a repo in place, and keep every edit reversible. The domain `context/domains/doc_reorg/` and the CLI `cli/doc_reorg.py` discover the rewritable in-repo docs. They refuse to work unless git is a complete undo. They snapshot the docs before an edit and restore them on request.
 
-The destructive rewriting is deliberately NOT performed by this code. It runs in the session via the Edit tool, so the user confirms each file (`cli/doc_reorg.py:8-12`, `context/domains/doc_reorg/__init__.py:1-6`). This package is only the safety net: refuse-on-dirty, backup, honest restore (`context/domains/doc_reorg/safety.py:1-17`).
+This code never rewrites a doc. The running session does that with the Edit tool, and the user confirms each file (`cli/doc_reorg.py:1-7`, `dummyindex/context/domains/doc_reorg/__init__.py:1-6`). This package is the safety net only: refuse on a dirty tree, back up, and restore honestly (`dummyindex/context/domains/doc_reorg/safety.py:1-8`).
 
 ## User-visible behavior
 
-CLI: `dummyindex context doc-reorg <action>` with four verbs (`context/domains/doc_reorg/enums.py:7-13`). An absent or unrecognised action prints the verb list to stderr and exits `2` (`cli/doc_reorg.py:32-39`). An unknown leftover flag also exits `2` (`cli/doc_reorg.py:46-48`).
+`dummyindex context doc-reorg <action>` has four actions (`dummyindex/context/domains/doc_reorg/enums.py:8-14`). A missing or unknown action prints the action list to stderr and exits 2 (`cli/doc_reorg.py:29-36`). An unknown flag exits 2 (`cli/doc_reorg.py:43-47`).
 
-- **guard** — the reorg pre-check. Exits `0` and prints "working tree clean — safe to reorg" when clean. Exits `1` when DIRTY, printing to stderr. It also exits `1` when git status is unknown (not a repo or git unavailable) (`cli/doc_reorg.py:51-66`).
-- **list** — prints repo-relative docs a reorg would consider, one per line plus a count, or JSON array under `--json` (`cli/doc_reorg.py:68-76`). Scope is only rewritable text formats `.md/.mdx/.rst/.txt`. Binaries (png/pdf/…) are excluded (`context/domains/doc_reorg/discovery.py:18,25-35`).
-- **backup** — **re-asserts the clean tree itself** (`require_clean_tree`). It exits `1` on a dirty or unknown-git tree before snapshotting anything. It snapshots every in-scope doc under `.context/_doc_backups/<utc>/` and writes a `manifest.json`. It prints the count, destination, and exact restore command, or the backup dict under `--json`. A `BackupError` also exits `1` (`cli/doc_reorg.py:77-105`).
-- **restore** — `doc-reorg restore --from <backup-dir>`. A missing `--from` exits `2` (`cli/doc_reorg.py:93-96`). It reports restored docs and warns about manifest entries with no backup copy (`skipped`). It lists docs the reorg created but restore left in place (`created_since`). It points the user at `git clean -fd` for a full rollback. A `BackupError` exits `2` (`cli/doc_reorg.py:97-120`).
+- **guard** exits 0 and prints "working tree clean — safe to reorg" for a clean tree. It exits 1 with the reason on stderr for a dirty tree or an unknown git state (`cli/doc_reorg.py:50-60`).
+- **list** prints the repo-relative docs in scope, one per line, then a count. With `--json` it prints a JSON array (`cli/doc_reorg.py:62-70`). Only `.md`, `.mdx`, `.rst`, and `.txt` files are in scope (`discovery.py:19`).
+- **backup** checks the clean tree itself with `require_clean_tree`. It exits 1 on a dirty or unknown tree before it copies a file (`cli/doc_reorg.py:76-82`). It copies each doc under `.context/_doc_backups/<utc>/` and writes `manifest.json`. It prints the count and the exact restore command (`cli/doc_reorg.py:89-97`). A `BackupError` exits 1.
+- **restore** needs `--from <backup-dir>`. A missing flag exits 2 (`cli/doc_reorg.py:101-104`). It prints the restored count. It warns about manifest entries with no backup copy (`skipped`). It lists docs that the reorg created and restore left in place (`created_since`). It points to `git clean -fd` for a full rollback (`cli/doc_reorg.py:110-127`). A `BackupError` exits 2.
 
-**Gating.** `require_clean_tree` raises `DirtyTreeError` unless the tree is clean. It treats unknown git state as "can't promise reversibility" and refuses it. `allow_dirty=True` overrides (`context/domains/doc_reorg/safety.py:57-75`). A clean tree makes `git restore` and `git clean` a complete undo.
+**Gating.** `require_clean_tree` raises `DirtyTreeError` unless the tree is clean. It refuses an unknown git state, because that state cannot promise reversibility. `allow_dirty=True` overrides it (`dummyindex/context/domains/doc_reorg/safety.py:49-67`). A clean tree makes `git restore` and `git clean` a complete undo.
 
-The reorg **phase** is no longer opt-in. It runs as skill Phase 5.5 of the normal pipeline (`skills/council/60-doc-reorg.md:1-9`). `/dummyindex --reorg-docs` only runs that phase *alone*.
+The reorg phase is always in the pipeline as Phase 5.5 (`dummyindex/skills/council/60-doc-reorg.md:1-5`). `/dummyindex --reorg-docs` runs only that phase. For that reason `backup` enforces the gate and does not trust the operator to run `guard` first. A snapshot of a dirty tree would record modified docs as originals. A later `restore` would then rebuild the dirty state.
 
-That is why `backup` now enforces the gate instead of trusting the operator to run `guard` first. With the phase always in the pipeline, a snapshot on a dirty tree would record modified docs as "originals". A later `restore` would faithfully reproduce that dirty state instead of the committed baseline.
+`restore` is not gated on purpose. Restore is the recovery path.
 
-`restore` is deliberately **not** gated. Restoring is the recovery path.
-
-**Backup.** It preserves repo-relative layout, skips anything outside the repo, and writes the manifest. It appends `_doc_backups/` to `.context/.gitignore`, so the snapshot never dirties the tree the guard protects (`context/domains/doc_reorg/safety.py:78-121,185-195`).
-
-**Confirm.** No destructive edit happens here. The Edit tool rewrites each file under user confirmation (`cli/doc_reorg.py:9-11`).
+**Backup.** It keeps the repo-relative layout and skips any doc that resolves outside the repo (`dummyindex/context/domains/doc_reorg/safety.py:89-100`). It appends `_doc_backups/` to `.context/.gitignore` before the first copy (`dummyindex/context/domains/doc_reorg/safety.py:84-85,176-186`). A failed copy then leaves no untracked backup file.
 
 ## Contracts
 
-Public surface (re-exported from `context/domains/doc_reorg/__init__.py:9-27`):
+The package re-exports the public surface (`dummyindex/context/domains/doc_reorg/__init__.py:10-28`):
 
-- `discover_doc_files(root: Path) -> tuple[Path, ...]` — absolute paths of every rewritable in-repo doc, deduplicated and sorted (`discovery.py:25-35`).
-- `git_is_clean(root: Path) -> Optional[bool]` — `True` when clean, `False` when dirty, `None` when git is unavailable or fails (`safety.py:36-54`).
-- `require_clean_tree(root: Path, *, allow_dirty: bool = False) -> None` — raises `DirtyTreeError` on dirty or unknown state unless overridden (`safety.py:57-75`).
-- `backup_docs(root: Path, files: Sequence[Path], *, timestamp: Optional[str] = None) -> DocBackup` — snapshot, manifest, and gitignore update. Raises `BackupError` on `OSError` (`safety.py:78-121`).
-- `restore_backup(root: Path, backup_dir: Path) -> RestoreResult` — content-honest restore via atomic tmp+rename. Raises `BackupError` on a missing or invalid manifest, or a path-escaping entry (`safety.py:124-182`).
-- `DocReorgAction(str, Enum)` — `GUARD|LIST|BACKUP|RESTORE` (`enums.py:7-13`).
-- `DocBackup` (frozen) — `backup_dir: str`, `files: tuple[str, ...]`, `created_at: str`, `to_dict()` (`models.py:8-21`).
-- `RestoreResult` (frozen) — `backup_dir: str`, `restored: tuple[str, ...]`, `created_since: tuple[str, ...]`, `skipped: tuple[str, ...] = ()`, `to_dict()` (`models.py:24-47`).
-- Errors: `DocReorgError` base → `DirtyTreeError`, `BackupError` (`errors.py:5-16`).
+- `discover_doc_files(root: Path) -> tuple[Path, ...]` returns the absolute paths of every rewritable doc, deduplicated and sorted. It drops a doc whose resolved path is outside the repo (`discovery.py:26-38`).
+- `git_is_clean(root: Path) -> bool | None` returns `True` for clean, `False` for dirty, and `None` when git is missing or fails (`dummyindex/context/domains/doc_reorg/safety.py:28-46`).
+- `require_clean_tree(root, *, allow_dirty=False) -> None` raises `DirtyTreeError` on a dirty or unknown tree (`dummyindex/context/domains/doc_reorg/safety.py:49-67`).
+- `backup_docs(root, files, *, timestamp=None) -> DocBackup` updates the gitignore, copies the docs, and writes the manifest. It raises `BackupError` on `OSError` (`dummyindex/context/domains/doc_reorg/safety.py:70-114`).
+- `restore_backup(root, backup_dir) -> RestoreResult` copies each doc back through a `.tmp` file and `replace`. It raises `BackupError` for a missing or invalid manifest and for an entry that escapes its directory (`dummyindex/context/domains/doc_reorg/safety.py:117-173`).
+- `DocReorgAction(str, Enum)` has `GUARD`, `LIST`, `BACKUP`, and `RESTORE` (`dummyindex/context/domains/doc_reorg/enums.py:8-14`).
+- `DocBackup` (frozen) holds `backup_dir`, `files`, and `created_at` (`models.py:9-22`).
+- `RestoreResult` (frozen) holds `backup_dir`, `restored`, `created_since`, and `skipped` (`models.py:25-46`).
+- `DocReorgError` is the base. `DirtyTreeError` and `BackupError` extend it (`errors.py:6-17`).
 
 ## Examples
 
 ```
-# 1. Pre-check, then snapshot before letting the session rewrite docs.
+# 1. Pre-check, then snapshot before the session rewrites docs.
 $ dummyindex context doc-reorg guard
 doc-reorg guard: working tree clean — safe to reorg.        # exit 0
 $ dummyindex context doc-reorg backup
 doc-reorg backup: 7 doc(s) -> /repo/.context/_doc_backups/20260617T0900Z
-  restore with: dummyindex context doc-reorg restore --from /repo/.context/_doc_backups/20260617T0900Z
 
-# 2. Dirty tree refuses (cli/doc_reorg.py:61-66).
+# 2. A dirty tree refuses (cli/doc_reorg.py:56-58).
 $ dummyindex context doc-reorg guard
-doc-reorg guard: working tree DIRTY — commit or stash first.  # exit 1 (stderr)
+doc-reorg guard: working tree has uncommitted changes; ...  # exit 1 (stderr)
 
 # 3. Restore after a reorg that also created a file.
 $ dummyindex context doc-reorg restore --from /repo/.context/_doc_backups/20260617T0900Z
 doc-reorg restore: restored 7 doc(s).
-  1 file(s) the reorg created are left in place — drop them with `git clean -fd` for a full rollback:
-    docs/new_section.md
+  1 file(s) the reorg created are left in place — drop them with `git clean -fd` ...
 ```
 
-Round-trip, created-file reporting, path-traversal refusal, partial-backup `skipped`, and CLI exit codes are pinned by `tests/context/domains/test_doc_reorg.py:84-191`.
+`tests/context/domains/test_doc_reorg.py:84-219` pins the round trip, created-file reporting, manifest path traversal, partial backups, and the CLI exit codes.

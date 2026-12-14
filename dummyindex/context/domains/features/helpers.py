@@ -23,9 +23,9 @@ _SLUG_RE_OK = "abcdefghijklmnopqrstuvwxyz0123456789-_"
 
 def _validate_feature_id(value: str) -> str:
     """Reject feature_ids that aren't safe as folder names."""
-    if not value:
-        raise FeatureRenameError("feature id must not be empty")
     lowered = value.strip().lower()
+    if not lowered:
+        raise FeatureRenameError("feature id must not be empty")
     if any(ch not in _SLUG_RE_OK for ch in lowered):
         raise FeatureRenameError(
             f"feature id {value!r} must be lowercase letters, digits, '-', '_'"

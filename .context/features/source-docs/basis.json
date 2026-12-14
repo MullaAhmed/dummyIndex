@@ -1,0 +1,33 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "8a4888a384d7096e458245b8000065e3ea25c024",
+    "plan.md": "974db6fb032477b1a4db062b5ce59ffb10a1988f",
+    "spec.md": "32a8092c4ab8b92b7bf73175531b7bcc2d2e1820",
+    "supporting.md": "3cffa5b2de8b5877dec0471b928047c521027beb"
+  },
+  "feature_id": "source-docs",
+  "files": {
+    "dummyindex/context/domains/debt/__init__.py": "fb16393ef0bc2824fd3346630759c90166ba46e5",
+    "dummyindex/context/domains/debt/harvest.py": "9db30e51c0b6792fbd9bcbdf42456341012c999d",
+    "dummyindex/context/domains/debt/models.py": "0f1749e211ae874a90cd451ef06de15909bdae98",
+    "dummyindex/context/domains/source_docs/__init__.py": "d3c3064fc3ea1fcbef396daba04d0080b8fcc0f9",
+    "dummyindex/context/domains/source_docs/catalog.py": "7e4291c536fdedb758c1f2aed93b42b9d2c2b2c8",
+    "dummyindex/context/domains/source_docs/constants.py": "ef9f2a4223a3a20775d766f0041de5466911ed30",
+    "dummyindex/context/domains/source_docs/discovery.py": "9cf28639bf91d5b0a41fc60b523f1c3adc1b3bd3",
+    "dummyindex/context/domains/source_docs/keys.py": "13688dcaa911eed0c385075bf869846ced7f0c49",
+    "dummyindex/context/domains/source_docs/models.py": "b5d6b3ab54ad4062df90846115e68641aa1dced3",
+    "dummyindex/context/domains/source_docs/readers.py": "af4d3946579e21685cc5a47e64188f302ad03f50",
+    "dummyindex/context/domains/source_docs/refs.py": "eea67bb1b752eb924221c1be9c39289a5edcda80",
+    "dummyindex/context/domains/source_docs/writers.py": "5604a1b4fb93513b4899910a2da9f0d0b4d74990",
+    "dummyindex/context/enums.py": "e3bc5bdae6b2ca3c1248f2b9aa2ebccf89c6d3cd",
+    "dummyindex/context/output/docs.py": "282275a1770e8308dcebc3ba731d794b80caf994",
+    "dummyindex/context/pipeline/extract/__init__.py": "ae8d9746bea2813aa6c98745b254898000c24ea6",
+    "dummyindex/context/pipeline/io/detect.py": "8c6ea386a9f42cf4206a79f1a2d2a9cf8e949d83",
+    "tests/context/domains/debt/test_harvest.py": "e5bd554d572b624024437d1035776245c6d92398",
+    "tests/context/domains/test_source_docs.py": "d6a1ae5df778bae82902250613b159e94ff23914",
+    "tests/context/output/test_docs.py": "517a108dd01bb07c249583112564058da7e11394",
+    "tests/context/output/test_refresh_indexes.py": "8424e0f795f35b667514932b14bbec3ebf6190c8"
+  },
+  "verified_commit": "66b41338499b694487664d7a2d442bfdce20c977"
+}

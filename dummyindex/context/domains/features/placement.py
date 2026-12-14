@@ -22,6 +22,7 @@ from .errors import FeatureRenameError
 from .helpers import _rmtree, _validate_feature_id, _write_json, _write_text
 from .indexes import (
     _load_symbols_map,
+    ensure_records_readable,
     rebuild_features_graph,
     rebuild_index,
     refresh_features_index_md,
@@ -76,6 +77,7 @@ def scaffold_feature(
 
     # --- writes (everything above validated)
     with context_write_lock(features_dir.parent):
+        ensure_records_readable(features_dir)
         # Checked under the lock: another writer may have taken the id while we
         # waited, and a dir we did not create is never ours to delete.
         if feat_dir.exists():
@@ -130,6 +132,7 @@ def assign_files(
     features_dir = features_dir.resolve()
     repo_root = repo_root.resolve()
 
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     feature_json = feat_dir / "feature.json"
     if not feature_json.is_file():
@@ -147,6 +150,7 @@ def assign_files(
 
     # --- writes (everything above validated)
     with context_write_lock(features_dir.parent):
+        ensure_records_readable(features_dir)
         touched: list[str] = []
         payload["files"] = list(merged_files)
         payload["members"] = list(members)
@@ -185,6 +189,7 @@ def unassign_files(
     features_dir = features_dir.resolve()
     repo_root = repo_root.resolve()
 
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     feature_json = feat_dir / "feature.json"
     if not feature_json.is_file():
@@ -207,6 +212,7 @@ def unassign_files(
 
     # --- writes (everything above validated)
     with context_write_lock(features_dir.parent):
+        ensure_records_readable(features_dir)
         touched: list[str] = []
         payload["files"] = list(remaining)
         payload["members"] = list(members)
@@ -266,6 +272,7 @@ def remove_feature(
 
     # --- writes (everything above validated)
     with context_write_lock(features_dir.parent):
+        ensure_records_readable(features_dir, exempt=feature_id)
         touched: list[str] = []
         _rmtree(feat_dir)
         touched.append(f"features/{feature_id}/ (removed)")
@@ -311,15 +318,17 @@ def clear_pending_enrichment(features_dir: Path, feature_id: str) -> str | None:
     Raises ``FeatureRenameError`` only when the feature folder is missing.
     """
     features_dir = features_dir.resolve()
+    feature_id = _validate_feature_id(feature_id)
     feat_dir = features_dir / feature_id
     if not feat_dir.is_dir():
         raise FeatureRenameError(
             f"feature {feature_id!r} not found at {feat_dir}; nothing to mark enriched"
         )
-    marker = feat_dir / PENDING_ENRICHMENT_MARKER
-    if not marker.exists():
-        return None
-    marker.unlink()
+    with context_write_lock(features_dir.parent):
+        marker = feat_dir / PENDING_ENRICHMENT_MARKER
+        if not marker.exists():
+            return None
+        marker.unlink()
     return f"features/{feature_id}/{PENDING_ENRICHMENT_MARKER}"
 
 

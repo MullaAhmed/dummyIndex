@@ -2,26 +2,22 @@
 
 _Pointer list — the canonical entries (with confidence + broken-references) live in `../../source-docs/INDEX.md`. **Treat doc claims as hypotheses; verify against `feature.json` + `../../map/symbols.json` before quoting.**_
 
-- [`docs/guide/12-retrieval.md`](../../../docs/guide/12-retrieval.md) (**high** — 12 — Retrieval model) _matched on:_ `symbol:check`
-  - ⚠ broken refs: `playbooks/add-endpoint.md`, `architecture/overview.md`
-- [`docs/guide/04-data-model.md`](../../../docs/guide/04-data-model.md) (**medium** — 04 — `.context/` data model) _matched on:_ `symbol:scan`
-  - ⚠ broken refs: `entry_points`, `graph-communities.json`, `seed-rank.json`, … +6 more
-- [`dummyindex/skills/gc/SKILL.md`](../../../dummyindex/skills/gc/SKILL.md) (**medium** — /dummyindex-gc / $dummyindex-gc — context-hygiene GC council sweep) _matched on:_ `symbol:to_dict`
-  - ⚠ broken refs: `checklist.md`, `report.md`, `docs/guide/closeout.md`, … +1 more
-- [`dummyindex/skills/retrieval/10-feature-lookup.md`](../../../dummyindex/skills/retrieval/10-feature-lookup.md) (**medium** — Feature lookup) _matched on:_ `symbol:check`
-  - ⚠ broken refs: `user_id`, `20-symbol-lookup.md`, `30-flow-trace.md`
-- [`CHANGELOG.md`](../../../CHANGELOG.md) (**low** — Changelog) _matched on:_ `symbol:scan`
-  - ⚠ broken refs: `benchmarks/retrieval/RESULTS.md`, `features/seed-rank.json`, `features/graph-communities.json`, … +138 more
-- [`docs/COMMANDS.md`](../../../docs/COMMANDS.md) (**low** — Commands) _matched on:_ `symbol:check`
-  - ⚠ broken refs: `default_plugins_enabled`, `.context/config.json`, `AGENTS.md`, … +17 more
-- [`docs/guide/07-cli.md`](../../../docs/guide/07-cli.md) (**low** — 07 — CLI surface) _matched on:_ `symbol:check`
-  - ⚠ broken refs: `.claude/settings.json`, `.context/config.json`, `default_plugins_enabled`, … +58 more
-- [`docs/guide/11-roadmap.md`](../../../docs/guide/11-roadmap.md) (**low** — 11 — Roadmap) _matched on:_ `symbol:check`
-  - ⚠ broken refs: `docs/reference/01-conventions.md`, `docs/guide/04-data-model.md`, `to_obsidian`, … +29 more
+- [`docs/guide/05-council.md`](../../../docs/guide/05-council.md) (**high** — 05 — Multi-agent council) _matched on:_ `symbol:plan`
+  - ⚠ broken refs: `06-personas.md`
+- [`docs/reference/01-conventions.md`](../../../docs/reference/01-conventions.md) (**medium** — 01 — Conventions) _matched on:_ `symbol:check`
+  - ⚠ broken refs: `_common.py`, `security.py`, `sanitize_label`, … +34 more
+- [`dummyindex/skills/gc/SKILL.md`](../../../dummyindex/skills/gc/SKILL.md) (**medium** — /dummyindex-gc / $dummyindex-gc — context-hygiene GC council sweep) _matched on:_ `symbol:done`
+  - ⚠ broken refs: `checklist.md`, `report.md`, `proposal.json`, … +2 more
+- [`docs/COMMANDS.md`](../../../docs/COMMANDS.md) (**low** — Commands) _matched on:_ `path:tests/data/skill-budget.txt, symbol:begin`
+  - ⚠ broken refs: `.caveman.json`, `.caveman/config.json`, `SubagentStart`, … +27 more
+- [`docs/guide/07-cli.md`](../../../docs/guide/07-cli.md) (**low** — 07 — CLI surface) _matched on:_ `path:tests/data/skill-budget.txt, symbol:begin`
+  - ⚠ broken refs: `.claude/settings.json`, `.caveman.json`, `.caveman/config.json`, … +75 more
+- [`CHANGELOG.md`](../../../CHANGELOG.md) (**low** — Changelog) _matched on:_ `symbol:check`
+  - ⚠ broken refs: `X.Y.ZbN`, `0.38.0b1`, `benchmarks/retrieval/RESULTS.md`, … +140 more
 - [`docs/guide/closeout.md`](../../../docs/guide/closeout.md) (**low** — Close completed work without losing its lessons) _matched on:_ `symbol:check`
-  - ⚠ broken refs: `reviewed_files`, `task_id`, `pending_verification`, … +8 more
-- [`docs/reference/01-conventions.md`](../../../docs/reference/01-conventions.md) (**low** — 01 — Conventions) _matched on:_ `symbol:_run`
-  - ⚠ broken refs: `_common.py`, `security.py`, `sanitize_label`, … +35 more
-
-_… +6 more in [`../../source-docs/INDEX.md`](../../source-docs/INDEX.md)._
+  - ⚠ broken refs: `reviewed_files`, `task_id`, `pending_verification`, … +9 more
+- [`dummyindex/skills/fleet/SKILL.md`](../../../dummyindex/skills/fleet/SKILL.md) (**low** — /dummyindex-fleet / $dummyindex-fleet — fleet-run babysitter) _matched on:_ `symbol:done`
+  - ⚠ broken refs: `RUN-MANIFEST.md`, `state.json`, `intake.json`, … +1 more
+- [`dummyindex/skills/update/SKILL.md`](../../../dummyindex/skills/update/SKILL.md) (**low** — /dummyindex-update / $dummyindex-update [&lt;version|tag&gt;] — Update (or pin) dummyindex) _matched on:_ `symbol:done`
+  - ⚠ broken refs: `0.24.0`, `v0.24.0`, `.dummyindex-files.json`, … +6 more
 

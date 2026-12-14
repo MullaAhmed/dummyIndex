@@ -33,7 +33,17 @@ def discover_doc_files(root: Path) -> tuple[Path, ...]:
                 out.add(path)
         elif path.is_dir():
             out.update(_walk(path))
-    return tuple(sorted(out))
+    # A symlink may resolve outside the repo; the reorg never edits those.
+    resolved = {p.resolve() for p in out}
+    return tuple(sorted(p for p in resolved if _inside(p, root)))
+
+
+def _inside(path: Path, root: Path) -> bool:
+    try:
+        path.relative_to(root)
+    except ValueError:
+        return False
+    return True
 
 
 def _walk(doc_dir: Path) -> list[Path]:

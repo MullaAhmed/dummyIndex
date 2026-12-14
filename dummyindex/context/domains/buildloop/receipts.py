@@ -14,6 +14,7 @@ from .checklist import (
     _flip_item_unlocked,
     _mutation_lock,
     _resolve_index,
+    checklist_root,
     find_item,
     flip_item,
     parse_checklist,
@@ -59,7 +60,7 @@ def _run_and_tick(
         raise BuildLoopError(
             "item is deferred; only a bare --check ticks it, by running its check"
         )
-    root = path.parents[3]
+    root = checklist_root(path)
     if receipt is not None:
         _validate_or_wrap(receipt, item, root)  # fail before a long run
     run = run_check(item.check, root, timeout) if must_run else None
@@ -84,6 +85,30 @@ def _run_and_tick(
             raise CheckFailedError(_failure_message(run, timeout))
         # Recording an execution does not claim the box was updated if this fails.
         return _flip_item_unlocked(path, key)
+
+
+def record_ruling(path: Path, item_id: str, ruling: str) -> None:
+    """Keep a GATE decision beside the tick record, under the checklist lock.
+
+    ``checks.json`` is keyed by task ID. A parallel wave tick writes the same
+    file, so the read-modify-write must hold the lock the tick holds.
+    """
+    stored_path = path.parent / "checks.json"
+    with _mutation_lock(path):
+        try:
+            stored = (
+                json.loads(stored_path.read_text(encoding="utf-8"))
+                if stored_path.exists()
+                else {}
+            )
+            record = stored.get(item_id, {"task_id": item_id})
+            record["gate_ruling"] = ruling
+            stored[item_id] = record
+            write_text_atomic(
+                stored_path, json.dumps(stored, indent=2, sort_keys=True) + "\n"
+            )
+        except (AttributeError, OSError, TypeError, ValueError) as exc:
+            raise BuildLoopError(f"cannot record the ruling: {exc}") from exc
 
 
 def _store(

@@ -319,3 +319,12 @@ def test_forked_transcript_is_identified_by_its_file_stem(tmp_path: Path) -> Non
     assert by_id[fork]["last_event_at"] == "2026-03-01T10:02:00.000000+00:00"
     assert "session_id_mismatch" in _codes(by_id[fork])
     assert "session_id_mismatch" not in _codes(by_id[parent])
+
+
+@pytest.mark.unit
+def test_main_session_listing_is_capped_to_newest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(sessions, "MAX_MAIN_SESSIONS", 1)
+    items = list_sessions(_stage(tmp_path), now=NOW)
+    assert len({i["session_id"] for i in items}) == 1

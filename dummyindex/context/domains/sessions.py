@@ -34,7 +34,7 @@ from typing import Any
 
 # Shared with the usage reader: the same timestamp rule and the same
 # `<session>/subagents/agent-*.jsonl` discovery, so the two cannot drift.
-from dummyindex.context.usage.transcripts import _parse_timestamp, _subagent_files
+from dummyindex.context.usage import parse_timestamp, subagent_files
 
 
 class SessionState(str, Enum):
@@ -54,6 +54,8 @@ _WHOLE_FILE_MAX = 2 * WINDOW_BYTES
 MAX_BYTES_PER_SESSION = 16 * 1024 * 1024
 META_MAX_BYTES = 64 * 1024
 MAX_SUBAGENTS_PER_SESSION = 100
+# Newest main sessions read per listing; older ones are not listed.
+MAX_MAIN_SESSIONS = 500
 
 _SUBAGENT_PREFIX = "agent-"
 _BAD_LINE = object()
@@ -102,13 +104,21 @@ def list_sessions(
     # so the root would stop matching the cwd that Claude recorded.
     root_key = _path_key(os.path.abspath(root)) if root is not None else None
     items: list[dict[str, Any]] = []
-    for main in sorted(projects_root.glob("*/*.jsonl")):
+    mains = sorted(projects_root.glob("*/*.jsonl"), key=_mtime, reverse=True)
+    for main in mains[:MAX_MAIN_SESSIONS]:
         for item in _session_items(main, now=now):
             if root_key is None or _under(item["cwd"], root_key):
                 items.append(item)
     items.sort(key=lambda it: (it["session_id"], it["agent_id"] or ""))
     items.sort(key=lambda it: it["last_event_at"] or "", reverse=True)
     return items
+
+
+def _mtime(path: Path) -> float:
+    try:
+        return path.stat().st_mtime
+    except OSError:
+        return 0.0
 
 
 # ----- main sessions and subagent children ----------------------------------
@@ -204,7 +214,7 @@ def _children(
     now: datetime,
     budget: _Budget,
 ) -> tuple[list[dict[str, Any]], bool]:
-    files = _subagent_files(main)
+    files = subagent_files(main)
     out = [
         _child_item(
             child,
@@ -403,7 +413,7 @@ def _first_str(records: Iterable[dict[str, Any]], key: str) -> str | None:
 def _timestamp_bounds(
     records: Iterable[dict[str, Any]],
 ) -> tuple[datetime | None, datetime | None]:
-    stamps = [t for t in (_parse_timestamp(r.get("timestamp")) for r in records) if t]
+    stamps = [t for t in (parse_timestamp(r.get("timestamp")) for r in records) if t]
     if not stamps:
         return None, None
     return stamps[0], stamps[-1]

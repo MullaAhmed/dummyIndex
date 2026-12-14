@@ -12,7 +12,7 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from dummyindex.context.shared.atomic_io import write_text_atomic
+from dummyindex.context.shared.atomic_io import context_write_lock, write_text_atomic
 
 from .enums import TIER_HEADINGS, MemoryTier
 from .models import RollReport, Section
@@ -51,7 +51,8 @@ def roll_tiers(
     """Roll stale sections down through the now → recent → archive tiers.
 
     Sections that survive in a tier after a roll are re-sorted newest-date-first;
-    undated sections sort last, preserving their original order.
+    undated sections sort last, preserving their original order. Holds
+    ``context_write_lock`` for the whole read-modify-write.
     """
     today = today or date.today()
     today_str = today.isoformat()
@@ -62,6 +63,16 @@ def roll_tiers(
     recent_path = mdir / MemoryTier.RECENT.value
     archive_path = mdir / MemoryTier.ARCHIVE.value
 
+    with context_write_lock(context_dir):
+        return _roll_locked(
+            (now_path, recent_path, archive_path), today_str, cutoff_ordinal
+        )
+
+
+def _roll_locked(
+    paths: tuple[Path, Path, Path], today_str: str, cutoff_ordinal: int
+) -> RollReport:
+    now_path, recent_path, archive_path = paths
     now_pre, now_secs = split_sections(read_text_or_empty(now_path))
     rec_pre, rec_secs = split_sections(read_text_or_empty(recent_path))
     arc_pre, arc_secs = split_sections(read_text_or_empty(archive_path))

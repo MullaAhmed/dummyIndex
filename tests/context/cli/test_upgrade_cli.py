@@ -13,6 +13,10 @@ from dummyindex.context.build.context_upgrade import UpgradeReport
 from dummyindex.context.build.meta import SCHEMA_VERSION
 from dummyindex.context.cli import dispatch, upgrade
 from dummyindex.context.domains.config import current_dummyindex_version
+from dummyindex.context.output.agents_md import (
+    AGENTS_BEGIN_MARKER,
+    AGENTS_END_MARKER,
+)
 from dummyindex.context.output.bootstrap import BEGIN_MARKER, END_MARKER
 
 pytestmark = pytest.mark.unit
@@ -271,3 +275,19 @@ def test_upgrade_refreshes_the_managed_claude_md_block(
 
     assert "old rule" not in path.read_text(encoding="utf-8")
     assert "CLAUDE.md managed block" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("flags", [[], ["--if-stale"]], ids=["plain", "if-stale"])
+def test_upgrade_refreshes_the_managed_agents_md_block(
+    flags: list[str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _write_meta(tmp_path, "0.0.1")
+    path = tmp_path / "AGENTS.md"
+    path.write_text(
+        f"{AGENTS_BEGIN_MARKER}\nold rule\n{AGENTS_END_MARKER}\n", encoding="utf-8"
+    )
+
+    assert dispatch(["upgrade", *flags, "--root", str(tmp_path)]) == 0
+
+    assert "old rule" not in path.read_text(encoding="utf-8")
+    assert "AGENTS.md managed block" in capsys.readouterr().out

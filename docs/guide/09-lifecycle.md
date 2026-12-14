@@ -123,8 +123,10 @@ Claude Code opens a session
 
 Two signals, **augmented — neither replaces the other**:
 
-- **mtime drift** (always on, off-git too): a source file newer than its feature's docs. **Heuristic decay** — when the agent edits a feature doc, its mtime advances past the source. The signal then goes quiet, with no stamp. This is what keeps per-feature prose honest *without* forcing a council pass on a one-doc edit.
+- **mtime drift** (always on, off-git too): a source file newer than its feature's docs. **Heuristic decay** — for a feature with no basis, an edit to a feature doc advances its mtime past the source. The signal then goes quiet, with no stamp. This keeps per-feature prose honest without a council pass on a one-doc edit.
 - **commit-anchored signals** (when an anchor exists): the two things mtime structurally cannot see. These are **new files owned by no feature** and **features awaiting enrichment**. They come from `meta.indexed_commit`..HEAD and clear only on `reconcile-stamp`. So they nudge toward the reconcile procedure rather than a one-off doc edit. Off-git, `unassigned` is empty (it needs a git diff) but `awaiting_enrichment` still works (it scans committed markers).
+
+Heuristic decay stops once a feature has a basis. A feature gets a basis at its first `reconcile-stamp --feature <id>`. After that, drift compares file hashes with the basis, so a doc edit clears nothing. After the doc update, run `dummyindex context reconcile-stamp --feature <id>`. If the file needs no doc change, run `dummyindex context drift-ack --feature <id> --path <file> --reason "<why>"`.
 
 - The shell **never rebuilds the backbone and never advances the anchor**. The report is advisory. The running session does the reconciliation. The stamp is the session's job, never a hook's. A hook stamp would silently forget un-re-enriched drift.
 - `plan-update` stays cheap: mtime stats plus, when anchored, one `git diff`.

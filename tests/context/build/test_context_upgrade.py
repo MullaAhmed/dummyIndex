@@ -33,6 +33,11 @@ from dummyindex.context.domains.equip.lifecycle.manifest import (
     write_manifest,
 )
 from dummyindex.context.domains.equip.models import EquipmentItem, EquipmentManifest
+from dummyindex.context.output.agents_md import (
+    AGENTS_BEGIN_MARKER,
+    AGENTS_END_MARKER,
+    _render_project_block,
+)
 from dummyindex.context.output.bootstrap import (
     BEGIN_MARKER,
     END_MARKER,
@@ -342,6 +347,34 @@ def test_stale_lock_is_reclaimed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 
     assert report.stamp_advanced
     assert "upgrade in progress" not in report.warnings
+
+
+@pytest.mark.unit
+def test_running_upgrade_keeps_its_lock_fresh_past_the_stale_window(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    # A slow upgrade must not look crashed: a second run would repeat its writes.
+    context_dir = _project(tmp_path)
+    _pristine_db(tmp_path, context_dir)
+    lock = context_dir / "cache" / "upgrade.lock"
+    monkeypatch.setattr(context_upgrade, "LOCK_STALE_SECONDS", 1)
+    probes: list[bool] = []
+
+    def slow_render(root, ctx):
+        time.sleep(1.5)
+        probes.append(context_upgrade._acquire_lock(lock))
+        return _as_rendered({"db": BODY}, ctx)
+
+    monkeypatch.setattr(equip_fresh, "fresh_rendered", slow_render)
+
+    upgrade_project(
+        tmp_path,
+        package_version=CLI,
+        refresh=_refresh(context_dir),
+        runner=_runner(False),
+    )
+
+    assert probes == [False]
 
 
 @pytest.mark.unit
@@ -767,12 +800,14 @@ def test_real_refresh_step_leaves_features_index_bytes_and_advances_stamp(
 # --- the CLAUDE.md managed block
 
 
-def _upgrade_with_claude_md(root: Path, content: bytes | None):
-    """Upgrade a stale project whose ``.claude/CLAUDE.md`` holds ``content``."""
+def _upgrade_with_claude_md(
+    root: Path, content: bytes | None, rel: str = ".claude/CLAUDE.md"
+):
+    """Upgrade a stale project whose guidance file ``rel`` holds ``content``."""
     context_dir = _project(root)
-    path = root / ".claude" / "CLAUDE.md"
+    path = root / rel
     if content is not None:
-        path.parent.mkdir()
+        path.parent.mkdir(exist_ok=True)
         path.write_bytes(content)
 
     def run():
@@ -802,7 +837,7 @@ def test_upgrade_rewrites_only_the_managed_block(tmp_path: Path, newline: str):
     first = run()
     after = path.read_bytes()
 
-    assert after == head + _block(generate_managed_block().rstrip()) + tail
+    assert after == head + _block(generate_managed_block().rstrip(), newline) + tail
     assert "claude-md" in first.steps
     assert first.changed
     assert "claude-md" not in run().steps
@@ -835,9 +870,7 @@ def test_upgrade_never_adds_a_managed_block(tmp_path: Path, content: bytes | Non
     [f"{BEGIN_MARKER}\nno end\n".encode(), b"\xff\xfe not utf-8\n"],
     ids=["unbalanced", "not-utf8"],
 )
-def test_upgrade_warns_on_a_claude_md_it_cannot_rewrite(
-    tmp_path: Path, content: bytes
-):
+def test_upgrade_warns_on_a_claude_md_it_cannot_rewrite(tmp_path: Path, content: bytes):
     path, run = _upgrade_with_claude_md(tmp_path, content)
 
     report = run()
@@ -845,4 +878,113 @@ def test_upgrade_warns_on_a_claude_md_it_cannot_rewrite(
     assert path.read_bytes() == content
     assert any("CLAUDE.md not refreshed" in w for w in report.warnings)
     assert report.errors == ()
+    assert report.stamp_advanced
+
+
+# --- the AGENTS.md managed block
+
+
+def _agents_block(body: str, newline: str = "\n") -> bytes:
+    text = "\n".join((AGENTS_BEGIN_MARKER, body.rstrip(), AGENTS_END_MARKER))
+    return text.replace("\n", newline).encode()
+
+
+def _upgrade_with_agents_md(root: Path, content: bytes | None, rel: str = "AGENTS.md"):
+    return _upgrade_with_claude_md(root, content, rel)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["lf", "crlf"])
+@pytest.mark.parametrize(
+    "owner", ["project", "user-auto-init", None], ids=["project", "auto", "legacy"]
+)
+def test_upgrade_rewrites_only_the_agents_block(
+    tmp_path: Path, owner: str | None, newline: str
+):
+    nl = newline.encode()
+    head = b"\xef\xbb\xbf# Mine" + nl + nl
+    tail = nl + b"user rule\t " + nl + b"no final newline"
+    old = "The user confirms every removal."
+    if owner is not None:
+        old = f"<!-- dummyindex:owner:{owner} -->\n{old}"
+    path, run = _upgrade_with_agents_md(
+        tmp_path, head + _agents_block(old, newline) + tail
+    )
+
+    first = run()
+    after = path.read_bytes()
+
+    block = _agents_block(_render_project_block(owner), newline)
+    assert after == head + block + tail
+    assert "agents-md" in first.steps
+    assert first.changed
+    assert "agents-md" not in run().steps
+    assert path.read_bytes() == after
+
+
+@pytest.mark.unit
+def test_upgrade_leaves_a_current_crlf_agents_checkout_alone(tmp_path: Path):
+    content = _agents_block(_render_project_block("project"), "\r\n")
+    path, run = _upgrade_with_agents_md(tmp_path, content)
+
+    assert "agents-md" not in run().steps
+    assert path.read_bytes() == content
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "content", [None, b"# Mine\r\nonly user text\r\n"], ids=["no-file", "no-block"]
+)
+def test_upgrade_never_adds_an_agents_block(tmp_path: Path, content: bytes | None):
+    path, run = _upgrade_with_agents_md(tmp_path, content)
+
+    report = run()
+
+    assert "agents-md" not in report.steps
+    assert not any("AGENTS.md" in w for w in report.warnings)
+    assert (path.read_bytes() if path.is_file() else None) == content
+
+
+@pytest.mark.unit
+def test_upgrade_refreshes_the_active_agents_override(tmp_path: Path):
+    path, run = _upgrade_with_agents_md(
+        tmp_path, _agents_block("old rule"), "AGENTS.override.md"
+    )
+
+    assert "agents-md" in run().steps
+    assert b"old rule" not in path.read_bytes()
+    assert not (tmp_path / "AGENTS.md").exists()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "content",
+    [f"{AGENTS_BEGIN_MARKER}\nno end\n".encode(), b"\xff\xfe not utf-8\n"],
+    ids=["unbalanced", "not-utf8"],
+)
+def test_upgrade_warns_on_an_agents_md_it_cannot_rewrite(
+    tmp_path: Path, content: bytes
+):
+    path, run = _upgrade_with_agents_md(tmp_path, content)
+
+    report = run()
+
+    assert path.read_bytes() == content
+    assert any("AGENTS.md not refreshed" in w for w in report.warnings)
+    assert report.errors == ()
+    assert report.stamp_advanced
+
+
+@pytest.mark.unit
+def test_upgrade_keeps_an_agents_block_over_the_codex_byte_budget(tmp_path: Path):
+    config = Path.home() / ".codex" / "config.toml"
+    config.parent.mkdir()
+    config.write_text("project_doc_max_bytes = 64\n", encoding="utf-8")
+    content = _agents_block("old rule")
+    path, run = _upgrade_with_agents_md(tmp_path, content)
+
+    report = run()
+
+    assert path.read_bytes() == content
+    assert any("project_doc_max_bytes" in w for w in report.warnings)
     assert report.stamp_advanced

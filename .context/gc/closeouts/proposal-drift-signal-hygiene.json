@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/maintenance, session-memory).",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it (.context/features/maintenance, session-memory)."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:drift-signal-hygiene"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "drift-signal-hygiene",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "0ab743f7124a542aa88e105d1bf7b8e8fe4dff0561fad72345886a0342316e97",
+    "plan.md": "708eafd32f7818adfdfffbe9abb38e31981316d7413b6d63dce69bf0af4326ec",
+    "proposal.json": "834ffb7f634f55d870c27529471e6aaaf8e8aa4a70cefa34fe1b91c976d8a5d8",
+    "spec.md": "6377ae0815fc3a176034a67c9ec5710f731c8e8cf7039e25229fe8598908a988"
+  }
+}

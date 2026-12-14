@@ -178,6 +178,14 @@ def _built_refresh(project_root: Path) -> RefreshResult:
     return RefreshResult(context_dir=project_root / ".context", written=())
 
 
+def finish_full_build(project_root: Path) -> None:
+    """Run the upgrade step after a full build wrote the index.
+
+    Public entry for ``context init``: ``build_all`` already stamped the index.
+    """
+    _upgrade_step(project_root, _built_refresh(project_root))
+
+
 def _upgrade_step(project_root: Path, refresh: RefreshResult | None) -> None:
     """Bring ``.context/`` (incl. equip-generated tools) to the installed CLI.
 

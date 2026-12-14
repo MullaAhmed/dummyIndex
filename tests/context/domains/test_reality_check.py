@@ -1130,3 +1130,25 @@ def test_meta_root_anchor_resolves_dotted_spelling(
     (feat / "plan.md").write_text("See `HEAD_FILE.py:2`.\n", encoding="utf-8")
     report = reality_check_feature(ctx, "community-0")
     assert report.verified == 1
+
+
+def test_trusted_repo_root_computed_once_per_feature(
+    fake_context: Path, monkeypatch
+) -> None:
+    from dummyindex.context.domains.reality_check import verify
+
+    calls: list[Path] = []
+    real = verify._trusted_repo_root
+
+    def spy(context_dir: Path) -> Path:
+        calls.append(context_dir)
+        return real(context_dir)
+
+    monkeypatch.setattr(verify, "_trusted_repo_root", spy)
+    feat = fake_context / ".context" / "features" / "community-0"
+    (feat / "implementation.md").write_text(
+        "`run` calls `helper`.\n`run` calls `other_fn`.\n`run` calls `third_fn`.\n",
+        encoding="utf-8",
+    )
+    reality_check_feature(fake_context / ".context", "community-0")
+    assert len(calls) == 1

@@ -29,9 +29,11 @@
     "dummyindex/context/usage/models.py",
     "dummyindex/skills/audit/closeout.md",
     "tests/context/domains/audit/test_audit_domain.py",
+    "tests/context/domains/audit/test_resolve_model_config.py",
     "tests/context/domains/equip/test_equip.py",
     "tests/context/domains/equip/test_equip_manifest_v3.py",
-    "tests/context/domains/test_config.py"
+    "tests/context/domains/test_config.py",
+    "tests/test_skills_audit_model.py"
   ],
   "flow_ids": [],
   "kind": "community",
@@ -238,6 +240,7 @@
     "test_config_test_onboard_without_platform_preserves_legacy_hook_default",
     "test_config_test_read_config_derives_wired_from_toml",
     "test_config_test_read_config_falls_back_to_json_on_invalid_toml",
+    "test_config_test_read_config_hides_a_retired_toml_skill",
     "test_config_test_read_config_raises_on_malformed_json",
     "test_config_test_read_config_returns_none_when_absent",
     "test_config_test_reconcile_default_plugins_codex_is_byte_identical_noop",
@@ -367,6 +370,7 @@
     "test_equip_test_verify_skill_uses_portable_agent_skills_frontmatter",
     "test_equip_write_files_map",
     "test_equip_write_map_paths",
+    "test_skills_audit_model_test_audit_skill_asks_for_a_model_only_when_the_cli_needs_one",
     "workspace_audit_dir",
     "workspace_audits_root",
     "workspace_description_template",

@@ -1,0 +1,16 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "db43a2aa3a41547e640dfffb289650d639861b73",
+    "plan.md": "7fa3ef0867a3eb7bd3ce90ac4e2ee58dfa1377d7",
+    "spec.md": "c3babb742a1788f0164c65a2eb389595a2bb04ad"
+  },
+  "feature_id": "context-query",
+  "files": {
+    "dummyindex/context/cli/query.py": "7ca0a3b3e032b9a83eea08cae1bde99ccbf5ed6f",
+    "dummyindex/context/domains/query.py": "a6e6fab223862b108a0d21b53f2c7086099231e7",
+    "tests/context/domains/test_query.py": "298ac2190784973a70989c08484ed01a6c45f94f",
+    "tests/eval/test_retrieval_eval.py": "ec5f45ea2b204de4c81291b04c8a09c2db613b48"
+  },
+  "verified_commit": "1f87427403cda837c7d94ce38154f648a0051f21"
+}

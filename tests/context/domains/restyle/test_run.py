@@ -392,6 +392,31 @@ def test_stamp_bad_style_ratchet_writes_nothing(ctx: Path, unique_runs: None) ->
 
 
 @pytest.mark.unit
+def test_stamp_meta_write_failure_restores_the_ratchets(
+    ctx: Path, unique_runs: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    begin(ctx, all_units=True, max_units=None, force=False)
+    path = ctx / "conventions" / "testing.md"
+    path.write_text(
+        BASE_TESTING.replace("doesn't", "does not")
+        + "The tool also writes a log file in the cache folder.\n",
+        encoding="utf-8",
+    )
+    _finish_all(ctx)
+    protected = ("doc-budget.txt", "meta.json")
+    before = {rel: (ctx / rel).read_bytes() for rel in protected}
+
+    def disk_full(*_args: object, **_kwargs: object) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(restyle_run, "write_meta", disk_full)
+    with pytest.raises(RestyleRunError, match="disk full"):
+        stamp(ctx)
+
+    assert {rel: (ctx / rel).read_bytes() for rel in protected} == before
+
+
+@pytest.mark.unit
 def test_force_max_units_after_full_stamp_restarts_first_unit(
     ctx: Path, unique_runs: None
 ) -> None:

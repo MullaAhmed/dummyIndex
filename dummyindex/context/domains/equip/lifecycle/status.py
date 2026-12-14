@@ -24,6 +24,7 @@ from dummyindex.context.shared.atomic_io import write_text_atomic
 from ..constants import EQUIP_SENTINEL
 from ..enums import EquipmentSource, ItemState
 from ..errors import ResetError
+from ..generate.grounding import contained_path
 from ..generate.render import set_frontmatter_version
 from ..models import EquipmentItem, EquipmentManifest
 from .hashing import content_hash
@@ -226,6 +227,11 @@ def refresh(
         if not is_lifecycle_managed(item):
             new_items.append(item)
             continue
+        # A manifest path outside the equipment roots is never ours to write.
+        if contained_path(root, item.path) is None:
+            skipped_missing.append(item.name)
+            new_items.append(item)
+            continue
         state = classify_item(root, item)
         fresh = fresh_renders.get(item.name)
         # User-owned (USER_MODIFIED / CUSTOMIZED / INVARIANT_BROKEN): skip
@@ -322,10 +328,15 @@ def reset(
     target_item = next((i for i in manifest.items if i.name == name), None)
     if target_item is None or not is_lifecycle_managed(target_item):
         raise ResetError(f"no resettable generated item named {name!r}")
+    target = contained_path(root, target_item.path)
+    if target is None:
+        raise ResetError(
+            f"item {name!r} path {target_item.path!r} is outside the equipment roots"
+        )
 
     bumped = bump(target_item.version, "minor")
     out = set_frontmatter_version(fresh_render, bumped)
-    write_text_atomic(root / target_item.path, out)
+    write_text_atomic(target, out)
     from ..identity import capability_metadata
 
     extra: dict = {}
@@ -365,6 +376,10 @@ def uninstall(
     # File-backed items (generated + vendored): remove PRISTINE, keep USER_MODIFIED.
     for item in manifest.items:
         if not (is_lifecycle_managed(item) or is_vendored_file(item)):
+            continue
+        # Outside the equipment roots: keep and report, never delete.
+        if contained_path(root, item.path) is None:
+            skipped_user.append(item.name)
             continue
         state = classify_item(root, item)
         # User-owned (incl. CUSTOMIZED / INVARIANT_BROKEN): keep the file, report it.

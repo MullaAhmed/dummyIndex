@@ -6,16 +6,14 @@ import json
 import sys
 from pathlib import Path
 
+from dummyindex.context.shared.atomic_io import context_write_lock
+
 from .common import parse_path_and_root, resolve_context_root
 from .migrate import migrate_legacy_layout
 
 
 def run(args: list[str]) -> int:
-    from dummyindex.context.domains.features import (
-        rebuild_features_graph,
-        refresh_features_index_md,
-    )
-    from dummyindex.context.output.docs import refresh_index_md
+    from dummyindex.context.domains.features.errors import FeatureRenameError
 
     scope, explicit_root, rest = parse_path_and_root(args)
     if rest:
@@ -32,6 +30,25 @@ def run(args: list[str]) -> int:
             file=sys.stderr,
         )
         return 2
+
+    try:
+        with context_write_lock(context_dir):
+            _refresh(context_dir, out_root)
+    except TimeoutError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except FeatureRenameError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _refresh(context_dir: Path, out_root: Path) -> None:
+    from dummyindex.context.domains.features import (
+        rebuild_features_graph,
+        refresh_features_index_md,
+    )
+    from dummyindex.context.output.docs import refresh_index_md
 
     # --- v0.6+ migration: old `.context/graph/` and oversized CLAUDE.md
     migrate_legacy_layout(context_dir, out_root)
@@ -62,7 +79,6 @@ def run(args: list[str]) -> int:
             print(f"  + rebuilt    {graph_html}")
         except FileNotFoundError:
             pass
-    return 0
 
 
 def _is_curated(scan_path: Path) -> bool:

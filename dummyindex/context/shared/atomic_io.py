@@ -6,6 +6,7 @@ Lives in the shared layer, so every context module can import it.
 from __future__ import annotations
 
 import os
+import re
 import stat
 import time
 from collections.abc import Iterator
@@ -30,6 +31,15 @@ def context_write_lock(
     while True:
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except PermissionError as exc:
+            # Windows only: a `.lock` that is mid-delete raises this, not
+            # FileExistsError. Treat as busy; the timeout still applies.
+            if os.name != "nt":
+                raise
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"cannot create {lock}; retry later") from exc
+            time.sleep(0.05)
+            continue
         except FileExistsError:
             try:
                 age = time.time() - lock.stat().st_mtime
@@ -117,6 +127,23 @@ def write_text_atomic(path: Path, text: str) -> None:
     :func:`normalize_eof_newline` *after* writing.
     """
     replace_bytes(path, text.encode("utf-8"))
+
+
+def write_text_unless_stamp_only(path: Path, text: str, stamp: re.Pattern[str]) -> None:
+    """:func:`write_text_atomic`, skipped when only the ``stamp`` match differs.
+
+    Keeps a no-op refresh from dirtying tracked files. Line endings are ignored,
+    so a CRLF checkout of the same content is not rewritten.
+    """
+    try:
+        old = path.read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        old = None
+    if old is not None and stamp.sub("", old.replace("\r\n", "\n")) == stamp.sub(
+        "", text
+    ):
+        return
+    write_text_atomic(path, text)
 
 
 def normalize_eof_newline(path: Path) -> bool:

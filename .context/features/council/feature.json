@@ -81,7 +81,10 @@
     "log_logentry_to_dict",
     "log_read_log",
     "log_scan_last_matching",
+    "ops_locked",
     "ops_merge_feature",
+    "ops_rebuild_index_files",
+    "ops_regen_docs",
     "ops_remove_flow",
     "ops_rename_feature",
     "ops_rewrite_scan",
@@ -262,6 +265,7 @@
     "tests/context/domains/audit/test_audit_domain.py",
     "tests/context/domains/test_council_batch.py",
     "tests/context/domains/test_council_cli.py",
+    "tests/context/domains/test_council_log_integrity.py",
     "tests/context/domains/test_dev_pick.py",
     "tests/context/domains/test_log_scan.py"
   ],

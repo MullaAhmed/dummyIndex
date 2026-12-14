@@ -1,0 +1,37 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "concerns.md": "92dab6a71e4199a297504683ffbf6837a1574c40",
+    "plan.md": "2969fb596e757b5a8d839d68a2be56507cda08a4",
+    "spec.md": "6a9f3f1d63912fbda8d5b87ef747e2fc4a4a59ec"
+  },
+  "feature_id": "toolkit-facade",
+  "files": {
+    "dummyindex/context/cli/toolkit.py": "3552f41b6e40e2206dc90a6878cc3d522127d830",
+    "dummyindex/context/domains/toolkit/__init__.py": "60120fae7a98cca1a33ba97b8176420d0773a7ad",
+    "dummyindex/context/domains/toolkit/bundle.py": "e51bbfce9fc2dc38d8f0f6c86fd22879dea9910c",
+    "dummyindex/context/domains/toolkit/constants.py": "65a0a8dfe811d223a0fd4b909283eb5fb9b9ff5c",
+    "dummyindex/context/domains/toolkit/errors.py": "fc47803821494233d6ffd5fb885ee57020552651",
+    "dummyindex/context/domains/toolkit/facade.py": "9541e8d444dc68550f8a1bd81bd00b0bc0bd25fd",
+    "dummyindex/context/domains/toolkit/host.py": "802ace263d61fe1c83395de919029284146addc1",
+    "dummyindex/context/domains/toolkit/install.py": "bd63e990d75df61f9d1125ffd3c97b8400c0cac7",
+    "dummyindex/context/domains/toolkit/items.py": "c7cdf841a16075c1f5a0159dd3071a4d14e5221b",
+    "dummyindex/context/domains/toolkit/listing.py": "d66213cd61c51af9a8d09bcb922a35383ce183cb",
+    "dummyindex/context/domains/toolkit/mutate.py": "958d0f11acc34ab46518f507122ae0519c43590d",
+    "dummyindex/context/domains/toolkit/paths.py": "500364cc2af26f05ade786f163c5435b9607e54d",
+    "dummyindex/context/domains/toolkit/source.py": "be16d56142dcec489f3db51e510815fc946881c4",
+    "tests/context/cli/test_toolkit_cli.py": "ddc8306939908409825f0b3a8ba8eb1822df58a6",
+    "tests/context/domains/toolkit/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tests/context/domains/toolkit/conftest.py": "2df1ce82aa7d770e4fd30d16cf3b52e3c720c9ff",
+    "tests/context/domains/toolkit/helpers.py": "8ca60c239fce9aa2d577eaa9375f029ab9e79976",
+    "tests/context/domains/toolkit/schema_check.py": "f2fa32e2937a218f40b01c4a02fc8ff37eee7d5a",
+    "tests/context/domains/toolkit/test_containment.py": "8af55b94e1540000e6429721ea6cec569b789c7d",
+    "tests/context/domains/toolkit/test_gitignore_guard.py": "4d68f8bf1deebc5cbfcedccf4b57e029311a7696",
+    "tests/context/domains/toolkit/test_install.py": "6a239adafac9813d4ddb0b0083231ea2632a7d85",
+    "tests/context/domains/toolkit/test_mutations.py": "b92e9436ef1f649de3dab9ef60dbbedfe2004f15",
+    "tests/context/domains/toolkit/test_schemas.py": "8853b44ef5b78cd2112abc4dab274641e618b062",
+    "tests/context/domains/toolkit/test_source.py": "6280639004ba0159112f7cb97f62ad3d2993e758",
+    "tests/context/domains/toolkit/test_tree_snapshot.py": "a2d08019de1822c43f7f5605a92c6e0d74c0ac1d"
+  },
+  "verified_commit": "cdc669b152625b2fc276a35f3366e0ef33d18cba"
+}

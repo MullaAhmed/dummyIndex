@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Implemented; the work is in the code and the curated feature docs record it. Routing facts moved to .context/features/build-loop/plan.md in 34721098.",
+    "spec.md": "spec.md: Implemented; the work is in the code and the curated feature docs record it. Routing facts moved to .context/features/build-loop/plan.md in 34721098."
+  },
+  "disposition": "completed",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:build-dispatch-fanout-fix"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "build-dispatch-fanout-fix",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "98613597c4efc5cc48c541d712ebbdea7c94c6af9846b13553b1e81e3f9bd1a1",
+    "plan.md": "fa234b62ef7586c8eab3928960713c6b8e80580bfe72e61b30cd2614f52d5ded",
+    "proposal.json": "68bb85c4883b1da384b158f0227e26b45c4d1d1577ed841f3ecc4722ff151584",
+    "spec.md": "c60690875b654e72e24014ba8e4f31e5889b6803116f91eedbb54a4af16557c3"
+  }
+}

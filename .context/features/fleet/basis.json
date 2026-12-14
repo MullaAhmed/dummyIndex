@@ -1,0 +1,16 @@
+{
+  "basis_version": 2,
+  "docs": {
+    "spec.md": "5acd3dc8ba8db7cc5df6d8b00b70d00dd1ac55e3"
+  },
+  "feature_id": "fleet",
+  "files": {
+    "dummyindex/context/cli/fleet.py": "372e5eb8b5f2b8118903e2a6cc76a4b88f5c0a0a",
+    "dummyindex/context/domains/fleet.py": "f29c2cdca9bd8884bbf17ccd3a0fa3d94423e025",
+    "dummyindex/context/domains/fleetrun.py": "19cbb516f8a36cc3e61a49afa070a26733cdbd71",
+    "tests/context/cli/test_fleet_cli.py": "27810bf2c79c6e378d741a8aef1dee49032768a0",
+    "tests/context/domains/test_fleet.py": "605c7182101b7dcaa3ff394e749d0677fae04dee",
+    "tests/context/domains/test_fleetrun.py": "f1665afd841a71a81112b8ac85f5ea5b8ca50293"
+  },
+  "verified_commit": "ddb151c74e46907f63927afeafb1cc5a579eea39"
+}

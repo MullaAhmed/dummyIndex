@@ -107,11 +107,12 @@ def test_requirements_verb_documented_in_help_and_docs(verb: RequirementsVerb) -
     [
         "dummyindex context upgrade --if-stale",
         "dummyindex context gc delete --kind equipment",
+        "dummyindex context gc delete --kind council",
     ],
-    ids=["upgrade-if-stale", "gc-delete-equipment"],
+    ids=["upgrade-if-stale", "gc-delete-equipment", "gc-delete-council"],
 )
 def test_upgrade_and_equipment_delete_documented_in_help_and_docs(command: str) -> None:
-    """`upgrade --if-stale` and `gc delete --kind equipment` appear in help and both docs."""
+    """`upgrade --if-stale` and the `gc delete` kinds appear in help and both docs."""
     from dummyindex.context.cli.help import usage_for
 
     assert command in _CLI_GUIDE.read_text(encoding="utf-8")

@@ -202,3 +202,25 @@ def test_id_remap_does_not_mutate_cached_dicts(tmp_path, monkeypatch):
     returned_ids = {n["id"] for n in out["nodes"]}
     assert new_id in returned_ids
     assert old_id not in returned_ids
+
+
+# --- collect_files covers every extension the dispatch table handles
+
+
+@pytest.mark.unit
+def test_collect_files_includes_every_dispatched_extension(tmp_path):
+    names = [
+        "a.ex",
+        "b.exs",
+        "c.jl",
+        "d.vue",
+        "e.svelte",
+        "f.dart",
+        "g.v",
+        "h.sv",
+    ]
+    for name in names:
+        (tmp_path / name).write_text("x\n", encoding="utf-8")
+
+    found = {p.name for p in collect_files(tmp_path)}
+    assert found == set(names)

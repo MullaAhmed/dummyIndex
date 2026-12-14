@@ -1,0 +1,30 @@
+{
+  "discarded": {
+    "plan.md": "plan.md: Shipped (behavior_gate.py, behavior_arms.py, memory/miner). The open guidance-arm gap is in .context/features/behavior-gate/concerns.md.",
+    "spec.md": "spec.md: Shipped (behavior_gate.py, behavior_arms.py, memory/miner). The open guidance-arm gap is in .context/features/behavior-gate/concerns.md."
+  },
+  "disposition": "superseded",
+  "evidence": [],
+  "items": {},
+  "kind": "proposal",
+  "ownership": {
+    "changed_paths": [],
+    "reconciled_paths": [],
+    "session_id": null,
+    "task_id": "proposals:repo-adoptions-ponytail-headroom"
+  },
+  "pending_verification": [],
+  "resolved_verification": {},
+  "schema_version": 1,
+  "slug": "repo-adoptions-ponytail-headroom",
+  "source_commit": "34721098001b073906d8f10304e9b134cddedb41",
+  "state": "implemented",
+  "superseded": {},
+  "transfers": [],
+  "workspace_files": {
+    "checklist.md": "d9c0062fab00fb5c2abc6c979ae964ad2d006695992671842d8a8db3ca5df1bb",
+    "plan.md": "e448ea75c34e01c4a1ad3893b554ec47b8996cd33e00da02b6f14f840febe943",
+    "proposal.json": "11069397cea2b4ab7d3dda6d41a1e96a905c3d1c916880e02749dd5d6dca114b",
+    "spec.md": "d2d86d9e23bbd294ad4ac2aafbb0dec846591b19a9d23920be31f2b0a23fbbb6"
+  }
+}

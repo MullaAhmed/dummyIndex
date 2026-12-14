@@ -1,4 +1,4 @@
-"""Hard gate: block/pass decisions, bypass handling and fail-open paths."""
+"""Warn-only gate: the prompt always passes; unmet rows warn, bypass mutes."""
 
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ from dummyindex.context.domains.requirements import (
     write_requirements,
 )
 from dummyindex.context.domains.requirements import gate as gate_mod
+from dummyindex.context.domains.requirements.check import CLI_FIX
 from dummyindex.context.domains.requirements.constants import (
     BYPASS_ENV,
     BYPASS_REL,
@@ -80,16 +81,32 @@ def _unmet_project(project: Path, config_dir: Path) -> None:
 
 
 @pytest.mark.unit
-def test_unmet_blocks_with_fix_and_bypass_hint(project, config_dir):
+def test_unmet_warns_with_fix_and_mute_hint_never_blocks(project, config_dir):
     _unmet_project(project, config_dir)
     out = json.loads(_run(project, config_dir, _prompt("implement the thing")))
-    assert out["decision"] == "block"
-    reason = out["reason"]
-    assert PLUGIN in reason
-    assert f"/plugin install {PLUGIN}" in reason
-    assert "dummyindex context requirements sync" in reason
-    assert "dummyindex context requirements bypass --hours N" in reason
-    assert BYPASS_ENV in reason
+    assert "decision" not in out
+    text = out["hookSpecificOutput"]["additionalContext"]
+    assert out["systemMessage"] == text
+    assert PLUGIN in text
+    assert f"/plugin install {PLUGIN}" in text
+    assert "dummyindex context requirements sync" in text
+    assert CLI_FIX in text
+    assert "dummyindex context requirements bypass --hours N" in text
+    assert BYPASS_ENV in text
+
+
+@pytest.mark.unit
+def test_version_mismatch_warns_with_cli_fix_never_blocks(
+    project, config_dir, monkeypatch
+):
+    _config(project)
+    row = _row(_S.VERSION_MISMATCH, "dummyindex-cli", "need >=9", CLI_FIX)
+    monkeypatch.setattr(gate_mod, "check_requirements", lambda *a, **k: (row,))
+    out = json.loads(_run(project, config_dir, _prompt("hello")))
+    assert "decision" not in out
+    text = out["systemMessage"]
+    assert "dummyindex-cli" in text and "need >=9" in text
+    assert text.count(CLI_FIX) == 2  # the row's fix and the outdated-CLI line
 
 
 @pytest.mark.unit
@@ -122,10 +139,11 @@ def test_exempt_prompts_pass_without_output(project, config_dir, prompt):
 
 
 @pytest.mark.unit
-def test_malformed_stdin_is_gated_like_a_normal_prompt(project, config_dir):
+def test_malformed_stdin_warns_like_a_normal_prompt(project, config_dir):
     _unmet_project(project, config_dir)
     out = json.loads(_run(project, config_dir, "not json at all"))
-    assert out["decision"] == "block"
+    assert "decision" not in out
+    assert PLUGIN in out["systemMessage"]
 
 
 @pytest.mark.unit
@@ -143,16 +161,15 @@ def test_internal_error_passes_with_warning(project, config_dir, monkeypatch):
 
 
 @pytest.mark.unit
-def test_unknown_row_passes_with_warning(project, config_dir):
+def test_unknown_row_passes_silently(project, config_dir):
+    # `requirements check` exits 0 on unknown; a dev build must not warn every prompt.
     _config(project, (PluginRequirement(id=PLUGIN),))
     _enable = config_dir / "settings.json"
     _enable.write_text(json.dumps({"enabledPlugins": {PLUGIN: True}}), encoding="utf-8")
     registry = config_dir / "plugins" / "installed_plugins.json"
     registry.parent.mkdir(parents=True)
     registry.write_text("{broken", encoding="utf-8")
-    out = json.loads(_run(project, config_dir, _prompt("hello")))
-    assert "decision" not in out
-    assert "not verified" in out["hookSpecificOutput"]["additionalContext"]
+    assert _run(project, config_dir, _prompt("hello")) == ""
     assert not (project / OK_MARKER_REL).exists()
 
 
@@ -165,20 +182,16 @@ def test_invalid_config_passes_with_warning(project, config_dir):
 
 
 @pytest.mark.unit
-def test_valid_bypass_file_passes_with_warning(project, config_dir):
+def test_valid_bypass_file_mutes_warning(project, config_dir):
     _unmet_project(project, config_dir)
     write_bypass(project, 2, now=NOW)
-    out = json.loads(_run(project, config_dir, _prompt("hello")))
-    assert "decision" not in out
-    assert "bypass" in out["hookSpecificOutput"]["additionalContext"]
+    assert _run(project, config_dir, _prompt("hello")) == ""
 
 
 @pytest.mark.unit
-def test_bypass_env_var_passes_with_warning(project, config_dir):
+def test_bypass_env_var_mutes_warning(project, config_dir):
     _unmet_project(project, config_dir)
-    out = json.loads(_run(project, config_dir, _prompt("hello"), env={BYPASS_ENV: "1"}))
-    assert "decision" not in out
-    assert "bypass" in out["hookSpecificOutput"]["additionalContext"]
+    assert _run(project, config_dir, _prompt("hello"), env={BYPASS_ENV: "1"}) == ""
 
 
 @pytest.mark.unit
@@ -186,38 +199,45 @@ def test_expired_bypass_file_is_ignored(project, config_dir):
     _unmet_project(project, config_dir)
     write_bypass(project, 1, now=NOW - timedelta(hours=5))
     out = json.loads(_run(project, config_dir, _prompt("hello")))
-    assert out["decision"] == "block"
+    assert PLUGIN in out["systemMessage"]
 
 
 @pytest.mark.unit
 def test_bypass_env_other_than_one_is_ignored(project, config_dir):
     _unmet_project(project, config_dir)
     out = json.loads(_run(project, config_dir, _prompt("hello"), env={BYPASS_ENV: "0"}))
-    assert out["decision"] == "block"
+    assert PLUGIN in out["systemMessage"]
 
 
 @pytest.mark.unit
-def test_gate_decision_blocks_only_on_missing_or_mismatch():
-    rows = (_row(_S.VERSION_MISMATCH, "a"), _row(_S.SATISFIED, "b"))
-    decision = gate_decision(rows, prompt="hi", bypass=False)
-    assert decision.block is True
-    assert "a" in decision.reason
+@pytest.mark.parametrize("status", [_S.MISSING, _S.VERSION_MISMATCH])
+def test_gate_decision_warns_on_every_unmet_status(status):
+    rows = (_row(status, "a", fix="do-a"), _row(_S.SATISFIED, "b"))
+    warning = gate_decision(rows, prompt="hi", bypass=False).warning
+    assert warning and "a is " + status.value in warning and "Fix: do-a" in warning
+    assert "b is" not in warning
 
 
 @pytest.mark.unit
-def test_gate_decision_soft_rows_warn_not_block():
-    rows = (_row(_S.UNKNOWN, "a"), _row(_S.INVALID, "b"))
-    decision = gate_decision(rows, prompt="hi", bypass=False)
-    assert decision.block is False
-    assert decision.warning
+@pytest.mark.parametrize("status", [_S.UNKNOWN, _S.INVALID])
+def test_gate_decision_ignores_rows_that_prove_no_gap(status):
+    rows = (_row(status, "a"), _row(_S.SATISFIED, "b"))
+    assert gate_decision(rows, prompt="hi", bypass=False).warning is None
 
 
 @pytest.mark.unit
-def test_gate_decision_exempt_prompt_has_no_warning_even_when_unmet():
+def test_gate_decision_satisfied_rows_have_no_warning():
+    rows = (_row(_S.SATISFIED, "a"),)
+    assert gate_decision(rows, prompt="hi", bypass=False).warning is None
+
+
+@pytest.mark.unit
+def test_gate_decision_bypass_or_exempt_prompt_has_no_warning_when_unmet():
     rows = (_row(_S.MISSING, "a"),)
-    decision = gate_decision(rows, prompt="  /plugin install x", bypass=True)
-    assert decision.block is False
-    assert decision.warning is None
+    assert gate_decision(rows, prompt="hi", bypass=True).warning is None
+    assert (
+        gate_decision(rows, prompt="  /plugin install x", bypass=False).warning is None
+    )
 
 
 @pytest.mark.unit
@@ -257,16 +277,23 @@ def test_write_bypass_rejects_out_of_range(project, hours):
 
 
 @pytest.mark.unit
-def test_write_ok_marker_creates_file(project):
-    write_ok_marker(project)
-    assert (project / OK_MARKER_REL).is_file()
+def test_write_ok_marker_records_the_cli_version(project):
+    write_ok_marker(project, "0.39.0")
+    assert (project / OK_MARKER_REL).read_text(encoding="utf-8") == "ok 0.39.0\n"
+
+
+@pytest.mark.unit
+def test_met_gate_marks_ok_for_the_running_cli_version(project, config_dir):
+    _config(project)
+    assert _run(project, config_dir, _prompt("hello")) == ""
+    assert (project / OK_MARKER_REL).read_text(encoding="utf-8") == "ok 0.39.0\n"
 
 
 @pytest.mark.unit
 def test_ok_marker_write_failure_is_silent(project, config_dir, monkeypatch):
     _config(project)
 
-    def read_only(_project_root):
+    def read_only(_project_root, _cli_version):
         raise PermissionError("cache is read-only")
 
     monkeypatch.setattr(gate_mod, "write_ok_marker", read_only)

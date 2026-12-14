@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from dummyindex.context.cli import dispatch
+from dummyindex.context.domains.council import append_log, is_stage_complete
 from dummyindex.context.domains.proposals.retirement import workspace_inventory
 
 _SESSION_ENV = "CLAUDE_CODE_SESSION_ID"
@@ -1345,3 +1347,190 @@ def test_delete_kind_root_by_path_exits_nonzero(
     assert code == 2
     assert "whole workspace" in capsys.readouterr().err
     assert root.is_dir()
+
+
+# ----- gc delete --kind council ----------------------------------------------
+
+_COUNCIL_LOG = "_council-log.json"
+
+
+def _write_council(context_dir: Path, feature: str, *, log: bool = False) -> Path:
+    council = context_dir / "features" / feature / "council"
+    council.mkdir(parents=True)
+    (council / "01-dev-draft.md").write_text("draft\n", encoding="utf-8")
+    if log:
+        (context_dir / ".gitignore").write_text(f"{_COUNCIL_LOG}\n", encoding="utf-8")
+        append_log(
+            context_dir / "features",
+            feature_id=feature,
+            stage=1,
+            agent="dev",
+            status="complete",
+        )
+    return council
+
+
+def _council_args(tmp_path: Path, slug: str, *extra: str) -> list[str]:
+    return [
+        "gc",
+        "delete",
+        "--kind",
+        "council",
+        "--slug",
+        slug,
+        "--root",
+        str(tmp_path),
+        *extra,
+    ]
+
+
+@pytest.mark.parametrize("feature", ["build-loop", "my_feat", "council"])
+def test_delete_council_takes_every_slug_status_prints(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], feature: str
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, feature)
+    spec = council.parent / "spec.md"
+    spec.write_text("spec\n", encoding="utf-8")
+    audit = _write_audit(context_dir, feature)  # same slug, never touched
+    _commit_all(tmp_path)
+    assert dispatch(["gc", "status", "--json", "--root", str(tmp_path)]) == 0
+    rows = json.loads(capsys.readouterr().out)["candidates"]
+    (slug,) = [r["slug"] for r in rows if r["kind"] == "council"]
+
+    assert dispatch(_council_args(tmp_path, slug)) == 0
+    assert f"would delete council --slug {feature}" in capsys.readouterr().out
+    assert council.is_dir()
+
+    assert dispatch(_council_args(tmp_path, slug, "--yes")) == 0
+    assert not council.exists()
+    assert spec.is_file() and audit.is_dir()
+
+
+def test_delete_council_keeps_the_stage_log(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f", log=True)
+    _commit_all(tmp_path)
+
+    assert dispatch(_council_args(tmp_path, "f")) == 0
+    out = capsys.readouterr().out
+    assert f"keeps {_COUNCIL_LOG}" in out
+    assert "not recoverable from git" not in out
+
+    assert dispatch(_council_args(tmp_path, "f", "--yes")) == 0
+    assert [p.name for p in council.iterdir()] == [_COUNCIL_LOG]
+    assert is_stage_complete(context_dir / "features", "f", 1)
+
+    capsys.readouterr()
+    assert dispatch(_council_args(tmp_path, "f", "--yes")) == 0
+    assert "nothing to delete" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("log", [False, True])
+def test_delete_council_auto_restores_from_git(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], log: bool
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f", log=log)
+    sha = _commit_all(tmp_path)
+
+    assert dispatch(_council_args(tmp_path, "f", "--auto")) == 0
+
+    assert not (council / "01-dev-draft.md").exists()
+    rel = ".context/features/f/council"
+    assert f"git restore --source={sha} -- {rel}" in capsys.readouterr().out
+    _git(tmp_path, "restore", f"--source={sha}", "--", rel)
+    assert (council / "01-dev-draft.md").is_file()
+
+
+@pytest.mark.parametrize("extra_file", ["02-uncommitted.md", "01-dev-draft.md"])
+def test_delete_council_auto_refuses_what_git_cannot_restore(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], extra_file: str
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f")
+    _write_audit(context_dir, "f")
+    _commit_all(tmp_path)
+    (council / extra_file).write_text("changed\n", encoding="utf-8")
+
+    assert dispatch(_council_args(tmp_path, "f", "--auto")) == 2
+
+    err = capsys.readouterr().err
+    assert "not committed and clean" in err
+    assert "--yes" in err and "receipt" not in err
+    assert (council / extra_file).is_file()
+
+
+def test_delete_council_untracked_needs_allow_untracked(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f")
+
+    assert dispatch(_council_args(tmp_path, "f", "--yes")) == 0
+    assert "refused" in capsys.readouterr().out
+    assert council.is_dir()
+
+    assert dispatch(_council_args(tmp_path, "f", "--yes", "--allow-untracked")) == 0
+    assert not council.exists()
+
+
+@pytest.mark.parametrize("slug", ["_scratch", ".", "..", "../f", "F", " f", "a.b"])
+def test_delete_council_rejects_a_bad_slug(tmp_path: Path, slug: str) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f")
+    scratch = _write_council(context_dir, "_scratch")
+
+    args = _council_args(tmp_path, slug, "--yes", "--allow-untracked")
+    assert dispatch(args) == 2
+    assert council.is_dir() and scratch.is_dir()
+
+
+def test_delete_council_rejects_path(tmp_path: Path) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f")
+
+    args = ["gc", "delete", "--kind", "council", "--path", str(council)]
+    assert dispatch([*args, "--root", str(tmp_path), "--yes"]) == 2
+    assert council.is_dir()
+
+
+@pytest.mark.parametrize("linked", ["features/f", "features/f/council"])
+def test_delete_council_rejects_a_linked_dir(tmp_path: Path, linked: str) -> None:
+    context_dir = _init_repo(tmp_path)
+    outside = tmp_path / "outside"
+    leaf = outside / "council" if linked == "features/f" else outside
+    leaf.mkdir(parents=True)
+    (leaf / "keep.md").write_text("keep\n", encoding="utf-8")
+    link = context_dir / linked
+    link.parent.mkdir(parents=True, exist_ok=True)
+    _link_dir(link, outside)
+
+    args = _council_args(tmp_path, "f", "--yes", "--allow-untracked")
+    assert dispatch(args) == 2
+    assert (leaf / "keep.md").is_file()
+
+
+def _link_dir(link: Path, target: Path) -> None:
+    try:
+        link.symlink_to(target, target_is_directory=True)
+    except OSError:
+        if sys.platform != "win32":
+            pytest.skip("cannot create a symlink")
+        import _winapi
+
+        _winapi.CreateJunction(str(target), str(link))
+
+
+def test_delete_council_auto_refuses_a_changed_tracked_log(tmp_path: Path) -> None:
+    context_dir = _init_repo(tmp_path)
+    council = _write_council(context_dir, "f")
+    (council / _COUNCIL_LOG).write_text("{}\n", encoding="utf-8")
+    _commit_all(tmp_path)
+    (council / _COUNCIL_LOG).write_text('{"entries": []}\n', encoding="utf-8")
+
+    # The printed `git restore` of the folder would revert the uncommitted log.
+    assert dispatch(_council_args(tmp_path, "f", "--auto")) == 2
+    assert (council / "01-dev-draft.md").is_file()
