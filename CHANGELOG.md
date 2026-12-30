@@ -1,5 +1,159 @@
 # Changelog
 
+## 0.40.1 (2026-12-30)
+
+### Fixed
+
+- **gc:** state the running-council rule before the auto delete
+- **gc:** name the council delete step in the GC skill and guides
+- **gc:** delete council scratch with gc delete --kind council
+- **tests:** drop dead evolve data from the import boundary test
+- **restyle:** roll back the ratchets when the stamp fails and share the curated globs
+- **build-loop:** record a GATE ruling under the checklist lock
+- **memory:** hold context_write_lock across tier-store read-modify-write
+- **logs:** lock the audit and council log appends and refuse a corrupt log
+- **equip:** pass context_dir when fresh_rendered carries specialists forward
+- **build-loop:** resolve the checklist root from its .context ancestor
+- **cli:** say a stamp clears drift in plan-update help
+- **gc:** hold the context write lock across the equipment delete config.toml read and write
+- **audit:** surface a malformed config.json from resolve_model
+- **proposals:** reject unknown closeout manifest keys instead of dropping them
+- **features:** refuse a corrupt feature.json before an op writes
+- **config:** lock the config.toml read-modify-write and write config and source-docs index atomically
+- **features:** write the merge council log after releasing the lock
+- **features:** refuse to rewrite the index over an unreadable feature.json
+- **debt:** apply root ignore files to a scoped scan
+- **requirements:** pin the gate marker to CLI and stamp, quiet unknown rows, upgrade CLI_FIX, seed no family rows without Claude
+- **usage:** reject invalid enrich JSON, export transcript helpers, cap listed sessions
+- **features:** lock section-write, mark-enriched and refresh-indexes
+- **features:** validate feature and flow ids; guard equip lifecycle paths
+- **reality-check:** resolve trusted repo root once per feature, drop dead branch
+- **debt:** honour a scoped path and ignore marker lookalikes in strings
+- **upgrade:** keep the upgrade lock fresh while a run is alive
+- **extract:** derive collect_files extensions from the dispatch table
+- **codex:** budget-check a refreshed Codex block at its real end offset
+- **doc-reorg:** drop nonexistent flag hint, skip out-of-repo docs, ignore backups first
+- **instructions:** write template docs through the shared atomic writer
+- **docs:** shorten PROJECT.md doc advisory lines to fit the word budget
+- **requirements:** gate warns, never blocks prompt
+- **lock:** retry write lock on Windows PermissionError
+- **bootstrap:** keep file line ending in managed block writes
+- **rebuild:** skip writes that change only a timestamp
+- **fleetrun:** limit PermissionError retry to Windows
+- **fleetrun:** retry lock on Windows PermissionError
+- **upgrade:** refresh the AGENTS.md managed block where it exists
+- **gc:** unclosed defer marker, empty guard error and unlistable target stay safe
+- **buildloop:** kill orphaned grandchildren of a timed-out check
+
+### Changed
+
+- **init:** expose finish_full_build as the public post-build step
+
+### Documentation
+
+- **context:** note that council candidates get only review or keep
+- **context:** reconcile cli-dispatch after gc council delete
+- **context:** reconcile agent-instructions after gc council delete
+- **context:** reconcile gc after gc council delete
+- **proposal:** tighten upgrade-path checks and close review gaps
+- **context:** add the council delete step to this repo's GC playbook
+- **proposal:** plan upgrade-path open findings
+- keep build-dispatch routing facts in build-loop plan; re-point behavior_gate docstring
+- **context:** reconcile behavior-gate after bug fixes
+- **context:** reconcile managed-doc-homes after bug fixes
+- **context:** reconcile gc after bug fixes
+- **context:** reconcile equip after bug fixes
+- **context:** reconcile cli-dispatch after bug fixes
+- **context:** reconcile council after bug fixes
+- **context:** reconcile feature-taxonomy after bug fixes
+- **context:** reconcile maintenance after bug fixes
+- **context:** reconcile install-surface after bug fixes
+- **context:** reconcile source-docs after bug fixes
+- **context:** reconcile required-setup after bug fixes
+- **context:** reconcile index-lifecycle after bug fixes
+- **context:** reconcile codex-guidance after bug fixes
+- **context:** reconcile agent-instructions after bug fixes
+- **context:** reconcile doc-budget after bug fixes
+- **context:** reconcile session-memory after bug fixes
+- **context:** reconcile proposals after bug fixes
+- **context:** reconcile build-loop after bug fixes
+- **context:** reconcile audit-panel after bug fixes
+- **context:** reconcile usage-report after bug fixes
+- **context:** reconcile tree-enrich after bug fixes
+- **context:** reconcile repo-tooling after bug fixes
+- **context:** reconcile reality-check after bug fixes
+- **context:** reconcile preflight after bug fixes
+- **context:** reconcile extraction-pipeline after bug fixes
+- **context:** reconcile doc-reorg after bug fixes
+- **context:** reconcile debt-ledger after bug fixes
+- drop a semicolon in the reality-check skill and state closeout key refusal
+- **guide:** limit mtime drift decay to features without a basis
+- correct stale docstrings and skill text; drop unused advisory block and citations wrapper
+- **cache:** state the single-thread precondition of build cache globals
+- **instructions:** state that HOW_TO_USE and HOW_TO_NAVIGATE are pure templates
+- **context:** reconcile toolkit-facade fix (anchor ac5283b)
+- **context:** reconcile toolkit-facade (anchor ac5283b)
+- **context:** reconcile extraction-pipeline cache clock slack (anchor ac5283b)
+- **context:** reconcile doc-budget review fixes (anchor ac5283b)
+- **context:** reconcile gc review fixes (anchor ac5283b)
+- **context:** reconcile equip review fixes (anchor ac5283b)
+- **context:** reconcile build-loop, doc-budget wording fixes (anchor ac5283b)
+- **context:** reconcile usage-report (anchor ac5283b)
+- **context:** reconcile tree-enrich (anchor ac5283b)
+- **context:** reconcile gc (anchor ac5283b)
+- **context:** reconcile equip (anchor ac5283b)
+- **context:** reconcile doc-budget (anchor ac5283b)
+- **context:** reconcile build-loop (anchor ac5283b)
+- **context:** reconcile extraction-pipeline (anchor ac5283b)
+- **context:** reconcile doc-reorg fix (anchor ac5283b)
+- **context:** reconcile debt-ledger (anchor ac5283b)
+- **context:** reconcile doc-reorg (anchor ac5283b)
+- **context:** reconcile preflight fix (anchor ac5283b)
+- **context:** reconcile reality-check (anchor ac5283b)
+- **context:** fix cli-dispatch line cites (anchor ac5283b)
+- **context:** reconcile agent-instructions after rebase (anchor ac5283b)
+- **context:** re-stamp repo-tooling after rebase (anchor ac5283b)
+- **context:** re-stamp bootstrap after rebase (anchor ac5283b)
+- **context:** re-stamp index-lifecycle after rebase (anchor ac5283b)
+- **context:** reconcile install-surface (anchor ac5283b)
+- **context:** reconcile proposals (anchor ac5283b)
+- **context:** reconcile session-memory (anchor ac5283b)
+- **context:** reconcile cli-dispatch (anchor ac5283b)
+- **context:** reconcile audit-panel (anchor ac5283b)
+- **context:** fix repo-tooling line cites after rebase
+- **context:** fix index-lifecycle line cites after rebase
+- **context:** fix bootstrap line cites after rebase
+- **context:** reconcile preflight (anchor ac5283b)
+- **context:** fit repo-tooling spec in word budget after rebase
+- **context:** fix source-docs external-doc concern (anchor ac5283b)
+- **context:** fix graph-query line cites (anchor ac5283b)
+- **context:** reconcile source-docs (anchor ac5283b)
+- **context:** reconcile managed-doc-homes (anchor ac5283b)
+- **context:** reconcile retrieval-eval (anchor ac5283b)
+- **context:** reconcile context-query (anchor ac5283b)
+- **context:** reconcile graph-query (anchor ac5283b)
+- **context:** reconcile feature-taxonomy (anchor ac5283b)
+- **context:** reconcile required-setup (anchor ac5283b)
+- **context:** reconcile behavior-gate (anchor ac5283b)
+- **context:** reconcile council (anchor ac5283b)
+- **context:** reconcile audit-panel (anchor ac5283b)
+- **context:** fix index-lifecycle line cites (anchor ac5283b)
+- **context:** fix maintenance line cites (anchor ac5283b)
+- **context:** fix repo-tooling line cites (anchor ac5283b)
+- **context:** fix agent-instructions line cites (anchor ac5283b)
+- **context:** fix codex-guidance line cites (anchor ac5283b)
+- **context:** fix bootstrap line cites (anchor ac5283b)
+- **context:** reconcile repo-tooling (anchor ac5283b)
+- **context:** reconcile fleet (anchor ac5283b)
+- **context:** reconcile codex-guidance (anchor ac5283b)
+- **context:** reconcile agent-instructions (anchor ac5283b)
+- **context:** reconcile bootstrap (anchor ac5283b)
+- **context:** reconcile maintenance (anchor ac5283b)
+- **context:** reconcile index-lifecycle (anchor ac5283b)
+- **context:** align gc-context playbook with auto gc
+- **agents:** refresh dummyindex managed block
+- **drift-ack:** name the committed ack store
+
 ## 0.40.0 (2026-12-11)
 
 ### Added
